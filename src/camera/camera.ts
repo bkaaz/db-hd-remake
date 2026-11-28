@@ -118,9 +118,24 @@ export class Camera {
 
   /** Both on the screen, short of its edges, moved as little as that takes: a cut, as a vanish's coming out. */
   frame(a: number, b: number): void {
+    this.x = this.framing(a, b);
+  }
+
+  /**
+   * Toward framing both, at most `step` px this frame: while a vanished body
+   * is gone, to where he will come out, so he comes out on the screen and not
+   * past its edge with a cut after (owner, 2026-11-28).
+   */
+  easeTo(a: number, b: number, step: number): void {
+    const d = this.framing(a, b) - this.x;
+    this.x += Math.sign(d) * Math.min(Math.abs(d), step);
+  }
+
+  /** Where the camera stands to frame `a` and `b`, moved as little as that takes. */
+  private framing(a: number, b: number): number {
     const [lo, hi] = [Math.min(a, b) - MARGIN, Math.max(a, b) + MARGIN];
     const x = Math.min(this.x, lo);
-    this.x = this.clampX(Math.max(x, hi - this.size.screen));
+    return this.clampX(Math.max(x, hi - this.size.screen));
   }
 
   /** One frame upward ($0D:CA55): toward an eighth of the higher fighter's height. */

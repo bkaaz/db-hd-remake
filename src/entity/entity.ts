@@ -1905,13 +1905,40 @@ export class Entity {
     }
     if (def.vanishes) this.chases++;
     if (def.appears !== undefined && this.foe) {
-      const reach = { past: def.appears * this.scale, near: (def.appearsNear ?? def.appears) * this.scale };
-      // behind him: his side away from where this one was, whichever way he goes
-      const foe = def.appearsBehind ? { x: this.foe.x } : this.foe;
-      ({ x: this.x, facing: this.facing } = appearAt(this.x, foe, reach, this.bounds, this.facing));
+      ({ x: this.x, facing: this.facing } = this.appearPlace(def, this.foe));
       // at his height, flying or not, never below the floor
       if (this.foe.y !== undefined) this.y = Math.min(this.foe.y, this.groundY) - (def.rises ?? 0) * this.scale;
     }
+  }
+
+  /** Where coming out into `def` puts him after `foe` (`combat/appearAt.ts`). */
+  private appearPlace(def: StateDef, foe: Opponent): { x: number; facing: 1 | -1 } {
+    const reach = { past: (def.appears ?? 0) * this.scale, near: (def.appearsNear ?? def.appears ?? 0) * this.scale };
+    // behind him: his side away from where this one was, whichever way he goes
+    return appearAt(this.x, def.appearsBehind ? { x: foe.x } : foe, reach, this.bounds, this.facing);
+  }
+
+  /**
+   * Gone in a vanish or a counter: where he will come out, were the opponent to
+   * stay where he is now — what the camera eases to meanwhile (`Fighters.keepInView`).
+   * Null when he is not gone, or no state ahead brings him out.
+   */
+  get comesOutAt(): number | null {
+    if (!this.vanished || !this.sm || !this.foe) return null;
+    const ahead = this.comingOut(this.sm.def, 3);
+    return ahead ? this.appearPlace(ahead, this.foe).x : null;
+  }
+
+  /** The state he comes out in, `depth` hidden states ahead at most. */
+  private comingOut(def: StateDef, depth: number): StateDef | null {
+    const states = this.def.states?.states ?? {};
+    for (const t of def.transitions ?? []) {
+      const next = states[t.to];
+      if (next?.appears !== undefined) return next;
+      const deeper = next?.hidden && depth > 1 ? this.comingOut(next, depth - 1) : null;
+      if (deeper) return deeper;
+    }
+    return null;
   }
 
   /** One step of his own: facing, state, movement, animation. */

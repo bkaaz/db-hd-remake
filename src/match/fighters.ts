@@ -26,6 +26,8 @@ import type { DebugFrame } from "../ui/debug";
 /** Where things may go this frame: bodies within the world, bolts within the screen — whose edge a shove meets. */
 /** Where a round puts the two, in world px: 64 either side of the screen's middle under the camera at 128 ($01:8B2E). */
 const ROUND_START = { left: 0xc0, right: 0x140 };
+/** How far the camera moves a frame toward where a vanish comes out: a screen's width in about thirty. */
+const EASE_STEP = 8;
 
 export interface Field {
   bodies: Bounds;
@@ -289,6 +291,12 @@ export class Fighters {
       };
       place(a.f, placed.a);
       if (b && placed.b !== null) place(b.f, placed.b);
+    }
+    // one gone, to come out after the other: the camera on its way to frame them both
+    for (const f of bodies) {
+      const out = f.comesOutAt;
+      const other = bodies.find((g) => g !== f);
+      if (out !== null && other && !other.hidden) camera.easeTo(other.x, out, EASE_STEP);
     }
     if (!bodies.some((f) => f.holdsCamera)) camera.lift(bodies.map((f) => f.y));
   }

@@ -45,6 +45,14 @@ describe("Camera", () => {
     expect(end.x).toBe(256);
   });
 
+  it("eases toward framing both, a step at a time, and stays once it does", () => {
+    const camera = at(0);
+    camera.easeTo(300, 250, 10);
+    expect(camera.x).toBe(10);
+    for (let i = 0; i < 20; i++) camera.easeTo(300, 250, 10);
+    expect(camera.x).toBe(300 + 16 - 256);
+  });
+
   it("stops at the world's end", () => {
     const camera = at(255);
     camera.follow({ from: 470, to: 473 }, null);
