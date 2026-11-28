@@ -114,6 +114,10 @@ Training, CPU standing]
 - **A pursuit was always three links**, ~750 ms apart, a bar each (four
   times, also in Training); whether three is a cap or the whole gauge is not
   known (?).
+- **The throw** (X + A): takes hold 170 ms after the press, holds him
+  ~2.7 s, 240 damage (72, then seven of 24), +18 fatigue and a little more,
+  **no ki**; it ends in a short knockback (down 0.3 s later) — no pursuit
+  window to speak of.
 - ↑ + Y / ↓ + Y measured at 198 each; the Super Dragon Fist is five presses
   (120, 72, 72, 72, 120).
 - **After the stun, the attacker is the one held**: he is locked **~2.45 s**
