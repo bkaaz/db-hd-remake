@@ -1,4 +1,5 @@
 import type { Application } from "pixi.js";
+import { AI_KEYS, AI_MAX, type AiKey } from "./ai/address";
 import type { Audio } from "./audio/playback";
 import type { Music } from "./audio/music";
 import type { Sounds } from "./audio/sounds";
@@ -105,8 +106,18 @@ export interface DebugRequest {
   fblock?: number;
   fdrain?: number;
   fquiet?: number;
-  /** The AI's seed, the standing one unless asked (`ai/brain.ts`): one seed against the same hands, the same fight. */
+  /**
+   * The AI's setup (`ai/address.ts`), the standing one unless asked — the AI
+   * tab's: its seed (one seed against the same hands, the same fight), its
+   * reaction in frames, and its weights, 0 to 100.
+   */
   aiseed?: number;
+  aireact?: number;
+  aiatk?: number;
+  aidef?: number;
+  aictr?: number;
+  aichase?: number;
+  aisp?: number;
   /** Player one played by an AI too, whatever the opponent switch says — a fight that plays itself, for a check. */
   ai1?: boolean;
 }
@@ -170,7 +181,7 @@ export function queryFor(request: SceneRequest): string {
     if (request.kiregen !== undefined) q.set("kiregen", String(request.kiregen));
     if (request.kirush !== undefined) q.set("kirush", String(request.kirush));
     for (const key of BALANCE_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
-    if (request.aiseed !== undefined) q.set("aiseed", String(request.aiseed));
+    for (const key of Object.keys(AI_KEYS) as AiKey[]) if (request[key] !== undefined) q.set(key, String(request[key]));
     if (request.ai1) q.set("ai1", "1");
   }
   return `?${q.toString()}`;
@@ -231,8 +242,13 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 60)) return `${key} "${n}" is not a whole number, 0 to 60`;
       counter[key] = Number(n);
     }
-    const aiseed = q.get("aiseed");
-    if (aiseed !== null && !(Number.isInteger(Number(aiseed)) && Number(aiseed) >= 0)) return `aiseed "${aiseed}" is not a seed, a whole number 0 or more`;
+    const ai: Partial<Record<AiKey, number>> = {};
+    for (const key of Object.keys(AI_KEYS) as AiKey[]) {
+      const n = q.get(key);
+      if (n === null) continue;
+      if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= AI_MAX[key])) return `${key} "${n}" is not a whole number, 0 to ${AI_MAX[key]}`;
+      ai[key] = Number(n);
+    }
     const ai1 = q.get("ai1");
     if (ai1 !== null && ai1 !== "1") return `ai1 "${ai1}" is not 1`;
     if (rush1 !== null && !/^[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?(,[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?)*$/.test(rush1)) return `rush1 "${rush1}" is not slots and their blows, as A1=m90,S1=m93:knockback`;
@@ -251,7 +267,7 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       ...(regen !== null && { kiregen: Number(regen) }),
       ...(kirush !== null && { kirush: Number(kirush) }),
       ...counter,
-      ...(aiseed !== null && { aiseed: Number(aiseed) }),
+      ...ai,
       ...(ai1 !== null && { ai1: true }),
     };
   }

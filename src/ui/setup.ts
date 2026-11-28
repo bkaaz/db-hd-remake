@@ -12,13 +12,14 @@ import { offered } from "../debug/mode";
 import { SettingsPanel, type Tab } from "./settings";
 import { keyTable } from "./switches";
 import { balanceTab } from "./balanceTab";
+import { aiTab } from "./aiTab";
 import type { Toggles } from "../debug/toggles";
 import { START_KI } from "../entity/entity";
 
 /**
  * The picks that set a scene up, each where it belongs: over the game's
  * screen the scene, the mode and the scale; in the settings panel the fight
- * (where, who, how each starts), the rules' numbers tuned, and the keys; under
+ * (where, who, how each starts), the rules' numbers tuned, the AI, and the keys; under
  * player one's readout his rush. A pick is a new request handed to
  * `go`, which rebuilds the scene from it as an address would (ADR 0008) —
  * this holds no state the request does not. The scale is the page's
@@ -110,7 +111,7 @@ export class SetupBar {
       const modes = this.modes.map((i): Choice => [String(i), String(i)]);
       top.append(field("mode", segmented(String(r.mode), modes, (v) => change({ mode: Number(v) }))));
       fight.push(...this.fightFields(r, change));
-      balance.push(balanceTab(r, this.go));
+      balance.push(balanceTab(r, this.go), aiTab(r, this.go));
       // a rush of player one's, tried out: a new address, as every pick here is
       rush.push(
         ...this.rush.fields(r.p1, { rush: r.rush1, tempo: r.tempo1 }, ({ rush, tempo }) =>

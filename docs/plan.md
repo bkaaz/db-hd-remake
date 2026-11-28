@@ -35,12 +35,6 @@ hold for every fighter, not only one.
    timed counter costs no fatigue, so good timing escapes as long as ki lasts;
    an exchange's slowing doubles its windows (6, 4) in real time.
 
-## Now: the AI, a slice at a time (owner, 2026-11-28; ADR 0093)
-
-1. **A3 — the settings' AI tab:** the seed (pasted, copied, a new one), the
-   reaction, and a weight for aggression, defence, counters, the chase and
-   specials, in the address as the balance tab's are.
-
 ## Later: the rest of the cartridge, and the game around the fight
 
 - **Loading the ROM without a stall** (owner, 2026-11-07): measure where the time

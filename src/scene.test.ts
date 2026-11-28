@@ -64,7 +64,9 @@ describe("scene requests", () => {
 
   it("takes the AI's seed and the AI on player one, and refuses either out of reason", () => {
     expect(read("?scene=debug&aiseed=4711&ai1=1")).toMatchObject({ aiseed: 4711, ai1: true });
-    expect(read("?scene=debug&aiseed=x")).toMatch(/not a seed/);
+    expect(read("?scene=debug&aidef=80&aireact=4")).toMatchObject({ aidef: 80, aireact: 4 });
+    expect(read("?scene=debug&aiseed=x")).toMatch(/not a whole number/);
+    expect(read("?scene=debug&aidef=101")).toMatch(/0 to 100/);
     expect(read("?scene=debug&ai1=yes")).toMatch(/is not 1/);
   });
 
@@ -73,7 +75,7 @@ describe("scene requests", () => {
   });
 
   it("writes a request back to the same address", () => {
-    for (const query of ["?scene=debug&p1=goku&p2=goku&mode=2", "?scene=debug&p1=goku&p2=goku&mode=0&arena=tournament&time=evening", "?scene=debug&p1=goku&p2=goku&mode=0&hp1=100&hp2=50&ki1=0&ki2=60", "?scene=debug&p1=goku&p2=vegeta&mode=0&pal1=2&pal2=gold", "?scene=debug&p1=goku&p2=goku&mode=0&rush1=A1%3Dm90%2CA2%3Dm91&tempo1=1.2&hitstop=0.5&kiregen=2&cwin=12&ctimed=0", "?scene=debug&p1=goku&p2=goku&mode=5&aiseed=7&ai1=1"]) {
+    for (const query of ["?scene=debug&p1=goku&p2=goku&mode=2", "?scene=debug&p1=goku&p2=goku&mode=0&arena=tournament&time=evening", "?scene=debug&p1=goku&p2=goku&mode=0&hp1=100&hp2=50&ki1=0&ki2=60", "?scene=debug&p1=goku&p2=vegeta&mode=0&pal1=2&pal2=gold", "?scene=debug&p1=goku&p2=goku&mode=0&rush1=A1%3Dm90%2CA2%3Dm91&tempo1=1.2&hitstop=0.5&kiregen=2&cwin=12&ctimed=0", "?scene=debug&p1=goku&p2=goku&mode=5&aiseed=7&aireact=4&aisp=0&ai1=1"]) {
       const request = read(query);
       if (typeof request === "string") throw new Error(request);
       expect(queryFor(request)).toBe(query);

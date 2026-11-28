@@ -22,7 +22,8 @@ import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
 import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
 import { Dummy } from "../debug/dummy";
-import { AI_STANDING, Ai } from "../ai/brain";
+import { Ai } from "../ai/brain";
+import { aiLine, aiSetupOf } from "../ai/address";
 import { sightOf } from "../ai/sight";
 import { loadMode, nextOffered } from "../debug/mode";
 import { Camera } from "../camera/camera";
@@ -258,9 +259,9 @@ export class DebugScene implements Scene {
       fighters,
       dummy,
       dummy1,
-      new Ai({ ...AI_STANDING, seed: req.aiseed ?? AI_STANDING.seed }, (text) => logEvent(`P2 ${text}`)),
+      new Ai(aiSetupOf(req), (text) => logEvent(`P2 ${text}`)),
       // his own dice, from the same seed: one number still names the whole fight
-      req.ai1 ? new Ai({ ...AI_STANDING, seed: (req.aiseed ?? AI_STANDING.seed) + 1 }, (text) => logEvent(`P1 ${text}`)) : null,
+      req.ai1 ? new Ai({ ...aiSetupOf(req), seed: aiSetupOf(req).seed + 1 }, (text) => logEvent(`P1 ${text}`)) : null,
       req,
       offered,
       effects,
@@ -495,7 +496,7 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.kiregen !== undefined ? ` kiregen=${r.kiregen}` : "") +
       (r.kirush !== undefined ? ` kirush=${r.kirush}` : "") +
       BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join("") +
-      ` aiseed=${r.aiseed ?? AI_STANDING.seed}` +
+      ` ${aiLine(r)}` +
       (r.ai1 ? " ai1=1" : ""),
   ];
 }
