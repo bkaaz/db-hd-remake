@@ -3,7 +3,7 @@ import { combo } from "./combo";
 import type { Body, Sight } from "./sight";
 
 const body = (more: Partial<Body> = {}): Body => ({
-  x: 0, facing: 1, state: "stand", airborne: false, attacking: false, canHit: false, stunned: false,
+  x: 0, facing: 1, state: "stand", airborne: false, attacking: false, canHit: false, stunned: false, reacting: false,
   hits: 0, gone: false, lying: false, chaseable: false, flown: 0, ki: 60, ...more,
 });
 

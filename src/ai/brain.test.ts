@@ -9,7 +9,7 @@ const body = (x: number, more: Partial<Body> = {}): Body => ({
   airborne: false,
   attacking: false,
   canHit: false,
-  stunned: false,
+  stunned: false, reacting: false,
   hits: 0,
   gone: false,
   lying: false,
@@ -113,6 +113,15 @@ describe("Ai", () => {
     const at = (setup: Partial<AiSetup>) => play({ aggression: 0, specials: 0, reaction: 0, ...setup }, 60, walksIn).findIndex((w) => w.holding.guard);
     expect(at({ defence: 100 })).toBe(23);
     expect(at({ defence: 0 })).toBe(-1);
+  });
+
+  it("chooses nothing while it reacts to a blow or lies on the floor", () => {
+    for (const more of [{ reacting: true }, { lying: true }]) {
+      const chosen: string[] = [];
+      const ai = new Ai({ ...AI_STANDING, aggression: 100 }, (text) => chosen.push(text));
+      for (let f = 0; f < 60; f++) ai.input({ me: body(100, more), foe: body(140, { facing: -1 }), landed: 0 });
+      expect(chosen).toEqual([]);
+    }
   });
 
   it("presses nothing while it reels", () => {

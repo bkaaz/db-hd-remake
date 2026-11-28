@@ -31,6 +31,8 @@ export interface Body {
   canHit: boolean;
   /** Reeling from a blow. */
   stunned: boolean;
+  /** In a reaction to a blow, of any rank — reeling, falling, bouncing — where nothing he presses counts. */
+  reacting: boolean;
   /** Blows landed on him this combo: one more is one more taken. */
   hits: number;
   /** Gone in a vanish or a counter's teleport. */
@@ -45,6 +47,7 @@ export interface Body {
 
 /** One body as the AI sees it. */
 export function bodyOf(e: Entity): Body {
+  const debug = e.debug;
   return {
     x: e.x,
     facing: e.facing,
@@ -53,12 +56,13 @@ export function bodyOf(e: Entity): Body {
     attacking: e.attacking,
     canHit: e.canHit,
     stunned: e.stunned,
+    reacting: debug.rank > 0,
     hits: e.combo.hits,
     gone: e.hidden,
     lying: e.invulnerable,
     chaseable: e.chaseable,
     flown: e.flown,
-    ki: e.debug.ki,
+    ki: debug.ki,
   };
 }
 

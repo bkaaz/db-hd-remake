@@ -76,15 +76,16 @@ export class Ai {
     this.react(s, this.last ?? s);
     this.last = s;
 
-    // reeling, nothing it presses counts but a counter's guard
-    if (now.me.stunned && !this.answering()) this.plan = null;
-    else if (!this.plan && !now.me.attacking) this.begin(choose(s, this.setup, this.random));
+    // reeling, falling, bouncing or down, nothing it presses counts but a counter's guard
+    const helpless = now.me.stunned || now.me.reacting || now.me.lying;
+    if (helpless && !this.answering()) this.plan = null;
+    else if (!this.plan && !now.me.attacking && !helpless) this.begin(choose(s, this.setup, this.random));
 
     let hands = this.plan?.at(this.frame++, s) ?? null;
     // a plan over: the next once its own blow is, or its presses would land in that blow's buffer
     if (this.plan && !hands) {
       this.plan = null;
-      if (!now.me.attacking && !now.me.stunned) {
+      if (!now.me.attacking && !helpless) {
         this.begin(choose(s, this.setup, this.random));
         hands = this.plan!.at(this.frame++, s);
       }
