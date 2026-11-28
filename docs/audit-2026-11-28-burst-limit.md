@@ -141,6 +141,52 @@ Training, CPU standing]
   the super by the stun's length, the pursuit by the super's last blow being
   a knockback, the chain by ki.
 
+**Animation timing, for reference** [measured: all recordings together,
+Goku vs Goku, medians; ms, and frames at 60 fps in brackets]. *Hit* = from
+the press to the first blow landing; *next* = when the next action began
+in a string (the earliest a follow-up came out in play); *whole* = the
+whole animation back to neutral when nothing followed. Our sprites are not
+BL's — this is a scale for feel, not numbers to copy.
+
+| move | n | hit | next | whole |
+|---|---|---|---|---|
+| X1 | 109 | 100 (6) | 260 (16) | 420 (25) |
+| X2 | 92 | 90 (5) | 185 (11) | — |
+| X3 | 79 | 90 (5) | 320 (19) | 680 (41) |
+| X4 | 52 | 100 (6) | 320 (19) | 765 (46) |
+| X5 (sends away) | 38 | 80 (5) | — | 1150 (69) |
+| X > Y (stun ender) | 10 | 260 (16) | — | 1000 (60) |
+| XX > Y / XXX > Y | 13 / 11 | 290 / 340 (17 / 20) | — | 900 (54) |
+| XXXX > Y (blow-away) | 7 | 170 (10) | — | 795 (48) |
+| smash string, 1st | 26 | 270 (16) | 490 (29) | 1030 (62) |
+| smash string, 2nd–4th | 10–13 | 100–155 (6–9) | 190–350 (11–21) | — |
+| ↑/↓ + Y | 9 | 470–810 (28–49) | — | 940–1260 (56–76) |
+| RT + Y (stun) | 42 | 440 (26) | — | 2910 (175) |
+| Kamehameha | 19 | 1110 (67) | — | 2110 (127) |
+| pursuit link | 13 | 320–340 (19–20) | — | 600–620 (36–37) |
+| throw | 1 | 170 (10) to hold | — | ~2.9 s |
+| ultimate | 4 | 1900 (114) | — | 4290 (257) |
+
+| reaction (on the one hit) | n | lasts |
+|---|---|---|
+| reel from one rush blow, left alone | 9 | 430 (26) |
+| reel from the 3rd blow | 12 | 595 (36) |
+| reel from an ender | 8 | 840 (50) |
+| stun from X > Y (two phases) | 12 | 675 + 340 ≈ 1 s (61) |
+| stun from RT + Y | 11 | 2740 (164) |
+| block (each blocked blow) | 39 | ~480 (29) |
+| knockback in flight | 40 | ~220–390 (13–23), then landing |
+| floored → lying → getting up | 16–38 | 310 + 680 + 670 ≈ 1.66 s (100) |
+| landing / getting up from a knockback | 22–24 | ~470–510 (28–31) |
+| dizzy (full fatigue) | 5–10 | ~510–690 a phase, ~4 s in all |
+
+Read with it: a rush blow lands in ~6 frames and the next comes out after
+11–19, inside a 26-frame reel — the string is quick and forgiving; the
+third and fourth blows are the slow, heavy beats; an ender commits for
+~50–60 frames; the stun is a long commitment on both sides (the attacker
+~150 frames held, the victim ~164 stunned); a knockdown costs the one
+floored ~100 frames.
+
 **Goku's command list, Ki Blast and Etc** [owner's screenshots]: → + B
 Kamehameha; ← + B, B B B, → + B Super Dragon Fist (a sequence); ↑ + B Super
 Kamehameha (the ultimate); B B B B a string of ki blasts; → → + B a ki blast
