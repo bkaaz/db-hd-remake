@@ -6946,7 +6946,7 @@
       ]
     },
     "counter_strike": {
-      "anim": "m97",
+      "anim": "b_a0",
       "vel": [
         0,
         0
@@ -6977,8 +6977,8 @@
           }
         ]
       ],
-      "appears": 28,
-      "appearsNear": 28,
+      "appears": 55,
+      "appearsNear": 55,
       "appearsBehind": true,
       "transitions": [
         {
