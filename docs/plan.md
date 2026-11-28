@@ -37,11 +37,7 @@ hold for every fighter, not only one.
 
 ## Now: the AI, a slice at a time (owner, 2026-11-28; ADR 0093)
 
-1. **A2 — the rest of its hands:** counters (guard with towards, guard alone,
-   RB reeling), the chase (RB after a charged S1 or S3), specials (a direction
-   + Ki) and charging ki, each by a weight. *Done when* a fight of AI against
-   AI (`ai1=1`) shows each.
-2. **A3 — the settings' AI tab:** the seed (pasted, copied, a new one), the
+1. **A3 — the settings' AI tab:** the seed (pasted, copied, a new one), the
    reaction, and a weight for aggression, defence, counters, the chase and
    specials, in the address as the balance tab's are.
 

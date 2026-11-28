@@ -14,13 +14,20 @@ export interface Sight {
 export interface Body {
   x: number;
   facing: 1 | -1;
-  /** His state's name, for the recording only — never a reason to act. */
+  /**
+   * His state's name: a new one is a new move begun, which a player sees as a
+   * new drawing. Never read for what it is called.
+   */
   state: string;
   airborne: boolean;
   /** In a blow, gone in one coming, or with a shot out. */
   attacking: boolean;
   /** Reeling from a blow. */
   stunned: boolean;
+  /** Blows landed on him this combo: one more is one more taken. */
+  hits: number;
+  /** Gone in a vanish or a counter's teleport. */
+  gone: boolean;
   /** On the floor or getting up: blows pass through him. */
   lying: boolean;
   /** Flying off a blow a vanish may chase, and how many frames of it. */
@@ -38,6 +45,8 @@ export function bodyOf(e: Entity): Body {
     airborne: e.airborne,
     attacking: e.attacking,
     stunned: e.stunned,
+    hits: e.combo.hits,
+    gone: e.hidden,
     lying: e.invulnerable,
     chaseable: e.chaseable,
     flown: e.flown,

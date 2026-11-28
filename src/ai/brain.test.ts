@@ -9,6 +9,8 @@ const body = (x: number, more: Partial<Body> = {}): Body => ({
   airborne: false,
   attacking: false,
   stunned: false,
+  hits: 0,
+  gone: false,
   lying: false,
   chaseable: false,
   flown: 0,
@@ -40,23 +42,23 @@ describe("Ai", () => {
   });
 
   it("guards a blow coming exactly `reaction` frames after it began, never before", () => {
-    const inputs = play({ defence: 100, aggression: 0, reaction: 12 }, 60, (f) => ({ x: 160, attacking: f >= 20 && f < 40 }));
+    const inputs = play({ defence: 100, counters: 0, aggression: 0, reaction: 12 }, 60, (f) => ({ x: 160, attacking: f >= 20 && f < 40 }));
     const first = inputs.findIndex((w) => w.holding.guard);
     expect(first).toBe(32);
   });
 
   it("never guards with no defence", () => {
-    const inputs = play({ defence: 0 }, 600, (f) => ({ x: 160, attacking: f % 60 < 20 }));
+    const inputs = play({ defence: 0, counters: 0 }, 600, (f) => ({ x: 160, attacking: f % 60 < 20 }));
     expect(inputs.some((w) => w.holding.guard)).toBe(false);
   });
 
   it("never swings with no aggression, and soon swings with all of it, in reach", () => {
-    expect(play({ aggression: 0, defence: 0 }, 600, () => ({ x: 140 })).some(pressedAny)).toBe(false);
+    expect(play({ aggression: 0, defence: 0, specials: 0 }, 600, () => ({ x: 140 })).some(pressedAny)).toBe(false);
     expect(play({ aggression: 100, defence: 0 }, 120, () => ({ x: 140 })).some((w) => w.attack)).toBe(true);
   });
 
   it("walks towards him from far, and not away", () => {
-    const inputs = play({ aggression: 100, defence: 0 }, 120, () => ({ x: 400 }));
+    const inputs = play({ aggression: 100, defence: 0, specials: 0 }, 120, () => ({ x: 400 }));
     expect(inputs.filter((w) => w.right).length).toBeGreaterThan(60);
     expect(inputs.some((w) => w.left)).toBe(false);
   });
@@ -73,8 +75,35 @@ describe("Ai", () => {
     expect(dir(inputs[smash + 4])).toBe(dir(inputs[smash]));
   });
 
+  it("counters a blow coming on its feet with guard and towards, all of them with all of it", () => {
+    const inputs = play({ counters: 100, reaction: 0 }, 40, (f) => ({ x: 160, attacking: f >= 10 }));
+    expect(inputs[10].guard && inputs[10].right).toBe(true);
+  });
+
+  it("counters while it reels with guard alone, past the hit's pause", () => {
+    const ai = new Ai({ ...AI_STANDING, counters: 100 });
+    const inputs = Array.from({ length: 40 }, (_, f) =>
+      ai.input({ me: body(100, { stunned: f >= 2, hits: f >= 2 ? 1 : 0 }), foe: body(140, { facing: -1, attacking: true, state: "rush_1" }) }),
+    );
+    const at = inputs.findIndex((w) => w.guard);
+    expect(at).toBeGreaterThanOrEqual(12);
+    expect(at).toBeLessThanOrEqual(32);
+    expect(inputs[at].right || inputs[at].left).toBe(false);
+  });
+
+  it("chases a body sent flying with RB, and never with no chase", () => {
+    const flying = (f: number) => ({ x: 220, chaseable: f >= 5, state: f >= 5 ? "sent_off" : "stand" });
+    expect(play({ chase: 100, reaction: 0, aggression: 0 }, 30, flying).some((w) => w.boost)).toBe(true);
+    expect(play({ chase: 0, reaction: 0 }, 300, flying).some((w) => w.boost)).toBe(false);
+  });
+
+  it("shoots from far with specials, and never without", () => {
+    expect(play({ specials: 100, aggression: 0 }, 300, () => ({ x: 400 })).some((w) => w.blast)).toBe(true);
+    expect(play({ specials: 0 }, 600, () => ({ x: 400 })).some((w) => w.blast)).toBe(false);
+  });
+
   it("presses nothing while it reels", () => {
-    const ai = new Ai({ ...AI_STANDING, aggression: 100, defence: 0 });
+    const ai = new Ai({ ...AI_STANDING, aggression: 100, defence: 0, counters: 0 });
     const inputs = Array.from({ length: 60 }, () => ai.input({ me: body(100, { stunned: true }), foe: body(140, { facing: -1 }) }));
     expect(inputs.some((w) => pressedAny(w) || w.left || w.right)).toBe(false);
   });

@@ -68,17 +68,58 @@ export const jumpIn = (): Plan => ({
 /** Frames of quiet after his blow before the guard comes down. */
 const GUARD_AFTER = 8;
 
-/** The guard held while he attacks, and a moment after. */
-export function guard(): Plan {
+/** The guard held at least `frames`, then while he attacks, and a moment after. */
+export function guard(frames = 0): Plan {
   let quiet = 0;
   return {
-    name: "guard",
-    at: (_f, s) => {
+    name: frames ? `guard ${frames}` : "guard",
+    at: (f, s) => {
       quiet = s.foe.attacking ? 0 : quiet + 1;
-      return quiet > GUARD_AFTER ? null : { hold: ["guard"] };
+      return f >= frames && quiet > GUARD_AFTER ? null : { hold: ["guard"] };
     },
   };
 }
+
+/**
+ * A counter, `after` frames on: on his feet guard pressed with towards held
+ * — the easy one, kept armed by holding both — reeling guard alone
+ * (`combat.md` §5). Its window is the engine's; this only presses.
+ */
+export function counter(reeling: boolean, after: number): Plan {
+  const hold = reeling ? [] : ["fwd", "guard"];
+  return {
+    name: reeling ? `counter reeling +${after}` : `counter +${after}`,
+    at: (f) => (f < after ? {} : f > after + 9 ? null : { hold, press: f === after ? ["guard"] : [] }),
+  };
+}
+
+/** Frames a chase is asked for before it gives up: a flight's worth. */
+const CHASE_FOR = 45;
+
+/** RB while he flies, down held for the one over him, until it is gone into the vanish. */
+export function chase(down: boolean): Plan {
+  return {
+    name: down ? "chase down" : "chase",
+    at: (f, s) => (f > CHASE_FOR || s.me.gone || !s.foe.chaseable ? null : { hold: down ? ["down"] : [], press: f % 3 === 0 ? ["boost"] : [] }),
+  };
+}
+
+/** A direction with Ki — forward, back, down the ultimate, or none the ki blast — Ki held `held` frames for its charge. */
+export function special(dir: "fwd" | "back" | "down" | "none", held: number): Plan {
+  const hold = dir === "none" ? [] : [dir];
+  return {
+    name: `special ${dir}${held ? ` held ${held}` : ""}`,
+    at: (f, s) => {
+      if (f === 0) return { hold, press: ["blast"] };
+      if (f <= held) return { hold: ["blast"] };
+      // over once the shot is out and he is free; a ki he cannot pay for comes to nothing
+      return f > held + 120 || (f > held + 8 && !s.me.attacking) ? null : {};
+    },
+  };
+}
+
+/** Charge (LB) held, filling ki. */
+export const charge = (frames: number): Plan => ({ name: `charge ${frames}`, at: (f) => (f >= frames ? null : { hold: ["charge"] }) });
 
 const BUTTONS = ["attack", "guard", "smash", "blast", "strike", "dash", "charge", "boost"] as const;
 type Button = (typeof BUTTONS)[number];

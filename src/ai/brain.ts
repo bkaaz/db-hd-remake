@@ -1,5 +1,6 @@
 import type { WorldInput } from "../entity/entity";
-import { gap, grab, guard, inputOf, jumpIn, rush, sweep, wait, walk, type Plan } from "./plans";
+import { choose } from "./choose";
+import { chase, counter, gap, guard, inputOf, type Plan } from "./plans";
 import { Random } from "./random";
 import type { Sight } from "./sight";
 
@@ -13,29 +14,36 @@ import type { Sight } from "./sight";
  * by its seed.
  *
  * It sees **him late and itself at once**: the opponent as he was `reaction`
- * frames ago, its own body as it is.
+ * frames ago, its own body as it is. Each thing that happens is rolled for
+ * once, as it happens — a chance a frame would be near certainty in a second.
  */
 
-/** How the AI plays: the settings' AI tab, and the address. */
+/** How the AI plays: the settings' AI tab, and the address. Every weight is 0 to 100. */
 export interface AiSetup {
   /** One seed, one run of choices. */
   seed: number;
   /** Frames from his doing something to its seeing it. */
   reaction: number;
-  /** 0 to 100: how often it goes in rather than waits. */
+  /** How often it goes in rather than waits. */
   aggression: number;
-  /** 0 to 100: how often a blow coming is guarded. */
+  /** How often a blow coming is guarded. */
   defence: number;
+  /** How often a blow is countered — coming at it on its feet, or the next one while it reels. */
+  counters: number;
+  /** How often a body sent flying is chased (RB). */
+  chase: number;
+  /** How often it shoots from a distance. */
+  specials: number;
 }
 
-export const AI_STANDING: AiSetup = { seed: 1, reaction: 12, aggression: 50, defence: 50 };
+export const AI_STANDING: AiSetup = { seed: 1, reaction: 12, aggression: 50, defence: 50, counters: 30, chase: 50, specials: 30 };
 
-/** In reach of a rush's first blow, in world px. */
-const REACH = 56;
-/** Close enough that a blow of his is worth guarding. */
+/** Frames after a hit taken that a counter's guard may come, pause and all. */
+const REEL_EARLIEST = 10;
+const REEL_LATEST = 30;
+
+/** Close enough that a blow of his is worth answering. */
 const THREAT = 110;
-/** Beyond this he is far: walk in, or wait. */
-const FAR = 150;
 
 export class Ai {
   private readonly random: Random;
@@ -43,8 +51,8 @@ export class Ai {
   private readonly seen: Sight[] = [];
   private plan: Plan | null = null;
   private frame = 0;
-  /** He was attacking as last seen: a guard is chosen on the blow's first frame, once a blow. */
-  private wasAttacking = false;
+  /** Last frame's sight, to tell what changed. */
+  private last: Sight | null = null;
 
   constructor(
     private readonly setup: AiSetup,
@@ -59,58 +67,50 @@ export class Ai {
     this.seen.push(now);
     while (this.seen.length > this.setup.reaction + 1) this.seen.shift();
     const s: Sight = { me: now.me, foe: this.seen[0].foe };
+    this.react(s, this.last ?? s);
+    this.last = s;
 
-    const blow = s.foe.attacking && !this.wasAttacking;
-    this.wasAttacking = s.foe.attacking;
-    if (blow && gap(s) < THREAT && !now.me.attacking && this.plan?.name !== "guard" && this.random.chance(this.setup.defence / 100)) this.begin(guard());
-    // reeling, nothing it presses counts — but a guard held through it is up the moment he is free
-    if (now.me.stunned && this.plan?.name !== "guard") this.plan = null;
-    else if (!this.plan && !now.me.attacking) this.begin(this.choose(s));
+    // reeling, nothing it presses counts but a counter's guard
+    if (now.me.stunned && !this.answering()) this.plan = null;
+    else if (!this.plan && !now.me.attacking) this.begin(choose(s, this.setup, this.random));
 
     let hands = this.plan?.at(this.frame++, s) ?? null;
     // a plan over: the next once its own blow is, or its presses would land in that blow's buffer
     if (this.plan && !hands) {
       this.plan = null;
-      if (!now.me.attacking) {
-        this.begin(this.choose(s));
+      if (!now.me.attacking && !now.me.stunned) {
+        this.begin(choose(s, this.setup, this.random));
         hands = this.plan!.at(this.frame++, s);
       }
     }
     return inputOf(hands, now.me.facing);
   }
 
+  /** What happened since the last frame, each rolled for once. */
+  private react(s: Sight, was: Sight): void {
+    const chance = (weight: number) => this.random.chance(weight / 100);
+    // a hit taken: the next blow of his string countered, guard pressed somewhere in the reel — past
+    // the pause, where the next blow may come, as a reeling window lasts only a few frames
+    if (s.me.hits > was.me.hits && chance(this.setup.counters)) return this.begin(counter(true, this.random.between(REEL_EARLIEST, REEL_LATEST)));
+    // a blow of his begun — a new move while he attacks
+    const blow = s.foe.attacking && (!was.foe.attacking || s.foe.state !== was.foe.state);
+    if (blow && !s.me.stunned && !s.me.attacking && gap(s) < THREAT && !this.answering()) {
+      if (chance(this.setup.counters)) return this.begin(counter(false, 0));
+      if (chance(this.setup.defence)) return this.begin(guard());
+    }
+    // sent flying, by its blow or its last chase's
+    const flies = s.foe.chaseable && (!was.foe.chaseable || s.foe.state !== was.foe.state);
+    if (flies && this.plan?.name.startsWith("chase") !== true && chance(this.setup.chase)) this.begin(chase(this.random.chance(0.25)));
+  }
+
+  /** In a plan that answers him — a guard or a counter — which a new blow does not replace. */
+  private answering(): boolean {
+    return !!this.plan && (this.plan.name.startsWith("guard") || this.plan.name.startsWith("counter"));
+  }
+
   private begin(plan: Plan): void {
     this.plan = plan;
     this.frame = 0;
     this.note(`AI ${plan.name}`);
-  }
-
-  /** The next thing to do, by how far he is and how eager it is. */
-  private choose(s: Sight): Plan {
-    const a = this.setup.aggression / 100;
-    const r = this.random;
-    const d = gap(s);
-    // nothing lands on a body on the floor: wait for him to stand
-    if (s.foe.lying) return wait(r.between(6, 16));
-    if (d < REACH)
-      return r.pick<() => Plan>([
-        [() => rush(r.between(1, 4), r.pick([["fwd", 1], ["back", 1], ["down", 1], ["smash", 1], ["none", 1]] as const)), a],
-        [() => sweep(), a * 0.3],
-        [() => grab(), a * 0.2],
-        [() => wait(r.between(10, 30)), (1 - a) * 0.6],
-        [() => walk("back off", "back", r.between(10, 30)), (1 - a) * 0.6],
-      ])();
-    const closer = (to: number) => () => walk("approach", "fwd", r.between(30, 90), (seen) => gap(seen) < to);
-    if (d < FAR)
-      return r.pick<() => Plan>([
-        [closer(REACH - 8), 0.4 + a],
-        [() => jumpIn(), a * 0.4],
-        [() => wait(r.between(10, 40)), 1 - a],
-        [() => walk("retreat", "back", r.between(10, 30)), (1 - a) * 0.3],
-      ])();
-    return r.pick<() => Plan>([
-      [closer(REACH - 8), 0.5 + a],
-      [() => wait(r.between(20, 60)), (1 - a) * 0.5],
-    ])();
   }
 }
