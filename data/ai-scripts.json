@@ -5,6 +5,12 @@
       "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
       "p1": ["approach", "reach: combo chase 1", "blow: counter reeling 0"],
       "p2": ["vanish: counter reeling 10"]
+    },
+    {
+      "name": "P2 counters a rush",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
+      "p1": ["approach", "reach: rush 1", "90", "loop"],
+      "p2": ["blow: counter", "loop"]
     }
   ]
 }
