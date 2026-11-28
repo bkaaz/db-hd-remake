@@ -19,9 +19,6 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-- **Gohan's counter strike is drawn too low** — *cosmetic*. His counter comes
-  out striking with a side blow whose drawing sits too near the floor (owner,
-  2026-11-28): raise it, or strike with his air kick's drawing instead.
 - **The key sheet shows `?` for the dash** — *cosmetic*. Settings → keys: the
   dash has no key by design (forward or back tapped twice, `doubleTap.ts`), but
   `keySheet` prints its missing key and pad button as `?`.

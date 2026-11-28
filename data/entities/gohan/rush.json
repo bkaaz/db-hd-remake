@@ -29,6 +29,7 @@
       "type": "high"
     }
   },
+  "counterAnim": "m97",
   "charge": [
     {
       "ender": "smash_1",

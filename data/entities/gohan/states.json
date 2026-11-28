@@ -6946,7 +6946,7 @@
       ]
     },
     "counter_strike": {
-      "anim": "mc9",
+      "anim": "m97",
       "vel": [
         0,
         0
@@ -6977,9 +6977,8 @@
           }
         ]
       ],
-      "startsAt": 5,
-      "appears": 31,
-      "appearsNear": 31,
+      "appears": 28,
+      "appearsNear": 28,
       "appearsBehind": true,
       "transitions": [
         {
