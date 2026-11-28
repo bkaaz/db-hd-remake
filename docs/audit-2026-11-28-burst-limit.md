@@ -120,6 +120,15 @@ Training, CPU standing]
   of the health bar** — ending in a knockdown; ~4.3 s in all.
 - **Aura Spark**: ki drains **~300–350/s** by itself, so a full gauge lasts
   **~9 s**; pursuit links are free in it (and the teleport, per the code).
+- **Ki blasts against a deflecting guard** (CPU set to deflect / reflect in
+  Training): a whole B B B B string was negated, no damage; a deflect and a
+  reflect are two actions of ~0.4–0.5 s each.
+- **The ready stance out of a super**: the CPU teleported out of a
+  Kamehameha **after three of its five hits** — gone ~200 ms (12 frames),
+  then straight into its own Dragon Fist. In BL the teleport works from the
+  reaction to a super's hit too (cf. our counter from a reaction).
+- A vanishing attack (Aura Spark / teleport, action `0x188`): a bar, 136
+  damage, sends him flying.
 - **The throw** (X + A): takes hold 170 ms after the press, holds him
   ~2.7 s, 240 damage (72, then seven of 24), +18 fatigue and a little more,
   **no ki**; it ends in a short knockback (down 0.3 s later) — no pursuit
