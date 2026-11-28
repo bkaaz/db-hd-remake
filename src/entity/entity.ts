@@ -1921,7 +1921,7 @@ export class Entity {
   private appearPlace(def: StateDef, foe: Opponent): { x: number; facing: 1 | -1 } {
     const reach = { past: (def.appears ?? 0) * this.scale, near: (def.appearsNear ?? def.appears ?? 0) * this.scale };
     // behind him: his side away from where this one was, whichever way he goes
-    return appearAt(this.x, def.appearsBehind ? { x: foe.x } : foe, reach, this.bounds, this.facing);
+    return appearAt(this.x, def.appearsBehind ? { x: foe.x } : foe, reach, this.bounds, this.facing, !!def.appearsBehind);
   }
 
   /**

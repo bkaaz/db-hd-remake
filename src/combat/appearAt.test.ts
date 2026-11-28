@@ -31,6 +31,12 @@ describe("appearAt", () => {
     expect(appearAt(300, { x: 20, goes: -1 }, reach, arena, -1)).toEqual({ x: 50, facing: -1 });
   });
 
+  it("behind him — a counter — comes out against the wall, however close, never back where it vanished from", () => {
+    expect(appearAt(360, { x: 385 }, reach, arena, 1, true)).toEqual({ x: 400, facing: -1 });
+    expect(appearAt(40, { x: 15 }, reach, arena, -1, true)).toEqual({ x: 0, facing: 1 });
+    expect(appearAt(380, { x: 400 }, reach, arena, 1, true)).toEqual({ x: 400, facing: -1 });
+  });
+
   it("takes his own facing where he stands on him", () => {
     expect(appearAt(200, { x: 200 }, reach, arena, -1)).toEqual({ x: 150, facing: 1 });
   });
