@@ -129,6 +129,10 @@ Training, CPU standing]
   reaction to a super's hit too (cf. our counter from a reaction).
 - A vanishing attack (Aura Spark / teleport, action `0x188`): a bar, 136
   damage, sends him flying.
+- **The tech roll** (CPU's auto roll on, then off): floored, he rolled at
+  once (~330 ms, 20 frames) and was free; without it, lying ~680 ms and
+  getting up ~670 ms — the roll saves ~1–1.3 s (60–80 frames). Whether the
+  roll is invulnerable was not seen.
 - **The throw** (X + A): takes hold 170 ms after the press, holds him
   ~2.7 s, 240 damage (72, then seven of 24), +18 fatigue and a little more,
   **no ki**; it ends in a short knockback (down 0.3 s later) — no pursuit
@@ -342,7 +346,8 @@ guides, later patches may differ]
   fight forward; ours gains ki only by charging.
 - Chip damage on a blocked smash (BL: small), with the guard break in
   `plan.md`.
-- To consider: a tech roll after a knockdown; deflecting a ki blast by guard
+- To consider: a tech roll after a knockdown (BL's saves the floored one
+  ~60–80 frames of the ~100 a knockdown costs); deflecting a ki blast by guard
   timing (with the counter against projectiles in `plan.md`).
 
 ## 5. The owner's decisions in this session (2026-11-28)
