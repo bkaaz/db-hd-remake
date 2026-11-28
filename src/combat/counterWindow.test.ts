@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { armFor, attacks, COUNTER_TUNING, counterFatigue, counterFrom, counterPause, CounterWindow, type CounterArm, type CounterHands } from "./counterWindow";
+import { armFor, attacks, COUNTER_TUNING, counterFatigue, counterFrom, CounterWindow, type CounterArm, type CounterHands } from "./counterWindow";
 
 /** Hands against a blow coming, with ki for any counter. */
-const hands = (h: Partial<CounterHands>): CounterHands => ({ guardPressed: false, guardHeld: false, towards: false, away: false, foeAttacking: true, ki: 60, spent: false, ...h });
+const hands = (h: Partial<CounterHands>): CounterHands => ({ guardPressed: false, boostPressed: false, guardHeld: false, towards: false, away: false, foeAttacking: true, ki: 60, spent: false, ...h });
 const NEUTRAL: CounterArm = { from: "neutral" };
 const REACTION: CounterArm = { from: "reaction" };
 const T = COUNTER_TUNING;
@@ -77,6 +77,18 @@ describe("the counter's window", () => {
     }
   });
 
+  it("arms on RB reeling or in an exchange, the button that chases; on his feet RB is not a counter", () => {
+    for (const arm of [REACTION, { from: "exchange", window: 6 } as CounterArm]) {
+      const w = new CounterWindow();
+      w.read(hands({ boostPressed: true }), arm);
+      expect(w.armed).toBe("counter");
+    }
+    const w = new CounterWindow();
+    w.read(hands({ boostPressed: true }), NEUTRAL);
+    w.read(hands({ boostPressed: true, towards: true }), NEUTRAL);
+    expect(w.armed).toBeNull();
+  });
+
   it("is not drawn out by pressing again while armed, and arms again at once once it ran out", () => {
     const w = new CounterWindow();
     w.read(hands({ guardPressed: true, towards: true }), NEUTRAL);
@@ -138,12 +150,6 @@ describe("where a counter may be armed from", () => {
   it("reeling from any blow, the rush's flinch too, but not lying", () => {
     expect([counterFrom({ anim: "a", rank: 1 }), counterFrom({ anim: "a", rank: 3 })]).toEqual(["reaction", "reaction"]);
     expect(counterFrom({ anim: "a", rank: 4 })).toBeNull();
-  });
-});
-
-describe("a counter's pause", () => {
-  it("is the first's in full, and shorter for each counter of an exchange after it", () => {
-    expect([1, 2, 3].map((d) => counterPause(12, d))).toEqual([12, 8, 6]);
   });
 });
 

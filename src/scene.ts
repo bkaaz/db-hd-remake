@@ -96,6 +96,8 @@ export interface DebugRequest {
   ctimed?: number;
   creact?: number;
   cpause?: number;
+  /** The game's speed through a counter after its pause, 1 in this many frames: the balance tab's. */
+  cslow?: number;
   ftire?: number;
   ftirereact?: number;
   /** Fatigue a hit taken adds (`Fatigue.perHit`), the code's unless asked: the balance tab's. */
@@ -103,7 +105,7 @@ export interface DebugRequest {
 }
 
 /** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
-export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "ftire", "ftirereact", "fhit"] as const;
+export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit"] as const;
 
 /** Whether a colours pick names a set of ours rather than "1" or "2". */
 export const isColourSet = (pal: string | undefined): pal is string => pal !== undefined && pal !== "1" && pal !== "2";

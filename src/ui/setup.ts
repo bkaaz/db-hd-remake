@@ -8,6 +8,7 @@ import { fightSongIds } from "../apu/music";
 import type { Music } from "../audio/music";
 import { readSongPick } from "../match/song";
 import { RushPicks } from "./rushPicks";
+import { offered } from "../debug/mode";
 import { SettingsPanel, type Tab } from "./settings";
 import { keyTable } from "./switches";
 import { balanceTab } from "./balanceTab";
@@ -49,7 +50,8 @@ export class SetupBar {
   /** Each fighter's colour sets of our own (`palettes.json`), offered beside 1 and 2. */
   private colourSets: Record<string, string[]> = {};
   private arenas: Arena[] = [];
-  private modes = 1;
+  /** The modes offered on the bar: every one but the hidden (`debug/mode.ts`). */
+  private modes: number[] = [0];
   /** The songs a fight plays, as the original's pre-fight choice offers them. */
   private songs: number[] = [];
   private readonly rush = new RushPicks(() => this.render());
@@ -93,7 +95,7 @@ export class SetupBar {
     this.fighters = dataDirs("entities");
     this.colourSets = sets;
     this.arenas = arenas;
-    this.modes = debug?.modes?.length ?? 1;
+    this.modes = debug ? offered(debug) : [0];
     this.render();
   }
 
@@ -105,7 +107,7 @@ export class SetupBar {
     const rush: HTMLElement[] = [];
     if (r.scene === "debug") {
       const change = (to: Partial<DebugRequest>) => this.go({ ...r, ...to });
-      const modes = Array.from({ length: this.modes }, (_, i): Choice => [String(i), String(i)]);
+      const modes = this.modes.map((i): Choice => [String(i), String(i)]);
       top.append(field("mode", segmented(String(r.mode), modes, (v) => change({ mode: Number(v) }))));
       fight.push(...this.fightFields(r, change));
       balance.push(balanceTab(r, this.go));

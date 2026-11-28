@@ -28,6 +28,8 @@ describe("the debug dummy", () => {
     expect(towards.map((f) => [f.holding.guard, f.left, f.right])).toEqual([[true, true, false], [true, false, false], [true, true, false], [true, false, false]]);
     const alone = run(built({ does: [10], counters: "alone" }), 3);
     expect(alone.map((f) => [f.guard, f.holding.guard, f.left, f.right])).toEqual([[true, true, false, false], [false, false, false, false], [true, true, false, false]]);
+    const boost = run(built({ does: [10], counters: "boost" }), 2);
+    expect(boost.map((f) => [f.boost, f.guard])).toEqual([[true, false], [false, false]]);
   });
 
   it("presses strike and dash too, together when one step names both", () => {

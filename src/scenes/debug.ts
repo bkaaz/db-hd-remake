@@ -22,7 +22,7 @@ import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
 import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
 import { Dummy } from "../debug/dummy";
-import { loadMode } from "../debug/mode";
+import { loadMode, nextOffered } from "../debug/mode";
 import { Camera } from "../camera/camera";
 import { CameraNotes } from "../camera/note";
 import { Shake } from "../camera/shake";
@@ -77,9 +77,9 @@ export class DebugScene implements Scene {
     private readonly dummy: Dummy,
     /** Player one's, if the mode gives him one: then the keyboard does not move him. */
     private readonly dummy1: Dummy | null,
-    /** What built this scene — or what it took in place since — and how many modes there are to step through. */
+    /** What built this scene — or what it took in place since — and the modes `N` steps through. */
     private req: DebugRequest,
-    private readonly modes: number,
+    private readonly modes: number[],
     private readonly effects: Effects,
     private readonly hud: Hud,
     private readonly readouts: Readouts,
@@ -149,7 +149,7 @@ export class DebugScene implements Scene {
     // the scene as if nothing had been asked for.
     const loaded = await loadMode(req.mode);
     if (typeof loaded === "string") return loaded;
-    const { mode, count } = loaded;
+    const { mode, offered } = loaded;
 
     const situation = (r: DebugRequest) => situationOf(r, mode);
     describes(situation(req));
@@ -253,7 +253,7 @@ export class DebugScene implements Scene {
       dummy,
       dummy1,
       req,
-      count,
+      offered,
       effects,
       hud,
       new Readouts(ctx.page),
@@ -289,8 +289,10 @@ export class DebugScene implements Scene {
     // the pose plays on while a button is awaited
     const again = this.round.done || this.round.posed >= AGAIN_AFTER ? this.fightAgain(controls) : null;
     if (again) return again;
-    // a KO's half speed: an odd frame only draws ($0E:821C)
-    if (this.round.skips(this.frame++)) return this.nextMode(controls);
+    // a KO's half speed: an odd frame only draws ($0E:821C); a counter's strike, slowed to be read (owner, 2026-11-28)
+    const frame = this.frame++;
+    const slow = counterTuning(this.req).slow;
+    if (this.round.skips(frame) || (slow > 1 && this.fighters.slowed && frame % slow !== 0)) return this.nextMode(controls);
     // a journey moves only those it carries
     if (this.journeying) {
       if (!this.journeying.step()) this.journeying = null;
@@ -376,8 +378,9 @@ export class DebugScene implements Scene {
    * for a written-down situation is the point rather than the price.
    */
   private nextMode(controls: Controls): SceneRequest | null {
-    if (!controls.keyboard.takeModeStep() || this.modes < 2) return null;
-    return { ...this.req, scene: "debug", mode: (this.req.mode + 1) % this.modes };
+    if (!controls.keyboard.takeModeStep()) return null;
+    const mode = nextOffered(this.modes, this.req.mode);
+    return mode === null ? null : { ...this.req, scene: "debug", mode };
   }
 
   render(controls: Controls): void {
@@ -444,6 +447,7 @@ function counterTuning(r: DebugRequest): CounterTuning {
     timed: r.ctimed ?? COUNTER_TUNING.timed,
     reaction: r.creact ?? COUNTER_TUNING.reaction,
     pause: r.cpause ?? COUNTER_TUNING.pause,
+    slow: r.cslow ?? COUNTER_TUNING.slow,
     tireNeutral: r.ftire ?? COUNTER_TUNING.tireNeutral,
     tireReaction: r.ftirereact ?? COUNTER_TUNING.tireReaction,
   };

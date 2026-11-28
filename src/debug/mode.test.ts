@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countOf, modeAt, NO_MODE } from "./mode";
+import { modeAt, nextOffered, NO_MODE, offered } from "./mode";
 
 const file = {
   modes: [{}, { p1: { at: 0.8 }, p2: { at: 0.97 } }],
@@ -39,10 +39,15 @@ describe("modeAt", () => {
     expect(modeAt({ modes: [{ p1: { at: -0.2 } }] }, 0)).toContain("between 0 and 1");
   });
 
-  it("counts the modes, which is what N wraps around", () => {
-    expect(countOf(file)).toBe(2);
+  it("offers every mode but a hidden one, which N steps round and out of", () => {
+    const three = { modes: [{}, {}, { hidden: true }] };
+    expect(offered(three)).toEqual([0, 1]);
     // No file is no modes, so stepping has nothing to step to.
-    expect(countOf(null)).toBe(0);
+    expect(offered(null)).toEqual([]);
+    expect([nextOffered([0, 1], 0), nextOffered([0, 1], 1), nextOffered([0, 1], 2)]).toEqual([1, 0, 0]);
+    expect(nextOffered([0], 0)).toBeNull();
+    // a hidden one is still reached by its address
+    expect(modeAt(three, 2)).toEqual({ hidden: true });
   });
 
   it("takes both fighters at the same place — that is how a corner is written", () => {

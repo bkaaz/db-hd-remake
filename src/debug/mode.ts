@@ -26,6 +26,8 @@ export interface Placement {
 }
 
 export interface DebugMode {
+  /** Claude's checks, not the owner's to play: reached by its address alone, never offered on the bar nor by `N` (owner, 2026-11-28). */
+  hidden?: boolean;
   p1?: Placement & Script;
   /** The dummy: where it stands, and the timeline it plays — see ./dummy.ts. */
   p2?: Placement & Script;
@@ -74,15 +76,21 @@ function check(mode: DebugMode, index: number): DebugMode | string {
   return mode;
 }
 
-/** How many modes the file holds — what `N` needs in order to wrap around. */
-export function countOf(file: unknown): number {
+/** The modes offered to play — what the bar shows and `N` steps through: every one but the hidden. */
+export function offered(file: unknown): number[] {
   const modes = (file as DebugModes | null)?.modes;
-  return Array.isArray(modes) ? modes.length : 0;
+  return Array.isArray(modes) ? modes.flatMap((m, i) => (m?.hidden ? [] : [i])) : [];
+}
+
+/** The mode `N` steps to from `now`: the next offered, round to the first; from a hidden one, the first. */
+export function nextOffered(list: number[], now: number): number | null {
+  if (list.length === 0 || (list.length === 1 && list[0] === now)) return null;
+  return list.find((i) => i > now) ?? list[0];
 }
 
 /** Read `data/debug.json` and pick a mode from it. */
-export async function loadMode(index: number): Promise<{ mode: DebugMode; count: number } | string> {
+export async function loadMode(index: number): Promise<{ mode: DebugMode; offered: number[] } | string> {
   const file = await readData<unknown>("debug.json");
   const mode = modeAt(file, index);
-  return typeof mode === "string" ? mode : { mode, count: countOf(file) };
+  return typeof mode === "string" ? mode : { mode, offered: offered(file) };
 }

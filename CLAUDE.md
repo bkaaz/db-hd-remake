@@ -122,7 +122,9 @@ from a synthetic keypress — seconds of latency — so a move is played by the 
 never by keys, and how a thing feels stays with the owner. **The original is played
 the same way**: `npm run original` (ADR 0090). **The dummy's setup for a check
 goes in mode 5 of `data/debug.json`, and only there** — the other modes are
-the owner's, and are not touched or borrowed (owner, 2026-11-27). Check a move yourself before handing
+the owner's, and are not touched or borrowed (owner, 2026-11-27). Mode 5 is
+`"hidden": true`: never on the bar nor stepped to by `N`, only reached by its
+address, so the owner does not land in it by accident (owner, 2026-11-28). Check a move yourself before handing
 it over rather than asking the owner to record it.
 
 After a change, run typecheck/build **and `npm test`**, then say what you checked

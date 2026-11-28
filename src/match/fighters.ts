@@ -448,6 +448,11 @@ export class Fighters {
   }
 
   /** Nothing the two have thrown is still in the air. */
+  /** A counter is under way: the scene plays it slowed (`Entity.slowsTime`). */
+  get slowed(): boolean {
+    return this.both().some((f) => f.slowsTime);
+  }
+
   get quiet(): boolean {
     return this.projectiles.empty;
   }

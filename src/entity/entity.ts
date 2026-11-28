@@ -27,7 +27,7 @@ import { Fatigue } from "../combat/fatigue";
 import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
-import { armFor, attacks, counterFatigue, counterPause, CounterWindow, type CounterTuning } from "../combat/counterWindow";
+import { armFor, attacks, counterFatigue, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
 import { shoveAfter } from "../combat/knockback";
@@ -1423,9 +1423,19 @@ export class Entity {
     return true;
   }
 
-  /** Frames everyone stops as his counter comes in: shorter for each of an exchange after the first. */
+  /** Frames everyone stops as his counter comes in. */
   get counterPause(): number {
-    return counterPause(this.counterWindow.tuning.pause, this.counterNo);
+    return this.counterWindow.tuning.pause;
+  }
+
+  /**
+   * In his counter, gone or out striking, and not countered: the game slows for
+   * it (`CounterTuning.slow`) — where he comes out, and the blow landing, the
+   * part a run of teleports lost at full speed.
+   */
+  get slowsTime(): boolean {
+    // not through its pause, which is its own length (`CounterTuning.pause`)
+    return !!this.sm && isCounter(this.sm.current) && !this.countered && !this.frozen;
   }
 
   /** The counter's windows, pause and fatigue — the balance tab's. */
@@ -1951,6 +1961,7 @@ export class Entity {
     this.counterWindow.read(
       {
         guardPressed: input.guard,
+        boostPressed: input.boost,
         guardHeld: input.holding.guard,
         towards: ahead ? input.right : input.left,
         away: ahead ? input.left : input.right,

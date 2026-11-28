@@ -27,12 +27,12 @@ export interface Script {
   free?: boolean;
   /**
    * A counter kept armed on top of `does` (`combat/counterWindow.ts`): guard
-   * held and towards pressed every other frame, or guard alone pressed every
-   * other frame — every blow that reaches him is countered, as far as his ki
-   * goes. Not a reaction: the
+   * held and towards pressed every other frame, or guard alone, or RB, pressed
+   * every other frame (RB counters only reeling or in an exchange) — every
+   * blow that reaches him is countered, as far as his ki goes. Not a reaction: the
    * same hands every frame. Wants `free`, or a pause drops them.
    */
-  counters?: "towards" | "alone";
+  counters?: "towards" | "alone" | "boost";
 }
 
 /**
@@ -61,7 +61,7 @@ export class Dummy {
     private readonly guarding: boolean,
     private readonly loops: boolean,
     private readonly free: boolean,
-    private readonly counters: "towards" | "alone" | undefined,
+    private readonly counters: "towards" | "alone" | "boost" | undefined,
   ) {}
 
   /** Frames played, for `counters`' every other one. */
@@ -126,6 +126,10 @@ export class Dummy {
     if (this.counters === "alone" && !swings && this.played % 2 === 0) {
       world.guard = true;
       world.holding.guard = true;
+    }
+    if (this.counters === "boost" && !swings && this.played % 2 === 0) {
+      world.boost = true;
+      world.holding.boost = true;
     }
     this.played++;
     return world;

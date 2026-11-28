@@ -398,11 +398,14 @@ alone**, pressed fresh, the timed one, its window 5 frames, for a bar too
 timing costs less. **Away with guard is a guard**, never a counter, so
 walking back into a block teleports no one; a guard held from before is a
 guard. **Reeling — from any blow, the rush's flinch too — and in an exchange, guard
-alone** arms it, whatever the direction: sides change too fast there to tell
-(its window 8 frames reeling). A rush that lands may be escaped, as in Burst
+alone or RB** arms it, whatever the direction: sides change too fast there to
+tell (its window 8 frames reeling), and the button that chases counters a
+chase, so an exchange is one button each way, as Sparking! Zero's
+(owner, 2026-11-28). On his feet RB is the boost's and the chase's, never a
+counter. A rush that lands may be escaped, as in Burst
 Limit (owner, 2026-11-28; it was closed before). It arms only **while the opponent attacks** — in a blow, or gone
 in a vanish or a counter coming — and only with the ki for it: a guard put up
-at nothing is a guard, and costs nothing. The windows and the pause are the balance tab's
+at nothing is a guard, and costs nothing. The windows, the pause and the slowing are the balance tab's
 to tune.
 
 All but the timed one cost fatigue too (§8): 10 from neutral and in an
@@ -414,9 +417,12 @@ press while armed draws nothing out. Rejected (owner, 2026-11-28): a lockout
 after a miss, which hid its price and punished a fair second try (Burst
 Limit has none), and fatigue for a miss, which tired a player guarding
 through a string. Never from the floor or getting up, nor from one's own attack. **As it comes
-in, everyone stops** and the screen dims: 12 frames for the first counter of
-an exchange, 8 and 6 for the next, so an exchange keeps its pace; the dim
-lifts as he comes out striking. A window is not aged by a pause, so one
+in, everyone stops** and the screen dims, 20 frames for every counter of an
+exchange alike; the dim lifts as he comes out striking. **Then the game plays
+at half speed** while he is gone and out striking, until his blow lands or is
+countered — so a run of teleports reads: who comes out where, whose blow is
+whose (owner, 2026-11-28). Rejected: pauses shorter for each counter of an
+exchange, for its pace. A window is not aged by a pause, so one
 pressed in it is still armed when the strike comes. A
 blow countered holds him no longer: a chase's, whose maker is then held by
 the counter's. In the corner it lands behind and swaps sides; against a

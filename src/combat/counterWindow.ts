@@ -7,7 +7,8 @@ import { COST, type CounterState } from "./counter";
  * one, a wide window; guard alone, timed, a narrow one, and no fatigue. A bar
  * of ki either way.
  * Away with guard is a guard, never a counter. Reeling — the rush's flinch
- * too — or in an exchange, where sides change too fast to tell, guard alone. Only while the opponent
+ * too — or in an exchange, where sides change too fast to tell, guard alone,
+ * or RB: the button that chases counters a chase (owner, 2026-11-28). Only while the opponent
  * attacks and only with the ki for it: a guard put up at nothing is a guard.
  * On a full fatigue gauge only the timed one, which costs none.
  * A window that runs out unmet costs nothing and locks nothing out (owner,
@@ -26,19 +27,21 @@ export interface CounterTuning {
   timed: number;
   /** Frames guard stays armed reeling. */
   reaction: number;
-  /** Frames everyone stops as the first counter of an exchange comes in, the screen dimming; the later ones shorter (`counterPause`). */
+  /** Frames everyone stops as a counter comes in, the screen dimming: each of an exchange alike, so it reads. */
   pause: number;
+  /** The game's speed through a counter after its pause, gone and out striking: 1 in this many frames played, 1 full speed. */
+  slow: number;
   /** Fatigue a counter costs from neutral or in an exchange (`combat/fatigue.ts`). */
   tireNeutral: number;
   /** Fatigue a counter costs reeling: more, an escape out of a combo being worth more. */
   tireReaction: number;
 }
-export const COUNTER_TUNING: Readonly<CounterTuning> = { neutral: 9, timed: 5, reaction: 8, pause: 12, tireNeutral: 10, tireReaction: 15 };
-/** Each counter's pause against the first's, by which of an exchange it is: an exchange keeps its pace. */
-const PAUSE_SHARE = [1, 2 / 3, 1 / 2];
-
-/** Frames everyone stops as the `depth`th counter of an exchange comes in (1 the first). */
-export const counterPause = (first: number, depth: number): number => Math.round(first * (PAUSE_SHARE[depth - 1] ?? PAUSE_SHARE[PAUSE_SHARE.length - 1]));
+/**
+ * An exchange slowed to be read (owner, 2026-11-28): who comes out where, and
+ * whose blow is whose, was lost in a run of teleports at full speed. Rejected:
+ * pauses shorter for each counter of an exchange, for its pace.
+ */
+export const COUNTER_TUNING: Readonly<CounterTuning> = { neutral: 9, timed: 5, reaction: 8, pause: 20, slow: 2, tireNeutral: 10, tireReaction: 15 };
 /** An exchange's windows, by which counter of it this is (the first is neutral's or a reaction's): shorter each time, and none past the last. */
 const EXCHANGE_WINDOW = [0, 0, 6, 4];
 /** Fatigue the counter `to` armed from `from` costs, by `tuning`: the timed one none, its reward for being hard to land. */
@@ -56,6 +59,8 @@ export interface CounterArm {
 /** This frame's hands, as the counter reads them, and what they meet. */
 export interface CounterHands {
   guardPressed: boolean;
+  /** RB: a counter reeling or in an exchange, as guard alone; on his feet it is the boost's and the chase's. */
+  boostPressed: boolean;
   guardHeld: boolean;
   towards: boolean;
   away: boolean;
@@ -80,11 +85,12 @@ export class CounterWindow {
   tuning: CounterTuning = { ...COUNTER_TUNING };
 
   /** This frame's hands; nothing where he may not (`arm` null). */
-  read({ guardPressed, guardHeld, towards, away, foeAttacking, ki, spent }: CounterHands, arm: CounterArm | null): void {
+  read({ guardPressed, boostPressed, guardHeld, towards, away, foeAttacking, ki, spent }: CounterHands, arm: CounterArm | null): void {
     const newlyTowards = towards && !this.wasTowards;
     this.wasTowards = towards;
+    const boost = boostPressed && arm !== null && arm.from !== "neutral";
     // armed already, a press does not draw it out: mashed, it runs out all the same
-    if (arm === null || this.to !== null || !foeAttacking || !(guardPressed || (guardHeld && newlyTowards))) return;
+    if (arm === null || this.to !== null || !foeAttacking || !(guardPressed || boost || (guardHeld && newlyTowards))) return;
     const [to, window] = this.pick(arm, towards, away);
     if (window <= 0 || COST[to] > ki || (spent && counterFatigue(to, arm.from, this.tuning) > 0)) return;
     this.to = to;

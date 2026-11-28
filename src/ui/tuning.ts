@@ -14,7 +14,7 @@ import type { Range } from "./controls";
  */
 
 /** The request's numbers this panel tunes. */
-export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "fhit" | "ftire" | "ftirereact";
+export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "cslow" | "fhit" | "ftire" | "ftirereact";
 
 /** One number: the part of the rules it is in, what it is called, what it is unless asked. */
 export interface Tunable {
@@ -37,6 +37,7 @@ export const TUNABLES: readonly Tunable[] = [
   { key: "ctimed", section: "counter", label: "window, guard alone", standing: COUNTER_TUNING.timed, range: { min: 0, max: 60, step: 1 } },
   { key: "creact", section: "counter", label: "window, reeling", standing: COUNTER_TUNING.reaction, range: { min: 0, max: 60, step: 1 } },
   { key: "cpause", section: "counter", label: "pause, dimmed", standing: COUNTER_TUNING.pause, range: { min: 0, max: 60, step: 1 } },
+  { key: "cslow", section: "counter", label: "slowed, 1 frame in", standing: COUNTER_TUNING.slow, range: { min: 1, max: 4, step: 1 } },
   { key: "fhit", section: "fatigue", label: "per hit taken", standing: PER_HIT, range: { min: 0, max: 60, step: 1 } },
   { key: "ftire", section: "fatigue", label: "per counter", standing: COUNTER_TUNING.tireNeutral, range: { min: 0, max: 60, step: 1 } },
   { key: "ftirereact", section: "fatigue", label: "per counter, reeling", standing: COUNTER_TUNING.tireReaction, range: { min: 0, max: 60, step: 1 } },
