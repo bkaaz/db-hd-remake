@@ -460,10 +460,13 @@ is `invulnerable`.
 
 Hits taken, counted (owner, 2026-11-24): every hit counts 2 of a gauge of 100,
 about Burst Limit's (owner, 2026-11-28; it was 5) — a blow, a shot, a throw,
-a scene's last blow — and a blocked one none, as the original's does; a counter costs its own (§5);
-nothing wears it off (`combat/fatigue.ts`). Simpler than the original's stun
-gauge, where each blow takes its own amount and the gauge refills, and it
-leaves blocking alone: a guard that wears out is a guard break (`plan.md`).
+a scene's last blow — **a blocked one 1**, so a guard that only guards wears
+out, in place of a guard break not yet there (`plan.md`); a counter costs its
+own (§5). **It wears off by itself**, 1 a second, once 3 seconds have passed
+without a hit, a block or a counter — never off a full gauge, which waits for
+its hit (`combat/fatigue.ts`; owner, 2026-11-28, faster than Burst Limit's,
+since a full gauge costs more here). Simpler than the original's stun gauge,
+where each blow takes its own amount.
 
 **Full, it stays full** (owner, 2026-11-28; Burst Limit's way, measured): he
 plays on, but no counter that costs fatigue arms — only guard alone, the

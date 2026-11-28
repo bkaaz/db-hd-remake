@@ -51,6 +51,7 @@ function body(type: "hit" | "hurt", extra: Partial<Entity> = {}): Entity {
     hurtBy: vi.fn(() => 5),
     gotHit: vi.fn(),
     tire: vi.fn(),
+    wearGuard: vi.fn(),
     guardHit: vi.fn(() => true),
     counters: vi.fn(() => false),
     freeze: vi.fn(),
@@ -122,6 +123,9 @@ describe("landBlow", () => {
     const guarding = body("hurt", { guarding: true });
     landBlow(body("hit"), guarding, context());
     expect(guarding.tire).not.toHaveBeenCalled();
+    // a blow blocked wears his guard instead
+    expect(guarding.wearGuard).toHaveBeenCalledOnce();
+    expect(hit.wearGuard).not.toHaveBeenCalled();
     // the KO switch off, the fight goes on, and so does his fatigue (owner, 2026-11-28)
     const out = body("hurt", { health: 0 });
     landBlow(body("hit"), out, context());

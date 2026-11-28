@@ -100,12 +100,15 @@ export interface DebugRequest {
   cslow?: number;
   ftire?: number;
   ftirereact?: number;
-  /** Fatigue a hit taken adds (`Fatigue.perHit`), the code's unless asked: the balance tab's. */
+  /** Fatigue's numbers (`FatigueTuning`), the code's unless asked — the balance tab's: a hit's, a block's, what wears off a second, and the quiet before it, in seconds. */
   fhit?: number;
+  fblock?: number;
+  fdrain?: number;
+  fquiet?: number;
 }
 
 /** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
-export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit"] as const;
+export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit", "fblock", "fdrain", "fquiet"] as const;
 
 /** Whether a colours pick names a set of ours rather than "1" or "2". */
 export const isColourSet = (pal: string | undefined): pal is string => pal !== undefined && pal !== "1" && pal !== "2";

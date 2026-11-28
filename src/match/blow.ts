@@ -95,6 +95,7 @@ export function landBlow(
   // a blow that breaks guard lands as on an open body
   const blocked = defender.guarding && !attacker.attackBreaksGuard && defender.guardHit();
   if (blocked) attacker.markBlocked();
+  if (blocked) defender.wearGuard();
   // a shot that opens a scene takes him whole: no blow, no spark, no pause ($0F:C2FC)
   if (!blocked && attacker.opens) return { attack, damage: 0, blocked, took, flash: 0 };
   const noise = attacker.attackSounds;

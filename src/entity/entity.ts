@@ -23,7 +23,7 @@ import { blinkOn, burnVariant, CHARGE_VARIANT, paletteVariant, shimmerVariant, s
 import { Combo } from "../combat/combo";
 import { chaseLaunch, jumpPeak } from "../combat/chaseLaunch";
 import { appearAt } from "../combat/appearAt";
-import { Fatigue } from "../combat/fatigue";
+import { Fatigue, type FatigueTuning } from "../combat/fatigue";
 import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
@@ -1443,9 +1443,15 @@ export class Entity {
     this.counterWindow.tuning = tuning;
   }
 
-  /** Fatigue a hit taken adds — the balance tab's. */
-  set fatiguePerHit(points: number) {
-    this.fatigue.perHit = points;
+  /** What fills his fatigue and what wears it off — the balance tab's. */
+  set fatigueTuning(tuning: FatigueTuning) {
+    this.fatigue.tuning = tuning;
+  }
+
+  /** A blow he blocked: half a hit's fatigue, so a guard that only guards wears out — never while he is spent. */
+  wearGuard(): void {
+    const tired = this.def.states?.onTired;
+    if (tired && !this.pantsOnFeet && this.sm?.current !== tired) this.fatigue.block();
   }
 
   /** In a blow, gone in one coming, or with a shot of his out: what a counter is armed against. */
@@ -2056,6 +2062,7 @@ export class Entity {
     const perFrame = this.sm.def.ki;
     if (perFrame) this.ki = Math.max(0, Math.min(this.maxKi, this.ki + perFrame));
     if (this.kiRegen) this.ki = Math.min(this.maxKi, this.ki + this.kiRegen / 60);
+    this.fatigue.rest();
 
     // Facing is opponent-relative and only changes in states that allow it, so
     // an attack cannot turn around mid-swing.
