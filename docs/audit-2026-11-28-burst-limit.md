@@ -25,7 +25,8 @@ owner decides.
   original (the X360 recomp adds one as a mod).
 - Costs measured: ki blast −100; ready-stance teleport −1000; heavy smash with
   RT −1000; each pursuit link −1000; an ultimate the whole 3000.
-- Aura Spark drains 15 ki per update (a full gauge lasts ~3 s).
+- Aura Spark drains the gauge by itself: measured ~300–350 ki/s, a full
+  gauge ~9 s (see Timing).
 
 **Fatigue** [code, measured] — a gauge of 1000.
 - What fills it: dodge **+50**, blocked blow **+12 to +20**, blow taken
@@ -111,9 +112,14 @@ Training, CPU standing]
   pressed on its last hit (twice), and not when RT came later. The
   Kamehameha **in the air** (5 stronger hits) gave a pursuit easily (owner).
   The ender decides whether, and how easily, a chase can follow.
-- **A pursuit was always three links**, ~750 ms apart, a bar each (four
-  times, also in Training); whether three is a cap or the whole gauge is not
-  known (?).
+- **A pursuit is three links at most**, ~750 ms apart, a bar each — a cap,
+  not the gauge: in Aura Spark the links cost nothing and there were still
+  three.
+- **The ultimate** (↑ + B): the whole gauge (3000) at once; its first hit
+  ~1.9 s after the press (the cut-in), then ten hits of 109 — 1090, **36 %
+  of the health bar** — ending in a knockdown; ~4.3 s in all.
+- **Aura Spark**: ki drains **~300–350/s** by itself, so a full gauge lasts
+  **~9 s**; pursuit links are free in it (and the teleport, per the code).
 - **The throw** (X + A): takes hold 170 ms after the press, holds him
   ~2.7 s, 240 damage (72, then seven of 24), +18 fatigue and a little more,
   **no ki**; it ends in a short knockback (down 0.3 s later) — no pursuit
