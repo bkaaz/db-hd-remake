@@ -1,4 +1,7 @@
 import type { DebugRequest, SceneRequest } from "../scene";
+import { loadAiScripts } from "../ai/slots";
+import { CONTROLS, sideOf, withSide, type Control } from "../debug/control";
+import { loadDummyScripts } from "../debug/dummyScripts";
 import { arenaList, colourSets, dataDirs } from "../data/files";
 import { field, line, picker, segmented, type Choice } from "./controls";
 import type { Page } from "./page";
@@ -18,7 +21,7 @@ import { START_KI } from "../entity/entity";
 /**
  * The picks that set a scene up, each where it belongs: over the game's
  * screen the scene and the scale; in the settings panel the fight
- * (where, who, how each starts), the rules' numbers tuned, the AI, and the keys; under
+ * (where, who, how each starts, who plays him), the rules' numbers tuned, the AI, and the keys; under
  * player one's readout his rush. A pick is a new request handed to
  * `go`, which rebuilds the scene from it as an address would (ADR 0008) —
  * this holds no state the request does not. The scale is the page's
@@ -50,6 +53,8 @@ export class SetupBar {
   /** Each fighter's colour sets of our own (`palettes.json`), offered beside 1 and 2. */
   private colourSets: Record<string, string[]> = {};
   private arenas: Arena[] = [];
+  /** The scripts a side may play, by name (`debug/control.ts`). */
+  private scripts: Record<"dummy" | "ai", string[]> = { dummy: [], ai: [] };
   /** The songs a fight plays, as the original's pre-fight choice offers them. */
   private songs: number[] = [];
   private readonly rush = new RushPicks(() => this.render());
@@ -89,7 +94,8 @@ export class SetupBar {
       this.songs = fightSongIds(rom);
       this.render();
     });
-    const [sets, arenas] = await Promise.all([colourSets(), arenaList()]);
+    const [sets, arenas, dummy, ai] = await Promise.all([colourSets(), arenaList(), loadDummyScripts(), loadAiScripts()]);
+    this.scripts = { dummy: dummy.map((d) => d.name), ai: ai.map((a) => a.name) };
     this.fighters = dataDirs("entities");
     this.colourSets = sets;
     this.arenas = arenas;
@@ -148,10 +154,21 @@ export class SetupBar {
           field("palette", segmented(r[pal] ?? "", [...COLOURS, ...(this.colourSets[r[who]] ?? []).map((c, n): Choice => [c, String(n + 3)])], (v) => this.go(v ? { ...r, [pal]: v } : without(r, pal)))),
           field("hp", segmented(health, healths, (v) => this.go(v === health ? without(r, hp) : { ...r, [hp]: Number(v) }))),
           field("ki", segmented(start, kis, (v) => this.go(Number(v) === START_KI ? without(r, ki) : { ...r, [ki]: Number(v) }))),
+          ...this.controlFields(r, (i + 1) as 1 | 2),
         ]),
       );
     });
     return fields;
+  }
+
+  /** Who plays side `n` and, for the dummy or the AI, the script: none, the dummy's standing rotation or the AI's own choosing. */
+  private controlFields(r: DebugRequest, n: 1 | 2): HTMLElement[] {
+    const side = sideOf(r, n);
+    const control = field("control", segmented(side.control, CONTROLS.map((c): Choice => [c, c]), (c) => this.go(withSide(r, n, c as Control))));
+    if (side.control === "player") return [control];
+    const none = side.control === "ai" ? "auto" : "rotation";
+    const names: Choice[] = [["", none], ...this.scripts[side.control].map((name): Choice => [name, name])];
+    return [control, field("script", picker(side.script ?? "", names, (v) => this.go(withSide(r, n, side.control, v || undefined))))];
   }
 
   private scalePicker(): HTMLElement {
