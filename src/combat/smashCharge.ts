@@ -340,9 +340,7 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       if (!its) throw new Error(`${ender}'s chase names ${anim}, no animation of his`);
       const hits = (st: (typeof its)[number]) => (st.boxes ?? []).some((b) => b.type === "hit");
       const out = its.reduce((last, st, i) => (hits(st) ? i : last), -1);
-      // its wind-up cut to CHASE_WINDUP: started that far before the first hit box
-      const first = its.findIndex(hits);
-      const startsAt = its.slice(0, first).reduce((n, st) => n + st.dur, 0) - CHASE_WINDUP;
+      const startsAt = windUpCut(its);
       // the blow's last pose held, as long again as CHASE_HOLD
       return { out, until: its.slice(0, out + 1).reduce((n, st) => n + st.dur, 0) + CHASE_HOLD, box: its[out], ...(startsAt > 0 && { startsAt }) };
     };
@@ -371,6 +369,16 @@ const VANISH_BESIDE = 12;
 const VANISH_ABOVE = 20;
 
 /** Sprite px ahead of him the middle of a step's hit box lies: where a vanish over him, or on his near side, puts the opponent. */
+/**
+ * Frames of `steps` to skip so its blow comes out CHASE_WINDUP frames before
+ * its first hit box — a blow out of a teleport, a chase's or a counter's,
+ * swung at once; none where its wind-up is no longer than that.
+ */
+export function windUpCut(steps: AnimSteps["steps"]): number {
+  const first = steps.findIndex((st) => (st.boxes ?? []).some((b) => b.type === "hit"));
+  return steps.slice(0, Math.max(0, first)).reduce((n, st) => n + st.dur, 0) - CHASE_WINDUP;
+}
+
 function middleOf(step: AnimSteps["steps"][number] | undefined): number {
   const box = (step?.boxes ?? []).find((b) => b.type === "hit") as { x?: number; w?: number } | undefined;
   return Math.round((box?.x ?? 0) + (box?.w ?? 0) / 2);

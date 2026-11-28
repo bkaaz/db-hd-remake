@@ -30,12 +30,13 @@ describe("withCounter", () => {
     expect(states.counter_behind).toBeUndefined();
   });
 
-  it("strikes with his own blow where he names one, played whole, as close as its hit box's middle", () => {
-    const anims = { air: { steps: [{ dur: 4 }, { dur: 3, boxes: [{ type: "hit", x: 20, y: 0, w: 30, h: 10 }] }, { dur: 6 }] } };
+  it("strikes with his own blow where he names one, its wind-up cut as a chase's, as close as its hit box's middle", () => {
+    const anims = { air: { steps: [{ dur: 4 }, { dur: 4 }, { dur: 3, boxes: [{ type: "hit", x: 20, y: 0, w: 30, h: 10 }] }, { dur: 6 }] } };
     const chase = { ...base.states.smash_1_chase, startsAt: 5 };
     const { states } = withCounter({ ...base, states: { ...base.states, smash_1_chase: chase } }, anims as never, "air");
     expect(states.counter_strike).toMatchObject({ anim: "air", damage: 36, appears: 35, appearsNear: 35, appearsBehind: true });
-    expect(states.counter_strike.startsAt).toBeUndefined();
+    // 8 frames of wind-up, cut to the chase's 3
+    expect(states.counter_strike.startsAt).toBe(5);
     expect(() => withCounter(base, {}, "nope")).toThrow(/no animation of his/);
   });
 

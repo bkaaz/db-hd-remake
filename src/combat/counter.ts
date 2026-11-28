@@ -1,4 +1,5 @@
 import type { StateDef, StatesFile, Transition } from "../entity/states";
+import { windUpCut } from "./smashCharge";
 import type { AnimSteps } from "./swing";
 
 /**
@@ -28,7 +29,8 @@ export const isCounter = (name: string): boolean => name === "counter" || name =
  * `file` with the counter's states: gone (`counter`, `counter_timed`), then
  * out behind the attacker striking with his chase's blow, or his S1 where he
  * has none (`counter_strike`) — or `anim`, his own for it (`rush.json`'s
- * `counterAnim`), played whole, out as close as its hit box's middle. Gone,
+ * `counterAnim`), its wind-up cut as a chase's is, out as close as its hit
+ * box's middle. Gone,
  * the attacker stands still, so the blow that comes out lands.
  */
 export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> = {}, anim?: string): StatesFile {
@@ -67,8 +69,8 @@ export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> =
       counter: gone(COST.counter),
       counter_timed: gone(COST.counter_timed),
       counter_strike: {
-        // his own drawing played whole: the chase's cut wind-up is its own blow's
-        ...(own && anim ? { ...withoutTiming(strike), anim } : strike),
+        // his own drawing, swung at once as the chase's is (owner, 2026-11-28): the chase's cut is its own blow's
+        ...(own && anim ? { ...withoutTiming(strike), anim, ...(windUpCut(own.steps) > 0 && { startsAt: windUpCut(own.steps) }) } : strike),
         appears: reach,
         appearsNear: reach,
         appearsBehind: true,
