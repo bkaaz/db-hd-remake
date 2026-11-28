@@ -62,7 +62,8 @@ Xbox pad) and the recording agree:
   a blow-away. The fifth X sends him away with an extra hit.
 - **The smash (Y) has strings of its own, picked by the direction on the
   first press**: Y Y Y Y; → + Y Y Y; ← + Y Y Y Y; ↑ + Y and ↓ + Y are single
-  blows (one knocks him back, the other hits harder, 150–187).
+  blows (150–187 damage): **↑ + Y strikes from below and sends him up, ↓ + Y
+  from above and drives him down** (owner) — the direction is where he goes.
 - A rush blow ~48–67 damage of 3000 health, **+82 ki to the attacker**,
   +12–16 fatigue to the one hit; enders ~77–89 and +20–24 fatigue.
 - **The stun is the heavy smash, RT + Y** (owner): 1 bar of ki, **went through
@@ -284,7 +285,6 @@ guides, later patches may differ]
 ## 6. Open
 
 - How a pursuit's defender escapes in BL (not needed after the decision above).
-- Which of BL's ↑ + Y / ↓ + Y is the knockback and which the heavier blow.
 - What the smash strings do to the one hit (not recorded blow by blow).
 - BL's dodge window in frames was not measured.
 
