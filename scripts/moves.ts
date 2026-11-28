@@ -208,7 +208,7 @@ async function playOurs(): Promise<void> {
   const { chromium } = (await import(PLAYWRIGHT)).default;
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 800, height: 700 } });
-  await page.addInitScript(() => localStorage.setItem("db-hd-remake.toggles", JSON.stringify({ boxes: false, readout: false, dummy: false, intro: false, ko: false })));
+  await page.addInitScript(() => localStorage.setItem("db-hd-remake.toggles", JSON.stringify({ boxes: false, readout: false, opponent: "off", intro: false, ko: false })));
   let lines: string[] = [];
   let mode: unknown = {};
   await page.route("**/api/log", async (route: { request(): { postDataJSON(): { lines: string[] } }; fulfill(o: object): Promise<void> }) => {

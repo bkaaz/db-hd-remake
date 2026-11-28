@@ -7,6 +7,7 @@ change.
 ---
 
 - **Active frames** — the frames an attack's hit box is out, the only ones it can connect on. → `combat.md` §1
+- **AI** — player two played by weighted chances over what it sees, through the buttons; seeded, so a run can be handed over. → `ai/brain.ts`, ADR 0093
 - **Alt** — player two's colours when both sides are the same fighter: the next palette record. → `rom.md`
 - **Arena** — the original's stage art behind a fight, layers scrolling at their own speeds, in a lighting; not the `Stage`, the playfield's numbers. → `data/arenas/`, ADR 0081
 - **Basic blow** — a short blow cut from one of a fighter's longer animations and closed by his stance, for a rush slot: `b_<name>`. → `entity/basics.ts`

@@ -22,6 +22,8 @@ import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
 import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
 import { Dummy } from "../debug/dummy";
+import { AI_STANDING, Ai } from "../ai/brain";
+import { sightOf } from "../ai/sight";
 import { loadMode, nextOffered } from "../debug/mode";
 import { Camera } from "../camera/camera";
 import { CameraNotes } from "../camera/note";
@@ -32,7 +34,7 @@ import { Travel } from "../arena/travel";
 import { Journey } from "../match/journey";
 import { GridBackdrop } from "../arena/grid";
 import { GameView, VIEW } from "../view";
-import { describes, tickLog } from "../log";
+import { describes, logEvent, tickLog } from "../log";
 import { Readouts } from "../ui/debug";
 import { Hud } from "../hud/hud";
 import { showMessage, showPrompt, type Notice } from "../ui/notices";
@@ -77,6 +79,8 @@ export class DebugScene implements Scene {
     private readonly dummy: Dummy,
     /** Player one's, if the mode gives him one: then the keyboard does not move him. */
     private readonly dummy1: Dummy | null,
+    /** The second body played by the AI, when the opponent switch says so — see src/ai/brain.ts. */
+    private readonly ai: Ai,
     /** What built this scene — or what it took in place since — and the modes `N` steps through. */
     private req: DebugRequest,
     private readonly modes: number[],
@@ -252,6 +256,7 @@ export class DebugScene implements Scene {
       fighters,
       dummy,
       dummy1,
+      new Ai(AI_STANDING, (text) => logEvent(text)),
       req,
       offered,
       effects,
@@ -309,20 +314,23 @@ export class DebugScene implements Scene {
     // taken even while locked: a press keeps until someone takes it, and it
     // would otherwise be the fight's first move
     const pressed = controls.frame();
+    const who = controls.keyboard.toggles.opponent;
     const dummy = this.dummy.input({
-      on: controls.keyboard.toggles.get("dummy"),
+      on: who === "dummy",
       facing: this.fighters.opponent?.facing ?? -1,
       // Read before the bodies move, which is the freeze this frame will use.
       frozen: this.fighters.frozen,
     });
     const one = this.dummy1?.input({
-      on: controls.keyboard.toggles.get("dummy"),
+      on: who === "dummy",
       facing: this.fighters.player.facing,
       frozen: this.fighters.frozen,
     });
+    // the AI looks every frame, even locked, so it sees an intro end as a player does
+    const ai = who === "ai" && this.fighters.opponent ? this.ai.input(sightOf(this.fighters.opponent, this.fighters.player)) : NO_INPUT;
     this.fighters.update(
       locked ? NO_INPUT : (one ?? pressed),
-      locked ? NO_INPUT : dummy,
+      locked ? NO_INPUT : who === "ai" ? ai : dummy,
       { bodies: this.camera.world, shots: this.camera.screen, view: { x: this.camera.x, y: this.camera.y } },
     );
     // Pushed apart before the camera reads the moves, as the original evens

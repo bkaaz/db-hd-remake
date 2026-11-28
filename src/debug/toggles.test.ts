@@ -7,10 +7,26 @@ function memory(start: Record<string, string> = {}): Memory & { kept: Record<str
 }
 
 describe("Toggles", () => {
-  it("starts with the boxes, the readout and the settings on, the dummy, the intro, the KO, the journeys and the recording off", () => {
+  it("starts with the boxes, the readout and the settings on, the intro, the KO, the journeys and the recording off, and no opponent", () => {
     const t = new Toggles(null);
-    const all = (["boxes", "readout", "dummy", "intro", "ko", "journeys", "settings", "recording"] as const).map((n) => t.get(n));
-    expect(all).toEqual([true, true, false, false, false, false, true, false]);
+    const all = (["boxes", "readout", "intro", "ko", "journeys", "settings", "recording"] as const).map((n) => t.get(n));
+    expect(all).toEqual([true, true, false, false, false, true, false]);
+    expect(t.opponent).toBe("off");
+  });
+
+  it("steps the opponent from off to the dummy to the AI and round again, and remembers it", () => {
+    const m = memory();
+    const t = new Toggles(m);
+    const seen = [1, 2, 3].map(() => (t.flip("opponent"), t.opponent));
+    expect(seen).toEqual(["dummy", "ai", "off"]);
+    t.flip("opponent");
+    t.flip("opponent");
+    expect(new Toggles(m).opponent).toBe("ai");
+  });
+
+  it("ignores an opponent it does not know", () => {
+    const m = memory({ [REMEMBERED_TOGGLES]: JSON.stringify({ opponent: "robot" }) });
+    expect(new Toggles(m).opponent).toBe("off");
   });
 
   it("remembers the settings shut", () => {
@@ -47,10 +63,12 @@ describe("Toggles", () => {
   it("tells whoever listens, once per real change", () => {
     const t = new Toggles(null);
     const heard: string[] = [];
-    t.onChange((toggle, on) => heard.push(`${toggle} ${on}`));
-    t.flip("dummy");
-    t.set("dummy", true);
-    expect(heard).toEqual(["dummy true"]);
+    t.onChange((toggle) => heard.push(toggle));
+    t.flip("ko");
+    t.set("ko", true);
+    t.setOpponent("ai");
+    t.setOpponent("ai");
+    expect(heard).toEqual(["ko", "opponent"]);
   });
 
   it("ignores a memory that does not read", () => {

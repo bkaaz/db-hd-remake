@@ -34,8 +34,8 @@ export class Readouts {
   }
 
   draw(frame: DebugFrame | null): void {
-    // Only the player's inputs: the opponent is the dummy, and a timeline it
-    // was handed is not an input anybody made.
+    // Only the player's inputs: the opponent's are the dummy's timeline or the
+    // AI's, neither an input anybody made.
     show(this.left, frame ? block("P1", frame.player) : "");
     show(this.right, frame?.opponent ? block("P2", frame.opponent) : "");
     show(this.inputs, frame?.player.inputs ?? "");

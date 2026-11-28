@@ -15,7 +15,7 @@ const SWITCHES: [Toggle, string][] = [
   ["settings", "settings"],
   ["intro", "intro"],
   ["ko", "KO"],
-  ["dummy", "dummy attacks"],
+  ["opponent", "opponent"],
   ["boxes", "boxes"],
   ["readout", "readout"],
 ];
@@ -31,8 +31,8 @@ export class SwitchBar {
     this.pills.className = "field";
     this.record = new RecordButton(keyFor("recording"), () => toggles.flip("recording"));
     this.record.show(toggles.get("recording"));
-    toggles.onChange((toggle, on) => {
-      if (toggle === "recording") this.record.show(on);
+    toggles.onChange((toggle) => {
+      if (toggle === "recording") this.record.show(toggles.get("recording"));
       else this.draw();
     });
     const spacer = document.createElement("span");
@@ -46,9 +46,13 @@ export class SwitchBar {
   }
 }
 
-/** A lit button for each of `switches`, naming its key. */
+/** A lit button for each of `switches`, naming its key; the opponent's names who plays him, lit but for nobody. */
 export function switchPills(toggles: Toggles, switches: [Toggle, string][]): HTMLButtonElement[] {
-  return switches.map(([toggle, label]) => pill(keyFor(toggle), label, toggles.get(toggle), () => toggles.flip(toggle)));
+  return switches.map(([toggle, label]) =>
+    toggle === "opponent"
+      ? pill(keyFor(toggle), `${label}: ${toggles.opponent}`, toggles.opponent !== "off", () => toggles.flip(toggle))
+      : pill(keyFor(toggle), label, toggles.get(toggle), () => toggles.flip(toggle)),
+  );
 }
 
 /** The keys: a list read once and then only looked up. */

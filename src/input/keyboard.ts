@@ -128,7 +128,7 @@ function isDirection(does: Action | Direction | undefined): does is Direction {
 const TOGGLE_KEYS: Record<string, Toggle | undefined> = {
   b: "boxes",
   o: "readout",
-  t: "dummy",
+  t: "opponent",
   i: "intro",
   k: "ko",
   l: "recording",
@@ -152,6 +152,6 @@ export function keySheet(): [key: string, does: string][] {
     }),
     ["N", "next debug mode"],
     ["Space", "refill health and ki"],
-    ["Start", "dummy attacks, on the pad"],
+    ["Start", "who plays P2, on the pad"],
   ];
 }

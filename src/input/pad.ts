@@ -16,8 +16,8 @@ import type { WorldInput } from "../entity/entity";
 import type { Toggle, Toggles } from "../debug/toggles";
 import { ACTIONS, DIRECTIONS, PAD_BUTTONS, type Action, type Direction } from "./layout";
 
-/** Pad buttons that flip a debug switch, by the standard mapping: Start the dummy's attacks (owner). */
-export const PAD_TOGGLES: Record<number, Toggle> = { 9: "dummy" };
+/** Pad buttons that flip a debug switch, by the standard mapping: Start steps who plays player two (owner). */
+export const PAD_TOGGLES: Record<number, Toggle> = { 9: "opponent" };
 
 /** The part of the browser's `Gamepad` this reads, so a test can hand it one. */
 export interface PadState {

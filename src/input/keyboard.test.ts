@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Toggles, type Toggle } from "../debug/toggles";
+import { Toggles, type Flag } from "../debug/toggles";
 import { readFileSync } from "node:fs";
 import type { StatesFile } from "../entity/states";
 import type { WorldInput } from "../entity/entity";
@@ -52,11 +52,13 @@ describe("keyFor", () => {
     const { target, press } = fakeWindow();
     const toggles = new Toggles(null);
     new Keyboard(toggles, target);
-    for (const toggle of ["boxes", "readout", "dummy", "recording", "settings"] as Toggle[]) {
+    for (const toggle of ["boxes", "readout", "recording", "settings"] as Flag[]) {
       const was = toggles.get(toggle);
       press(`Key${keyFor(toggle)}`);
       expect([toggle, toggles.get(toggle)]).toEqual([toggle, !was]);
     }
+    press(`Key${keyFor("opponent")}`);
+    expect(toggles.opponent).toBe("dummy");
   });
 });
 

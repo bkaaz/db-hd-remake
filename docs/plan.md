@@ -35,6 +35,19 @@ hold for every fighter, not only one.
    timed counter costs no fatigue, so good timing escapes as long as ki lasts;
    an exchange's slowing doubles its windows (6, 4) in real time.
 
+## Now: the AI, a slice at a time (owner, 2026-11-28; ADR 0093)
+
+1. **A2 — the rest of its hands:** counters (guard with towards, guard alone,
+   RB reeling), the chase (RB after a charged S1 or S3), specials (a direction
+   + Ki) and charging ki, each by a weight. *Done when* a recording against
+   the dummy shows each.
+2. **A3 — the settings' AI tab:** the seed (pasted, copied, a new one), the
+   reaction, and a weight for aggression, defence, counters, the chase and
+   specials, in the address as the balance tab's are.
+3. **A4 — the AI on player one too**, from the address, so AI against AI or
+   against the dummy runs unattended and a seed replays a whole fight; first,
+   whether anything outside the AI draws on `Math.random` and changes the fight.
+
 ## Later: the rest of the cartridge, and the game around the fight
 
 - **Loading the ROM without a stall** (owner, 2026-11-07): measure where the time

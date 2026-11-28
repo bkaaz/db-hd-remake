@@ -38,8 +38,8 @@ async function boot(): Promise<void> {
 
   const toggles = new Toggles(localStorage);
   // the recording is a file being written, not only a flag
-  toggles.onChange((toggle, on) => {
-    if (toggle === "recording") (on ? startRecording : stopRecording)();
+  toggles.onChange((toggle) => {
+    if (toggle === "recording") (toggles.get("recording") ? startRecording : stopRecording)();
   });
   const controls = new Controls(new Keyboard(toggles));
   const bank = (await readData<Sounds>("audio/sounds.json")) ?? {};
