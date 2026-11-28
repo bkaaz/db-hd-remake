@@ -32,9 +32,8 @@ let recording = false;
  * the top of the file.
  *
  * A recording that only says "started at 14:32" is evidence of nothing: the
- * debug scene's mode 0 is edited freely, so two logs a week apart both call
- * themselves the same number and describe different fights. The header carries
- * the mode's **contents**, which is what makes an old recording still readable.
+ * header carries who plays each side with which script, and every number
+ * asked, which is what makes an old recording still readable.
  */
 let situation: string[] = [];
 let frame = 0;
@@ -51,7 +50,7 @@ const FLUSH_EVERY = 30;
  * scene knows the answer.
  *
  * While a recording is already running this writes a line instead, because
- * stepping to another mode mid-recording is a change to what the log describes
+ * a new setup mid-recording is a change to what the log describes
  * and a silent one would make the rest of the file a lie.
  */
 export function describes(lines: string[]): void {

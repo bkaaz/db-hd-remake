@@ -120,12 +120,14 @@ already running: load a scene by its URL and let the game's own dummy play, then
 read `logs/session.log` or take a screenshot. It still cannot judge timing or feel
 from a synthetic keypress — seconds of latency — so a move is played by the dummy,
 never by keys, and how a thing feels stays with the owner. **The original is played
-the same way**: `npm run original` (ADR 0090). **The dummy's setup for a check
-goes in mode 5 of `data/debug.json`, and only there** — the other modes are
-the owner's, and are not touched or borrowed (owner, 2026-11-27). Mode 5 is
-`"hidden": true`: never on the bar nor stepped to by `N`, only reached by its
-address, so the owner does not land in it by accident (owner, 2026-11-28). Check a move yourself before handing
-it over rather than asking the owner to record it.
+the same way**: `npm run original` (ADR 0090). **A check's setup is its
+address**: who plays each side and with what script (`c1`/`c2`, `s1`/`s2`),
+where each starts (`at1`/`at2`; `debug/control.ts`). The dummy's timelines
+(`data/dummy-scripts.json`) and the AI's scripts (`data/ai-scripts.json`) are
+Claude's to write and rewrite for a check (owner, 2026-11-28); a check that
+has to wait on the fight is an AI script, never conditions in a timeline.
+Check a move yourself before handing it over rather than asking the owner to
+record it.
 
 After a change, run typecheck/build **and `npm test`**, then say what you checked
 and **offer what is left** (the first is the default):

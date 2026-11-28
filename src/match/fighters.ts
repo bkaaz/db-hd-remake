@@ -173,7 +173,7 @@ export class Fighters {
   /**
    * Opening corners, and the floor to stand on.
    *
-   * `at` is a fraction of the world, and a debug mode may set either side — the
+   * `at` is a fraction of the world, and the debug scene's address may set either side (`at1`, `at2`) — the
    * same value twice is legal and means "both in the corner": they start on top
    * of each other and the push that already runs every frame does the rest.
    */

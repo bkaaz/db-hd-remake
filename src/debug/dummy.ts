@@ -7,7 +7,7 @@ import { NO_INPUT, type WorldInput } from "../entity/entity";
  * a recording is evidence only if the other body did exactly the same thing as
  * last time, so nothing here is random and nothing here reacts.
  *
- * What it plays is a **timeline**, written in the mode (`data/debug.json`): a
+ * What it plays is a **timeline**, a script by name (`data/dummy-scripts.json`): a
  * list of steps, each a few tokens saying which inputs and for how many frames.
  * The line that has to hold is that there are **no conditions in it** — the
  * moment a dummy wants "if he blocked, then…" it has become a second state
@@ -16,7 +16,7 @@ import { NO_INPUT, type WorldInput } from "../entity/entity";
  * Pure: no PixiJS, no entity, no clock of its own.
  */
 
-/** What a mode may say about the dummy. */
+/** What a dummy script says. */
 export interface Script {
   /** Steps: `"attack"`, `"back 30"`, `"up fwd"`, or a bare number of idle frames. */
   does?: (string | number)[];
@@ -37,7 +37,7 @@ export interface Script {
 
 /**
  * Today's dummy as a script: wait, swing, wait, swing. It is the default so a
- * mode that says nothing about the dummy behaves the way `T` always has.
+ * dummy with no script named behaves the way it always has.
  */
 const ROTATION = [90, "attack", 90, "smash", 90, "blast"];
 
@@ -67,7 +67,7 @@ export class Dummy {
   /** Frames played, for `counters`' every other one. */
   private played = 0;
 
-  /** Build one from a mode's script, or say what is wrong with the script. */
+  /** Build one from a script, or say what is wrong with it. */
   static from(script: Script = {}): Dummy | string {
     const steps: Step[] = [];
     for (const raw of script.does ?? ROTATION) {

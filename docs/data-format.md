@@ -54,7 +54,9 @@ Not entities, and written whole by the export: an arena's
 `match/rules.ts`), `data/template/states.json` (the states every fighter
 shares, ADR 0038) and `groups.json` beside it (the lists an entry's `from`
 names as `@ground`, `rom/specials.ts`),
-`data/roster.json`, `data/debug.json`.
+`data/roster.json`, and the debug scene's scripts: the dummy's timelines,
+`data/dummy-scripts.json` (`debug/dummy.ts`), and the AI's,
+`data/ai-scripts.json` (`ai/script.ts`).
 
 ## What a type cannot say
 
