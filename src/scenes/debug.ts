@@ -81,6 +81,8 @@ export class DebugScene implements Scene {
     private readonly dummy1: Dummy | null,
     /** The second body played by the AI, when the opponent switch says so — see src/ai/brain.ts. */
     private readonly ai: Ai,
+    /** The first body's, when the address asks for it (`ai1`): then neither the keyboard nor a timeline moves him. */
+    private readonly ai1: Ai | null,
     /** What built this scene — or what it took in place since — and the modes `N` steps through. */
     private req: DebugRequest,
     private readonly modes: number[],
@@ -256,7 +258,9 @@ export class DebugScene implements Scene {
       fighters,
       dummy,
       dummy1,
-      new Ai(AI_STANDING, (text) => logEvent(text)),
+      new Ai({ ...AI_STANDING, seed: req.aiseed ?? AI_STANDING.seed }, (text) => logEvent(`P2 ${text}`)),
+      // his own dice, from the same seed: one number still names the whole fight
+      req.ai1 ? new Ai({ ...AI_STANDING, seed: (req.aiseed ?? AI_STANDING.seed) + 1 }, (text) => logEvent(`P1 ${text}`)) : null,
       req,
       offered,
       effects,
@@ -327,9 +331,11 @@ export class DebugScene implements Scene {
       frozen: this.fighters.frozen,
     });
     // the AI looks every frame, even locked, so it sees an intro end as a player does
-    const ai = who === "ai" && this.fighters.opponent ? this.ai.input(sightOf(this.fighters.opponent, this.fighters.player)) : NO_INPUT;
+    const foe = this.fighters.opponent;
+    const ai = who === "ai" && foe ? this.ai.input(sightOf(foe, this.fighters.player)) : NO_INPUT;
+    const ai1 = this.ai1 && foe ? this.ai1.input(sightOf(this.fighters.player, foe)) : null;
     this.fighters.update(
-      locked ? NO_INPUT : (one ?? pressed),
+      locked ? NO_INPUT : (ai1 ?? one ?? pressed),
       locked ? NO_INPUT : who === "ai" ? ai : dummy,
       { bodies: this.camera.world, shots: this.camera.screen, view: { x: this.camera.x, y: this.camera.y } },
     );
@@ -488,7 +494,9 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.hitstop !== undefined ? ` hitstop=${r.hitstop}` : "") +
       (r.kiregen !== undefined ? ` kiregen=${r.kiregen}` : "") +
       (r.kirush !== undefined ? ` kirush=${r.kirush}` : "") +
-      BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join(""),
+      BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join("") +
+      ` aiseed=${r.aiseed ?? AI_STANDING.seed}` +
+      (r.ai1 ? " ai1=1" : ""),
   ];
 }
 

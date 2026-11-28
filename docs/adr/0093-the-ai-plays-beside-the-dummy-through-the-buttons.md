@@ -11,7 +11,8 @@ chosen in `ai/brain.ts`. It answers with a `WorldInput` — the buttons a player
 has — so it can do nothing a player could not. It sees the opponent
 `reaction` frames late and its own body at once. Its dice are seeded
 (`ai/random.ts`): one seed against the same hands is the same fight, which is
-how a run is handed between the owner and Claude. A mode's timeline is the
+how a run is handed between the owner and Claude: `aiseed` in the address, and
+`ai1=1` puts an AI on player one too, so a fight plays itself. A mode's timeline is the
 dummy's alone; the AI ignores it.
 
 **Rejected:**

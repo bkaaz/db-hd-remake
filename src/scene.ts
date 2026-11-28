@@ -105,6 +105,10 @@ export interface DebugRequest {
   fblock?: number;
   fdrain?: number;
   fquiet?: number;
+  /** The AI's seed, the standing one unless asked (`ai/brain.ts`): one seed against the same hands, the same fight. */
+  aiseed?: number;
+  /** Player one played by an AI too, whatever the opponent switch says — a fight that plays itself, for a check. */
+  ai1?: boolean;
 }
 
 /** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
@@ -166,6 +170,8 @@ export function queryFor(request: SceneRequest): string {
     if (request.kiregen !== undefined) q.set("kiregen", String(request.kiregen));
     if (request.kirush !== undefined) q.set("kirush", String(request.kirush));
     for (const key of BALANCE_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
+    if (request.aiseed !== undefined) q.set("aiseed", String(request.aiseed));
+    if (request.ai1) q.set("ai1", "1");
   }
   return `?${q.toString()}`;
 }
@@ -225,6 +231,10 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 60)) return `${key} "${n}" is not a whole number, 0 to 60`;
       counter[key] = Number(n);
     }
+    const aiseed = q.get("aiseed");
+    if (aiseed !== null && !(Number.isInteger(Number(aiseed)) && Number(aiseed) >= 0)) return `aiseed "${aiseed}" is not a seed, a whole number 0 or more`;
+    const ai1 = q.get("ai1");
+    if (ai1 !== null && ai1 !== "1") return `ai1 "${ai1}" is not 1`;
     if (rush1 !== null && !/^[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?(,[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?)*$/.test(rush1)) return `rush1 "${rush1}" is not slots and their blows, as A1=m90,S1=m93:knockback`;
     return {
       scene: "debug",
@@ -241,6 +251,8 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       ...(regen !== null && { kiregen: Number(regen) }),
       ...(kirush !== null && { kirush: Number(kirush) }),
       ...counter,
+      ...(aiseed !== null && { aiseed: Number(aiseed) }),
+      ...(ai1 !== null && { ai1: true }),
     };
   }
   return `unknown scene "${scene}" — try select or debug`;
