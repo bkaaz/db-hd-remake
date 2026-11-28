@@ -52,6 +52,39 @@ when ki ran out** (the last link, with 228 ki, did not connect). How the
 defender escapes a pursuit was not found; Sparking! Zero's answer is taken
 instead (owner, §2).
 
+**Rush, smash, stun** [measured; Goku in Training, CPU standing or guarding]
+Goku's command list in the game (owner's screenshots; □ = X, △ = Y on an
+Xbox pad) and the recording agree:
+- **The rush (X) is one string of up to five**; **Y ends it at any depth**:
+  X Y, X X Y, X X X Y, X X X X Y. **A direction on the ending Y changes
+  nothing.** The depth picks the ender: after one blow a short stun (~1.5 s,
+  then he stands), after two and three a knockback each its own, after four
+  a blow-away. The fifth X sends him away with an extra hit.
+- **The smash (Y) has strings of its own, picked by the direction on the
+  first press**: Y Y Y Y; → + Y Y Y; ← + Y Y Y Y; ↑ + Y and ↓ + Y are single
+  blows (one knocks him back, the other hits harder, 150–187).
+- A rush blow ~48–67 damage of 3000 health, **+82 ki to the attacker**,
+  +12–16 fatigue to the one hit; enders ~77–89 and +20–24 fatigue.
+- **The stun is the heavy smash, RT + Y** (owner): 1 bar of ki, **went through
+  the guard every time** (five of five, also uncharged), 327 damage, +81
+  fatigue, and the victim stands stunned **~2.7 s** — long enough for a whole
+  rush or a super (one was a five-hit super). Unhit, he goes straight back to
+  guarding. **Charged (~0.9 s held) it is worth 1.5×** — 490 damage, +122
+  fatigue — and the stun **stays ~2.75 s**: the charge buys damage, not time.
+- **A charged Y breaks the guard and floors him** (144 damage, +36 fatigue);
+  a tapped Y is simply blocked, no damage. One blocked smash cost a little
+  health once (chip, −12).
+- A guard that fills the fatigue gauge: in the middle of a rush the CPU's gauge
+  ran full, it went into the dizzy state and the gauge reset (−979).
+
+**Goku's command list, Ki Blast and Etc** [owner's screenshots]: → + B
+Kamehameha; ← + B, B B B, → + B Super Dragon Fist (a sequence); ↑ + B Super
+Kamehameha (the ultimate); B B B B a string of ki blasts; → → + B a ki blast
+from a dash; → + B + RT and ← + B + RT … the EX versions; **← + A the ready
+stance**; LT the blow-away attack; **X + A the throw**. Ours matches on ki
+(forward the Kamehameha, back the other super, the ultimate on down where
+BL has up, since up is our jump); the throw differs (ours Attack + Smash).
+
 **Buttons** [src]: A guard, B ki (←/→ + B supers, ↑ + B ultimate), X rush,
 Y smash, A + X grab, A + Y taunt, LB Aura Spark, RB transform, LT blow-away
 attack, RT pursuit and the aura actions (RT + Y heavy smash, RT + B mega crush,
@@ -116,7 +149,18 @@ guides, later patches may differ]
    that; LB is also BL's Aura Spark button, and the aura is in `plan.md`.
 7. No tech roll after a knockdown (BL: any face button) and no ki-blast deflect
    by guard timing (BL, SZ).
-8. Smaller, to decide: the throw is Attack + Smash (BL: guard + rush); the
+8. **The rush and the stun against BL** (`combat.md` "The rush is a tree",
+   `combat/smashCharge.ts`): ours lets the *direction* on Smash pick the
+   rush's ender at any depth; in BL the rush's ender is picked by the
+   *depth* alone, and the direction belongs to the **smash strings**: the
+   direction on the first Smash press picks one of three smash strings, up /
+   down a single smash. Our
+   stun is S2's charge (`crumple`, 40/55/70 frames ≈ 0.7–1.2 s, once a combo,
+   the top level breaks the guard, 5 ki a level); BL's stun is its own move
+   for a bar, always through the guard, ~2.7 s — time for a super; charging
+   it adds damage, not stun. BL's charged plain smash breaks a guard and
+   floors him. No chip damage in ours yet (already in `plan.md`).
+9. Smaller, to decide: the throw is Attack + Smash (BL: guard + rush); the
    counter's blow always lands (`forces`), so each counter is sure damage for
    10 ki.
 
@@ -149,6 +193,23 @@ guides, later patches may differ]
   option — or none; and decide LB before the aura needs it.
 - Feedback for every timed action: a sound and a flash on a counter or a
   perfect one; keep the button count low (BL's main criticism).
+- **The stun as a deliberate payoff**: in BL it is a paid answer to a guard
+  (a bar, breaks it, long enough to cash in with a super). If ours stays on
+  S2's charge, consider a longer top level and the ki follow-up the stun
+  invites; keep `oncePerCombo`, which BL's "stunned, then back to guard"
+  also amounts to.
+- **Strings of smashes, as BL's**: Smash pressed again goes on into a smash
+  string, and the direction on its first press picks which (neutral, →, ←),
+  up / down a single smash. Close to the "forward/back variants of the
+  rush" deferred in `combat.md` (Open), but in BL they are the smash's, and
+  the rush stays one string whose ender only the depth picks. Ours spends the
+  direction on the rush's *ender*; BL on *which smash string*. Both at once
+  may be too many choices (BL's main criticism).
+- **Ki from offence**: BL's +82 ki per blow landed pays the attacker for
+  attacking — with ki refilling by itself that keeps the bars moving and the
+  fight forward; ours gains ki only by charging.
+- Chip damage on a blocked smash (BL: small), with the guard break in
+  `plan.md`.
 - To consider: a tech roll after a knockdown; deflecting a ki blast by guard
   timing (with the counter against projectiles in `plan.md`).
 
@@ -168,7 +229,8 @@ guides, later patches may differ]
 ## 6. Open
 
 - How a pursuit's defender escapes in BL (not needed after the decision above).
-- Rush, smash and their charging were not compared with BL in this audit.
+- Which of BL's ↑ + Y / ↓ + Y is the knockback and which the heavier blow.
+- What the smash strings do to the one hit (not recorded blow by blow).
 - BL's dodge window in frames was not measured.
 
 ## Sources
