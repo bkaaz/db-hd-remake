@@ -128,6 +128,13 @@ describe("landBlow", () => {
     expect(out.tire).toHaveBeenCalledOnce();
   });
 
+  it("lands no shot on a defender whose counter meets it either", () => {
+    const bolt = body("hit", { travels: true, facing: 1 });
+    const defender = body("hurt", { counters: vi.fn(() => true), counterPause: 20 } as Partial<Entity>);
+    expect(landBlow(bolt, defender, context())).toMatchObject({ countered: true, damage: 0 });
+    expect(defender.hurtBy).not.toHaveBeenCalled();
+  });
+
   it("tells the attacker his blow landed open, for its ki, and not when it was blocked", () => {
     const open = body("hit");
     landBlow(open, body("hurt"), context());

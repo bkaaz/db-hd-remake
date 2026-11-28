@@ -66,8 +66,9 @@ export function landBlow(
 
   const attack = attacker.state;
   const took = defender.state;
-  // a counter armed meets it: he is gone and nothing lands, the swing not spent (`combat/counter.ts`)
-  if (!attacker.travels && defender.counters()) {
+  // a counter armed meets it: he is gone and nothing lands, the swing not spent (`combat/counter.ts`);
+  // a shot's too, and he comes out behind the shooter (`Projectiles.update` stops the shooter)
+  if (defender.counters()) {
     attacker.markCountered();
     // everyone stops as he vanishes, the screen dimming (owner, 2026-11-28)
     attacker.freeze(defender.counterPause);

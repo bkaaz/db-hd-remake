@@ -124,7 +124,7 @@ export interface Opponent {
   flown?: number;
   /** Gone in a vanish or a counter: nothing holds him still. */
   hidden?: boolean;
-  /** In a blow, or gone in one coming: a guard pressed now may arm a counter. */
+  /** In a blow, gone in one coming, or with a shot out: a guard pressed now may arm a counter. */
   attacking?: boolean;
   /** In a counter, which of an exchange it is (1 the first); 0 in none. */
   counterDepth?: number;
@@ -1448,9 +1448,9 @@ export class Entity {
     this.fatigue.perHit = points;
   }
 
-  /** In a blow, or gone in one coming: what a counter is armed against. */
+  /** In a blow, gone in one coming, or with a shot of his out: what a counter is armed against. */
   get attacking(): boolean {
-    return attacks(this.sm?.def);
+    return attacks(this.sm?.def) || this.thrown > 0;
   }
 
   /** In a counter, which of an exchange it is (1 the first); 0 in none. */

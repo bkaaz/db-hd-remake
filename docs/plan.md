@@ -16,14 +16,12 @@ hold for every fighter, not only one.
    rush; a rush for each other fighter, accepted by the owner; enders on Smash, a launcher
    and a ki follow-up after it, once the owner picks their animations; what
    punishes a string thrown at nothing.
-2. **The counter against a projectile** (`combat.md` §5): behind the
-   shooter. *Done when:* a recording shows it.
-3. **Launch scaling:** each lift raises less, so a juggle ends by the body
+2. **Launch scaling:** each lift raises less, so a juggle ends by the body
    falling out of it (`Combo.lifts`).
-4. **The aura**, with the teleport behind him and no strike that left the
+3. **The aura**, with the teleport behind him and no strike that left the
    counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
    direction.
-5. **The hit types:** one set (the original's beside our five), `stun`, a type
+4. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage and a guard break.
 
 ## Later: the rest of the cartridge, and the game around the fight

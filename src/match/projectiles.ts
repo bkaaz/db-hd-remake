@@ -31,6 +31,14 @@ interface Live {
   companions: Entity[];
   /** Of those, the ones that keep their place beside it (`around`). */
   kept: Map<Entity, [number, number]>;
+  /**
+   * The rest, a shot's base at his hands: where each stays on its owner, forward
+   * of him and down from him — moved with him, not left in the air where he
+   * fired when he is pushed or hit (owner, 2026-11-28).
+   */
+  onHands: Map<Entity, { ahead: number; down: number }>;
+  /** The owner's moves the base lives through: gone the moment he leaves them, a blow taken or the move over. */
+  firedIn: readonly string[];
   /** Whether the owner draws a band to it — only this bolt may say where its head is. */
   beam: boolean;
   /** `rides`: where it stays on its owner, forward of him and down from him, in game px. */
@@ -154,6 +162,7 @@ export class Projectiles {
     bolt.y = from.y;
     this.world.addChild(bolt.view);
     const kept = new Map<Entity, [number, number]>();
+    const onHands = new Map<Entity, { ahead: number; down: number }>();
     const companions = from.with.flatMap((w) => {
       const companion = this.defs.get(w.spawn);
       if (!companion) return [];
@@ -163,11 +172,24 @@ export class Projectiles {
       e.groundY = e.y = w.y;
       e.x = w.x;
       if (w.around) kept.set(e, w.around);
+      else onHands.set(e, { ahead: (w.x - owner.x) * from.facing, down: w.y - owner.y });
       this.world.addChild(e.view);
       return [e];
     });
     const ride = bolt.rides ? { ahead: (bolt.x - owner.x) * from.facing, down: bolt.y - owner.y } : null;
-    this.live.push({ name: from.spawn, bolt, foe, owner, companions, kept, beam: from.beam, ride, thrownIn: bolt.endsWithMove ? movesHeld(bolt.endsWithMove, owner.animation) : null });
+    this.live.push({
+      name: from.spawn,
+      bolt,
+      foe,
+      owner,
+      companions,
+      kept,
+      onHands,
+      firedIn: movesHeld(true, owner.animation),
+      beam: from.beam,
+      ride,
+      thrownIn: bolt.endsWithMove ? movesHeld(bolt.endsWithMove, owner.animation) : null,
+    });
     logEvent(`bolt ${from.spawn} out at x ${Math.round(bolt.x)}`);
   }
 
@@ -185,7 +207,7 @@ export class Projectiles {
     let halted = paused;
     // oldest first, as the original's slots: of Kakusan's three, the first to be put out strikes first
     for (const shot of [...this.live]) {
-      const { name, bolt, foe, owner, companions, kept, beam, ride, thrownIn } = shot;
+      const { name, bolt, foe, owner, companions, kept, onHands, firedIn, beam, ride, thrownIn } = shot;
       if (!paused || bolt.throughPause) {
         bolt.aimAt(foe.y);
         bolt.update(NO_INPUT, null, ANYWHERE);
@@ -198,13 +220,17 @@ export class Projectiles {
       }
       if (!paused) for (const c of companions) c.update(NO_INPUT, null, ANYWHERE);
       for (const [c, around] of kept) keepAround(c, bolt, around, this.scale);
+      this.keepOnHands(shot, owner, onHands, firedIn);
       // the thrower draws the band to it, if its state has one (combat/band.ts)
       if (beam) owner.beamReaches(bolt.x);
-      const result = halted ? null : landBlow(bolt, foe, impact);
-      if (result) halted = true;
+      const met = halted ? null : landBlow(bolt, foe, impact);
+      if (met) halted = true;
+      if (met) hits.push({ result: met, foe });
+      // countered, the shot flies on at no one, and the shooter stops for the counter's pause, then is held by it
+      if (met?.countered) owner.freeze(foe.counterPause);
+      const result = met?.countered ? null : met;
       // one blow between them ($0F:E0D7): the set's others are spent with it, the next set armed afresh
       if (result && bolt.sharesBlow) for (const other of this.live) if (other !== shot && other.name === name && other.owner === owner) other.bolt.markHit();
-      if (result) hits.push({ result, foe });
       // the pause is the whole game's ($30B2): his hand stops too, as a blast of his lasts 65 frames on a hit and 56 without
       const opened = result && !result.blocked && bolt.opens;
       if (result && !opened) owner.freeze(bolt.attackHitstop);
@@ -267,6 +293,21 @@ export class Projectiles {
   }
 
   /** A companion whose bolt is gone: into its way out if it has one, else gone now. */
+  /** A base on its owner's hands, where he is now; let go once he leaves the move that fired it. */
+  private keepOnHands(shot: Live, owner: Entity, onHands: Live["onHands"], firedIn: readonly string[]): void {
+    if (onHands.size === 0) return;
+    if (leftMove(firedIn, owner.animation)) {
+      for (const c of onHands.keys()) this.release(c);
+      shot.companions = shot.companions.filter((c) => !onHands.has(c));
+      onHands.clear();
+      return;
+    }
+    for (const [c, { ahead, down }] of onHands) {
+      c.x = owner.x + ahead * c.facing;
+      c.y = c.groundY = owner.y + down;
+    }
+  }
+
   private release(c: Entity): void {
     const out = c.releaseState;
     if (out && c.forceState(out)) this.leaving.push(c);

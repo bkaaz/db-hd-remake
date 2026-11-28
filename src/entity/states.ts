@@ -683,8 +683,10 @@ export interface StateDef {
      */
     state?: string;
     /**
-     * Spawns put out beside it that never hit and are gone when it is — the
-     * Kamehameha's base at the hands, which lives as long as the beam's head.
+     * Spawns put out beside it that never hit and are gone when it is. One
+     * without `around` is on the thrower's hands — the Kamehameha's base —
+     * moved with him and gone as he leaves the move that fired it, a blow
+     * taken or the move over (`Projectiles`).
      */
     with?: {
       spawn: string;

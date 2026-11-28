@@ -384,8 +384,8 @@ no boxes; it stands in the heavy reel's body (`boxesOf`), or nothing could
 hit it.
 
 **The counter** (owner, 2026-11-28; Burst Limit's ready stance and its
-attack, `inspiration.md`) is built from neutral, from a reaction and as an
-exchange; against a projectile it is not yet. **Every counter strikes**: a
+attack, `inspiration.md`) is built from neutral, from a reaction, as an
+exchange and against a shot. **Every counter strikes**: a
 blow landing while it is armed teleports him behind the attacker, gone 6
 frames, the attacker held meanwhile, out striking — as close as the blow's
 middle on him — with his chase's blow (his
@@ -425,8 +425,10 @@ whose (owner, 2026-11-28). Rejected: pauses shorter for each counter of an
 exchange, for its pace. A window is not aged by a pause, so one
 pressed in it is still armed when the strike comes. A
 blow countered holds him no longer: a chase's, whose maker is then held by
-the counter's. In the corner it lands behind and swaps sides; against a
-projectile it lands behind the shooter. A teleport behind him without a
+the counter's. In the corner it lands behind and swaps sides. **Against a shot** it comes
+out behind the shooter, who stops for the pause and is held by the counter
+while the shot flies on at no one; a shot of his out is an attack a guard
+may meet (owner, 2026-11-28). A teleport behind him without a
 strike is not a counter: it waits for the aura (`plan.md`).
 
 **A counter may be countered — an exchange**: the one whose blow was
