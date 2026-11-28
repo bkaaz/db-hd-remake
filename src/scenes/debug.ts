@@ -24,6 +24,7 @@ import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type
 import { Dummy } from "../debug/dummy";
 import { Ai } from "../ai/brain";
 import { aiLine, aiSetupOf } from "../ai/address";
+import { loadSlots, scriptsOf } from "../ai/slots";
 import { sightOf } from "../ai/sight";
 import { loadMode, nextOffered } from "../debug/mode";
 import { Camera } from "../camera/camera";
@@ -82,8 +83,12 @@ export class DebugScene implements Scene {
     private readonly dummy1: Dummy | null,
     /** The second body played by the AI, when the opponent switch says so — see src/ai/brain.ts. */
     private readonly ai: Ai,
-    /** The first body's, when the address asks for it (`ai1`): then neither the keyboard nor a timeline moves him. */
-    private readonly ai1: Ai | null,
+    /**
+     * The first body's, when the address asks for it (`ai1`) or the AI script
+     * has steps for him — the script's only while the opponent switch is on
+     * the AI, as a timeline of his plays only with the dummy's.
+     */
+    private readonly ai1: { ai: Ai; always: boolean } | null,
     /** What built this scene — or what it took in place since — and the modes `N` steps through. */
     private req: DebugRequest,
     private readonly modes: number[],
@@ -166,6 +171,10 @@ export class DebugScene implements Scene {
     // player one's timeline, for a case that needs both to act: `npm run moves -- <f> --parry`
     const dummy1 = mode.p1?.does ? Dummy.from(mode.p1) : null;
     if (typeof dummy1 === "string") return `mode ${req.mode}: ${dummy1}`;
+    // the AI tab's script slot: its scripts, and its weights over the tab's
+    const scripts = req.aiscript === undefined ? null : scriptsOf(await loadSlots(), req.aiscript);
+    if (typeof scripts === "string") return scripts;
+    const aiSetup = { ...aiSetupOf(req), ...scripts?.slot.setup };
 
     const rules = await loadRules();
     if (typeof rules === "string") return rules;
@@ -259,9 +268,11 @@ export class DebugScene implements Scene {
       fighters,
       dummy,
       dummy1,
-      new Ai(aiSetupOf(req), (text) => logEvent(`P2 ${text}`)),
+      new Ai(aiSetup, (text) => logEvent(`P2 ${text}`), scripts?.p2 ?? null),
       // his own dice, from the same seed: one number still names the whole fight
-      req.ai1 ? new Ai({ ...aiSetupOf(req), seed: aiSetupOf(req).seed + 1 }, (text) => logEvent(`P1 ${text}`)) : null,
+      req.ai1 || scripts?.p1
+        ? { ai: new Ai({ ...aiSetup, seed: aiSetup.seed + 1 }, (text) => logEvent(`P1 ${text}`), scripts?.p1 ?? null), always: !!req.ai1 }
+        : null,
       req,
       offered,
       effects,
@@ -334,7 +345,7 @@ export class DebugScene implements Scene {
     // the AI looks every frame, even locked, so it sees an intro end as a player does
     const foe = this.fighters.opponent;
     const ai = who === "ai" && foe ? this.ai.input(sightOf(foe, this.fighters.player)) : NO_INPUT;
-    const ai1 = this.ai1 && foe ? this.ai1.input(sightOf(this.fighters.player, foe)) : null;
+    const ai1 = this.ai1 && foe && (this.ai1.always || who === "ai") ? this.ai1.ai.input(sightOf(this.fighters.player, foe)) : null;
     this.fighters.update(
       locked ? NO_INPUT : (ai1 ?? one ?? pressed),
       locked ? NO_INPUT : who === "ai" ? ai : dummy,
@@ -497,7 +508,8 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.kirush !== undefined ? ` kirush=${r.kirush}` : "") +
       BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join("") +
       ` ${aiLine(r)}` +
-      (r.ai1 ? " ai1=1" : ""),
+      (r.ai1 ? " ai1=1" : "") +
+      (r.aiscript !== undefined ? ` aiscript=${r.aiscript}` : ""),
   ];
 }
 

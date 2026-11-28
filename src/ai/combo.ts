@@ -32,29 +32,38 @@ const BAR = 10;
 
 const rushOf = (n: number): Beat[] => Array.from({ length: n }, () => ({ blow: "attack" }) as const);
 
+/** The routes, by name: what a script asks for (`ai/script.ts`). */
+export const ROUTES = ["chase", "spike", "kame up", "kame", "plain"] as const;
+export type RouteName = (typeof ROUTES)[number];
+
 /** A route for what it can pay for: plainer the less ki it has. */
 export function route(r: Random, ki: number): [name: string, beats: Beat[]] {
-  const rush = rushOf(r.between(1, 3));
   const chases = Math.min(3, Math.floor((ki - 5) / BAR));
-  const pick = r.pick<string>([
+  const name = r.pick<RouteName>([
     ["chase", chases >= 1 ? 3 : 0],
     ["spike", ki >= BAR ? 1 : 0],
     ["kame up", ki >= BAR ? 1 : 0],
     ["kame", ki >= BAR ? 1 : 0],
     ["plain", 1],
   ]);
+  return routeNamed(r, name, r.between(1, 3), name === "chase" ? r.between(1, chases) : 0);
+}
+
+/** `name`'s beats after a rush of `hits` blows; `chases` of them for the chase, 1 to 3. */
+export function routeNamed(r: Random, name: RouteName, hits: number, chases = 1): [name: string, beats: Beat[]] {
+  const rush = rushOf(hits);
   const s1: Beat = { blow: "smash", dirs: ["fwd"], charge: S1_CHARGE };
   const s3: Beat = { blow: "smash", dirs: ["down"] };
-  switch (pick) {
+  switch (name) {
     case "chase":
-      return [`chase ×${chases}`, [...rush, s1, ...Array.from({ length: r.between(1, chases) }, () => ({ chase: true }) as const)]];
+      return [`chase ×${chases}`, [...rush, s1, ...Array.from({ length: chases }, () => ({ chase: true }) as const)]];
     case "spike":
       return ["spike", [...rush, s3, { chase: true, down: true }, ...rushOf(2)]];
     case "kame up":
       return ["kame up", [...rush, s3, { blow: "blast", dirs: ["back"] }]];
     case "kame":
       return ["kame", [...rush, { blow: "blast", dirs: ["fwd"] }]];
-    default:
+    case "plain":
       return ["plain", [...rush, r.pick<Beat>([[s1, 1], [s3, 1], [{ blow: "smash", dirs: ["back"] }, 1], [{ blow: "smash" }, 1]])]];
   }
 }

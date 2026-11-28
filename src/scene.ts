@@ -121,6 +121,8 @@ export interface DebugRequest {
   aicombo?: number;
   /** Player one played by an AI too, whatever the opponent switch says — a fight that plays itself, for a check. */
   ai1?: boolean;
+  /** The AI's script slot, from 1 (`ai/slots.ts`); none is `auto`, the AI's own choosing. */
+  aiscript?: number;
 }
 
 /** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
@@ -184,6 +186,7 @@ export function queryFor(request: SceneRequest): string {
     for (const key of BALANCE_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
     for (const key of Object.keys(AI_KEYS) as AiKey[]) if (request[key] !== undefined) q.set(key, String(request[key]));
     if (request.ai1) q.set("ai1", "1");
+    if (request.aiscript !== undefined) q.set("aiscript", String(request.aiscript));
   }
   return `?${q.toString()}`;
 }
@@ -252,6 +255,8 @@ export function requestFromUrl(url: URL): SceneRequest | string {
     }
     const ai1 = q.get("ai1");
     if (ai1 !== null && ai1 !== "1") return `ai1 "${ai1}" is not 1`;
+    const aiscript = q.get("aiscript");
+    if (aiscript !== null && !(Number.isInteger(Number(aiscript)) && Number(aiscript) >= 1)) return `aiscript "${aiscript}" is not a slot, 1 or more`;
     if (rush1 !== null && !/^[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?(,[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?)*$/.test(rush1)) return `rush1 "${rush1}" is not slots and their blows, as A1=m90,S1=m93:knockback`;
     return {
       scene: "debug",
@@ -270,6 +275,7 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       ...counter,
       ...ai,
       ...(ai1 !== null && { ai1: true }),
+      ...(aiscript !== null && { aiscript: Number(aiscript) }),
     };
   }
   return `unknown scene "${scene}" — try select or debug`;

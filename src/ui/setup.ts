@@ -13,6 +13,7 @@ import { SettingsPanel, type Tab } from "./settings";
 import { keyTable } from "./switches";
 import { balanceTab } from "./balanceTab";
 import { aiTab } from "./aiTab";
+import { loadSlots } from "../ai/slots";
 import type { Toggles } from "../debug/toggles";
 import { START_KI } from "../entity/entity";
 
@@ -53,6 +54,8 @@ export class SetupBar {
   private arenas: Arena[] = [];
   /** The modes offered on the bar: every one but the hidden (`debug/mode.ts`). */
   private modes: number[] = [0];
+  /** The AI's script slots by name, for its tab (`ai/slots.ts`). */
+  private aiScripts: string[] = [];
   /** The songs a fight plays, as the original's pre-fight choice offers them. */
   private songs: number[] = [];
   private readonly rush = new RushPicks(() => this.render());
@@ -92,7 +95,8 @@ export class SetupBar {
       this.songs = fightSongIds(rom);
       this.render();
     });
-    const [sets, arenas, debug] = await Promise.all([colourSets(), arenaList(), readData<{ modes?: unknown[] }>("debug.json")]);
+    const [sets, arenas, debug, slots] = await Promise.all([colourSets(), arenaList(), readData<{ modes?: unknown[] }>("debug.json"), loadSlots()]);
+    this.aiScripts = slots.map((s) => s.name);
     this.fighters = dataDirs("entities");
     this.colourSets = sets;
     this.arenas = arenas;
@@ -111,7 +115,7 @@ export class SetupBar {
       const modes = this.modes.map((i): Choice => [String(i), String(i)]);
       top.append(field("mode", segmented(String(r.mode), modes, (v) => change({ mode: Number(v) }))));
       fight.push(...this.fightFields(r, change));
-      balance.push(balanceTab(r, this.go), aiTab(r, this.go));
+      balance.push(balanceTab(r, this.go), aiTab(r, this.go, this.aiScripts));
       // a rush of player one's, tried out: a new address, as every pick here is
       rush.push(
         ...this.rush.fields(r.p1, { rush: r.rush1, tempo: r.tempo1 }, ({ rush, tempo }) =>

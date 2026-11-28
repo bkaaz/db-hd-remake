@@ -14,7 +14,10 @@ has — so it can do nothing a player could not. It sees the opponent
 how a run is handed between the owner and Claude. The seed, the reaction and
 the weights are the settings' AI tab's, kept in the request as the balance
 tab's numbers are (`ai/address.ts`); its copy is the line to hand over.
-`ai1=1` puts an AI on player one too, so a fight plays itself. A mode's timeline is the
+`ai1=1` puts an AI on player one too, so a fight plays itself. In place of
+its own choosing the tab may pick a **script slot** (`data/ai-scripts.json`,
+`ai/script.ts`): its plans in an order, each begun once what it waits for is
+seen, with weights of its own over the tab's — Claude's to write for a check. A mode's timeline is the
 dummy's alone; the AI ignores it.
 
 **Rejected:**
@@ -25,5 +28,7 @@ dummy's alone; the AI ignores it.
 - **The AI setting states or reading boxes and frame counts** — what it may
   know is what a player sees, a short list in `ai/sight.ts`.
 - **`Math.random`** for its choices — no run could be asked for twice.
+- **Conditions in the dummy's timeline** for a check that must wait on the
+  fight — it stays blind; a check that waits is an AI script.
 - **A switch apiece** for the dummy and the AI — two switches that must never
   both be on are one switch with three places.

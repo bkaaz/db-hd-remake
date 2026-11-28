@@ -1,0 +1,10 @@
+{
+  "scripts": [
+    {
+      "name": "chase, countered",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
+      "p1": ["approach", "reach: combo chase 1", "blow: counter reeling 0"],
+      "p2": ["vanish: counter reeling 10"]
+    }
+  ]
+}

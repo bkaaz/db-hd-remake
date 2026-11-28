@@ -3,6 +3,7 @@ import { choose, REACH } from "./choose";
 import { combo, route } from "./combo";
 import { chase, counter, gap, guard, inputOf, type Plan } from "./plans";
 import { Random } from "./random";
+import type { Script } from "./script";
 import type { Sight } from "./sight";
 
 /**
@@ -64,6 +65,8 @@ export class Ai {
     private readonly setup: AiSetup,
     /** Told each plan as it is chosen, for the recording. */
     private readonly note: (text: string) => void = () => {},
+    /** Its plans in a written order (`ai/script.ts`), in place of its own choosing; its reactions stay its setup's. */
+    private readonly script: Script | null = null,
   ) {
     this.random = new Random(setup.seed);
   }
@@ -75,20 +78,20 @@ export class Ai {
     const s: Sight = { me: now.me, foe: this.seen[0].foe, landed: now.landed };
     this.react(s, this.last ?? s);
     this.last = s;
+    this.script?.see(s);
 
     // reeling, falling, bouncing or down, nothing it presses counts but a counter's guard
     const helpless = now.me.stunned || now.me.reacting || now.me.lying;
     if (helpless && !this.answering()) this.plan = null;
-    else if (!this.plan && !now.me.attacking && !helpless) this.begin(choose(s, this.setup, this.random));
+    if (!this.plan && !now.me.attacking) this.next(s, helpless);
 
     let hands = this.plan?.at(this.frame++, s) ?? null;
     // a plan over: the next once its own blow is, or its presses would land in that blow's buffer
     if (this.plan && !hands) {
       this.plan = null;
-      if (!now.me.attacking && !helpless) {
-        this.begin(choose(s, this.setup, this.random));
-        hands = this.plan!.at(this.frame++, s);
-      }
+      if (!now.me.attacking) this.next(s, helpless);
+      // `next` may have begun one, which the narrowing above cannot know
+      hands = (this.plan as Plan | null)?.at(this.frame++, s) ?? null;
     }
     return inputOf(hands, now.me.facing);
   }
@@ -128,9 +131,17 @@ export class Ai {
     return !!this.plan && (this.plan.name.startsWith("guard") || this.plan.name.startsWith("counter"));
   }
 
-  private begin(plan: Plan): void {
+  /** The script's next step once it is due, or a plan of its own choosing — never one while helpless but an answer. */
+  private next(s: Sight, helpless: boolean): void {
+    if (this.script) {
+      const step = this.script.next(s, this.random, helpless);
+      if (step) this.begin(step.plan, `step "${step.text}"`);
+    } else if (!helpless) this.begin(choose(s, this.setup, this.random));
+  }
+
+  private begin(plan: Plan, why = ""): void {
     this.plan = plan;
     this.frame = 0;
-    this.note(`AI ${plan.name}`);
+    this.note(`AI ${plan.name}${why && ` — ${why}`}`);
   }
 }
