@@ -85,7 +85,15 @@ Training, CPU standing]
   string should not stop on.
 - **The rush's cadence**: presses ~180–330 ms apart, each blow lands
   80–110 ms after its press; every gap is well inside the 430 ms reel, so the
-  whole string is a true combo with room to spare.
+  whole string is a true combo with room to spare. **X3 is the slow one**:
+  X1 → X2 → X3 ~190 ms apart, X3 → X4 always ~320 ms — a rhythm
+  (ta-ta… ta).
+- **A press too early is lost** (?, one try): X pressed quickly after X3 gave
+  no X4 and nothing at all. X pressed late, after both were free again
+  (~0.9 s), started a new string (X1's damage) — no combo, since X3 leaves
+  no advantage. Ours keeps a press until its cancel opens (`cancelable`) —
+  more forgiving, and worth keeping; a slow blow in the middle of a string
+  gives the rush a rhythm, if the player can tell when its window opens.
 - **RT + Y cancels a rush blow on the frame it lands** (seen 80 ms after the
   press of X3 and of X5): the stun is a cancel out of any depth, not a link.
   Its blow lands ~450 ms after the cancel; the stun then lasts ~2.75 s.
