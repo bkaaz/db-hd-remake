@@ -51,7 +51,10 @@ describe("scene requests", () => {
 
   it("takes the ki a second, and refuses none or less", () => {
     expect(read("?scene=debug&kiregen=5")).toMatchObject({ kiregen: 5 });
-    expect(read("?scene=debug&kiregen=0")).toMatch(/not ki a second/);
+    expect(read("?scene=debug&kiregen=0")).toMatchObject({ kiregen: 0 });
+    expect(read("?scene=debug&kiregen=-1")).toMatch(/not ki a second/);
+    expect(read("?scene=debug&kirush=5")).toMatchObject({ kirush: 5 });
+    expect(read("?scene=debug&kirush=1.5")).toMatch(/not a whole number of ki/);
   });
 
   it("takes the hitstop's share, and refuses one out of reason", () => {

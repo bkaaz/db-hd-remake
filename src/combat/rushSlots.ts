@@ -25,6 +25,9 @@ export const ENDERS = ["smash_1", "smash_2", "smash_3"] as const;
  * not picked, A1 is thrown at any range.
  */
 export const CLOSE = "rush_1_close";
+
+/** Whether `name` is one of Attack's blows of the rush, A1–A4 or the close A1: what pays its attacker ki on landing. */
+export const isRushBlow = (name: string): boolean => (RUSH as readonly string[]).includes(name) || name === CLOSE;
 export type Slot = (typeof RUSH)[number] | (typeof ENDERS)[number] | typeof CLOSE;
 export const SLOTS: readonly Slot[] = ["rush_1", CLOSE, ...RUSH.slice(1), ...ENDERS];
 

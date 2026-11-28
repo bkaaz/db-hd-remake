@@ -49,12 +49,12 @@ describe("the counter's window", () => {
     const w = new CounterWindow();
     w.read(hands({ guardPressed: true, towards: true, foeAttacking: false }), NEUTRAL);
     w.read(hands({ guardPressed: true, towards: true, ki: 9 }), NEUTRAL);
-    w.read(hands({ guardPressed: true, ki: 4 }), NEUTRAL);
+    w.read(hands({ guardPressed: true, ki: 9 }), NEUTRAL);
     w.read(hands({ towards: true }), NEUTRAL);
     w.read(hands({ guardPressed: true }), null);
     expect(w.armed).toBeNull();
-    // half a bar is enough for the timed one
-    w.read(hands({ guardPressed: true, ki: 5 }), NEUTRAL);
+    // a bar for the timed one too
+    w.read(hands({ guardPressed: true, ki: 10 }), NEUTRAL);
     expect(w.armed).toBe("counter_timed");
   });
 
@@ -111,8 +111,8 @@ describe("the counter's window", () => {
   });
 
   it("costs the timed one no fatigue, its reward; the rest as where it was armed from", () => {
-    expect(counterFatigue("counter_timed", "neutral")).toBe(0);
-    expect([counterFatigue("counter", "neutral"), counterFatigue("counter", "reaction"), counterFatigue("counter", "exchange")]).toEqual([15, 25, 15]);
+    expect(counterFatigue("counter_timed", "neutral", T)).toBe(0);
+    expect([counterFatigue("counter", "neutral", T), counterFatigue("counter", "reaction", T), counterFatigue("counter", "exchange", T)]).toEqual([10, 15, 10]);
   });
 });
 

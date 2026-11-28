@@ -38,6 +38,14 @@ pool, ours fills the **ki** meter, and a special costs ki rather than health:
 its command row's price, and it does not come out without it. The meter holds
 60 — six levels of 10, the HUD's six bars, so a cost of 5 or 10 is half a
 level or one — and every fighter starts a fight with 30 (owner, 2026-11-24).
+**Ki comes three ways** (owner, 2026-11-28; `combat/kiGain.ts`): the charge,
+fast and risky; **1 a second by itself**, a bar in ten seconds; and **3 for
+each rush blow that lands** on an open body (A1–A4), paid to the attacker — a
+whole rush pays for a Kamehameha, so a special after a rush is earned by
+attacking, against a fight of keeping away. Nothing else that lands pays: a
+chase or a counter that paid would pay for itself, and a chase still ends
+when the ki does. Rejected for now: ki for blows taken (Saiyan zenkai, a
+comeback that punishes the leader).
 
 **The rush is a tree.** Attack walks one line, and a direction + Smash
 branches off it at any depth into the ender that direction names — the
@@ -81,12 +89,12 @@ blows are few — a special's parts end mid-motion — so a fighter has **basic
 blows** cut from his longer animations, an ultimate's quick run first, each
 closed by his stance (`basics.json`); the panel lists them first. The debug panel tries
 player one's under his readout (`ui/rushPicks.ts`, the scene's `rush1`,
-taken by the running fight in place: `Scene.take`), names each link that does not combo, copies the picks to hand over, and plays the whole rush faster or slower — its
-tempo, 70% to 150% (`rushTempo.ts`), tried before a blow's own speed goes
-into its recipe as `slow`; the bar above the game scales every blow's
+taken by the running fight in place: `Scene.take`), copies the picks and the tempo to hand over, and plays the whole rush faster or slower — its
+tempo, 50% to 200% (`rushTempo.ts`), tried before a blow's own speed goes
+into its recipe as `slow`; the settings' balance tab scales every blow's
 hitstop the same way, tried before `data/hit-types.json` is changed, and
-gives both fighters ki by themselves, a rate a second (`kiregen`, none
-unless asked), for testing what costs ki; it keeps
+tunes the ki refill and a rush blow's ki, and the counter's windows and
+pause (`ui/tuning.ts`); it keeps
 nothing — an accepted rush is its picks in his `rush.json`, and `npm run
 states` makes the rest. Which blow stands where is still to choose.
 
@@ -385,8 +393,9 @@ S1 without one; `combat/counterWindow.ts`, `combat/counter.ts`). On his feet
 — walking, crouching, guarding, blockstun, the air — two ways arm it: **guard
 with towards** (pressed with it held, or towards pressed with guard held),
 the easy one, its window 9 frames, for a bar (10 ki) and fatigue; **guard
-alone**, pressed fresh, the timed one, its window 5 frames, for half (5 ki)
-and no fatigue — hard to land, so better timing costs less. **Away with guard is a guard**, never a counter, so
+alone**, pressed fresh, the timed one, its window 5 frames, for a bar too
+(owner, 2026-11-28; it was half) and no fatigue — hard to land, so better
+timing costs less. **Away with guard is a guard**, never a counter, so
 walking back into a block teleports no one; a guard held from before is a
 guard. **Reeling — from any blow, the rush's flinch too — and in an exchange, guard
 alone** arms it, whatever the direction: sides change too fast there to tell
@@ -396,9 +405,10 @@ in a vanish or a counter coming — and only with the ki for it: a guard put up
 at nothing is a guard, and costs nothing. The windows and the pause are the balance tab's
 to tune.
 
-All but the timed one cost fatigue too (§8): 15 from neutral, **25 from a
-reaction** — an escape costs about a combo's worth, and whoever escapes too
-often fills the gauge: none but the timed one is left him, and the next hit
+All but the timed one cost fatigue too (§8): 10 from neutral and in an
+exchange, **15 from a reaction** — an escape out of a combo is worth more
+(owner, 2026-11-28; it was 15 and 25) — and whoever escapes too often fills
+the gauge: none but the timed one is left him, and the next hit
 spends him. Gone, he leaves the drawing he had as the blow came. **A window that runs out unmet costs nothing**, and a
 press while armed draws nothing out. Rejected (owner, 2026-11-28): a lockout
 after a miss, which hid its price and punished a fair second try (Burst
@@ -440,9 +450,9 @@ is `invulnerable`.
 
 ### 8. Fatigue
 
-Hits taken, counted (owner, 2026-11-24): every hit counts 5 of a gauge of 100
-(owner, 2026-11-28) — a blow, a shot, a throw, a scene's last blow — and a
-blocked one none, as the original's does; a counter costs its own (§5);
+Hits taken, counted (owner, 2026-11-24): every hit counts 2 of a gauge of 100,
+about Burst Limit's (owner, 2026-11-28; it was 5) — a blow, a shot, a throw,
+a scene's last blow — and a blocked one none, as the original's does; a counter costs its own (§5);
 nothing wears it off (`combat/fatigue.ts`). Simpler than the original's stun
 gauge, where each blow takes its own amount and the gauge refills, and it
 leaves blocking alone: a guard that wears out is a guard break (`plan.md`).
@@ -453,8 +463,9 @@ timed one, which costs none. **The next hit taken spends him**: the gauge
 empties, the hit's reaction plays out — a juggle, a fall, getting up — and
 once he is on his feet he stands **tired**, bent over, panting (`40`,
 `onTired`), for 180 frames, where any blow ends it — never mid-juggle, never
-lying. Panting, he has no counter at all. A KO goes first: a hit that empties
-his health does not count. Rejected: the original's collapse (`1d`) the
+lying. From the hit that spent him to the end of his panting no hit counts:
+he pants from an empty gauge. Panting, he has no counter at all. The balance
+tab tunes a hit's and a counter's fatigue. The hit that empties his health counts too: with the debug scene's KO switch off the fight goes on, his health filled again at once. Rejected: the original's collapse (`1d`) the
 moment it is spent, thrown up and away and lying, then 300 frames tired, and
 a counter that fills the gauge leaving him panting at once.
 

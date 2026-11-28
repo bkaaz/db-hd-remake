@@ -256,7 +256,7 @@ describe("Throws", () => {
 });
 
 describe("throwFoe", () => {
-  const foe = () => ({ x: 372, y: 168, facing: -1, hurtBy: vi.fn(), release: vi.fn() });
+  const foe = () => ({ x: 372, y: 168, facing: -1, hurtBy: vi.fn(), release: vi.fn(), tire: vi.fn() });
   const by = (over = {}) => ({
     stateFrame: 62,
     facing: 1,

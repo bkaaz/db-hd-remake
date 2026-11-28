@@ -1,5 +1,7 @@
 import type { DebugRequest } from "../scene";
 import { COUNTER_TUNING } from "../combat/counterWindow";
+import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
+import { PER_HIT } from "../combat/fatigue";
 import type { Range } from "./controls";
 
 /**
@@ -12,7 +14,7 @@ import type { Range } from "./controls";
  */
 
 /** The request's numbers this panel tunes. */
-export type Tuned = "hitstop" | "kiregen" | "cwin" | "ctimed" | "creact" | "cpause";
+export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "fhit" | "ftire" | "ftirereact";
 
 /** One number: the part of the rules it is in, what it is called, what it is unless asked. */
 export interface Tunable {
@@ -24,16 +26,20 @@ export interface Tunable {
 }
 
 /** The parts of the rules, in the order the tab shows them. */
-export const SECTIONS = ["tempo", "ki", "counter"] as const;
+export const SECTIONS = ["tempo", "ki", "counter", "fatigue"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export const TUNABLES: readonly Tunable[] = [
   { key: "hitstop", section: "tempo", label: "hitstop ×", standing: 1, range: { min: 0, max: 2, step: 0.05 } },
-  { key: "kiregen", section: "ki", label: "ki regen / s", standing: 0, range: { min: 0, max: 600, step: 0.5 } },
+  { key: "kiregen", section: "ki", label: "regen / s", standing: KI_REGEN, range: { min: 0, max: 600, step: 0.5 } },
+  { key: "kirush", section: "ki", label: "per rush hit", standing: KI_PER_RUSH_HIT, range: { min: 0, max: 60, step: 1 } },
   { key: "cwin", section: "counter", label: "window, guard towards", standing: COUNTER_TUNING.neutral, range: { min: 0, max: 60, step: 1 } },
   { key: "ctimed", section: "counter", label: "window, guard alone", standing: COUNTER_TUNING.timed, range: { min: 0, max: 60, step: 1 } },
   { key: "creact", section: "counter", label: "window, reeling", standing: COUNTER_TUNING.reaction, range: { min: 0, max: 60, step: 1 } },
   { key: "cpause", section: "counter", label: "pause, dimmed", standing: COUNTER_TUNING.pause, range: { min: 0, max: 60, step: 1 } },
+  { key: "fhit", section: "fatigue", label: "per hit taken", standing: PER_HIT, range: { min: 0, max: 60, step: 1 } },
+  { key: "ftire", section: "fatigue", label: "per counter", standing: COUNTER_TUNING.tireNeutral, range: { min: 0, max: 60, step: 1 } },
+  { key: "ftirereact", section: "fatigue", label: "per counter, reeling", standing: COUNTER_TUNING.tireReaction, range: { min: 0, max: 60, step: 1 } },
 ];
 
 /** What the fight plays for `t`: the request's, or the code's. */

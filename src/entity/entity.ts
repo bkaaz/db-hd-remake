@@ -25,6 +25,8 @@ import { chaseLaunch, jumpPeak } from "../combat/chaseLaunch";
 import { appearAt } from "../combat/appearAt";
 import { Fatigue } from "../combat/fatigue";
 import { isCounter } from "../combat/counter";
+import { isRushBlow } from "../combat/rushSlots";
+import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterPause, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -1147,8 +1149,13 @@ export class Entity {
 
   /** Fill health and ki — the debug key, and nothing in a fight does this. */
   refill(): void {
-    this.hp = this.maxHealth;
+    this.refillHealth();
     this.ki = this.maxKi;
+  }
+
+  /** Fill health alone — the debug scene's, an emptied bar with the KO switch off. */
+  refillHealth(): void {
+    this.hp = this.maxHealth;
   }
 
   /** Where the head of what this entity threw has flown to; null once it is gone. */
@@ -1188,6 +1195,11 @@ export class Entity {
   /** Record that the current attack connected; it cannot land again. */
   markHit(): void {
     this.swing.hit(this.sm?.def.rehit);
+  }
+
+  /** His blow landed on an open body: a rush blow pays him its ki (`KI_PER_RUSH_HIT`). */
+  landedOpen(): void {
+    if (this.sm && isRushBlow(this.sm.current)) this.ki = Math.min(this.maxKi, this.ki + this.kiPerRushHit);
   }
 
   /** A hitstop to begin on arriving in the next state (`catches`), that state's first frame still played. */
@@ -1285,8 +1297,10 @@ export class Entity {
    * changed. A bolt he throws takes his.
    */
   hitstopScale = 1;
-  /** Ki he gains a second by himself, never past his meter — the debug panel's, 0 unless asked. */
-  kiRegen = 0;
+  /** Ki he gains a second by himself, never past his meter — the balance tab's. */
+  kiRegen = KI_REGEN;
+  /** Ki a rush blow of his that lands pays him — the balance tab's. */
+  kiPerRushHit = KI_PER_RUSH_HIT;
 
   /** Frames of white screen this entity's current attack asks for when it lands. */
   get attackFlash(): number {
@@ -1347,7 +1361,9 @@ export class Entity {
    * feet (`pantsOnFeet`).
    */
   tire(): void {
-    if (!this.def.states?.onTired) return;
+    const tired = this.def.states?.onTired;
+    // from the hit that spent him to the end of his panting nothing counts: he pants from empty
+    if (!tired || this.pantsOnFeet || this.sm?.current === tired) return;
     if (!this.fatigue.full) return this.fatigue.hit();
     this.fatigue.reset();
     this.pantsOnFeet = true;
@@ -1400,7 +1416,7 @@ export class Entity {
     // a counter of his counter is the next of their exchange
     this.counterNo = (this.foe?.counterDepth ?? 0) + 1;
     this.forceState(to);
-    this.fatigue.add(counterFatigue(to, this.counterWindow.from));
+    this.fatigue.add(counterFatigue(to, this.counterWindow.from, this.counterWindow.tuning));
     // the screen dims at once, over the pause both take (`landBlow`), until he comes out
     this.screenCues.push("dim");
     this.dimmedByCounter = true;
@@ -1412,9 +1428,14 @@ export class Entity {
     return counterPause(this.counterWindow.tuning.pause, this.counterNo);
   }
 
-  /** The counter's windows — the balance tab's. */
+  /** The counter's windows, pause and fatigue — the balance tab's. */
   set counterTuning(tuning: CounterTuning) {
     this.counterWindow.tuning = tuning;
+  }
+
+  /** Fatigue a hit taken adds — the balance tab's. */
+  set fatiguePerHit(points: number) {
+    this.fatigue.perHit = points;
   }
 
   /** In a blow, or gone in one coming: what a counter is armed against. */

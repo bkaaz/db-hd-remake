@@ -7010,7 +7010,7 @@
       "hidden": true,
       "invulnerable": true,
       "pushless": true,
-      "cost": 5,
+      "cost": 10,
       "sound": "teleport_29",
       "stillsFoe": true,
       "transitions": [

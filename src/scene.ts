@@ -82,21 +82,28 @@ export interface DebugRequest {
   tempo1?: number;
   /** Every blow's hitstop against what its type says, 1 as it is (`Entity.hitstopScale`). */
   hitstop?: number;
-  /** Ki each fighter gains a second by himself (`Entity.kiRegen`), none unless asked: the debug panel's, for testing. */
+  /** Ki each fighter gains a second by himself (`Entity.kiRegen`), the code's unless asked: the balance tab's. */
   kiregen?: number;
+  /** Ki a rush blow that lands pays its attacker (`Entity.kiPerRushHit`), the code's unless asked: the balance tab's. */
+  kirush?: number;
   /**
    * The counter's numbers (`CounterTuning`), the code's unless asked — the
    * balance tab's: guard with towards's window, guard alone's, reeling's, and
-   * the first counter's pause, in frames.
+   * the first counter's pause, in frames; its fatigue from neutral and
+   * reeling.
    */
   cwin?: number;
   ctimed?: number;
   creact?: number;
   cpause?: number;
+  ftire?: number;
+  ftirereact?: number;
+  /** Fatigue a hit taken adds (`Fatigue.perHit`), the code's unless asked: the balance tab's. */
+  fhit?: number;
 }
 
-/** The counter's numbers in the address, as `DebugRequest` names them. */
-export const COUNTER_KEYS = ["cwin", "ctimed", "creact", "cpause"] as const;
+/** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
+export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "ftire", "ftirereact", "fhit"] as const;
 
 /** Whether a colours pick names a set of ours rather than "1" or "2". */
 export const isColourSet = (pal: string | undefined): pal is string => pal !== undefined && pal !== "1" && pal !== "2";
@@ -152,7 +159,8 @@ export function queryFor(request: SceneRequest): string {
     if (request.tempo1 !== undefined) q.set("tempo1", String(request.tempo1));
     if (request.hitstop !== undefined) q.set("hitstop", String(request.hitstop));
     if (request.kiregen !== undefined) q.set("kiregen", String(request.kiregen));
-    for (const key of COUNTER_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
+    if (request.kirush !== undefined) q.set("kirush", String(request.kirush));
+    for (const key of BALANCE_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
   }
   return `?${q.toString()}`;
 }
@@ -202,9 +210,11 @@ export function requestFromUrl(url: URL): SceneRequest | string {
     const stop = q.get("hitstop");
     if (stop !== null && !(Number(stop) >= 0 && Number(stop) <= 2)) return `hitstop "${stop}" is not a share of the hitstop, 0 to 2`;
     const regen = q.get("kiregen");
-    if (regen !== null && !(Number(regen) > 0 && Number(regen) <= 600)) return `kiregen "${regen}" is not ki a second, above 0 to 600`;
-    const counter: Partial<Record<(typeof COUNTER_KEYS)[number], number>> = {};
-    for (const key of COUNTER_KEYS) {
+    if (regen !== null && !(Number(regen) >= 0 && Number(regen) <= 600)) return `kiregen "${regen}" is not ki a second, 0 to 600`;
+    const kirush = q.get("kirush");
+    if (kirush !== null && !(Number.isInteger(Number(kirush)) && Number(kirush) >= 0 && Number(kirush) <= 60)) return `kirush "${kirush}" is not a whole number of ki, 0 to 60`;
+    const counter: Partial<Record<(typeof BALANCE_KEYS)[number], number>> = {};
+    for (const key of BALANCE_KEYS) {
       const n = q.get(key);
       if (n === null) continue;
       if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 60)) return `${key} "${n}" is not a whole number, 0 to 60`;
@@ -224,6 +234,7 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       ...(tempo !== null && { tempo1: Number(tempo) }),
       ...(stop !== null && { hitstop: Number(stop) }),
       ...(regen !== null && { kiregen: Number(regen) }),
+      ...(kirush !== null && { kirush: Number(kirush) }),
       ...counter,
     };
   }

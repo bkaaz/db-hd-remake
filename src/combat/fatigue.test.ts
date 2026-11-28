@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { Fatigue, FATIGUE_FULL, PER_HIT } from "./fatigue";
 
 describe("fatigue", () => {
-  it("is full by the twentieth hit, and stays full until it is emptied", () => {
+  it("is full by the fiftieth hit, and stays full until it is emptied", () => {
     const f = new Fatigue();
-    for (let i = 1; i < 20; i++) f.hit();
-    expect([f.fraction, f.full]).toEqual([19 / 20, false]);
+    for (let i = 1; i < FATIGUE_FULL / PER_HIT; i++) f.hit();
+    expect([f.fraction, f.full]).toEqual([1 - PER_HIT / FATIGUE_FULL, false]);
     f.hit();
     expect(f.full).toBe(true);
     f.hit();

@@ -71,7 +71,8 @@ function block(who: string, d: EntityDebug): string {
     `${who}  ${d.state}`,
     `step ${d.step + 1}/${d.steps} · rank ${d.rank}`,
     `${d.hitConfirmed ? "hit ✓" : "hit —"} · freeze ${d.freeze} · stun ${d.stun}`,
-    `hp ${d.hp} · ki ${d.ki}`,
+    // whole ki: the refill adds a sliver a frame
+    `hp ${d.hp} · ki ${Math.floor(d.ki)}`,
     `vx ${d.vx.toFixed(1)} · buf ${buffer}`,
     `combo ${d.combo.hits} hits · ${d.combo.damage} dmg · next ×${damageScale(d.combo.hits).toFixed(1)}` +
       ` · lift ${d.combo.lifts}/${RELAUNCH_LIMIT}`,

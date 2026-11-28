@@ -40,6 +40,7 @@ function body(type: "hit" | "hurt", extra: Partial<Entity> = {}): Entity {
     attackBurns: false,
     attackSounds: { hit: "hit_1", block: "block_1" },
     markHit: vi.fn(),
+    landedOpen: vi.fn(),
     markBlocked: vi.fn(),
     markCountered: vi.fn(),
     lightHit: vi.fn(),
@@ -114,16 +115,26 @@ describe("landBlow", () => {
     expect(guarding.shoveBeforePause).not.toHaveBeenCalled();
   });
 
-  it("tires the defender, not when he blocks it or it knocks him out", () => {
+  it("tires the defender, at no health too, but not when he blocks it", () => {
     const hit = body("hurt");
     landBlow(body("hit"), hit, context());
     expect(hit.tire).toHaveBeenCalledOnce();
     const guarding = body("hurt", { guarding: true });
     landBlow(body("hit"), guarding, context());
     expect(guarding.tire).not.toHaveBeenCalled();
+    // the KO switch off, the fight goes on, and so does his fatigue (owner, 2026-11-28)
     const out = body("hurt", { health: 0 });
     landBlow(body("hit"), out, context());
-    expect(out.tire).not.toHaveBeenCalled();
+    expect(out.tire).toHaveBeenCalledOnce();
+  });
+
+  it("tells the attacker his blow landed open, for its ki, and not when it was blocked", () => {
+    const open = body("hit");
+    landBlow(open, body("hurt"), context());
+    expect(open.landedOpen).toHaveBeenCalled();
+    const blocked = body("hit");
+    landBlow(blocked, body("hurt", { guarding: true }), context());
+    expect(blocked.landedOpen).not.toHaveBeenCalled();
   });
 
   it("lands nothing on a defender whose counter meets it, the swing not spent", () => {

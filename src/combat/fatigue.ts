@@ -12,15 +12,17 @@
 
 /** The gauge full: the next hit spends him. */
 export const FATIGUE_FULL = 100;
-/** What a hit taken adds: twenty fill it. */
-export const PER_HIT = 5;
+/** What a hit taken adds, unless tuned: fifty fill it, about Burst Limit's (owner, 2026-11-28; it was 5). */
+export const PER_HIT = 2;
 
 export class Fatigue {
   private points = 0;
+  /** What a hit taken adds — the balance tab's. */
+  perHit = PER_HIT;
 
   /** One more hit taken. */
   hit(): void {
-    this.add(PER_HIT);
+    this.add(this.perHit);
   }
 
   /** `points` more, never past full. */

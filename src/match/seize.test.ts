@@ -161,7 +161,7 @@ describe("Seizures, a scene that throws him and takes him back", () => {
     release: { frame: 50, damage: 0, reaction: "hurt", vel: [0, 0] },
   };
   const seizer = { takeFreeScene: () => null, seize: def, state: "scene", stateFrame: 1, x: 100, y: 150, facing: 1, scaleOf: 1, showBars: vi.fn(), showThrownBall: vi.fn() } as unknown as Entity & { stateFrame: number };
-  const held = () => ({ x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, ownGravity: 0.5, hold: vi.fn(), hide: vi.fn(), sound: vi.fn(), hurtBy: vi.fn(), release: vi.fn() }) as unknown as Entity;
+  const held = () => ({ x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, ownGravity: 0.5, hold: vi.fn(), hide: vi.fn(), sound: vi.fn(), hurtBy: vi.fn(), release: vi.fn(), tire: vi.fn() }) as unknown as Entity;
 
   /** The opponent as frame `until` of the scene leaves him. */
   function at(until: number): Entity {
@@ -199,7 +199,7 @@ describe("Seizures, a scene's blows", () => {
   };
   function setup() {
     const seizer = { takeFreeScene: () => null, seize: def, state: "scene", stateFrame: 1, x: 100, y: 200, facing: 1, scaleOf: 1, sound: vi.fn(), freeze: vi.fn(), showBars: vi.fn(), showThrownBall: vi.fn() };
-    const held = { x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, hold: vi.fn(), holdStill: vi.fn(), holdToScript: vi.fn(), hide: vi.fn(), sound: vi.fn(), freeze: vi.fn(), hurtBy: vi.fn(), release: vi.fn() };
+    const held = { x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, hold: vi.fn(), holdStill: vi.fn(), holdToScript: vi.fn(), hide: vi.fn(), sound: vi.fn(), freeze: vi.fn(), hurtBy: vi.fn(), release: vi.fn(), tire: vi.fn() };
     const effect = vi.fn();
     return { seizer, held, effect, seizures: new Seizures(), world: { effect, screen: vi.fn() } as unknown as SeizeWorld };
   }
@@ -241,7 +241,7 @@ describe("a scene its seizer plays no part in", () => {
   function pair() {
     const opened: (SeizeDef | null)[] = [scene];
     const seizer = { takeFreeScene: () => opened.shift() ?? null, seize: undefined, state: "ac", stateFrame: 90, x: 100, y: 200, facing: 1, scaleOf: 1, showThrownBall: vi.fn() } as unknown as Entity & { state: string };
-    const held = { name: "goku", x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, hold: vi.fn(), hide: vi.fn(), sound: vi.fn(), hurtBy: vi.fn(), release: vi.fn(), setBurning: vi.fn() } as unknown as Entity;
+    const held = { name: "goku", x: 300, y: 200, facing: -1, scaleOf: 1, floor: 200, hold: vi.fn(), hide: vi.fn(), sound: vi.fn(), hurtBy: vi.fn(), release: vi.fn(), tire: vi.fn(), setBurning: vi.fn() } as unknown as Entity;
     const world = { effect: vi.fn(), flash: vi.fn() } as unknown as SeizeWorld;
     return { seizer, held, world };
   }

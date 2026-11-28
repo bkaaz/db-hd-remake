@@ -7,6 +7,8 @@ import { HIT_TYPES } from "../combat/hitTypes";
 import { stepOf, withRush, type RushFile } from "../combat/rushSlots";
 import { withCharges } from "../combat/smashCharge";
 import { COUNTER_TUNING, type CounterTuning } from "../combat/counterWindow";
+import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
+import { PER_HIT } from "../combat/fatigue";
 import { readData } from "../data/files";
 import { effectsNamed, spawnsNamed, validateStates } from "../entity/states";
 import { Effects } from "../fx/effects";
@@ -18,7 +20,7 @@ import { Opening } from "../match/opening";
 import { NO_INPUT } from "../entity/entity";
 import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
-import { COUNTER_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
+import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
 import { Dummy } from "../debug/dummy";
 import { loadMode } from "../debug/mode";
 import { Camera } from "../camera/camera";
@@ -111,14 +113,16 @@ export class DebugScene implements Scene {
     // once the prompt is up the fight is over: nothing to try a pick on, and its
     // own request — this one, unchanged — has to build the scene again
     if (this.again) return false;
-    if (request.scene !== "debug" || !sameBut(request, this.req, "rush1", "tempo1", "hitstop", "kiregen", ...COUNTER_KEYS)) return false;
+    if (request.scene !== "debug" || !sameBut(request, this.req, "rush1", "tempo1", "hitstop", "kiregen", "kirush", ...BALANCE_KEYS)) return false;
     const def = tryRush(this.own, request, this.ownCharge);
     if (typeof def === "string" || !def.states) return false;
     if (request.rush1 !== this.req.rush1 || request.tempo1 !== this.req.tempo1) this.fighters.player.playStates(def.states, def.animations);
     for (const body of this.fighters.bodies) {
       body.hitstopScale = request.hitstop ?? 1;
-      body.kiRegen = request.kiregen ?? 0;
+      body.kiRegen = request.kiregen ?? KI_REGEN;
+      body.kiPerRushHit = request.kirush ?? KI_PER_RUSH_HIT;
       body.counterTuning = counterTuning(request);
+      body.fatiguePerHit = request.fhit ?? PER_HIT;
     }
     this.req = request;
     describes(this.situation(request));
@@ -196,8 +200,10 @@ export class DebugScene implements Scene {
     if (req.ki1 !== undefined) fighters.player.setKi(req.ki1);
     for (const body of fighters.bodies) {
       body.hitstopScale = req.hitstop ?? 1;
-      body.kiRegen = req.kiregen ?? 0;
+      body.kiRegen = req.kiregen ?? KI_REGEN;
+      body.kiPerRushHit = req.kirush ?? KI_PER_RUSH_HIT;
       body.counterTuning = counterTuning(req);
+      body.fatiguePerHit = req.fhit ?? PER_HIT;
     }
     if (req.hp2 !== undefined) fighters.opponent?.setHealth(req.hp2);
     if (req.ki2 !== undefined) fighters.opponent?.setKi(req.ki2);
@@ -325,7 +331,10 @@ export class DebugScene implements Scene {
     if (controls.keyboard.takeRefill()) this.fighters.refill();
     this.fighters.exchangeBlows();
     this.depart();
-    if (this.opening.over) this.round.step(this.fighters.bodies, controls.keyboard.toggles.get("ko"), this.fighters.quiet);
+    const ko = controls.keyboard.toggles.get("ko");
+    // the KO switch off, an emptied health bar fills again, so a test goes on (owner, 2026-11-28)
+    if (!ko) for (const body of this.fighters.bodies) if (body.health <= 0) body.refillHealth();
+    if (this.opening.over) this.round.step(this.fighters.bodies, ko, this.fighters.quiet);
     else this.opening.step(this.fighters.bodies);
     this.stage.flash(this.fighters.takeFlash());
     for (const c of this.fighters.takeScreen()) this.stage.cue(c);
@@ -435,6 +444,8 @@ function counterTuning(r: DebugRequest): CounterTuning {
     timed: r.ctimed ?? COUNTER_TUNING.timed,
     reaction: r.creact ?? COUNTER_TUNING.reaction,
     pause: r.cpause ?? COUNTER_TUNING.pause,
+    tireNeutral: r.ftire ?? COUNTER_TUNING.tireNeutral,
+    tireReaction: r.ftirereact ?? COUNTER_TUNING.tireReaction,
   };
 }
 
@@ -454,7 +465,8 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.tempo1 !== undefined ? ` tempo1=${r.tempo1}` : "") +
       (r.hitstop !== undefined ? ` hitstop=${r.hitstop}` : "") +
       (r.kiregen !== undefined ? ` kiregen=${r.kiregen}` : "") +
-      COUNTER_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join(""),
+      (r.kirush !== undefined ? ` kirush=${r.kirush}` : "") +
+      BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join(""),
   ];
 }
 

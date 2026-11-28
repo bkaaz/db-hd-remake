@@ -4,7 +4,8 @@ import { COST, type CounterState } from "./counter";
 /**
  * What arms a counter, and for how long (owner, 2026-11-28; `combat.md` §5).
  * Every counter strikes. On his feet two ways: guard with towards, the easy
- * one, a wide window for a bar; guard alone, timed, a narrow one for half.
+ * one, a wide window; guard alone, timed, a narrow one, and no fatigue. A bar
+ * of ki either way.
  * Away with guard is a guard, never a counter. Reeling — the rush's flinch
  * too — or in an exchange, where sides change too fast to tell, guard alone. Only while the opponent
  * attacks and only with the ki for it: a guard put up at nothing is a guard.
@@ -27,8 +28,12 @@ export interface CounterTuning {
   reaction: number;
   /** Frames everyone stops as the first counter of an exchange comes in, the screen dimming; the later ones shorter (`counterPause`). */
   pause: number;
+  /** Fatigue a counter costs from neutral or in an exchange (`combat/fatigue.ts`). */
+  tireNeutral: number;
+  /** Fatigue a counter costs reeling: more, an escape out of a combo being worth more. */
+  tireReaction: number;
 }
-export const COUNTER_TUNING: Readonly<CounterTuning> = { neutral: 9, timed: 5, reaction: 8, pause: 12 };
+export const COUNTER_TUNING: Readonly<CounterTuning> = { neutral: 9, timed: 5, reaction: 8, pause: 12, tireNeutral: 10, tireReaction: 15 };
 /** Each counter's pause against the first's, by which of an exchange it is: an exchange keeps its pace. */
 const PAUSE_SHARE = [1, 2 / 3, 1 / 2];
 
@@ -36,11 +41,11 @@ const PAUSE_SHARE = [1, 2 / 3, 1 / 2];
 export const counterPause = (first: number, depth: number): number => Math.round(first * (PAUSE_SHARE[depth - 1] ?? PAUSE_SHARE[PAUSE_SHARE.length - 1]));
 /** An exchange's windows, by which counter of it this is (the first is neutral's or a reaction's): shorter each time, and none past the last. */
 const EXCHANGE_WINDOW = [0, 0, 6, 4];
-/** Fatigue a counter costs (`combat/fatigue.ts`): about a combo's worth, escaping one. */
-const COUNTER_FATIGUE: Record<CounterFrom, number> = { neutral: 15, reaction: 25, exchange: 15 };
-
-/** Fatigue the counter `to` armed from `from` costs: the timed one none, its reward for being hard to land. */
-export const counterFatigue = (to: CounterState, from: CounterFrom): number => (to === "counter_timed" ? 0 : COUNTER_FATIGUE[from]);
+/** Fatigue the counter `to` armed from `from` costs, by `tuning`: the timed one none, its reward for being hard to land. */
+export function counterFatigue(to: CounterState, from: CounterFrom, tuning: CounterTuning): number {
+  if (to === "counter_timed") return 0;
+  return from === "reaction" ? tuning.tireReaction : tuning.tireNeutral;
+}
 
 /** Where a press may arm from, and an exchange's window, which no tuning sets. */
 export interface CounterArm {
@@ -81,7 +86,7 @@ export class CounterWindow {
     // armed already, a press does not draw it out: mashed, it runs out all the same
     if (arm === null || this.to !== null || !foeAttacking || !(guardPressed || (guardHeld && newlyTowards))) return;
     const [to, window] = this.pick(arm, towards, away);
-    if (window <= 0 || COST[to] > ki || (spent && counterFatigue(to, arm.from) > 0)) return;
+    if (window <= 0 || COST[to] > ki || (spent && counterFatigue(to, arm.from, this.tuning) > 0)) return;
     this.to = to;
     this.left = window;
     this.from = arm.from;

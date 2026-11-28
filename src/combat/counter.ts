@@ -3,7 +3,7 @@ import type { StateDef, StatesFile, Transition } from "../entity/states";
 /**
  * The counter's states (owner, 2026-11-28; `combat.md` §5), made from each
  * fighter's own: he is gone, then out behind the attacker, striking. Two ways
- * in, one way out: the easy one for a bar, the timed one for half. What arms
+ * in, one way out, a bar each: the timed one costs no fatigue. What arms
  * one is `counterWindow.ts`. Pure.
  *
  * Rejected for now (owner, 2026-11-28): a teleport behind him without a
@@ -12,8 +12,8 @@ import type { StateDef, StatesFile, Transition } from "../entity/states";
 
 /** Frames he is gone before he comes out behind the attacker. */
 const GONE = 6;
-/** What each costs, in ki: a bar the easy way, half the timed one. */
-export const COST = { counter: 10, counter_timed: 5 } as const;
+/** What each costs, in ki: a bar either way (owner, 2026-11-28; the timed one was half). */
+export const COST = { counter: 10, counter_timed: 10 } as const;
 /** How far behind him he comes out, sprite px, where no blow of his own says. */
 const BEHIND = 40;
 

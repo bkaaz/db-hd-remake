@@ -107,6 +107,7 @@ export function landBlow(
   const way = blocked ? undefined : attacker.attackSends;
   const away = way !== undefined && defender.health > attacker.attackDamage && (opens?.(way, attacker, defender) ?? false);
   if (!blocked) {
+    attacker.landedOpen();
     // The reaction goes first, and the order matters: both scalings read how
     // many blows have landed *before* this one, and `hurtBy` is what adds this
     // one to the count. Hitting first would scale the opener as if it were the
@@ -123,8 +124,9 @@ export function landBlow(
       forces: attacker.attackForces,
     });
     if (!away) dealt = defender.hurtBy(attacker.attackDamage);
-    // the KO goes before fatigue, as the original's does ($0F:B34E)
-    if (defender.health > 0) defender.tire();
+    // counted at no health too, where the KO switch is off and the fight goes on (owner,
+    // 2026-11-28); the original skips it on a KO ($0F:B34E), which ends a round anyway
+    defender.tire();
   }
   // A projectile that bursts does so at the middle of the overlap, a spark at
   // the deepest point of the blow — see impactPoint. Neither is where the

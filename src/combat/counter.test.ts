@@ -23,9 +23,9 @@ describe("withCounter", () => {
     expect(states.counter_strike.transitions).toEqual([{ when: "animEnd", to: "jump_fall" }]);
   });
 
-  it("comes in the timed way for half a bar, to the same strike", () => {
+  it("comes in the timed way for a bar too, to the same strike", () => {
     const { states } = withCounter(base);
-    expect(states.counter_timed).toMatchObject({ hidden: true, cost: 5, stillsFoe: true, transitions: [{ when: "frames:6", to: "counter_strike" }] });
+    expect(states.counter_timed).toMatchObject({ hidden: true, cost: 10, stillsFoe: true, transitions: [{ when: "frames:6", to: "counter_strike" }] });
     expect(states.counter_away).toBeUndefined();
     expect(states.counter_behind).toBeUndefined();
   });
