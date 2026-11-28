@@ -65,6 +65,10 @@ hold for every fighter, not only one.
   pushes the attacker off with a wave around him — no timing, no damage, back
   to neutral, dear (ki or fatigue); the sure way out beside the counter's
   timed and cheaper one (`combat.md` §5).
+- **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
+  vanish and its blow, guard the vanish alone, coming out beside him without
+  striking — though the fight should not rest on vanishing and striking all
+  the time.
 - **The AI's combos per fighter** (owner, 2026-11-28): its routes are one
   shared table (`ai/combo.ts`), a cancel he lacks simply not coming out;
   to consider, each fighter's own, from his data.

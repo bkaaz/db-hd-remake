@@ -19,6 +19,14 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
+- **A counter or a chase at a wall puts P1 back where he fled from** —
+  *breaks play*. Seen by the owner (2026-11-28): chasing, or countering with
+  a vanish, close to a wall, P1 sometimes teleports back into the very place
+  he vanished out of and takes the blow there. Not yet caught in a
+  recording; `combat/appearAt.ts` decides where a vanish comes out.
+- **Gohan's counter strike is drawn too low** — *cosmetic*. His counter comes
+  out striking with a side blow whose drawing sits too near the floor (owner,
+  2026-11-28): raise it, or strike with his air kick's drawing instead.
 - **The key sheet shows `?` for the dash** — *cosmetic*. Settings → keys: the
   dash has no key by design (forward or back tapped twice, `doubleTap.ts`), but
   `keySheet` prints its missing key and pad button as `?`.
