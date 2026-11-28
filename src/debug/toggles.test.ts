@@ -7,15 +7,20 @@ function memory(start: Record<string, string> = {}): Memory & { kept: Record<str
 }
 
 describe("Toggles", () => {
-  it("starts with the boxes, the readout and the journeys on, the dummy, the intro, the KO and the recording off", () => {
+  it("starts with the boxes, the readout and the settings on, the dummy, the intro, the KO, the journeys and the recording off", () => {
     const t = new Toggles(null);
-    const all = (["boxes", "readout", "dummy", "intro", "ko", "journeys", "recording"] as const).map((n) => t.get(n));
-    expect(all).toEqual([true, true, false, false, false, true, false]);
+    const all = (["boxes", "readout", "dummy", "intro", "ko", "journeys", "settings", "recording"] as const).map((n) => t.get(n));
+    expect(all).toEqual([true, true, false, false, false, false, true, false]);
   });
 
-  it("remembers the journeys switch turned off", () => {
+  it("remembers the settings shut", () => {
     const m = memory();
-    new Toggles(m).flip("journeys");
+    new Toggles(m).flip("settings");
+    expect(new Toggles(m).get("settings")).toBe(false);
+  });
+
+  it("keeps the journeys off, whatever an older page remembered", () => {
+    const m = memory({ [REMEMBERED_TOGGLES]: JSON.stringify({ journeys: true }) });
     expect(new Toggles(m).get("journeys")).toBe(false);
   });
 

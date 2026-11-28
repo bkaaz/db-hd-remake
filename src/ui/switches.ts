@@ -4,25 +4,20 @@ import { pill, RecordButton } from "./controls";
 import type { Page } from "./page";
 
 /**
- * The debug switches and the keys: under the game's screen the switches
- * flipped while playing and the recording; in the settings panel the ones
- * set once for a fight, and the key sheet. A key and a switch flip the same
- * value (`src/debug/toggles.ts`), so each redraws on either. Every key shown
- * is read from `input/keyboard.ts`, which is the only file that knows them.
+ * The debug switches and the keys: every switch under the game's screen, the
+ * recording on the right; the key sheet in the settings' keys tab. A key and a switch flip the same value
+ * (`src/debug/toggles.ts`), so each redraws on either. Every key shown is
+ * read from `input/keyboard.ts`, which is the only file that knows them.
  */
 
-/** Flipped while playing: always in sight. */
+/** Under the game's screen, beside the recording. */
 const SWITCHES: [Toggle, string][] = [
-  ["boxes", "boxes"],
-  ["readout", "readout"],
-  ["dummy", "dummy attacks"],
-];
-
-/** Set once for a fight: the settings panel's. */
-export const FIGHT_SWITCHES: [Toggle, string][] = [
+  ["settings", "settings"],
   ["intro", "intro"],
   ["ko", "KO"],
-  ["journeys", "arena change"],
+  ["dummy", "dummy attacks"],
+  ["boxes", "boxes"],
+  ["readout", "readout"],
 ];
 
 export class SwitchBar {
@@ -40,7 +35,9 @@ export class SwitchBar {
       if (toggle === "recording") this.record.show(on);
       else this.draw();
     });
-    page.bar.append(this.pills, this.record.element);
+    const spacer = document.createElement("span");
+    spacer.className = "spacer";
+    page.bar.append(this.pills, spacer, this.record.element);
     this.draw();
   }
 

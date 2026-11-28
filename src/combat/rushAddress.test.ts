@@ -24,6 +24,7 @@ describe("the picks in words", () => {
 
   it("gives the line to hand over", () => {
     expect(picksLine("goku", { rush_1: { anim: "m90" }, smash_2: { anim: "m93", type: "down" } })).toBe("goku: A1 m90, S2 m93 down");
+    expect(picksLine("goku", { rush_1: { anim: "m90" } }, 1.2)).toBe("goku: A1 m90 · tempo 120%");
   });
 });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { queryFor, requestFromUrl, type DebugRequest } from "../scene";
-import { retune, standingTab, tabChanged, TUNABLES, tunedValue, tuningLine } from "./tuning";
+import { anyTuned, retune, standingAll, TUNABLES, tunedValue, tuningLine } from "./tuning";
 
 const BASE: DebugRequest = { scene: "debug", p1: "goku", p2: "goku", mode: 0 };
 const tunable = (key: string) => TUNABLES.find((t) => t.key === key)!;
@@ -10,15 +10,14 @@ describe("tuning", () => {
     const lockout = tunable("lockout");
     expect(tunedValue(BASE, lockout)).toBe(lockout.standing);
     const tuned = retune(BASE, lockout, 8);
-    expect([tuned.lockout, tunedValue(tuned, lockout), tabChanged(tuned, "counter")]).toEqual([8, 8, true]);
+    expect([tuned.lockout, tunedValue(tuned, lockout), anyTuned(tuned)]).toEqual([8, 8, true]);
     const back = retune(tuned, lockout, lockout.standing);
-    expect(["lockout" in back, tabChanged(back, "counter")]).toEqual([false, false]);
+    expect(["lockout" in back, anyTuned(back)]).toEqual([false, false]);
   });
 
-  it("sets one tab back and keeps the others", () => {
-    const tuned = retune(retune(BASE, tunable("lockout"), 8), tunable("kiregen"), 1);
-    const back = standingTab(tuned, "counter");
-    expect([back.lockout, back.kiregen]).toEqual([undefined, 1]);
+  it("sets every number back at once, and nothing else", () => {
+    const tuned = { ...retune(retune(BASE, tunable("lockout"), 8), tunable("kiregen"), 1), hp1: 50 };
+    expect(standingAll(tuned)).toEqual({ ...BASE, hp1: 50 });
   });
 
   it("copies only what differs from the code", () => {

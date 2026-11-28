@@ -1,8 +1,7 @@
-import type { Link } from "../combat/chains";
 import { HIT_TYPES } from "../combat/hitTypes";
 import { labelOf, picksLine, picksOf, readPicks, writePicks } from "../combat/rushAddress";
 import { candidates } from "../combat/blowCandidates";
-import { CLOSE, ENDERS, RUSH, rushLinks, SLOTS, stepOf, withRush, type BlowAnim, type Picks, type Slot } from "../combat/rushSlots";
+import { CLOSE, ENDERS, RUSH, SLOTS, stepOf, withRush, type BlowAnim, type Picks, type Slot } from "../combat/rushSlots";
 import { readData } from "../data/files";
 import { BASIC } from "../entity/basics";
 import type { StatesFile } from "../entity/states";
@@ -12,8 +11,8 @@ import { cartridge } from "../cartridge/romFile";
 import { drawFighter } from "../cartridge/romSheets";
 import { toCanvas } from "../cartridge/canvas";
 import type { FrameDef } from "../entity/entityFile";
-import { field, segmented, type Choice } from "./controls";
-import { TEMPOS, withTempo } from "../combat/rushTempo";
+import { field, numberField } from "./controls";
+import { TEMPO_RANGE, withTempo } from "../combat/rushTempo";
 
 /** What the panel asks of player one's rush: its picks as the address spells them, and its tempo. */
 export interface RushAsk {
@@ -23,8 +22,8 @@ export interface RushAsk {
 
 /**
  * Player one's rush under his readout: a blow and an effect for each slot —
- * Attack's A1–A4, Smash's S1–S3 off each depth — the links that do not
- * combo, and a button that copies the picks to hand over. It tries a rush, never keeps one: a pick
+ * Attack's A1–A4, Smash's S1–S3 off each depth — its tempo, a button that
+ * copies the picks to hand over and one that puts his own back. It tries a rush, never keeps one: a pick
  * is the scene's address (`rush1`), as every pick of the bar is (`setup.ts`),
  * and the fighter's data stays as it is.
  */
@@ -75,16 +74,12 @@ export class RushPicks {
       );
       return field(labelOf(slot), row);
     });
-    const order = (l: Link) => `${labelOf(l.from as Slot).slice(1)}${labelOf(l.to as Slot)}`;
-    // off A4 nothing is a combo, by rule (`combat.md`): its drops are not news
-    const last = RUSH[RUSH.length - 1];
-    const broken = rushLinks(made, anims, f.hitstun).filter((l) => l.opens > l.closes || (!l.launcher && l.from !== last && l.margin < 0));
-    const links = text(broken.length ? broken.sort((a, b) => order(a).localeCompare(order(b))).map(verdict).join(" · ") : "all combo");
-    const pace = segmented(String(tempo), TEMPOS.map((t): Choice => [String(t), `${Math.round(t * 100)}`]), (v) => go({ ...asking, tempo: Number(v) === 1 ? undefined : Number(v) }));
-    const handOver = copyButton(picksLine(name, picks));
-    const own = segmented(rush === undefined && tempo === 1 ? "own" : "", [["own", "his own"]], () => go({}));
+    const pace = numberField(Math.round(tempo * 100), 100, TEMPO_RANGE, (v) => go({ ...asking, tempo: v === 100 ? undefined : v / 100 }));
+    const buttons = document.createElement("span");
+    buttons.className = "buttons";
+    buttons.append(copyButton(picksLine(name, picks, tempo)), button("reset", rush === undefined && tempo === 1, () => go({})));
     const preview = blowThumbs(picks, f.anims, f.sheet, f.frames);
-    return [...slots, field("blows", preview), field("tempo %", pace), field("links", links), field("rush", handOver), own];
+    return [...slots, field("blows", preview), field("tempo %", pace), field("rush", buttons)];
   }
 
   private fighter(name: string): Fighter | undefined {
@@ -138,7 +133,7 @@ function swapButton(slot: Slot, under: Slot | undefined, swap: (a: Slot, b: Slot
   return element;
 }
 
-/** The picks onto the clipboard, to paste to whoever keeps them; the line itself only as its tooltip. */
+/** The picks and the tempo onto the clipboard, to paste to whoever keeps them; the line itself only as its tooltip. */
 function copyButton(line: string): HTMLButtonElement {
   const element = button("copy", false, () => {
     void navigator.clipboard.writeText(line).then(
@@ -147,17 +142,5 @@ function copyButton(line: string): HTMLButtonElement {
     );
   });
   element.title = line;
-  return element;
-}
-
-/** A link that does not combo, and why: margins that hold, and links off a knockdown or A4, are not shown (owner, 2026-11-27). */
-function verdict(l: Link): string {
-  const how = l.opens > l.closes ? "never opens" : `drops ${l.margin}`;
-  return `${labelOf(l.from as Slot)}→${labelOf(l.to as Slot)} ${how}`;
-}
-
-function text(content: string): HTMLElement {
-  const element = document.createElement("code");
-  element.textContent = content;
   return element;
 }

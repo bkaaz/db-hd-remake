@@ -59,6 +59,10 @@ export interface DebugRequest {
   hp1?: number;
   /** Player two's, the same way. */
   hp2?: number;
+  /** Ki player one starts with; none is the fight's own start (`START_KI`), above his meter is full. */
+  ki1?: number;
+  /** Player two's, the same way. */
+  ki2?: number;
   /**
    * Player one's colours: "1" his own palette, "2" his second (the next
    * record), or one of his colour sets of ours by name (`palettes.json`).
@@ -130,6 +134,8 @@ export function queryFor(request: SceneRequest): string {
     if (request.time) q.set("time", request.time);
     if (request.hp1 !== undefined) q.set("hp1", String(request.hp1));
     if (request.hp2 !== undefined) q.set("hp2", String(request.hp2));
+    if (request.ki1 !== undefined) q.set("ki1", String(request.ki1));
+    if (request.ki2 !== undefined) q.set("ki2", String(request.ki2));
     if (request.pal1 !== undefined) q.set("pal1", request.pal1);
     if (request.pal2 !== undefined) q.set("pal2", request.pal2);
     if (request.rush1 !== undefined) q.set("rush1", request.rush1);
@@ -160,12 +166,18 @@ export function requestFromUrl(url: URL): SceneRequest | string {
     const arena = q.get("arena");
     const time = q.get("time");
     if (time !== null && arena === null) return `time "${time}" needs an arena`;
-    const health: Partial<Record<"hp1" | "hp2", number>> = {};
+    const health: Partial<Record<"hp1" | "hp2" | "ki1" | "ki2", number>> = {};
     for (const key of ["hp1", "hp2"] as const) {
       const hp = q.get(key);
       if (hp === null) continue;
       if (!(Number.isInteger(Number(hp)) && Number(hp) >= 1)) return `${key} "${hp}" is not a whole number of health, 1 or more`;
       health[key] = Number(hp);
+    }
+    for (const key of ["ki1", "ki2"] as const) {
+      const ki = q.get(key);
+      if (ki === null) continue;
+      if (!(Number.isInteger(Number(ki)) && Number(ki) >= 0)) return `${key} "${ki}" is not a whole number of ki, 0 or more`;
+      health[key] = Number(ki);
     }
     const colours: Partial<Record<"pal1" | "pal2", string>> = {};
     for (const key of ["pal1", "pal2"] as const) {

@@ -53,8 +53,8 @@ export function readPicks(text: string, anims: Record<string, unknown>, types: R
   return picks;
 }
 
-/** The line the panel offers to copy, naming what each slot holds. */
-export function picksLine(fighter: string, picks: Picks): string {
+/** The line the panel offers to copy, naming what each slot holds, and the tempo where it is not his own. */
+export function picksLine(fighter: string, picks: Picks, tempo = 1): string {
   const said = SLOTS.filter((s) => picks[s]).map((s) => `${labelOf(s)} ${picks[s]!.anim}${picks[s]!.type ? ` ${picks[s]!.type}` : ""}`);
-  return `${fighter}: ${said.join(", ")}`;
+  return `${fighter}: ${said.join(", ")}${tempo === 1 ? "" : ` · tempo ${Math.round(tempo * 100)}%`}`;
 }

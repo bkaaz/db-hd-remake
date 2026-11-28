@@ -223,7 +223,7 @@ const ATTACK_LABELS = [
 /** Frames between copies of a retriggered sound when the state names no interval. */
 const HUM_EVERY = 8;
 /** Ki every fighter enters a fight with, of his meter's `attributes.ki` (owner, 2026-11-24). */
-const START_KI = 30;
+export const START_KI = 30;
 /** Where a counter that spends him leaves him: bent over, panting — the collapse's end, without the fall. */
 const SPENT_POSE = "tired";
 /** Half the width of a finale's band, world px: the screen's 256 and more, whoever stands where. */
@@ -1361,6 +1361,11 @@ export class Entity {
   /** Start from this much health, never past the full amount — a debug setting. */
   setHealth(hp: number): void {
     this.hp = Math.min(this.maxHealth, hp);
+  }
+
+  /** Ki to start from, the debug panel's: above his meter, full. */
+  setKi(ki: number): void {
+    this.ki = Math.min(this.maxKi, Math.max(0, ki));
   }
 
   /** How much health is left, in the original's units — what the HUD's number shows. */

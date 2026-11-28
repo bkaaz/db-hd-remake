@@ -2,9 +2,9 @@
  * The debug switches — the boxes, the state readout, the dummy's attacks, the
  * intro, the KO, a sender's journeys, the recording and the settings panel — in one place, so that a key and the panel's switch
  * are two ways of flipping the same value and each sees what the other did.
- * All but the recording and the panel are remembered across a reload: a
- * reload would start a recording unasked (owner, ADR 0008), and an open panel
- * would cover the game.
+ * All but the recording and the journeys are remembered across a reload: a
+ * reload would start a recording unasked (owner, ADR 0008), and the journeys
+ * are off for good.
  */
 
 export type Toggle = "boxes" | "readout" | "dummy" | "intro" | "ko" | "journeys" | "recording" | "settings";
@@ -12,9 +12,15 @@ export type Toggle = "boxes" | "readout" | "dummy" | "intro" | "ko" | "journeys"
 /** Under this key in localStorage, as JSON. */
 export const REMEMBERED_TOGGLES = "db-hd-remake.toggles";
 
-const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "dummy", "intro", "ko", "journeys"];
-/** Journeys on: off, a sender only knocks him down, its way closed wherever he stands. */
-const START: Record<Toggle, boolean> = { boxes: true, readout: true, dummy: false, intro: false, ko: false, journeys: true, recording: false, settings: false };
+const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "dummy", "intro", "ko", "settings"];
+/**
+ * The settings open: who fights is in them (owner). **The journeys off, and
+ * no switch or key for them** (owner, 2026-11-28): a sender only knocks him
+ * down, its way to another arena closed wherever he stands
+ * (`scenes/debug.ts`). To have them back, start them on, remember them, and
+ * give them a switch again (`ui/switches.ts`) and a key (`input/keyboard.ts`).
+ */
+const START: Record<Toggle, boolean> = { boxes: true, readout: true, dummy: false, intro: false, ko: false, journeys: false, recording: false, settings: true };
 
 /** What `Toggles` needs of localStorage, so a test can hand it a map. */
 export type Memory = Pick<Storage, "getItem" | "setItem">;

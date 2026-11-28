@@ -61,17 +61,6 @@ describe("keyFor", () => {
 });
 
 describe("the settings panel", () => {
-  it("closes on Escape, and only when open", () => {
-    const { target, press } = fakeWindow();
-    const toggles = new Toggles(null);
-    new Keyboard(toggles, target);
-    press("Escape", "Escape");
-    expect(toggles.get("settings")).toBe(false);
-    press("KeyP");
-    press("Escape", "Escape");
-    expect(toggles.get("settings")).toBe(false);
-  });
-
   it("lets a number typed into one of its fields play nothing and flip nothing", () => {
     const { target, press } = fakeWindow();
     const toggles = new Toggles(null);

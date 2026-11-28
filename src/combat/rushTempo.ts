@@ -6,8 +6,8 @@ import { SLOTS, type BlowAnim, type Picks } from "./rushSlots";
  * Pure: the animations are copied, never changed.
  */
 
-/** The tempos the panel offers: 70% to 150%, a tenth at a time, so each click shows. */
-export const TEMPOS = [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5] as const;
+/** The tempos the panel offers, in percent: what the address takes (`tempo1`, 0.5 to 2), five at a step. */
+export const TEMPO_RANGE = { min: 50, max: 200, step: 5 } as const;
 
 /** `anims` with each picked blow's steps lasting `1 / tempo` as long — whole frames, one at least. */
 export function withTempo<A extends BlowAnim>(anims: Record<string, A>, picks: Picks, tempo: number): Record<string, A> {

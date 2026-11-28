@@ -80,7 +80,6 @@ export class Keyboard {
   }
 
   private press(e: KeyboardEvent): void {
-    if (e.key === "Escape" && this.toggles.get("settings")) return this.toggles.set("settings", false);
     // a number typed into the settings is not a blow, nor a switch flipped
     if (typing(e)) return;
     const does = KEYS[e.code];
@@ -132,7 +131,6 @@ const TOGGLE_KEYS: Record<string, Toggle | undefined> = {
   t: "dummy",
   i: "intro",
   k: "ko",
-  j: "journeys",
   l: "recording",
   p: "settings",
 };
@@ -154,6 +152,5 @@ export function keySheet(): [key: string, does: string][] {
     }),
     ["N", "next debug mode"],
     ["Space", "refill health and ki"],
-    ["Esc", "close the settings"],
   ];
 }

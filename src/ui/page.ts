@@ -11,13 +11,15 @@ import { layout, readScale, REMEMBERED_SCALE, type ScaleChoice } from "./scale";
  * file hands the renderer a size and nothing else.
  */
 export class Page {
-  /** Over the game: what the scene is and where it is fought. */
+  /** Over the game: the scene, the mode and the scale, and what the setup could not use. */
   readonly setup = part("setup");
-  /** Each player's column, left and right: their readout, their picks under it. */
-  readonly sides = (["p1", "p2"] as const).map((p) => ({ readout: part(`${p}-readout`), setup: part(`${p}-setup`) }));
+  /** Each player's column, left and right: their readout, the rush or the settings under it. */
+  readonly sides = (["p1", "p2"] as const).map((p) => ({ readout: part(`${p}-readout`) }));
+  /** Under player one's readout: his rush, tried out (`rushPicks.ts`). */
+  readonly rush = part("rush");
   readonly inputs = part("inputs");
   readonly bar = part("bar");
-  /** Over the page's corner, when open: what is set once and tuned (`settings.ts`). */
+  /** Under player two's readout, when open: who fights, what is set once and tuned (`settings.ts`). */
   readonly settings = part("settings");
   /** Laid over the game's screen: what went wrong with the scene. */
   readonly notices = part("notices");

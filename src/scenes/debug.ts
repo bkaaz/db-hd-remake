@@ -193,12 +193,14 @@ export class DebugScene implements Scene {
     const fighters = new Fighters({ world: view.world, p1, p2, scale: SPRITE_SCALE, audio: ctx.audio, effects, projectiles, opens, rules });
     fighters.start(stage, { p1: mode.p1?.at, p2: mode.p2?.at });
     if (req.hp1 !== undefined) fighters.player.setHealth(req.hp1);
+    if (req.ki1 !== undefined) fighters.player.setKi(req.ki1);
     for (const body of fighters.bodies) {
       body.hitstopScale = req.hitstop ?? 1;
       body.kiRegen = req.kiregen ?? 0;
       body.counterLockout = req.lockout ?? COUNTER_LOCKOUT;
     }
     if (req.hp2 !== undefined) fighters.opponent?.setHealth(req.hp2);
+    if (req.ki2 !== undefined) fighters.opponent?.setKi(req.ki2);
     // colours asked for override the original's rule, which Fighters applied
     for (const [fighter, pal] of [[fighters.player, req.pal1], [fighters.opponent, req.pal2]] as const) {
       if (!fighter || pal === undefined) continue;
@@ -434,6 +436,8 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.arena ? ` arena=${r.arena}${r.time ? ` time=${r.time}` : ""}` : "") +
       (r.hp1 !== undefined ? ` hp1=${r.hp1}` : "") +
       (r.hp2 !== undefined ? ` hp2=${r.hp2}` : "") +
+      (r.ki1 !== undefined ? ` ki1=${r.ki1}` : "") +
+      (r.ki2 !== undefined ? ` ki2=${r.ki2}` : "") +
       (r.pal1 !== undefined ? ` pal1=${r.pal1}` : "") +
       (r.pal2 !== undefined ? ` pal2=${r.pal2}` : "") +
       (r.rush1 !== undefined ? ` rush1=${r.rush1}` : "") +

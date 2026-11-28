@@ -13,6 +13,8 @@
   --on: #2b4f3a;
   --on-line: #4a8a5a;
   --warn: #e0a060;
+  /* The rush on the left and the settings on the right, one width, as a pair. */
+  --side-panel: 360px;
 }
 
 * { box-sizing: border-box; }
@@ -71,7 +73,6 @@ html, body {
    scene does not move the game (src/ui/setup.ts). */
 #setup { display: flex; flex-direction: column; gap: 8px; }
 #setup .line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; min-height: 26px; }
-#setup .spacer { flex: 1; }
 
 .side-setup {
   display: grid;
@@ -85,11 +86,13 @@ html, body {
   border-radius: 6px;
 }
 .side-setup:empty { display: none; }
+#rush { width: var(--side-panel); max-width: 100%; }
 .side-setup .field { display: contents; }
 /* A long option or line wraps or is cut here, never widens the column off the page. */
 .side-setup select { max-width: 18em; }
 .side-setup code { max-width: 19em; white-space: normal; overflow-wrap: anywhere; }
 .stepper { display: inline-flex; align-items: center; gap: 2px; }
+.side-setup .buttons { display: inline-flex; gap: 6px; }
 /* A long row of choices — the rush's tempo — wraps rather than widen the column. */
 .side-setup .seg { display: inline-flex; flex-wrap: wrap; max-width: 19em; }
 /* A rush slot's row — blow, ▲ ▼, effect — fits the player's column at the
@@ -106,6 +109,7 @@ html, body {
 .thumb figcaption { font-size: 11px; color: var(--muted); }
 .stepper .step:disabled { opacity: 0.35; cursor: default; }
 
+#bar .spacer { flex: 1; }
 #bar {
   display: flex;
   flex-wrap: wrap;
@@ -150,29 +154,22 @@ button.record.on { background: #5a2020; border-color: #c04040; color: var(--text
 
 /* --- the settings panel (src/ui/settings.ts) ---------------------------- */
 
-/* Over the page's corner, the game in sight behind it: tuning is change, play, change. */
+/* Player two's column, under his readout, as the rush is in player one's. */
 #settings {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 10;
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100vh - 24px);
   display: flex;
   flex-direction: column;
+  width: var(--side-panel);
+  max-width: 100%;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
 }
 #settings[hidden] { display: none; }
-#settings .head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-#settings .tabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+#settings .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; }
 #settings .tabs button { color: var(--muted); }
 #settings .tabs button.on { background: var(--on); border-color: var(--on-line); color: var(--text); }
 /* A tab holding a number that is not the code's says so before it is opened. */
 #settings .tabs button.changed::after { content: " •"; color: var(--accent); }
-#settings .close { border: none; background: none; color: var(--muted); }
 #settings .body {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -182,9 +179,25 @@ button.record.on { background: #5a2020; border-color: #c04040; color: var(--text
   overflow: auto;
 }
 #settings .body .field { display: contents; }
-#settings .body .seg, #settings .body .pills { display: inline-flex; flex-wrap: wrap; gap: 4px 0; }
-#settings .body .pills { gap: 4px; }
+#settings .body .seg { display: inline-flex; flex-wrap: wrap; gap: 4px 0; }
 #settings .body select { max-width: 100%; }
+/* One player's fields, framed under his name: a grid of its own, as the tab's. */
+#settings .group {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 6px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#settings .group legend { padding: 0 4px; color: var(--accent); font-size: 11px; letter-spacing: 0.08em; }
+#settings .group .field { display: contents; }
+/* A part of the rules, over its numbers. */
+#settings .section { grid-column: 1 / -1; color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+#settings .section:first-child { margin-top: 0; }
 #settings .sheet { grid-column: 1 / -1; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
 #settings .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
 
