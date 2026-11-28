@@ -135,6 +135,6 @@ export function keySheet(): [key: string, does: string][] {
       return [key, `${a} (${pad})`];
     }),
     ["Space", "refill health and ki"],
-    ["Start", "who plays P2, on the pad"],
+    ["Start", "CPU, on the pad"],
   ];
 }

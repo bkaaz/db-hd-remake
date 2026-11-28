@@ -6,7 +6,7 @@ debug modes (`data/debug.json`), the same day
 Who plays each side is the request's (`c1`/`c2`: `player`, `dummy`, `ai`),
 with the script it plays by name (`s1`/`s2`) and, for a check, where it
 starts (`at1`/`at2`) — picked on the fight tab under each fighter
-(`debug/control.ts`, `debug/driver.ts`). Autoplay (`T`, the pad's Start)
+(`debug/control.ts`, `debug/driver.ts`). The CPU switch (`autoplay`; `T`, the pad's Start)
 holds the dummy and the AI still: off, player one is the keyboard's and
 player two stands.
 

@@ -15,7 +15,8 @@ const SWITCHES: [Toggle, string][] = [
   ["settings", "settings"],
   ["intro", "intro"],
   ["ko", "KO"],
-  ["autoplay", "autoplay"],
+  // "CPU" on the bar (owner, 2026-11-28): the sides playing themselves, the AI's too
+  ["autoplay", "CPU"],
   ["boxes", "boxes"],
   ["readout", "readout"],
 ];
