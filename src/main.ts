@@ -87,7 +87,7 @@ async function boot(): Promise<void> {
   // What the address asked for is remembered now, so it can go: an old link
   // left in the bar would undo every pick made since on the next reload.
   history.replaceState(null, "", location.pathname);
-  const setup = new SetupBar(first.request, go, page, music);
+  const setup = new SetupBar(first.request, go, page, music, toggles);
   new SwitchBar(page, toggles);
   if (first.notice) setup.say(first.notice);
   go(first.request);

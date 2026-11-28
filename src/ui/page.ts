@@ -17,6 +17,8 @@ export class Page {
   readonly sides = (["p1", "p2"] as const).map((p) => ({ readout: part(`${p}-readout`), setup: part(`${p}-setup`) }));
   readonly inputs = part("inputs");
   readonly bar = part("bar");
+  /** Over the page's corner, when open: what is set once and tuned (`settings.ts`). */
+  readonly settings = part("settings");
   /** Laid over the game's screen: what went wrong with the scene. */
   readonly notices = part("notices");
 
@@ -58,7 +60,7 @@ export class Page {
 
 /**
  * Window px left for the bars above and below the game when `auto` fits it:
- * two lines of setup, the input strip, the switches, `page.css`'s gaps. A
+ * the line of setup and its notice, the input strip, the switches, `page.css`'s gaps. A
  * budget, not a measurement — measured, the bars are empty until the panel
  * has loaded, and their height changes with the scale being chosen.
  */

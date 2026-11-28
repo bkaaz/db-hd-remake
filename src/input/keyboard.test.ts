@@ -12,7 +12,8 @@ function fakeWindow() {
   return {
     target: target as unknown as Window,
     /** A key by its place (`code`) and the letter it types (`key`), which a layout may make differ. */
-    press: (code: string, key = code.replace(/^Key/, "").toLowerCase()) => listeners.keydown({ code, key, repeat: false }),
+    press: (code: string, key = code.replace(/^Key/, "").toLowerCase(), target?: { tagName: string }) =>
+      listeners.keydown({ code, key, repeat: false, target: (target ?? null) as EventTarget | null }),
     blur: () => listeners.blur({}),
   };
 }
@@ -51,11 +52,34 @@ describe("keyFor", () => {
     const { target, press } = fakeWindow();
     const toggles = new Toggles(null);
     new Keyboard(toggles, target);
-    for (const toggle of ["boxes", "readout", "dummy", "recording"] as Toggle[]) {
+    for (const toggle of ["boxes", "readout", "dummy", "recording", "settings"] as Toggle[]) {
       const was = toggles.get(toggle);
       press(`Key${keyFor(toggle)}`);
       expect([toggle, toggles.get(toggle)]).toEqual([toggle, !was]);
     }
+  });
+});
+
+describe("the settings panel", () => {
+  it("closes on Escape, and only when open", () => {
+    const { target, press } = fakeWindow();
+    const toggles = new Toggles(null);
+    new Keyboard(toggles, target);
+    press("Escape", "Escape");
+    expect(toggles.get("settings")).toBe(false);
+    press("KeyP");
+    press("Escape", "Escape");
+    expect(toggles.get("settings")).toBe(false);
+  });
+
+  it("lets a number typed into one of its fields play nothing and flip nothing", () => {
+    const { target, press } = fakeWindow();
+    const toggles = new Toggles(null);
+    const keyboard = new Keyboard(toggles, target);
+    const field = { tagName: "INPUT" };
+    press("KeyA", "a", field);
+    press("KeyB", "b", field);
+    expect([keyboard.frame().attack, toggles.get("boxes")]).toEqual([false, true]);
   });
 });
 

@@ -1,19 +1,20 @@
 /**
  * The debug switches — the boxes, the state readout, the dummy's attacks, the
- * intro, the KO, a sender's journeys and the recording — in one place, so that a key and the panel's switch
+ * intro, the KO, a sender's journeys, the recording and the settings panel — in one place, so that a key and the panel's switch
  * are two ways of flipping the same value and each sees what the other did.
- * All but the recording are remembered across a reload; it never is, or every
- * reload would start one unasked (owner, ADR 0008).
+ * All but the recording and the panel are remembered across a reload: a
+ * reload would start a recording unasked (owner, ADR 0008), and an open panel
+ * would cover the game.
  */
 
-export type Toggle = "boxes" | "readout" | "dummy" | "intro" | "ko" | "journeys" | "recording";
+export type Toggle = "boxes" | "readout" | "dummy" | "intro" | "ko" | "journeys" | "recording" | "settings";
 
 /** Under this key in localStorage, as JSON. */
 export const REMEMBERED_TOGGLES = "db-hd-remake.toggles";
 
 const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "dummy", "intro", "ko", "journeys"];
 /** Journeys on: off, a sender only knocks him down, its way closed wherever he stands. */
-const START: Record<Toggle, boolean> = { boxes: true, readout: true, dummy: false, intro: false, ko: false, journeys: true, recording: false };
+const START: Record<Toggle, boolean> = { boxes: true, readout: true, dummy: false, intro: false, ko: false, journeys: true, recording: false, settings: false };
 
 /** What `Toggles` needs of localStorage, so a test can hand it a map. */
 export type Memory = Pick<Storage, "getItem" | "setItem">;

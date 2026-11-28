@@ -1,7 +1,7 @@
 /**
  * The page's controls, as the browser draws them: a select for a list that
- * grows, a row of buttons for a few fixed choices, a lit button for a switch,
- * and the recording's button. Their look is `page.css`.
+ * grows, a row of buttons for a few fixed choices, a field for a number to
+ * tune, a lit button for a switch, and the recording's button. Their look is `page.css`.
  * Each hands the focus back once used — the game listens on the window, so its keys arrive anyway,
  * but a focused select would also step through its options on every arrow.
  */
@@ -39,6 +39,40 @@ export function segmented(value: string, options: Choice[], pick: (value: string
   return row;
 }
 
+/** Where a number may go, and by how much its arrows step it. */
+export interface Range {
+  min: number;
+  max: number;
+  step: number;
+}
+
+/**
+ * A number to tune, marked while it is not `standing` — the value the code
+ * plays when nobody asks. Taken on Enter or on leaving the field, kept within
+ * `range`; the field keeps the focus while it is typed in, and the keyboard
+ * reads no game keys from it (`input/keyboard.ts`).
+ */
+export function numberField(value: number, standing: number, range: Range, pick: (value: number) => void): HTMLInputElement {
+  const input = document.createElement("input");
+  input.type = "number";
+  Object.assign(input, { min: String(range.min), max: String(range.max), step: String(range.step), value: String(value) });
+  input.classList.toggle("changed", value !== standing);
+  input.title = `${standing} unless asked`;
+  input.addEventListener("change", () => {
+    const typed = Number(input.value);
+    const to = input.value === "" || !Number.isFinite(typed) ? standing : clamp(typed, range);
+    if (to !== value) pick(to);
+    else input.value = String(value);
+  });
+  input.addEventListener("keydown", (e) => e.key === "Enter" && input.blur());
+  return input;
+}
+
+/** `n` within `range`. */
+export function clamp(n: number, range: Range): number {
+  return Math.min(range.max, Math.max(range.min, n));
+}
+
 /** A switch, lit when on, naming the key that flips it too. */
 export function pill(key: string, label: string, on: boolean, flip: () => void): HTMLButtonElement {
   const button = document.createElement("button");
@@ -71,7 +105,7 @@ export function field(label: string, control: HTMLElement): HTMLElement {
 }
 
 /** A click that hands the focus back, as every control here does. */
-function onClick(button: HTMLButtonElement, act: () => void): void {
+export function onClick(button: HTMLButtonElement, act: () => void): void {
   button.addEventListener("click", () => {
     button.blur();
     act();

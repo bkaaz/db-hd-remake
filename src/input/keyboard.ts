@@ -80,6 +80,9 @@ export class Keyboard {
   }
 
   private press(e: KeyboardEvent): void {
+    if (e.key === "Escape" && this.toggles.get("settings")) return this.toggles.set("settings", false);
+    // a number typed into the settings is not a blow, nor a switch flipped
+    if (typing(e)) return;
     const does = KEYS[e.code];
     if (isDirection(does)) {
       this.held[does] = true;
@@ -113,6 +116,12 @@ function flags<K extends string>(names: readonly K[]): Record<K, boolean> {
   return Object.fromEntries(names.map((n) => [n, false])) as Record<K, boolean>;
 }
 
+/** Whether the key goes into a field of the page's, where it is text. */
+function typing(e: KeyboardEvent): boolean {
+  const tag = (e.target as { tagName?: string } | null)?.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA";
+}
+
 function isDirection(does: Action | Direction | undefined): does is Direction {
   return (DIRECTIONS as readonly string[]).includes(does ?? "");
 }
@@ -125,6 +134,7 @@ const TOGGLE_KEYS: Record<string, Toggle | undefined> = {
   k: "ko",
   j: "journeys",
   l: "recording",
+  p: "settings",
 };
 
 /** The key that flips a switch, as the page's switch shows it. */
@@ -144,5 +154,6 @@ export function keySheet(): [key: string, does: string][] {
     }),
     ["N", "next debug mode"],
     ["Space", "refill health and ki"],
+    ["Esc", "close the settings"],
   ];
 }

@@ -67,10 +67,11 @@ html, body {
 
 /* --- the bars ------------------------------------------------------------ */
 
-/* Two lines whether or not the scene fills them, so changing scene does not
-   move the game (src/ui/setup.ts). */
+/* One line, its height kept whether or not the scene fills it, so changing
+   scene does not move the game (src/ui/setup.ts). */
 #setup { display: flex; flex-direction: column; gap: 8px; }
 #setup .line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; min-height: 26px; }
+#setup .spacer { flex: 1; }
 
 .side-setup {
   display: grid;
@@ -111,7 +112,6 @@ html, body {
   align-items: center;
   gap: 6px 14px;
 }
-#bar .spacer { flex: 1; }
 .field { display: inline-flex; align-items: center; gap: 6px; }
 .lbl { color: var(--muted); }
 .notice-line { color: var(--warn); }
@@ -148,25 +148,57 @@ button.pill.on { background: var(--on); border-color: var(--on-line); color: var
 button.pill.on kbd { color: var(--text); border-color: var(--on-line); }
 button.record.on { background: #5a2020; border-color: #c04040; color: var(--text); }
 
-/* The keys, folded: opened over the game rather than pushing it up. */
-.keys { position: relative; }
-.keys summary { cursor: pointer; color: var(--muted); list-style: none; }
-.keys summary::before { content: "▸ "; }
-.keys[open] summary::before { content: "▾ "; }
-.keys .sheet {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 6px);
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 2px 12px;
-  padding: 8px 10px;
+/* --- the settings panel (src/ui/settings.ts) ---------------------------- */
+
+/* Over the page's corner, the game in sight behind it: tuning is change, play, change. */
+#settings {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  display: flex;
+  flex-direction: column;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  white-space: nowrap;
-  z-index: 1;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
+#settings[hidden] { display: none; }
+#settings .head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#settings .tabs { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+#settings .tabs button { color: var(--muted); }
+#settings .tabs button.on { background: var(--on); border-color: var(--on-line); color: var(--text); }
+/* A tab holding a number that is not the code's says so before it is opened. */
+#settings .tabs button.changed::after { content: " •"; color: var(--accent); }
+#settings .close { border: none; background: none; color: var(--muted); }
+#settings .body {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px;
+  overflow: auto;
+}
+#settings .body .field { display: contents; }
+#settings .body .seg, #settings .body .pills { display: inline-flex; flex-wrap: wrap; gap: 4px 0; }
+#settings .body .pills { gap: 4px; }
+#settings .body select { max-width: 100%; }
+#settings .sheet { grid-column: 1 / -1; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+#settings .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
+
+input[type="number"] {
+  font: inherit;
+  width: 7em;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+/* A number that is not the code's: what a recording played with differs from the game's. */
+input[type="number"].changed { border-color: var(--accent); color: var(--accent); }
 
 /* --- what the engine thinks ---------------------------------------------- */
 

@@ -397,7 +397,7 @@ the crumple. Never from the floor or getting up, nor from one's own attack.
 direction, and it always strikes: sides change too fast there to tell
 towards from away (owner, 2026-11-28). A window that runs out unmet locks
 the next press out for 20 frames, and a press while armed draws nothing
-out: a counter is timed, not mashed (the debug bar's `lockout` tries
+out: a counter is timed, not mashed (the settings panel's `lockout` tries
 another). A blow countered holds him no longer: a chase's, whose maker is then held by
 the counter's. In the corner it lands behind and swaps sides; against a
 projectile it lands behind the shooter.
