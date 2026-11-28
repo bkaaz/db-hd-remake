@@ -42,7 +42,7 @@ export function composeStates(name: string): StatesFile {
   const withPicks = rush ? withRush(merged, blows, hitstun, rush.picks, rush.step ?? DEFAULT_STEP) : merged;
   // the enders he holds to charge, from each as the rush made it
   // his counter, its blow his chase's where he has one (combat/counter.ts)
-  const rushed = withCounter(withCharges(withPicks, blows, rush?.charge));
+  const rushed = withCounter(withCharges(withPicks, blows, rush?.charge), blows, rush?.counterAnim);
   // his commands tried as the cartridge tries them, the table's last row first
   const commands = (optional<CommandsFile>(`${dir}/commands.json`)?.commands ?? []).map((c) => ({ move: parseInt(c.move, 16) }));
   const file = inTableOrder(rushed, commands);

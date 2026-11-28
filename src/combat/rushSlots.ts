@@ -75,6 +75,12 @@ export interface RushFile {
    * (owner, 2026-11-26); one written out says what is his own.
    */
   charge?: (string | Charged)[];
+  /**
+   * What his counter strikes with, his chase's blow where none is named
+   * (`combat/counter.ts`) — Gohan's air kick, his chase's blow being aimed at
+   * a body in flight and drawn low against one standing (owner, 2026-11-28).
+   */
+  counterAnim?: string;
 }
 
 /**

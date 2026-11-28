@@ -1,4 +1,5 @@
 import type { StateDef, StatesFile, Transition } from "../entity/states";
+import type { AnimSteps } from "./swing";
 
 /**
  * The counter's states (owner, 2026-11-28; `combat.md` §5), made from each
@@ -26,10 +27,11 @@ export const isCounter = (name: string): boolean => name === "counter" || name =
 /**
  * `file` with the counter's states: gone (`counter`, `counter_timed`), then
  * out behind the attacker striking with his chase's blow, or his S1 where he
- * has none (`counter_strike`). Gone, the attacker stands still, so the blow
- * that comes out lands.
+ * has none (`counter_strike`) — or `anim`, his own for it (`rush.json`'s
+ * `counterAnim`), played whole, out as close as its hit box's middle. Gone,
+ * the attacker stands still, so the blow that comes out lands.
  */
-export function withCounter(file: StatesFile): StatesFile {
+export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> = {}, anim?: string): StatesFile {
   const states = file.states;
   const chase = Object.keys(states).find((n) => n.endsWith("_chase"));
   const blow = states[chase ?? "smash_1"];
@@ -53,7 +55,9 @@ export function withCounter(file: StatesFile): StatesFile {
   // as close as his blow's middle on him, not as far as it reaches: a chase's far
   // reach is for a body in flight, and a standing one leaning into his own blow,
   // away from the counter, slips it
-  const reach = appearsNear ?? appears ?? BEHIND;
+  const own = anim === undefined ? null : anims[anim];
+  if (anim !== undefined && !own) throw new Error(`his counter names ${anim}, no animation of his`);
+  const reach = own ? middleOfHit(own) : (appearsNear ?? appears ?? BEHIND);
   // none of the chase's ways on: a vanish asks a chase, and this is none
   const ways: Transition[] = chase ? transitions.filter((t) => !t.to.includes("_vanish")) : [{ when: "animEnd", to: "idle" }];
   return {
@@ -62,7 +66,29 @@ export function withCounter(file: StatesFile): StatesFile {
       ...states,
       counter: gone(COST.counter),
       counter_timed: gone(COST.counter_timed),
-      counter_strike: { ...strike, appears: reach, appearsNear: reach, appearsBehind: true, replays: true, forces: true, stillsFoe: true, transitions: ways },
+      counter_strike: {
+        // his own drawing played whole: the chase's cut wind-up is its own blow's
+        ...(own && anim ? { ...withoutTiming(strike), anim } : strike),
+        appears: reach,
+        appearsNear: reach,
+        appearsBehind: true,
+        replays: true,
+        forces: true,
+        stillsFoe: true,
+        transitions: ways,
+      },
     },
   };
+}
+
+/** The state without what times it to its own drawing: where in it he starts. */
+function withoutTiming({ startsAt: _s, ...rest }: StateDef): StateDef {
+  return rest;
+}
+
+/** Sprite px ahead of him to the middle of `anim`'s last hit box: where his blow lands on him. */
+function middleOfHit(anim: AnimSteps): number {
+  const step = [...anim.steps].reverse().find((st) => st.boxes?.some((b) => b.type === "hit"));
+  const box = step?.boxes?.find((b) => b.type === "hit") as { x?: number; w?: number } | undefined;
+  return Math.round((box?.x ?? 0) + (box?.w ?? 0) / 2);
 }
