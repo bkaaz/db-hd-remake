@@ -19,3 +19,10 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
+- **The key sheet shows `?` for the dash** — *cosmetic*. Settings → keys: the
+  dash has no key by design (forward or back tapped twice, `doubleTap.ts`), but
+  `keySheet` prints its missing key and pad button as `?`.
+- **Console warnings for Gohan's smash** — *cosmetic, maybe more*. Debug scene
+  with Gohan: `[states] state "smash": "relaunch" but its reaction "lifted"
+  neither launches nor has an air version`, the same for `smash_lv0`–`smash_lv3`,
+  on every build of the scene.

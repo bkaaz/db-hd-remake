@@ -23,6 +23,17 @@ hold for every fighter, not only one.
    direction.
 4. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage and a guard break.
+5. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
+   2026-11-28: one item, taken together): take what is left of it to
+   `combat.md`, `inspiration.md` and this file, then delete it. Left to decide
+   or do: a sound and a flash for a counter landed; more damage for each link
+   of an exchange; the stun and the smash strings against Burst Limit's (its
+   point 8, deferred); a tech roll, deflecting a ki blast by the guard's
+   timing, a push-off out of a combo; what LB is once the aura needs it; the
+   unused `collapse` states; the tired pose's length and the camera's ease
+   toward a vanish as balance fields. To watch in play: on a full gauge the
+   timed counter costs no fatigue, so good timing escapes as long as ki lasts;
+   an exchange's slowing doubles its windows (6, 4) in real time.
 
 ## Later: the rest of the cartridge, and the game around the fight
 
