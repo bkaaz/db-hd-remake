@@ -103,11 +103,19 @@ Training, CPU standing]
   that knocks him back and down. The Super Dragon Fist (← + B, then B mashed,
   → + B) started 640 ms into the stun: six hits over ~3 s, each press
   ~250–400 ms apart, its last a **knockback in flight**.
-- **What a pursuit (RT) can follow**: only a body **flying from a knockback**
-  (the Dragon Fist's end: three pursuit links, ~750 ms apart, a bar each),
-  **not one already down** — the Kamehameha's end floors him, and no pursuit
-  came out of it (owner: "not possible from that position"). The ender
-  decides whether a chase can follow.
+- **What a pursuit (RT) can follow**: only a body **still flying from a
+  knockback**, never one already down; **the length of that flight is the
+  window**. The Super Dragon Fist's last blow sends him on a long flight: the
+  pursuit is easy. The Kamehameha (a bar; 8 hits on the ground) ends in a
+  knockback that lands in **0.16–0.22 s**: a pursuit came out only with RT
+  pressed on its last hit (twice), and not when RT came later. The
+  Kamehameha **in the air** (5 stronger hits) gave a pursuit easily (owner).
+  The ender decides whether, and how easily, a chase can follow.
+- **A pursuit was always three links**, ~750 ms apart, a bar each (four
+  times, also in Training); whether three is a cap or the whole gauge is not
+  known (?).
+- ↑ + Y / ↓ + Y measured at 198 each; the Super Dragon Fist is five presses
+  (120, 72, 72, 72, 120).
 - **After the stun, the attacker is the one held**: he is locked **~2.45 s**
   after his heavy smash lands (four of four), the stun lasts ~2.75 s, so a
   rush can only start in its last ~0.25 s — a press within ~10–12 frames,
@@ -259,8 +267,11 @@ guides, later patches may differ]
   recovery on the blow that causes it, cancellable only into a special.
 - **Name the gate of every step of a route** (BL: the stun costs a bar and
   is a cancel; the super must fit in the stun; a pursuit needs the last blow
-  to send him flying, not down; the chain ends with ki) — each limit is one
-  rule a player can learn.
+  to send him flying, not down, and the flight's length is its window; the
+  chain ends after three links or with ki) — each limit is one rule a player
+  can learn. Ours already gates the chase by the blow (`opensChase`); the
+  flight as the window (long after a special's last blow, short after a
+  beam) is a lever for which routes are easy and which are skilful.
 - **Ki from offence**: BL's +82 ki per blow landed pays the attacker for
   attacking — with ki refilling by itself that keeps the bars moving and the
   fight forward; ours gains ki only by charging.
