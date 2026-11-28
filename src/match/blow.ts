@@ -69,6 +69,9 @@ export function landBlow(
   // a counter armed meets it: he is gone and nothing lands, the swing not spent (`combat/counter.ts`)
   if (!attacker.travels && defender.counters()) {
     attacker.markCountered();
+    // everyone stops as he vanishes, the screen dimming (owner, 2026-11-28)
+    attacker.freeze(defender.counterPause);
+    defender.freeze(defender.counterPause);
     return { attack, damage: 0, blocked: false, countered: true, took, flash: 0 };
   }
   attacker.markHit();

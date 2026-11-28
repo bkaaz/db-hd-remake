@@ -1,31 +1,41 @@
 /**
- * Fatigue: a gauge of 100 counted toward a collapse. Every hit counts the same
- * — a blow, a throw, a scene's last blow — and a blocked one does not count
- * (owner, 2026-11-24): simpler than the original's stun gauge (field `0x68`),
- * where each blow takes its own amount and the gauge refills by itself. Points
- * rather than hits so a counter can cost its own (owner, 2026-11-28). What
- * being spent does is the entity's (`onTired`), not this.
+ * Fatigue: a gauge of 100. Every hit counts the same — a blow, a throw, a
+ * scene's last blow — and a blocked one does not count (owner, 2026-11-24):
+ * simpler than the original's stun gauge (field `0x68`), where each blow takes
+ * its own amount and the gauge refills by itself. Points rather than hits so a
+ * counter can cost its own (owner, 2026-11-28).
+ *
+ * Full, it stays full until the next hit taken, which empties it: Burst
+ * Limit's way, measured (`combat.md` §8). What that hit does to him is the
+ * entity's (`onTired`), not this.
  */
 
-/** The gauge full: he is spent. */
+/** The gauge full: the next hit spends him. */
 export const FATIGUE_FULL = 100;
-/** What a hit taken adds: twenty spend him. */
+/** What a hit taken adds: twenty fill it. */
 export const PER_HIT = 5;
 
 export class Fatigue {
   private points = 0;
 
-  /** One more hit; true when it is the one that spends him, and the gauge starts again. */
-  hit(): boolean {
-    return this.add(PER_HIT);
+  /** One more hit taken. */
+  hit(): void {
+    this.add(PER_HIT);
   }
 
-  /** `points` more; true when the gauge is full, and it starts again from nothing. */
-  add(points: number): boolean {
-    this.points += points;
-    if (this.points < FATIGUE_FULL) return false;
+  /** `points` more, never past full. */
+  add(points: number): void {
+    this.points = Math.min(FATIGUE_FULL, this.points + points);
+  }
+
+  /** Full: nothing more goes in, and the next hit spends him. */
+  get full(): boolean {
+    return this.points >= FATIGUE_FULL;
+  }
+
+  /** Spent: from nothing again. */
+  reset(): void {
     this.points = 0;
-    return true;
   }
 
   /** How full, 0..1 — what the HUD's line draws. */

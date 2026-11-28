@@ -20,7 +20,9 @@ hold for every fighter, not only one.
    shooter. *Done when:* a recording shows it.
 3. **Launch scaling:** each lift raises less, so a juggle ends by the body
    falling out of it (`Combo.lifts`).
-4. **The aura.**
+4. **The aura**, with the teleport behind him and no strike that left the
+   counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
+   direction.
 5. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage and a guard break.
 

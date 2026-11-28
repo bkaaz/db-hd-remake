@@ -3,19 +3,19 @@
  * both. What one of them pressed counts, so the two can be swapped mid-fight
  * — or, until a second player exists, both played at once.
  *
- * The debug keys stay the keyboard's (`keyboard`), as nothing on a pad asks
- * for them.
+ * The debug keys stay the keyboard's (`keyboard`), but for the one switch the
+ * pad flips too (`PAD_TOGGLES`).
  */
 
 import type { WorldInput } from "../entity/entity";
 import type { Keyboard } from "./keyboard";
 import { ACTIONS, DIRECTIONS } from "./layout";
-import { Pad } from "./pad";
+import { connectedPads, Pad } from "./pad";
 
 export class Controls {
   constructor(
     readonly keyboard: Keyboard,
-    private readonly pad = new Pad(),
+    private readonly pad = new Pad(connectedPads, keyboard.toggles),
   ) {}
 
   /** Take one game frame of input — once a frame and by one caller, as each source's own `frame` asks. */

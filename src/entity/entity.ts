@@ -25,7 +25,7 @@ import { chaseLaunch, jumpPeak } from "../combat/chaseLaunch";
 import { appearAt } from "../combat/appearAt";
 import { Fatigue } from "../combat/fatigue";
 import { isCounter } from "../combat/counter";
-import { armFor, COUNTER_FATIGUE, CounterWindow } from "../combat/counterWindow";
+import { armFor, attacks, counterFatigue, counterPause, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
 import { shoveAfter } from "../combat/knockback";
@@ -122,6 +122,8 @@ export interface Opponent {
   flown?: number;
   /** Gone in a vanish or a counter: nothing holds him still. */
   hidden?: boolean;
+  /** In a blow, or gone in one coming: a guard pressed now may arm a counter. */
+  attacking?: boolean;
   /** In a counter, which of an exchange it is (1 the first); 0 in none. */
   counterDepth?: number;
   /** Which way he moved last frame, −1, 0 or 1: past him is the way he goes, not away from the attacker. */
@@ -224,8 +226,6 @@ const ATTACK_LABELS = [
 const HUM_EVERY = 8;
 /** Ki every fighter enters a fight with, of his meter's `attributes.ki` (owner, 2026-11-24). */
 export const START_KI = 30;
-/** Where a counter that spends him leaves him: bent over, panting — the collapse's end, without the fall. */
-const SPENT_POSE = "tired";
 /** Half the width of a finale's band, world px: the screen's 256 and more, whoever stands where. */
 const BAND_REACH = 512;
 
@@ -504,14 +504,16 @@ export class Entity {
     return this.combo.hits > 0;
   }
   private readonly fatigue = new Fatigue();
-  /** Guard pressed with a direction, armed a few frames against a blow (`combat/counter.ts`). */
+  /** Guard pressed as a blow comes, armed a few frames against it (`combat/counterWindow.ts`). */
   private readonly counterWindow = new CounterWindow();
-  /** A counter's fatigue spent him: he collapses once he is out of it, not before. */
-  private spentByCounter = false;
+  /** A hit taken on a full gauge spent him: he pants (`onTired`) once he is on his feet again, never mid-juggle. */
+  private pantsOnFeet = false;
   /** His blow in this state met a counter (`markCountered`). */
   private countered = false;
   /** Which counter of an exchange his last was (`counterDepth`). */
   private counterNo = 0;
+  /** His counter dimmed the screen: lifted as soon as he is out of the gone part, however he leaves it. */
+  private dimmedByCounter = false;
 
   constructor(
     private def: EntityDef,
@@ -1338,10 +1340,17 @@ export class Entity {
     return this.sm?.def.damage ?? 0;
   }
 
-  /** One more hit taken. Spent, he goes into `onTired` in place of the hit's reaction, as the original's `1d` does. */
+  /**
+   * One more hit taken. The gauge full already, this is the hit that spends
+   * him (Burst Limit's way, owner 2026-11-28): it empties, the hit's reaction
+   * plays out — a juggle, a fall, getting up — and he pants once he is on his
+   * feet (`pantsOnFeet`).
+   */
   tire(): void {
-    const tired = this.def.states?.onTired;
-    if (tired && this.fatigue.hit()) this.forceState(tired);
+    if (!this.def.states?.onTired) return;
+    if (!this.fatigue.full) return this.fatigue.hit();
+    this.fatigue.reset();
+    this.pantsOnFeet = true;
   }
 
   /**
@@ -1380,8 +1389,8 @@ export class Entity {
 
   /**
    * A blow about to land meets a counter armed and paid for: he is gone into it
-   * and the blow is not taken. Its fatigue may spend him: he collapses as he
-   * comes out (owner, 2026-11-28), the teleport made.
+   * and the blow is not taken. Its fatigue may fill the gauge: it stays full,
+   * and only the next hit taken spends him (`tire`).
    */
   counters(): boolean {
     const to = this.counterWindow.armed;
@@ -1391,13 +1400,26 @@ export class Entity {
     // a counter of his counter is the next of their exchange
     this.counterNo = (this.foe?.counterDepth ?? 0) + 1;
     this.forceState(to);
-    if (this.fatigue.add(COUNTER_FATIGUE[this.counterWindow.from])) this.spentByCounter = true;
+    this.fatigue.add(counterFatigue(to, this.counterWindow.from));
+    // the screen dims at once, over the pause both take (`landBlow`), until he comes out
+    this.screenCues.push("dim");
+    this.dimmedByCounter = true;
     return true;
   }
 
-  /** Frames a counter's window run out unmet locks his next press out — the debug panel's. */
-  set counterLockout(frames: number) {
-    this.counterWindow.lockout = frames;
+  /** Frames everyone stops as his counter comes in: shorter for each of an exchange after the first. */
+  get counterPause(): number {
+    return counterPause(this.counterWindow.tuning.pause, this.counterNo);
+  }
+
+  /** The counter's windows — the balance tab's. */
+  set counterTuning(tuning: CounterTuning) {
+    this.counterWindow.tuning = tuning;
+  }
+
+  /** In a blow, or gone in one coming: what a counter is armed against. */
+  get attacking(): boolean {
+    return attacks(this.sm?.def);
   }
 
   /** In a counter, which of an exchange it is (1 the first); 0 in none. */
@@ -1865,12 +1887,15 @@ export class Entity {
   private step(input: WorldInput, opponent: Opponent | null, bounds: { min: number; max: number }): void {
     const opponentX = opponent?.x ?? null;
     this.foe = opponent;
-    // out of the counter that spent him: panting where he came out, not thrown
-    // down as a blow's last hit throws him (owner, 2026-11-28)
-    if (this.spentByCounter && !this.sm?.def.hidden) {
-      this.spentByCounter = false;
-      const tired = this.def.states?.states[SPENT_POSE] ? SPENT_POSE : this.def.states?.onTired;
-      if (tired) this.forceState(tired);
+    if (this.dimmedByCounter && !this.sm?.def.hidden) {
+      this.dimmedByCounter = false;
+      this.screenCues.push("bright");
+    }
+    // spent, he pants once on his feet again: not mid-juggle, not lying (owner, 2026-11-28)
+    const tired = this.def.states?.onTired;
+    if (this.pantsOnFeet && tired && this.sm && (this.sm.def.rank ?? 0) === 0 && !this.airborne && !this.sm.def.hidden) {
+      this.pantsOnFeet = false;
+      this.forceState(tired);
     }
     if (!opponent?.inCombo) this.chases = 0;
     // a chase holds him still until its blow lands
@@ -1898,12 +1923,22 @@ export class Entity {
     if (input.blast) this.buffer.press("blast");
     if (input.strike) this.buffer.press("strike");
     if (input.dash) this.buffer.press("dash");
-    // guard and a direction arm a counter, read before a hit pause as every press is
-    this.counterWindow.tick();
+    // guard as a blow comes arms a counter, read before a hit pause as every press is;
+    // a pause ages no window, or one pressed in a counter's pause would be gone by its strike
+    if (!this.frozen) this.counterWindow.tick();
     const ahead = this.facing > 0;
     this.counterWindow.read(
-      { guardPressed: input.guard, guardHeld: input.holding.guard, towards: ahead ? input.right : input.left, away: ahead ? input.left : input.right },
-      this.def.states?.states.counter && this.sm ? armFor(this.sm.current, this.sm.def, this.countered, opponent?.counterDepth ?? 0) : null,
+      {
+        guardPressed: input.guard,
+        guardHeld: input.holding.guard,
+        towards: ahead ? input.right : input.left,
+        away: ahead ? input.left : input.right,
+        foeAttacking: !!opponent?.attacking,
+        ki: this.ki,
+        spent: this.fatigue.full,
+      },
+      // panting, no teleport out of it (owner, 2026-11-28)
+      this.def.states?.states.counter && this.sm && this.sm.current !== this.def.states.onTired ? armFor(this.sm.def, this.countered, opponent?.counterDepth ?? 0) : null,
     );
     // the cartridge records the pad in a hit pause too ($0E:829C), so a
     // command's windows count the frames the pause took
@@ -2055,8 +2090,12 @@ export class Entity {
       if (!turn.turnsBy) this.facing = turn.facing;
     }
     // the state just entered takes what is asked on its first frame (`StateMachine.entered`)
+    const through = this.sm.def;
     const next = changed ? this.sm.entered(snapshot(), signals()) : null;
     if (next) {
+      // left on its first frame, a state that turns him with a move of its own turns him
+      // on the spot: idle passed through between a string and the next, mashed, faces him
+      if (!this.sm.def.turnsBy) this.facing = faceOpponent({ ...through, turnsBy: undefined }, 0, this.x, opponentX, this.facing).facing;
       if (this.sm.pressSpent) this.buffer.consume(this.sm.pressSpent);
       this.enterState(false);
       if (this.sm.startedByButton) this.armed = true;

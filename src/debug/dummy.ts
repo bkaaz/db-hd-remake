@@ -26,12 +26,13 @@ export interface Script {
   /** The clock runs through a hit pause, as a player's hands do: what is entered during one (`input`). */
   free?: boolean;
   /**
-   * Guard held and a direction pressed every other frame, on top of `does`:
-   * a counter always armed, towards the opponent or away (`combat/counter.ts`)
-   * — every blow that reaches him is countered, as far as his ki goes. Not a
-   * reaction: the same hands every frame. Wants `free`, or a pause drops them.
+   * A counter kept armed on top of `does` (`combat/counterWindow.ts`): guard
+   * held and towards pressed every other frame, or guard alone pressed every
+   * other frame — every blow that reaches him is countered, as far as his ki
+   * goes. Not a reaction: the
+   * same hands every frame. Wants `free`, or a pause drops them.
    */
-  counters?: "towards" | "away";
+  counters?: "towards" | "alone";
 }
 
 /**
@@ -60,7 +61,7 @@ export class Dummy {
     private readonly guarding: boolean,
     private readonly loops: boolean,
     private readonly free: boolean,
-    private readonly counters: "towards" | "away" | undefined,
+    private readonly counters: "towards" | "alone" | undefined,
   ) {}
 
   /** Frames played, for `counters`' every other one. */
@@ -117,10 +118,14 @@ export class Dummy {
     // for a step that swings, because a fighter in guard cannot attack.
     const swings = step?.tokens.some((token) => BUTTONS.includes(token));
     if (this.guarding && !swings) world.holding.guard = true;
-    // a direction pressed anew every other frame, guard held: a counter armed all the time
-    if (this.counters && !swings) {
+    // pressed anew every other frame: a counter armed all the time
+    if (this.counters === "towards" && !swings) {
       world.holding.guard = true;
-      if (this.played % 2 === 0) press(world, this.counters === "towards" ? "fwd" : "back", facing);
+      if (this.played % 2 === 0) press(world, "fwd", facing);
+    }
+    if (this.counters === "alone" && !swings && this.played % 2 === 0) {
+      world.guard = true;
+      world.holding.guard = true;
     }
     this.played++;
     return world;

@@ -6,7 +6,7 @@ import { withTempo } from "../combat/rushTempo";
 import { HIT_TYPES } from "../combat/hitTypes";
 import { stepOf, withRush, type RushFile } from "../combat/rushSlots";
 import { withCharges } from "../combat/smashCharge";
-import { COUNTER_LOCKOUT } from "../combat/counterWindow";
+import { COUNTER_TUNING, type CounterTuning } from "../combat/counterWindow";
 import { readData } from "../data/files";
 import { effectsNamed, spawnsNamed, validateStates } from "../entity/states";
 import { Effects } from "../fx/effects";
@@ -18,7 +18,7 @@ import { Opening } from "../match/opening";
 import { NO_INPUT } from "../entity/entity";
 import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
-import { isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
+import { COUNTER_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
 import { Dummy } from "../debug/dummy";
 import { loadMode } from "../debug/mode";
 import { Camera } from "../camera/camera";
@@ -111,14 +111,14 @@ export class DebugScene implements Scene {
     // once the prompt is up the fight is over: nothing to try a pick on, and its
     // own request — this one, unchanged — has to build the scene again
     if (this.again) return false;
-    if (request.scene !== "debug" || !sameBut(request, this.req, "rush1", "tempo1", "hitstop", "kiregen", "lockout")) return false;
+    if (request.scene !== "debug" || !sameBut(request, this.req, "rush1", "tempo1", "hitstop", "kiregen", ...COUNTER_KEYS)) return false;
     const def = tryRush(this.own, request, this.ownCharge);
     if (typeof def === "string" || !def.states) return false;
     if (request.rush1 !== this.req.rush1 || request.tempo1 !== this.req.tempo1) this.fighters.player.playStates(def.states, def.animations);
     for (const body of this.fighters.bodies) {
       body.hitstopScale = request.hitstop ?? 1;
       body.kiRegen = request.kiregen ?? 0;
-      body.counterLockout = request.lockout ?? COUNTER_LOCKOUT;
+      body.counterTuning = counterTuning(request);
     }
     this.req = request;
     describes(this.situation(request));
@@ -197,7 +197,7 @@ export class DebugScene implements Scene {
     for (const body of fighters.bodies) {
       body.hitstopScale = req.hitstop ?? 1;
       body.kiRegen = req.kiregen ?? 0;
-      body.counterLockout = req.lockout ?? COUNTER_LOCKOUT;
+      body.counterTuning = counterTuning(req);
     }
     if (req.hp2 !== undefined) fighters.opponent?.setHealth(req.hp2);
     if (req.ki2 !== undefined) fighters.opponent?.setKi(req.ki2);
@@ -428,6 +428,16 @@ function reportProblems(ctx: SceneContext, def: EntityDef): Notice[] {
   return notices;
 }
 
+/** The counter's numbers as asked, the code's where not. */
+function counterTuning(r: DebugRequest): CounterTuning {
+  return {
+    neutral: r.cwin ?? COUNTER_TUNING.neutral,
+    timed: r.ctimed ?? COUNTER_TUNING.timed,
+    reaction: r.creact ?? COUNTER_TUNING.reaction,
+    pause: r.cpause ?? COUNTER_TUNING.pause,
+  };
+}
+
 /** What a recording made from here is a recording *of*: mode 0's number alone means nothing. */
 function situationOf(r: DebugRequest, mode: unknown): string[] {
   return [
@@ -444,7 +454,7 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.tempo1 !== undefined ? ` tempo1=${r.tempo1}` : "") +
       (r.hitstop !== undefined ? ` hitstop=${r.hitstop}` : "") +
       (r.kiregen !== undefined ? ` kiregen=${r.kiregen}` : "") +
-      (r.lockout !== undefined ? ` lockout=${r.lockout}` : ""),
+      COUNTER_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join(""),
   ];
 }
 

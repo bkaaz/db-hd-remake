@@ -377,37 +377,48 @@ hit it.
 
 **The counter** (owner, 2026-11-28; Burst Limit's ready stance and its
 attack, `inspiration.md`) is built from neutral, from a reaction and as an
-exchange; against a projectile it is not yet. Guard pressed with a direction held, or a direction
-pressed with guard held — guarding, a direction as the blow comes (owner,
-2026-11-28) — arms it for 9 frames, and a blow landing in them teleports him
-behind the attacker (`combat/counterWindow.ts`, `combat/counter.ts`):
-gone 6 frames, the attacker held meanwhile; **towards** him, out striking
-with his chase's blow (his S1 without one), for a bar (10 ki); **away**,
-falling in behind him as from a jump and no more, for two bars (20). Early,
-or without the ki, it is an ordinary block.
-It also costs fatigue (§8): 15 from neutral, walking, crouching, guarding,
-blockstun and the air, its window 9 frames before the blow; **25 from a
-reaction**, its window 8 frames — an escape costs about a combo's worth of
-fatigue, and whoever escapes too often is spent — as he comes out, the
-teleport made, standing tired (`tired`) where he came out, not thrown down. Gone, he leaves the drawing he had as the blow came. **Never from the rush's
-flinch** (A1–A3): a rush that lands always lands whole, and the escape opens
-where the attacker extends it — an ender, A4, a charge, a chase, a juggle,
-the crumple. Never from the floor or getting up, nor from one's own attack.
-**Reeling, and in an exchange, guard alone** arms it, whatever the
-direction, and it always strikes: sides change too fast there to tell
-towards from away (owner, 2026-11-28). A window that runs out unmet locks
-the next press out for 20 frames, and a press while armed draws nothing
-out: a counter is timed, not mashed (the settings panel's `lockout` tries
-another). A blow countered holds him no longer: a chase's, whose maker is then held by
+exchange; against a projectile it is not yet. **Every counter strikes**: a
+blow landing while it is armed teleports him behind the attacker, gone 6
+frames, the attacker held meanwhile, out striking — as close as the blow's
+middle on him — with his chase's blow (his
+S1 without one; `combat/counterWindow.ts`, `combat/counter.ts`). On his feet
+— walking, crouching, guarding, blockstun, the air — two ways arm it: **guard
+with towards** (pressed with it held, or towards pressed with guard held),
+the easy one, its window 9 frames, for a bar (10 ki) and fatigue; **guard
+alone**, pressed fresh, the timed one, its window 5 frames, for half (5 ki)
+and no fatigue — hard to land, so better timing costs less. **Away with guard is a guard**, never a counter, so
+walking back into a block teleports no one; a guard held from before is a
+guard. **Reeling — from any blow, the rush's flinch too — and in an exchange, guard
+alone** arms it, whatever the direction: sides change too fast there to tell
+(its window 8 frames reeling). A rush that lands may be escaped, as in Burst
+Limit (owner, 2026-11-28; it was closed before). It arms only **while the opponent attacks** — in a blow, or gone
+in a vanish or a counter coming — and only with the ki for it: a guard put up
+at nothing is a guard, and costs nothing. The windows and the pause are the balance tab's
+to tune.
+
+All but the timed one cost fatigue too (§8): 15 from neutral, **25 from a
+reaction** — an escape costs about a combo's worth, and whoever escapes too
+often fills the gauge: none but the timed one is left him, and the next hit
+spends him. Gone, he leaves the drawing he had as the blow came. **A window that runs out unmet costs nothing**, and a
+press while armed draws nothing out. Rejected (owner, 2026-11-28): a lockout
+after a miss, which hid its price and punished a fair second try (Burst
+Limit has none), and fatigue for a miss, which tired a player guarding
+through a string. Never from the floor or getting up, nor from one's own attack. **As it comes
+in, everyone stops** and the screen dims: 12 frames for the first counter of
+an exchange, 8 and 6 for the next, so an exchange keeps its pace; the dim
+lifts as he comes out striking. A window is not aged by a pause, so one
+pressed in it is still armed when the strike comes. A
+blow countered holds him no longer: a chase's, whose maker is then held by
 the counter's. In the corner it lands behind and swaps sides; against a
-projectile it lands behind the shooter.
+projectile it lands behind the shooter. A teleport behind him without a
+strike is not a counter: it waits for the aura (`plan.md`).
 
 **A counter may be countered — an exchange**: the one whose blow was
 countered may counter the counter's as it comes, from the blow he is still
 in, and so on — a chase's blow countered from the flight it sent him on is
 the exchange the owner asked for. Each counter after the first has a
-shorter window, 6, then 4 frames; three at most; ki and 15 fatigue paid for
-each (`armFor`).
+shorter window, 6, then 4 frames; three at most; a bar and 15 fatigue paid
+for each (`armFor`).
 
 ### 6. The corner
 
@@ -432,17 +443,20 @@ is `invulnerable`.
 Hits taken, counted (owner, 2026-11-24): every hit counts 5 of a gauge of 100
 (owner, 2026-11-28) — a blow, a shot, a throw, a scene's last blow — and a
 blocked one none, as the original's does; a counter costs its own (§5);
-nothing wears it off (`combat/fatigue.ts`). A full gauge spends him, and it
-starts again from nothing. Simpler than the original's stun
+nothing wears it off (`combat/fatigue.ts`). Simpler than the original's stun
 gauge, where each blow takes its own amount and the gauge refills, and it
 leaves blocking alone: a guard that wears out is a guard break (`plan.md`).
 
-Spent, he goes the original's way, in place of the hit's reaction: he
-**collapses** (`1d`), thrown up and away, bouncing twice and lying
-untouchable; gets up; and stands **tired**, bent over (`40`), for 300 frames,
-where any blow ends it. Pressing buttons there shortens it in the original,
-three frames a frame; not yet in ours. A KO goes first: a hit that empties his
-health does not count.
+**Full, it stays full** (owner, 2026-11-28; Burst Limit's way, measured): he
+plays on, but no counter that costs fatigue arms — only guard alone, the
+timed one, which costs none. **The next hit taken spends him**: the gauge
+empties, the hit's reaction plays out — a juggle, a fall, getting up — and
+once he is on his feet he stands **tired**, bent over, panting (`40`,
+`onTired`), for 180 frames, where any blow ends it — never mid-juggle, never
+lying. Panting, he has no counter at all. A KO goes first: a hit that empties
+his health does not count. Rejected: the original's collapse (`1d`) the
+moment it is spent, thrown up and away and lying, then 300 frames tired, and
+a counter that fills the gauge leaving him panting at once.
 
 ## How the engine plays a blow
 

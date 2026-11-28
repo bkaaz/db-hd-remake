@@ -128,8 +128,11 @@ describe("landBlow", () => {
 
   it("lands nothing on a defender whose counter meets it, the swing not spent", () => {
     const attacker = body("hit");
-    const defender = body("hurt", { counters: vi.fn(() => true) } as Partial<Entity>);
+    const defender = body("hurt", { counters: vi.fn(() => true), counterPause: 12 } as Partial<Entity>);
     expect(landBlow(attacker, defender, context())).toMatchObject({ countered: true, damage: 0, blocked: false });
+    // both stop for the counter's pause
+    expect(attacker.freeze).toHaveBeenCalledWith(12);
+    expect(defender.freeze).toHaveBeenCalledWith(12);
     expect(attacker.markHit).not.toHaveBeenCalled();
     expect(attacker.markCountered).toHaveBeenCalled();
     expect(defender.gotHit).not.toHaveBeenCalled();

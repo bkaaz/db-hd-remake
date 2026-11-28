@@ -2,7 +2,7 @@
   "initial": "idle",
   "onGotHit": "hurt",
   "onGuard": "guard_hit",
-  "onTired": "collapse",
+  "onTired": "tired",
   "hitFx": "hit_spark",
   "guardFx": "guard_spark",
   "round": {
@@ -2251,7 +2251,7 @@
       ]
     },
     "tired": {
-      "_comment": "The original's tired pose, move 40, every fighter's: 300 frames ($0F:A366; pressing buttons counts three a frame there, not yet here). A blow ends it.",
+      "_comment": "The original's tired pose, move 40, every fighter's: fatigue spent, he pants here once on his feet, 180 frames (Burst Limit's dizzy spell, about 3 s; the original's 300, $0F:A366). A blow ends it.",
       "anim": "m40",
       "vel": [
         0,
@@ -2261,7 +2261,7 @@
       "animLoops": true,
       "transitions": [
         {
-          "when": "frames:300",
+          "when": "frames:180",
           "to": "idle"
         }
       ]
@@ -4728,7 +4728,7 @@
         }
       ]
     },
-    "counter_away": {
+    "counter_timed": {
       "anim": "m93",
       "vel": [
         0,
@@ -4750,12 +4750,13 @@
       "hidden": true,
       "invulnerable": true,
       "pushless": true,
-      "cost": 20,
+      "cost": 5,
       "sound": "teleport_29",
+      "stillsFoe": true,
       "transitions": [
         {
           "when": "frames:6",
-          "to": "counter_behind"
+          "to": "counter_strike"
         }
       ]
     },
@@ -4782,37 +4783,6 @@
           "to": "idle"
         }
       ]
-    },
-    "counter_behind": {
-      "anim": "m05_2",
-      "airborne": true,
-      "turn": false,
-      "transitions": [
-        {
-          "when": [
-            "held:fwd",
-            "!held:down",
-            "!held:up",
-            "pressed:smash"
-          ],
-          "to": "butt_drop"
-        },
-        {
-          "when": "pressed:attack",
-          "to": "jump_y"
-        },
-        {
-          "when": "pressed:smash",
-          "to": "jump_b"
-        },
-        {
-          "when": "landed",
-          "to": "land"
-        }
-      ],
-      "appears": 40,
-      "appearsNear": 40,
-      "appearsBehind": true
     }
   }
 }

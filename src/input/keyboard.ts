@@ -152,5 +152,6 @@ export function keySheet(): [key: string, does: string][] {
     }),
     ["N", "next debug mode"],
     ["Space", "refill health and ki"],
+    ["Start", "dummy attacks, on the pad"],
   ];
 }

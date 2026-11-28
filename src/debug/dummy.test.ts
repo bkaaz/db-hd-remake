@@ -22,12 +22,12 @@ describe("the debug dummy", () => {
     expect(frames.map((f) => f.attack)).toEqual([true, false, false, false, false]);
   });
 
-  it("keeps a counter armed: guard held, a direction pressed anew every other frame, towards or away", () => {
-    // facing left: towards is left, away is right
+  it("keeps a counter armed: guard held and towards pressed anew every other frame, or guard alone pressed", () => {
+    // facing left: towards is left
     const towards = run(built({ does: [10], counters: "towards" }), 4);
     expect(towards.map((f) => [f.holding.guard, f.left, f.right])).toEqual([[true, true, false], [true, false, false], [true, true, false], [true, false, false]]);
-    const away = run(built({ does: [10], counters: "away" }), 2);
-    expect(away.map((f) => [f.left, f.right])).toEqual([[false, true], [false, false]]);
+    const alone = run(built({ does: [10], counters: "alone" }), 3);
+    expect(alone.map((f) => [f.guard, f.holding.guard, f.left, f.right])).toEqual([[true, true, false, false], [false, false, false, false], [true, true, false, false]]);
   });
 
   it("presses strike and dash too, together when one step names both", () => {

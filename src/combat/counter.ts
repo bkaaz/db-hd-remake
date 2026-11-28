@@ -2,36 +2,39 @@ import type { StateDef, StatesFile, Transition } from "../entity/states";
 
 /**
  * The counter's states (owner, 2026-11-28; `combat.md` §5), made from each
- * fighter's own: he is gone, then out behind the attacker — striking, or no
- * more. What arms one is `counterWindow.ts`. Pure.
+ * fighter's own: he is gone, then out behind the attacker, striking. Two ways
+ * in, one way out: the easy one for a bar, the timed one for half. What arms
+ * one is `counterWindow.ts`. Pure.
+ *
+ * Rejected for now (owner, 2026-11-28): a teleport behind him without a
+ * strike — it waits for the aura (`plan.md`), where Burst Limit has it.
  */
 
 /** Frames he is gone before he comes out behind the attacker. */
 const GONE = 6;
-/** What each costs, in ki: a bar towards, two away. */
-const COST = { counter: 10, counter_away: 20 } as const;
+/** What each costs, in ki: a bar the easy way, half the timed one. */
+export const COST = { counter: 10, counter_timed: 5 } as const;
 /** How far behind him he comes out, sprite px, where no blow of his own says. */
 const BEHIND = 40;
 
-/** The state a counter starts in: towards him, or away. */
+/** The state a counter starts in: armed the easy way, or timed. */
 export type CounterState = keyof typeof COST;
 
 /** Whether `name` is one of the counter's states: gone in it, or out of it. */
-export const isCounter = (name: string): boolean => name === "counter" || name === "counter_away" || name === "counter_strike" || name === "counter_behind";
+export const isCounter = (name: string): boolean => name === "counter" || name === "counter_timed" || name === "counter_strike";
 
 /**
- * `file` with the counter's states: gone (`counter`, `counter_away`), then
- * out behind the attacker — striking with his chase's blow, or his S1 where he
- * has none (`counter_strike`); or falling in as from a jump (`counter_behind`).
- * Gone, the attacker stands still, so the blow that comes out lands.
+ * `file` with the counter's states: gone (`counter`, `counter_timed`), then
+ * out behind the attacker striking with his chase's blow, or his S1 where he
+ * has none (`counter_strike`). Gone, the attacker stands still, so the blow
+ * that comes out lands.
  */
 export function withCounter(file: StatesFile): StatesFile {
   const states = file.states;
   const chase = Object.keys(states).find((n) => n.endsWith("_chase"));
   const blow = states[chase ?? "smash_1"];
-  const fall = states.jump_fall;
-  if (!blow || !fall) return file;
-  const gone = (to: string, cost: number, stills: boolean): StateDef => ({
+  if (!blow) return file;
+  const gone = (cost: number): StateDef => ({
     anim: blow.anim,
     vel: [0, 0],
     turn: false,
@@ -43,21 +46,23 @@ export function withCounter(file: StatesFile): StatesFile {
     pushless: true,
     cost,
     sound: "teleport_29",
-    ...(stills && { stillsFoe: true }),
-    transitions: [{ when: `frames:${GONE}`, to }],
+    stillsFoe: true,
+    transitions: [{ when: `frames:${GONE}`, to: "counter_strike" }],
   });
-  const { transitions = [], quickens: _q, sinksAbove: _s, appears, appearsNear: _n, rises: _r, ...strike } = blow;
-  const reach = appears ?? BEHIND;
+  const { transitions = [], quickens: _q, sinksAbove: _s, appears, appearsNear, rises: _r, ...strike } = blow;
+  // as close as his blow's middle on him, not as far as it reaches: a chase's far
+  // reach is for a body in flight, and a standing one leaning into his own blow,
+  // away from the counter, slips it
+  const reach = appearsNear ?? appears ?? BEHIND;
   // none of the chase's ways on: a vanish asks a chase, and this is none
   const ways: Transition[] = chase ? transitions.filter((t) => !t.to.includes("_vanish")) : [{ when: "animEnd", to: "idle" }];
   return {
     ...file,
     states: {
       ...states,
-      counter: gone("counter_strike", COST.counter, true),
-      counter_away: gone("counter_behind", COST.counter_away, false),
+      counter: gone(COST.counter),
+      counter_timed: gone(COST.counter_timed),
       counter_strike: { ...strike, appears: reach, appearsNear: reach, appearsBehind: true, replays: true, forces: true, stillsFoe: true, transitions: ways },
-      counter_behind: { ...fall, appears: reach, appearsNear: reach, appearsBehind: true, transitions: (fall.transitions ?? []).filter((t) => !t.to.includes("_vanish")) },
     },
   };
 }

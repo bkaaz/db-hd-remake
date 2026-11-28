@@ -8,10 +8,16 @@
  * events do not lose; at 60 frames a second no thumb is that quick.
  *
  * Every connected pad plays player one: there is no second player yet.
+ * One debug switch is the pad's too, for testing without the keyboard
+ * (`PAD_TOGGLES`): the rest stay the keyboard's.
  */
 
 import type { WorldInput } from "../entity/entity";
+import type { Toggle, Toggles } from "../debug/toggles";
 import { ACTIONS, DIRECTIONS, PAD_BUTTONS, type Action, type Direction } from "./layout";
+
+/** Pad buttons that flip a debug switch, by the standard mapping: Start the dummy's attacks (owner). */
+export const PAD_TOGGLES: Record<number, Toggle> = { 9: "dummy" };
 
 /** The part of the browser's `Gamepad` this reads, so a test can hand it one. */
 export interface PadState {
@@ -43,14 +49,24 @@ export function readPads(pads: readonly (PadState | null)[]): Set<Action | Direc
   return down;
 }
 
+/** The pads the browser has connected. */
+export const connectedPads = (): readonly (PadState | null)[] => navigator.getGamepads?.() ?? [];
+
 export class Pad {
   private was = new Set<Action | Direction>();
+  /** The switch buttons down at the last frame, for their edges. */
+  private switchesWere = new Set<number>();
 
-  constructor(private readonly read: () => readonly (PadState | null)[] = () => navigator.getGamepads?.() ?? []) {}
+  constructor(
+    private readonly read: () => readonly (PadState | null)[] = connectedPads,
+    private readonly toggles: Toggles | null = null,
+  ) {}
 
-  /** Take one game frame of input; taking it is what makes the next frame's edges. */
+  /** Take one game frame of input; taking it is what makes the next frame's edges, and flips a switch pressed. */
   frame(): WorldInput {
-    const down = readPads(this.read());
+    const pads = this.read();
+    this.flipSwitches(pads);
+    const down = readPads(pads);
     const input = {} as WorldInput;
     for (const d of DIRECTIONS) input[d] = down.has(d);
     input.holding = {} as WorldInput["holding"];
@@ -60,5 +76,12 @@ export class Pad {
     }
     this.was = down;
     return input;
+  }
+
+  private flipSwitches(pads: readonly (PadState | null)[]): void {
+    const down = new Set<number>();
+    for (const pad of pads) for (const i of Object.keys(PAD_TOGGLES).map(Number)) if (pad?.buttons[i]?.pressed) down.add(i);
+    for (const i of down) if (!this.switchesWere.has(i)) this.toggles?.flip(PAD_TOGGLES[i]);
+    this.switchesWere = down;
   }
 }

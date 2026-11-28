@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { Toggles } from "../debug/toggles";
 import { Pad, readPads, type PadState } from "./pad";
 
 /** A standard-mapping pad with these buttons down and the left stick at x, y. */
@@ -33,5 +34,18 @@ describe("Pad", () => {
     const p = new Pad(() => [frames[at++]]);
     const seen = frames.map(() => p.frame()).map((f) => [f.attack, f.holding.attack]);
     expect(seen).toEqual([[true, true], [false, true], [false, false]]);
+  });
+
+  it("flips the dummy's attacks on Start, once a press, and plays nothing with it", () => {
+    const frames = [pad([9]), pad([9]), pad([]), pad([9])];
+    let at = 0;
+    const toggles = new Toggles(null);
+    const p = new Pad(() => [frames[at++]], toggles);
+    const was = toggles.get("dummy");
+    const seen = frames.map(() => {
+      const f = p.frame();
+      return [toggles.get("dummy"), f.attack || f.strike || f.boost];
+    });
+    expect(seen).toEqual([[!was, false], [!was, false], [!was, false], [was, false]]);
   });
 });
