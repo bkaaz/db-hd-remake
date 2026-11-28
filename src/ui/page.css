@@ -212,6 +212,12 @@ input[type="number"] {
 }
 /* A number that is not the code's: what a recording played with differs from the game's. */
 input[type="number"].changed { border-color: var(--accent); color: var(--accent); }
+/* A weight on a slider, its value beside it; marked as a field is while it is not the code's. */
+.slider { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.slider input { flex: 1; min-width: 0; accent-color: var(--muted); }
+.slider .value { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+.slider.changed input { accent-color: var(--accent); }
+.slider.changed .value { color: var(--accent); }
 
 /* --- what the engine thinks ---------------------------------------------- */
 

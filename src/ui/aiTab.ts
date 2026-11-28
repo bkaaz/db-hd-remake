@@ -2,12 +2,11 @@ import { aiLine, aiSetupOf, aiStanding, AI_KEYS, AI_MAX, reAi, type AiKey } from
 import { AI_STANDING } from "../ai/brain";
 import { newSeed } from "../ai/random";
 import type { DebugRequest, SceneRequest } from "../scene";
-import { field, numberField, onClick } from "./controls";
+import { field, numberField, onClick, slider } from "./controls";
 import type { Tab } from "./settings";
 
-/** What each number is called on the tab, in its order. */
-const LABELS: [AiKey, string][] = [
-  ["aireact", "reaction, frames"],
+/** What each weight is called on the tab, in its order: each on a slider. */
+const WEIGHTS: [AiKey, string][] = [
   ["aiatk", "aggression"],
   ["aidef", "defence"],
   ["aictr", "counters"],
@@ -30,8 +29,9 @@ export function aiTab(r: DebugRequest, go: (request: SceneRequest) => void): Tab
   seed.append(numberField(setup.seed, AI_STANDING.seed, range("aiseed"), (v) => go(reAi(r, "aiseed", v))), fresh);
   const controls = [
     field("seed", seed),
-    ...LABELS.map(([key, label]) => field(label, numberField(setup[AI_KEYS[key]], AI_STANDING[AI_KEYS[key]], range(key), (v) => go(reAi(r, key, v))))),
+    field("reaction, frames", numberField(setup.reaction, AI_STANDING.reaction, range("aireact"), (v) => go(reAi(r, "aireact", v)))),
+    ...WEIGHTS.map(([key, label]) => field(label, slider(setup[AI_KEYS[key]], AI_STANDING[AI_KEYS[key]], { ...range(key), step: 5 }, (v) => go(reAi(r, key, v))))),
   ];
-  const changed = LABELS.some(([key]) => r[key] !== undefined);
+  const changed = (["aireact", ...WEIGHTS.map(([key]) => key)] as AiKey[]).some((key) => r[key] !== undefined);
   return { name: "ai", controls, changed, reset: () => go(aiStanding(r)), copy: aiLine(r) };
 }

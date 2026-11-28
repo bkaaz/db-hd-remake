@@ -68,6 +68,31 @@ export function numberField(value: number, standing: number, range: Range, pick:
   return input;
 }
 
+/**
+ * A number on a slider, its value beside it, marked while it is not
+ * `standing`. The value follows the thumb; `pick` is handed it only once the
+ * thumb is let go, since a pick here starts the fight again.
+ */
+export function slider(value: number, standing: number, range: Range, pick: (value: number) => void): HTMLElement {
+  const element = document.createElement("span");
+  element.className = "slider";
+  element.classList.toggle("changed", value !== standing);
+  const input = document.createElement("input");
+  input.type = "range";
+  Object.assign(input, { min: String(range.min), max: String(range.max), step: String(range.step), value: String(value) });
+  input.title = `${standing} unless asked`;
+  const shown = document.createElement("span");
+  shown.className = "value";
+  shown.textContent = String(value);
+  input.addEventListener("input", () => (shown.textContent = input.value));
+  input.addEventListener("change", () => {
+    input.blur();
+    if (Number(input.value) !== value) pick(Number(input.value));
+  });
+  element.append(input, shown);
+  return element;
+}
+
 /** `n` within `range`. */
 export function clamp(n: number, range: Range): number {
   return Math.min(range.max, Math.max(range.min, n));
