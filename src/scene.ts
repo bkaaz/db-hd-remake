@@ -1,4 +1,5 @@
 import type { Application } from "pixi.js";
+import { CONTROLS, type Control } from "./debug/control";
 import { AI_KEYS, AI_MAX, type AiKey } from "./ai/address";
 import type { Audio } from "./audio/playback";
 import type { Music } from "./audio/music";
@@ -48,7 +49,17 @@ export interface DebugRequest {
   scene: "debug";
   p1: string;
   p2: string;
-  mode: number;
+  /**
+   * Who plays each side, the script it plays by name, where it starts
+   * (`debug/control.ts`): none, player one the keyboard and player two the
+   * AI choosing for itself, where the fight puts them.
+   */
+  c1?: Control;
+  c2?: Control;
+  s1?: string;
+  s2?: string;
+  at1?: number;
+  at2?: number;
   /** An arena from `data/arenas/`; none means the debug grid. */
   arena?: string;
   /** One of that arena's lightings; none means its first. */
@@ -119,10 +130,6 @@ export interface DebugRequest {
   aichase?: number;
   aisp?: number;
   aicombo?: number;
-  /** Player one played by an AI too, whatever the opponent switch says — a fight that plays itself, for a check. */
-  ai1?: boolean;
-  /** The AI's script slot, from 1 (`ai/slots.ts`); none is `auto`, the AI's own choosing. */
-  aiscript?: number;
 }
 
 /** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
@@ -169,7 +176,7 @@ export function queryFor(request: SceneRequest): string {
   if (request.scene === "debug") {
     q.set("p1", request.p1);
     q.set("p2", request.p2);
-    q.set("mode", String(request.mode));
+    for (const key of ["c1", "c2", "s1", "s2", "at1", "at2"] as const) if (request[key] !== undefined) q.set(key, String(request[key]));
     if (request.arena) q.set("arena", request.arena);
     if (request.time) q.set("time", request.time);
     if (request.hp1 !== undefined) q.set("hp1", String(request.hp1));
@@ -185,8 +192,6 @@ export function queryFor(request: SceneRequest): string {
     if (request.kirush !== undefined) q.set("kirush", String(request.kirush));
     for (const key of BALANCE_KEYS) if (request[key] !== undefined) q.set(key, String(request[key]));
     for (const key of Object.keys(AI_KEYS) as AiKey[]) if (request[key] !== undefined) q.set(key, String(request[key]));
-    if (request.ai1) q.set("ai1", "1");
-    if (request.aiscript !== undefined) q.set("aiscript", String(request.aiscript));
   }
   return `?${q.toString()}`;
 }
@@ -204,9 +209,23 @@ export function requestFromUrl(url: URL): SceneRequest | string {
   if (scene === "select") return { scene: "select" };
   if (scene === "debug") {
     const p1 = q.get("p1") ?? DEFAULT_FIGHTER;
-    const asked = q.get("mode");
-    const mode = asked === null ? 0 : Number(asked);
-    if (!Number.isInteger(mode)) return `mode "${asked}" is not a mode number`;
+    const sides: Partial<Pick<DebugRequest, "c1" | "c2" | "s1" | "s2" | "at1" | "at2">> = {};
+    for (const key of ["c1", "c2"] as const) {
+      const c = q.get(key);
+      if (c === null) continue;
+      if (!CONTROLS.includes(c as Control)) return `${key} "${c}" is not who plays — ${CONTROLS.join(", ")}`;
+      sides[key] = c as Control;
+    }
+    for (const key of ["s1", "s2"] as const) {
+      const name = q.get(key);
+      if (name !== null) sides[key] = name;
+    }
+    for (const key of ["at1", "at2"] as const) {
+      const at = q.get(key);
+      if (at === null) continue;
+      if (!(Number(at) >= 0 && Number(at) <= 1)) return `${key} "${at}" is not a place, 0 the left wall to 1 the right`;
+      sides[key] = Number(at);
+    }
     const arena = q.get("arena");
     const time = q.get("time");
     if (time !== null && arena === null) return `time "${time}" needs an arena`;
@@ -253,16 +272,12 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= AI_MAX[key])) return `${key} "${n}" is not a whole number, 0 to ${AI_MAX[key]}`;
       ai[key] = Number(n);
     }
-    const ai1 = q.get("ai1");
-    if (ai1 !== null && ai1 !== "1") return `ai1 "${ai1}" is not 1`;
-    const aiscript = q.get("aiscript");
-    if (aiscript !== null && !(Number.isInteger(Number(aiscript)) && Number(aiscript) >= 1)) return `aiscript "${aiscript}" is not a slot, 1 or more`;
     if (rush1 !== null && !/^[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?(,[AS][1-4]c?=[a-z0-9_]+(:[a-z]+)?)*$/.test(rush1)) return `rush1 "${rush1}" is not slots and their blows, as A1=m90,S1=m93:knockback`;
     return {
       scene: "debug",
       p1,
       p2: q.get("p2") ?? p1,
-      mode,
+      ...sides,
       ...(arena !== null && { arena }),
       ...(time !== null && { time }),
       ...health,
@@ -274,8 +289,6 @@ export function requestFromUrl(url: URL): SceneRequest | string {
       ...(kirush !== null && { kirush: Number(kirush) }),
       ...counter,
       ...ai,
-      ...(ai1 !== null && { ai1: true }),
-      ...(aiscript !== null && { aiscript: Number(aiscript) }),
     };
   }
   return `unknown scene "${scene}" — try select or debug`;

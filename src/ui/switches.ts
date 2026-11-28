@@ -15,7 +15,7 @@ const SWITCHES: [Toggle, string][] = [
   ["settings", "settings"],
   ["intro", "intro"],
   ["ko", "KO"],
-  ["opponent", "opponent"],
+  ["autoplay", "autoplay"],
   ["boxes", "boxes"],
   ["readout", "readout"],
 ];
@@ -46,13 +46,9 @@ export class SwitchBar {
   }
 }
 
-/** A lit button for each of `switches`, naming its key; the opponent's names who plays him, lit but for nobody. */
+/** A lit button for each of `switches`, naming its key. */
 export function switchPills(toggles: Toggles, switches: [Toggle, string][]): HTMLButtonElement[] {
-  return switches.map(([toggle, label]) =>
-    toggle === "opponent"
-      ? pill(keyFor(toggle), `${label}: ${toggles.opponent}`, toggles.opponent !== "off", () => toggles.flip(toggle))
-      : pill(keyFor(toggle), label, toggles.get(toggle), () => toggles.flip(toggle)),
-  );
+  return switches.map(([toggle, label]) => pill(keyFor(toggle), label, toggles.get(toggle), () => toggles.flip(toggle)));
 }
 
 /** The keys: a list read once and then only looked up. */

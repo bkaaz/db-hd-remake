@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { queryFor, requestFromUrl, type DebugRequest } from "../scene";
 import { anyTuned, retune, standingAll, TUNABLES, tunedValue, tuningLine } from "./tuning";
 
-const BASE: DebugRequest = { scene: "debug", p1: "goku", p2: "goku", mode: 0 };
+const BASE: DebugRequest = { scene: "debug", p1: "goku", p2: "goku" };
 const tunable = (key: string) => TUNABLES.find((t) => t.key === key)!;
 
 describe("tuning", () => {

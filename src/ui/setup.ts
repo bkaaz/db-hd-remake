@@ -1,5 +1,5 @@
 import type { DebugRequest, SceneRequest } from "../scene";
-import { arenaList, colourSets, dataDirs, readData } from "../data/files";
+import { arenaList, colourSets, dataDirs } from "../data/files";
 import { field, line, picker, segmented, type Choice } from "./controls";
 import type { Page } from "./page";
 import { SCALES, type ScaleChoice } from "./scale";
@@ -8,18 +8,16 @@ import { fightSongIds } from "../apu/music";
 import type { Music } from "../audio/music";
 import { readSongPick } from "../match/song";
 import { RushPicks } from "./rushPicks";
-import { offered } from "../debug/mode";
 import { SettingsPanel, type Tab } from "./settings";
 import { keyTable } from "./switches";
 import { balanceTab } from "./balanceTab";
 import { aiTab } from "./aiTab";
-import { loadSlots } from "../ai/slots";
 import type { Toggles } from "../debug/toggles";
 import { START_KI } from "../entity/entity";
 
 /**
  * The picks that set a scene up, each where it belongs: over the game's
- * screen the scene, the mode and the scale; in the settings panel the fight
+ * screen the scene and the scale; in the settings panel the fight
  * (where, who, how each starts), the rules' numbers tuned, the AI, and the keys; under
  * player one's readout his rush. A pick is a new request handed to
  * `go`, which rebuilds the scene from it as an address would (ADR 0008) —
@@ -32,7 +30,7 @@ interface Arena {
   times: string[];
 }
 
-const FIRST_DEBUG: DebugRequest = { scene: "debug", p1: "goku", p2: "goku", mode: 0 };
+const FIRST_DEBUG: DebugRequest = { scene: "debug", p1: "goku", p2: "goku" };
 /**
  * Health to start from; none lit is full, and picking the lit one again goes
  * back to it (owner). Above a fighter's own full it is full.
@@ -52,10 +50,6 @@ export class SetupBar {
   /** Each fighter's colour sets of our own (`palettes.json`), offered beside 1 and 2. */
   private colourSets: Record<string, string[]> = {};
   private arenas: Arena[] = [];
-  /** The modes offered on the bar: every one but the hidden (`debug/mode.ts`). */
-  private modes: number[] = [0];
-  /** The AI's script slots by name, for its tab (`ai/slots.ts`). */
-  private aiScripts: string[] = [];
   /** The songs a fight plays, as the original's pre-fight choice offers them. */
   private songs: number[] = [];
   private readonly rush = new RushPicks(() => this.render());
@@ -95,12 +89,10 @@ export class SetupBar {
       this.songs = fightSongIds(rom);
       this.render();
     });
-    const [sets, arenas, debug, slots] = await Promise.all([colourSets(), arenaList(), readData<{ modes?: unknown[] }>("debug.json"), loadSlots()]);
-    this.aiScripts = slots.map((s) => s.name);
+    const [sets, arenas] = await Promise.all([colourSets(), arenaList()]);
     this.fighters = dataDirs("entities");
     this.colourSets = sets;
     this.arenas = arenas;
-    this.modes = debug ? offered(debug) : [0];
     this.render();
   }
 
@@ -112,10 +104,8 @@ export class SetupBar {
     const rush: HTMLElement[] = [];
     if (r.scene === "debug") {
       const change = (to: Partial<DebugRequest>) => this.go({ ...r, ...to });
-      const modes = this.modes.map((i): Choice => [String(i), String(i)]);
-      top.append(field("mode", segmented(String(r.mode), modes, (v) => change({ mode: Number(v) }))));
       fight.push(...this.fightFields(r, change));
-      balance.push(balanceTab(r, this.go), aiTab(r, this.go, this.aiScripts));
+      balance.push(balanceTab(r, this.go), aiTab(r, this.go));
       // a rush of player one's, tried out: a new address, as every pick here is
       rush.push(
         ...this.rush.fields(r.p1, { rush: r.rush1, tempo: r.tempo1 }, ({ rush, tempo }) =>

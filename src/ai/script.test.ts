@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Random } from "./random";
 import { Script } from "./script";
@@ -58,5 +59,17 @@ describe("Script", () => {
     const hit = [sight({}, { hits: 0 }), sight({}, { hits: 1 })];
     expect(run(["rush 2"], hit, () => true)).toEqual([]);
     expect(run(["hit: counter reeling 10"], hit, () => true)).toEqual(["1 hit: counter reeling 10"]);
+  });
+});
+
+describe("data/ai-scripts.json", () => {
+  const { scripts } = JSON.parse(readFileSync("data/ai-scripts.json", "utf8")) as { scripts: { name: string; steps: (string | number)[] }[] };
+
+  it.each(scripts.map((s) => [s.name, s] as const))("%s reads", (_, def) => {
+    expect(typeof Script.from(def.steps)).toBe("object");
+  });
+
+  it("names each script once", () => {
+    expect(new Set(scripts.map((s) => s.name)).size).toBe(scripts.length);
   });
 });

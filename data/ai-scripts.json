@@ -1,16 +1,24 @@
 {
   "scripts": [
     {
-      "name": "chase, countered",
+      "name": "rush, S1, chase",
       "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
-      "p1": ["approach", "reach: combo chase 1", "blow: counter reeling 0"],
-      "p2": ["vanish: counter reeling 10"]
+      "steps": ["approach", "reach: combo chase 1", "blow: counter reeling 0"]
     },
     {
-      "name": "P2 counters a rush",
+      "name": "counter a chase",
       "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
-      "p1": ["approach", "reach: rush 1", "90", "loop"],
-      "p2": ["blow: counter", "loop"]
+      "steps": ["vanish: counter reeling 10"]
+    },
+    {
+      "name": "A1 every 90 frames",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
+      "steps": ["approach", "reach: rush 1", "90", "loop"]
+    },
+    {
+      "name": "counter every blow",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
+      "steps": ["blow: counter", "loop"]
     }
   ]
 }

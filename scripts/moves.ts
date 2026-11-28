@@ -208,21 +208,22 @@ async function playOurs(): Promise<void> {
   const { chromium } = (await import(PLAYWRIGHT)).default;
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 800, height: 700 } });
-  await page.addInitScript(() => localStorage.setItem("db-hd-remake.toggles", JSON.stringify({ boxes: false, readout: false, opponent: "off", intro: false, ko: false })));
+  await page.addInitScript(() => localStorage.setItem("db-hd-remake.toggles", JSON.stringify({ boxes: false, readout: false, autoplay: false, intro: false, ko: false })));
   let lines: string[] = [];
-  let mode: unknown = {};
+  let scripts: unknown[] = [];
   await page.route("**/api/log", async (route: { request(): { postDataJSON(): { lines: string[] } }; fulfill(o: object): Promise<void> }) => {
     lines.push(...route.request().postDataJSON().lines);
     await route.fulfill({ status: 200, body: "{}" });
   });
-  // the game reads debug.json through Vite's glob (ADR 0090): in dev, a module of its own
-  await page.route("**/data/debug.json?*", (route: { fulfill(o: object): Promise<void> }) =>
-    route.fulfill({ contentType: "text/javascript", body: `export default ${JSON.stringify({ modes: [{}, {}, {}, {}, {}, mode] })};` }),
+  // the game reads the dummy's scripts through Vite's glob (ADR 0090): in dev, a module of their own
+  await page.route("**/data/dummy-scripts.json?*", (route: { fulfill(o: object): Promise<void> }) =>
+    route.fulfill({ contentType: "text/javascript", body: `export default ${JSON.stringify({ scripts })};` }),
   );
   for (const c of cases) {
     lines = [];
-    mode = { p2: { does: c.does, loop: false, free: c.free }, ...(c.foe && { p1: { does: c.foe, loop: false } }) };
-    await page.goto(`http://localhost:5173/?scene=debug&mode=5&p1=${against}&p2=${fighter}&hp2=80&arena=tournament`);
+    scripts = [{ name: "move", does: c.does, loop: false, free: c.free }, ...(c.foe ? [{ name: "foe", does: c.foe, loop: false }] : [])];
+    const sides = `c2=dummy&s2=move${c.foe ? "&c1=dummy&s1=foe" : ""}`;
+    await page.goto(`http://localhost:5173/?scene=debug&${sides}&p1=${against}&p2=${fighter}&hp2=80&arena=tournament`);
     await page.waitForSelector("canvas");
     await page.waitForTimeout(700);
     await page.keyboard.press("l");

@@ -18,16 +18,8 @@ import { ACTIONS, bindingOf, DIRECTIONS, KEYS, type Action, type Direction } fro
  */
 export class Keyboard {
   /**
-   * Step to the next debug mode, pressed with N.
-   *
-   * An edge rather than a toggle, and taken by the scene rather than read: it
-   * asks for a rebuild, and a request that stayed true for a second frame would
-   * ask twice.
-   */
-  private modeAsked = false;
-  /**
    * Fill both fighters' health and ki, pressed with Space — a debug key, and
-   * the reason it is an edge like N: it is asked for, not held.
+   * the reason it is an edge: it is asked for, not held.
    *
    * Trying a move that costs ki otherwise means holding the charge for twenty
    * seconds first, and what is being looked at is never the charging.
@@ -65,13 +57,6 @@ export class Keyboard {
     return input;
   }
 
-  /** True once per press of N. Taking it spends it, like an attack button. */
-  takeModeStep(): boolean {
-    const asked = this.modeAsked;
-    this.modeAsked = false;
-    return asked;
-  }
-
   /** True once per press of Space. Taking it spends it, like an attack button. */
   takeRefill(): boolean {
     const asked = this.kiAsked;
@@ -95,7 +80,6 @@ export class Keyboard {
     }
     const key = e.key.toLowerCase();
     if (key === " ") this.kiAsked = !e.repeat;
-    else if (key === "n") this.modeAsked = !e.repeat;
     else if (TOGGLE_KEYS[key]) this.toggles.flip(TOGGLE_KEYS[key]);
   }
 
@@ -128,7 +112,7 @@ function isDirection(does: Action | Direction | undefined): does is Direction {
 const TOGGLE_KEYS: Record<string, Toggle | undefined> = {
   b: "boxes",
   o: "readout",
-  t: "opponent",
+  t: "autoplay",
   i: "intro",
   k: "ko",
   l: "recording",
@@ -150,7 +134,6 @@ export function keySheet(): [key: string, does: string][] {
       const { key, pad } = bindingOf(a);
       return [key, `${a} (${pad})`];
     }),
-    ["N", "next debug mode"],
     ["Space", "refill health and ki"],
     ["Start", "who plays P2, on the pad"],
   ];

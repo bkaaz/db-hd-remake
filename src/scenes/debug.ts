@@ -21,12 +21,11 @@ import { NO_INPUT } from "../entity/entity";
 import { Projectiles } from "../match/projectiles";
 import { loadRules } from "../match/rules";
 import { BALANCE_KEYS, isColourSet, sameBut, type DebugRequest, type Scene, type SceneContext, type SceneRequest } from "../scene";
-import { Dummy } from "../debug/dummy";
-import { Ai } from "../ai/brain";
 import { aiLine, aiSetupOf } from "../ai/address";
-import { loadSlots, scriptsOf } from "../ai/slots";
-import { sightOf } from "../ai/sight";
-import { loadMode, nextOffered } from "../debug/mode";
+import { loadAiScripts } from "../ai/slots";
+import { sideOf, sidesLine } from "../debug/control";
+import { driverOf, inputOf, type Driver } from "../debug/driver";
+import { loadDummyScripts } from "../debug/dummyScripts";
 import { Camera } from "../camera/camera";
 import { CameraNotes } from "../camera/note";
 import { Shake } from "../camera/shake";
@@ -77,21 +76,10 @@ export class DebugScene implements Scene {
     private readonly cameraNotes: CameraNotes,
     private readonly shake: Shake,
     private readonly fighters: Fighters,
-    /** The second body's timeline — see src/debug/dummy.ts. */
-    private readonly dummy: Dummy,
-    /** Player one's, if the mode gives him one: then the keyboard does not move him. */
-    private readonly dummy1: Dummy | null,
-    /** The second body played by the AI, when the opponent switch says so — see src/ai/brain.ts. */
-    private readonly ai: Ai,
-    /**
-     * The first body's, when the address asks for it (`ai1`) or the AI script
-     * has steps for him — the script's only while the opponent switch is on
-     * the AI, as a timeline of his plays only with the dummy's.
-     */
-    private readonly ai1: { ai: Ai; always: boolean } | null,
-    /** What built this scene — or what it took in place since — and the modes `N` steps through. */
+    /** What plays each side, player one's first (`debug/driver.ts`). */
+    private readonly drivers: [Driver, Driver],
+    /** What built this scene — or what it took in place since. */
     private req: DebugRequest,
-    private readonly modes: number[],
     private readonly effects: Effects,
     private readonly hud: Hud,
     private readonly readouts: Readouts,
@@ -157,24 +145,17 @@ export class DebugScene implements Scene {
     ctx: SceneContext,
     req: DebugRequest,
   ): Promise<Scene | string> {
-    // First, so a mode that does not exist says so instead of quietly running
+    // First, so a script that does not exist says so instead of quietly running
     // the scene as if nothing had been asked for.
-    const loaded = await loadMode(req.mode);
-    if (typeof loaded === "string") return loaded;
-    const { mode, offered } = loaded;
-
-    const situation = (r: DebugRequest) => situationOf(r, mode);
+    const scripts = { dummy: await loadDummyScripts(), ai: await loadAiScripts() };
+    const drivers: Driver[] = [];
+    for (const n of [1, 2] as const) {
+      const driver = driverOf(n, sideOf(req, n), scripts, aiSetupOf(req), logEvent);
+      if (typeof driver === "string") return driver;
+      drivers.push(driver);
+    }
+    const situation = (r: DebugRequest) => situationOf(r);
     describes(situation(req));
-
-    const dummy = Dummy.from(mode.p2);
-    if (typeof dummy === "string") return `mode ${req.mode}: ${dummy}`;
-    // player one's timeline, for a case that needs both to act: `npm run moves -- <f> --parry`
-    const dummy1 = mode.p1?.does ? Dummy.from(mode.p1) : null;
-    if (typeof dummy1 === "string") return `mode ${req.mode}: ${dummy1}`;
-    // the AI tab's script slot: its scripts, and its weights over the tab's
-    const scripts = req.aiscript === undefined ? null : scriptsOf(await loadSlots(), req.aiscript);
-    if (typeof scripts === "string") return scripts;
-    const aiSetup = { ...aiSetupOf(req), ...scripts?.slot.setup };
 
     const rules = await loadRules();
     if (typeof rules === "string") return rules;
@@ -211,7 +192,7 @@ export class DebugScene implements Scene {
     const toggles = ctx.controls.keyboard.toggles;
     const opens = travel ? (...a: Parameters<Travel["opens"]>) => toggles.get("journeys") && travel.opens(...a) : undefined;
     const fighters = new Fighters({ world: view.world, p1, p2, scale: SPRITE_SCALE, audio: ctx.audio, effects, projectiles, opens, rules });
-    fighters.start(stage, { p1: mode.p1?.at, p2: mode.p2?.at });
+    fighters.start(stage, { p1: req.at1, p2: req.at2 });
     if (req.hp1 !== undefined) fighters.player.setHealth(req.hp1);
     if (req.ki1 !== undefined) fighters.player.setKi(req.ki1);
     for (const body of fighters.bodies) {
@@ -234,11 +215,10 @@ export class DebugScene implements Scene {
         notices.push(showMessage(ctx.page.notices, `${name}: no sheet for "${arena.time}" — in its own colours`, true));
       }
     }
-    // Over the two of them, so a mode set in a corner shows the corner.
+    // Over the two of them, so two set in a corner show the corner.
     const camera = new Camera({ screen: VIEW.width, world: stage.width, floor: stage.groundY });
     camera.centreOn(fighters.player.x, fighters.opponent?.x ?? fighters.player.x);
-    // The dummy waits for `T`, even with a timeline written in the mode
-    // (owner, 2026-10-30).
+    // The dummy and the AI wait for autoplay, `T` (owner, 2026-10-30).
 
     for (const def of defs) if (!def.states) notices.push(showMessage(ctx.page.notices, `${def.name}: no states.json`, true));
     const health = fighters.status().health;
@@ -266,15 +246,8 @@ export class DebugScene implements Scene {
       new CameraNotes(camera),
       new Shake(),
       fighters,
-      dummy,
-      dummy1,
-      new Ai(aiSetup, (text) => logEvent(`P2 ${text}`), scripts?.p2 ?? null),
-      // his own dice, from the same seed: one number still names the whole fight
-      req.ai1 || scripts?.p1
-        ? { ai: new Ai({ ...aiSetup, seed: aiSetup.seed + 1 }, (text) => logEvent(`P1 ${text}`), scripts?.p1 ?? null), always: !!req.ai1 }
-        : null,
+      drivers as [Driver, Driver],
       req,
-      offered,
       effects,
       hud,
       new Readouts(ctx.page),
@@ -300,9 +273,8 @@ export class DebugScene implements Scene {
     }
     if (this.waiting) {
       // the key that wakes it is for waking only: Space would refill the
-      // health a mode or the address set, N leave the mode
+      // health the address set
       controls.keyboard.takeRefill();
-      controls.keyboard.takeModeStep();
       if (!this.waiting.awake()) return null;
       this.waiting.prompt.destroy();
       this.waiting = null;
@@ -313,42 +285,32 @@ export class DebugScene implements Scene {
     // a KO's half speed: an odd frame only draws ($0E:821C); a counter's strike, slowed to be read (owner, 2026-11-28)
     const frame = this.frame++;
     const slow = counterTuning(this.req).slow;
-    if (this.round.skips(frame) || (slow > 1 && this.fighters.slowed && frame % slow !== 0)) return this.nextMode(controls);
+    if (this.round.skips(frame) || (slow > 1 && this.fighters.slowed && frame % slow !== 0)) return null;
     // a journey moves only those it carries
     if (this.journeying) {
       if (!this.journeying.step()) this.journeying = null;
       this.effects.update(false, this.camera.screen);
-      return this.nextMode(controls);
+      return null;
     }
     // under the announcement only the announcement moves
     if (this.round.holds) {
       this.round.step(this.fighters.bodies, true, true);
       this.effects.update(false, this.camera.screen);
-      return this.nextMode(controls);
+      return null;
     }
     const locked = this.round.locked || !this.opening.over;
     // taken even while locked: a press keeps until someone takes it, and it
     // would otherwise be the fight's first move
     const pressed = controls.frame();
-    const who = controls.keyboard.toggles.opponent;
-    const dummy = this.dummy.input({
-      on: who === "dummy",
-      facing: this.fighters.opponent?.facing ?? -1,
-      // Read before the bodies move, which is the freeze this frame will use.
-      frozen: this.fighters.frozen,
-    });
-    const one = this.dummy1?.input({
-      on: who === "dummy",
-      facing: this.fighters.player.facing,
-      frozen: this.fighters.frozen,
-    });
-    // the AI looks every frame, even locked, so it sees an intro end as a player does
-    const foe = this.fighters.opponent;
-    const ai = who === "ai" && foe ? this.ai.input(sightOf(foe, this.fighters.player)) : NO_INPUT;
-    const ai1 = this.ai1 && foe && (this.ai1.always || who === "ai") ? this.ai1.ai.input(sightOf(this.fighters.player, foe)) : null;
+    const autoplay = controls.keyboard.toggles.get("autoplay");
+    // Read before the bodies move, which is the freeze this frame will use.
+    const frozen = this.fighters.frozen;
+    const { player, opponent } = this.fighters;
+    const one = inputOf(1, this.drivers[0], { autoplay, pressed, me: player, foe: opponent, frozen });
+    const two = opponent ? inputOf(2, this.drivers[1], { autoplay, pressed, me: opponent, foe: player, frozen }) : NO_INPUT;
     this.fighters.update(
-      locked ? NO_INPUT : (ai1 ?? one ?? pressed),
-      locked ? NO_INPUT : who === "ai" ? ai : dummy,
+      locked ? NO_INPUT : one,
+      locked ? NO_INPUT : two,
       { bodies: this.camera.world, shots: this.camera.screen, view: { x: this.camera.x, y: this.camera.y } },
     );
     // Pushed apart before the camera reads the moves, as the original evens
@@ -377,7 +339,7 @@ export class DebugScene implements Scene {
     this.cameraNotes.shake(this.shake.offset);
     tickLog();
     this.effects.update(this.fighters.frozen, this.camera.screen);
-    return this.nextMode(controls);
+    return null;
   }
 
   /**
@@ -394,19 +356,6 @@ export class DebugScene implements Scene {
     if (this.again) return pressed ? { ...this.req } : null;
     this.again = this.prompt("press any button to fight again");
     return null;
-  }
-
-  /**
-   * `N` steps to the next mode by asking to be rebuilt, which is the machinery
-   * the character select already uses — so the address bar always says which
-   * setup is running and can be copied straight into a bug report. Everything
-   * reloads with it: health, positions and the timeline all start over, which
-   * for a written-down situation is the point rather than the price.
-   */
-  private nextMode(controls: Controls): SceneRequest | null {
-    if (!controls.keyboard.takeModeStep()) return null;
-    const mode = nextOffered(this.modes, this.req.mode);
-    return mode === null ? null : { ...this.req, scene: "debug", mode };
   }
 
   render(controls: Controls): void {
@@ -489,10 +438,10 @@ function fatigueTuning(r: DebugRequest): FatigueTuning {
   };
 }
 
-/** What a recording made from here is a recording *of*: mode 0's number alone means nothing. */
-function situationOf(r: DebugRequest, mode: unknown): string[] {
+/** What a recording made from here is a recording *of*: who fights, who plays them, and everything asked. */
+function situationOf(r: DebugRequest): string[] {
   return [
-    `debug mode ${r.mode}: ${JSON.stringify(mode)}`,
+    `debug: ${sidesLine(r)}`,
     `p1=${r.p1} p2=${r.p2}` +
       (r.arena ? ` arena=${r.arena}${r.time ? ` time=${r.time}` : ""}` : "") +
       (r.hp1 !== undefined ? ` hp1=${r.hp1}` : "") +
@@ -508,8 +457,7 @@ function situationOf(r: DebugRequest, mode: unknown): string[] {
       (r.kirush !== undefined ? ` kirush=${r.kirush}` : "") +
       BALANCE_KEYS.map((k) => (r[k] !== undefined ? ` ${k}=${r[k]}` : "")).join("") +
       ` ${aiLine(r)}` +
-      (r.ai1 ? " ai1=1" : "") +
-      (r.aiscript !== undefined ? ` aiscript=${r.aiscript}` : ""),
+      "",
   ];
 }
 

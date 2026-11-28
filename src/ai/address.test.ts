@@ -3,7 +3,7 @@ import type { DebugRequest } from "../scene";
 import { aiLine, aiSetupOf, aiStanding, reAi } from "./address";
 import { AI_STANDING } from "./brain";
 
-const base: DebugRequest = { scene: "debug", p1: "goku", p2: "goku", mode: 0 };
+const base: DebugRequest = { scene: "debug", p1: "goku", p2: "goku" };
 
 describe("the AI in the address", () => {
   it("plays the standing setup unless asked, and what is asked where it is", () => {

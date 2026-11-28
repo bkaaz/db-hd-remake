@@ -78,7 +78,7 @@ describe("the debug dummy", () => {
     expect(run(dummy, 3).map((f) => f.attack)).toEqual([false, false, true]);
   });
 
-  it("keeps swinging on a timer when a mode says nothing about it", () => {
+  it("keeps swinging on a timer when its script says nothing about it", () => {
     // The behaviour `T` has always had, now expressed as the default script.
     const frames = run(built({}), 91);
     expect(frames.slice(0, 90).some((f) => f.attack)).toBe(false);
@@ -146,10 +146,14 @@ describe("a button held through its step", () => {
   });
 });
 
-describe("data/debug.json", () => {
-  const { modes } = JSON.parse(readFileSync("data/debug.json", "utf8")) as { modes: { p2?: Script }[] };
+describe("data/dummy-scripts.json", () => {
+  const { scripts } = JSON.parse(readFileSync("data/dummy-scripts.json", "utf8")) as { scripts: (Script & { name: string })[] };
 
-  it.each(modes.map((mode, i) => [i, mode] as const))("mode %i is a timeline the dummy can play", (_, mode) => {
-    expect(typeof Dummy.from(mode.p2)).toBe("object");
+  it.each(scripts.map((s) => [s.name, s] as const))("%s is a timeline the dummy can play", (_, script) => {
+    expect(typeof Dummy.from(script)).toBe("object");
+  });
+
+  it("names each script once", () => {
+    expect(new Set(scripts.map((s) => s.name)).size).toBe(scripts.length);
   });
 });

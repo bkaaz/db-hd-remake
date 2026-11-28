@@ -3,15 +3,15 @@ import { queryFor } from "./scene";
 import { firstRequest } from "./sceneSource";
 
 const at = (query = "") => new URL(`http://localhost:5173/${query}`);
-const vegeta = queryFor({ scene: "debug", p1: "vegeta", p2: "goku", mode: 5, arena: "tournament", time: "night" });
+const vegeta = queryFor({ scene: "debug", p1: "vegeta", p2: "goku", arena: "tournament", time: "night" });
 
 describe("firstRequest", () => {
   it("takes the remembered request when the address says nothing", () => {
-    expect(firstRequest(at(), vegeta).request).toEqual({ scene: "debug", p1: "vegeta", p2: "goku", mode: 5, arena: "tournament", time: "night" });
+    expect(firstRequest(at(), vegeta).request).toEqual({ scene: "debug", p1: "vegeta", p2: "goku", arena: "tournament", time: "night" });
   });
 
   it("lets an address that says anything win over the remembered one", () => {
-    expect(firstRequest(at("?scene=debug&p1=cell"), vegeta).request).toMatchObject({ p1: "cell", p2: "cell", mode: 0 });
+    expect(firstRequest(at("?scene=debug&p1=cell"), vegeta).request).toMatchObject({ p1: "cell", p2: "cell" });
   });
 
   it("starts at the default with nothing remembered", () => {
@@ -19,9 +19,9 @@ describe("firstRequest", () => {
   });
 
   it("drops a remembered request that no longer reads, and says so", () => {
-    const first = firstRequest(at(), "?scene=debug&mode=x");
+    const first = firstRequest(at(), "?scene=debug&c2=robot");
     expect(first.request).toEqual({ scene: "select" });
-    expect(first.notice).toContain("mode");
+    expect(first.notice).toContain("c2");
   });
 
   it("still shouts at a bad address", () => {
