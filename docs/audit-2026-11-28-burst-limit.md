@@ -77,6 +77,43 @@ Xbox pad) and the recording agree:
 - A guard that fills the fatigue gauge: in the middle of a rush the CPU's gauge
   ran full, it went into the dizzy state and the gauge reset (−979).
 
+**Timing and links** [measured; ms of wall clock, 17 ms ≈ a frame at 60 fps;
+Training, CPU standing]
+- **One X**: hits 100 ms after the press; the victim reels **430 ms**; the
+  attacker is free ~100 ms before him (**+6 frames**). X X X stopped there:
+  both free at the same moment (0 advantage) — the third blow is the one a
+  string should not stop on.
+- **The rush's cadence**: presses ~180–330 ms apart, each blow lands
+  80–110 ms after its press; every gap is well inside the 430 ms reel, so the
+  whole string is a true combo with room to spare.
+- **RT + Y cancels a rush blow on the frame it lands** (seen 80 ms after the
+  press of X3 and of X5): the stun is a cancel out of any depth, not a link.
+  Its blow lands ~450 ms after the cancel; the stun then lasts ~2.75 s.
+- **Out of the stun**: a Kamehameha (→ + B) started 320 ms into the stun
+  lands its first hit ~1 s later — inside the stun; four hits and a fifth
+  that knocks him back and down. The Super Dragon Fist (← + B, then B mashed,
+  → + B) started 640 ms into the stun: six hits over ~3 s, each press
+  ~250–400 ms apart, its last a **knockback in flight**.
+- **What a pursuit (RT) can follow**: only a body **flying from a knockback**
+  (the Dragon Fist's end: three pursuit links, ~750 ms apart, a bar each),
+  **not one already down** — the Kamehameha's end floors him, and no pursuit
+  came out of it (owner: "not possible from that position"). The ender
+  decides whether a chase can follow.
+- **After the stun, the attacker is the one held**: he is locked **~2.45 s**
+  after his heavy smash lands (four of four), the stun lasts ~2.75 s, so a
+  rush can only start in its last ~0.25 s — a press within ~10–12 frames,
+  X taking 0.1 s to land. The owner mostly missed it (the X landed 20–30 ms
+  after the stun ended: a fresh combo); once it went in, and **a second stun
+  in the same combo worked**, at full damage. **Supers cancel that lock**
+  (a Kamehameha 0.32 s into the stun). So BL steers the stun into a super;
+  the rush after it is a hard link, allowed, not punished.
+- A stun on a body already in the air (after X4's launch) is no stun: he is
+  knocked away instead.
+- Route the owner plays: rush → RT + Y (stun) → a super → pursuit while ki
+  lasts. Each step is gated by one rule: the stun by a bar and the cancel,
+  the super by the stun's length, the pursuit by the super's last blow being
+  a knockback, the chain by ki.
+
 **Goku's command list, Ki Blast and Etc** [owner's screenshots]: → + B
 Kamehameha; ← + B, B B B, → + B Super Dragon Fist (a sequence); ↑ + B Super
 Kamehameha (the ultimate); B B B B a string of ki blasts; → → + B a ki blast
@@ -205,6 +242,16 @@ guides, later patches may differ]
   the rush stays one string whose ender only the depth picks. Ours spends the
   direction on the rush's *ender*; BL on *which smash string*. Both at once
   may be too many choices (BL's main criticism).
+- **What follows a stun is decided by the attacker's recovery, not by the
+  stun**: BL holds the attacker for most of the stun and lets only supers
+  cancel out of it, so the stun leads into a super by design and a rush after
+  it is a tight link for the skilled. Ours: the crumple is short and the
+  attacker free at once; to steer it the same way, a long stun with a long
+  recovery on the blow that causes it, cancellable only into a special.
+- **Name the gate of every step of a route** (BL: the stun costs a bar and
+  is a cancel; the super must fit in the stun; a pursuit needs the last blow
+  to send him flying, not down; the chain ends with ki) — each limit is one
+  rule a player can learn.
 - **Ki from offence**: BL's +82 ki per blow landed pays the attacker for
   attacking — with ki refilling by itself that keeps the bars moving and the
   fight forward; ours gains ki only by charging.
