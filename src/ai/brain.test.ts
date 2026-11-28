@@ -8,6 +8,7 @@ const body = (x: number, more: Partial<Body> = {}): Body => ({
   state: "stand",
   airborne: false,
   attacking: false,
+  canHit: false,
   stunned: false,
   hits: 0,
   gone: false,
@@ -23,7 +24,7 @@ function play(setup: Partial<AiSetup>, frames: number, foeAt: (f: number) => Par
   const ai = new Ai({ ...AI_STANDING, ...setup });
   return Array.from({ length: frames }, (_, f) => {
     const { x, ...more } = foeAt(f);
-    const sight: Sight = { me: body(meX), foe: body(x, { facing: -1, ...more }) };
+    const sight: Sight = { me: body(meX), foe: body(x, { facing: -1, ...more }), landed: 0 };
     return ai.input(sight);
   });
 }
@@ -83,7 +84,7 @@ describe("Ai", () => {
   it("counters while it reels with guard alone, past the hit's pause", () => {
     const ai = new Ai({ ...AI_STANDING, counters: 100 });
     const inputs = Array.from({ length: 40 }, (_, f) =>
-      ai.input({ me: body(100, { stunned: f >= 2, hits: f >= 2 ? 1 : 0 }), foe: body(140, { facing: -1, attacking: true, state: "rush_1" }) }),
+      ai.input({ me: body(100, { stunned: f >= 2, hits: f >= 2 ? 1 : 0 }), foe: body(140, { facing: -1, attacking: true, state: "rush_1" }), landed: 0 }),
     );
     const at = inputs.findIndex((w) => w.guard);
     expect(at).toBeGreaterThanOrEqual(12);
@@ -102,9 +103,21 @@ describe("Ai", () => {
     expect(play({ specials: 0 }, 600, () => ({ x: 400 })).some((w) => w.blast)).toBe(false);
   });
 
+  it("punishes a blow of his spent close by, with all of its aggression", () => {
+    const inputs = play({ aggression: 100, defence: 0, counters: 0, reaction: 0 }, 30, (f) => ({ x: 150, attacking: f < 20, canHit: f < 10 }));
+    expect(inputs[10].attack).toBe(true);
+  });
+
+  it("puts a guard up as he walks into reach, and never without defence", () => {
+    const walksIn = (f: number) => ({ x: 300 - f * 4 });
+    const at = (setup: Partial<AiSetup>) => play({ aggression: 0, specials: 0, reaction: 0, ...setup }, 60, walksIn).findIndex((w) => w.holding.guard);
+    expect(at({ defence: 100 })).toBe(23);
+    expect(at({ defence: 0 })).toBe(-1);
+  });
+
   it("presses nothing while it reels", () => {
     const ai = new Ai({ ...AI_STANDING, aggression: 100, defence: 0, counters: 0 });
-    const inputs = Array.from({ length: 60 }, () => ai.input({ me: body(100, { stunned: true }), foe: body(140, { facing: -1 }) }));
+    const inputs = Array.from({ length: 60 }, () => ai.input({ me: body(100, { stunned: true }), foe: body(140, { facing: -1 }), landed: 0 }));
     expect(inputs.some((w) => pressedAny(w) || w.left || w.right)).toBe(false);
   });
 });

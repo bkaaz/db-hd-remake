@@ -118,6 +118,7 @@ export interface DebugRequest {
   aictr?: number;
   aichase?: number;
   aisp?: number;
+  aicombo?: number;
   /** Player one played by an AI too, whatever the opponent switch says — a fight that plays itself, for a check. */
   ai1?: boolean;
 }

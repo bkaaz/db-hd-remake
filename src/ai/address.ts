@@ -9,11 +9,11 @@ import { AI_STANDING, type AiSetup } from "./brain";
  */
 
 /** The request's keys for the AI, beside the setup's field each stands for. */
-export const AI_KEYS = { aiseed: "seed", aireact: "reaction", aiatk: "aggression", aidef: "defence", aictr: "counters", aichase: "chase", aisp: "specials" } as const;
+export const AI_KEYS = { aiseed: "seed", aireact: "reaction", aiatk: "aggression", aidef: "defence", aictr: "counters", aichase: "chase", aisp: "specials", aicombo: "combos" } as const;
 export type AiKey = keyof typeof AI_KEYS;
 
 /** Each key's greatest value: frames for the reaction, a seed's five digits, a weight's 100. */
-export const AI_MAX: Record<AiKey, number> = { aiseed: 99999, aireact: 60, aiatk: 100, aidef: 100, aictr: 100, aichase: 100, aisp: 100 };
+export const AI_MAX: Record<AiKey, number> = { aiseed: 99999, aireact: 60, aiatk: 100, aidef: 100, aictr: 100, aichase: 100, aisp: 100, aicombo: 100 };
 
 /** What the AI plays with for `r`: what it asks, the standing setup where not. */
 export function aiSetupOf(r: DebugRequest): AiSetup {

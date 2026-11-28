@@ -1,4 +1,5 @@
 import type { AiSetup } from "./brain";
+import { combo, route } from "./combo";
 import { charge, gap, grab, guard, jumpIn, rush, special, sweep, wait, walk, type Plan } from "./plans";
 import type { Random } from "./random";
 import type { Sight } from "./sight";
@@ -23,17 +24,19 @@ export function choose(s: Sight, setup: AiSetup, r: Random): Plan {
   const a = setup.aggression / 100;
   const sp = setup.specials / 100;
   const d = gap(s);
-  // nothing lands on a body on the floor: wait for him to stand
-  if (s.foe.lying) return wait(r.between(6, 16));
+  // nothing lands on a body on the floor, and one in flight is the chase's: wait for him
+  if (s.foe.lying || s.foe.chaseable) return wait(r.between(6, 16));
   const ki = s.me.ki;
   const shoot = (): Plan =>
     special(
       r.pick([["fwd", ki >= SPECIAL_KI ? 3 : 0], ["back", ki >= SPECIAL_KI ? 1 : 0], ["down", ki >= ULTIMATE_KI ? 1 : 0], ["none", 1]] as const),
       r.chance(0.5) ? 0 : r.between(10, 50),
     );
+  const c = setup.combos / 100;
   if (d < REACH)
     return r.pick<() => Plan>([
-      [() => rush(r.between(1, 4), r.pick([["fwd", 1], ["back", 1], ["down", 1], ["smash", 1], ["none", 1]] as const)), a],
+      [() => rush(r.between(1, 4), r.pick([["fwd", 1], ["back", 1], ["down", 1], ["smash", 1], ["none", 1]] as const)), a * (1 - c)],
+      [() => combo(...route(r, ki)), a * c],
       [() => sweep(), a * 0.3],
       [() => grab(), a * 0.2],
       [() => guard(r.between(10, 30)), (setup.defence / 100) * 0.4],

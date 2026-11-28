@@ -9,6 +9,11 @@ import type { Entity } from "../entity/entity";
 export interface Sight {
   me: Body;
   foe: Body;
+  /**
+   * Blows of its own landed on him this combo — seen at once, never late: a
+   * player sees his blow connect in its pause, which is when he confirms it.
+   */
+  landed: number;
 }
 
 export interface Body {
@@ -22,6 +27,8 @@ export interface Body {
   airborne: boolean;
   /** In a blow, gone in one coming, or with a shot out. */
   attacking: boolean;
+  /** His blow can still land: attacking without it is the blow's recovery. */
+  canHit: boolean;
   /** Reeling from a blow. */
   stunned: boolean;
   /** Blows landed on him this combo: one more is one more taken. */
@@ -44,6 +51,7 @@ export function bodyOf(e: Entity): Body {
     state: e.state,
     airborne: e.airborne,
     attacking: e.attacking,
+    canHit: e.canHit,
     stunned: e.stunned,
     hits: e.combo.hits,
     gone: e.hidden,
@@ -55,4 +63,4 @@ export function bodyOf(e: Entity): Body {
 }
 
 /** The fight from `me`'s side. */
-export const sightOf = (me: Entity, foe: Entity): Sight => ({ me: bodyOf(me), foe: bodyOf(foe) });
+export const sightOf = (me: Entity, foe: Entity): Sight => ({ me: bodyOf(me), foe: bodyOf(foe), landed: foe.combo.hits });

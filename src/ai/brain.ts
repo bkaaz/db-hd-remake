@@ -1,5 +1,6 @@
 import type { WorldInput } from "../entity/entity";
-import { choose } from "./choose";
+import { choose, REACH } from "./choose";
+import { combo, route } from "./combo";
 import { chase, counter, gap, guard, inputOf, type Plan } from "./plans";
 import { Random } from "./random";
 import type { Sight } from "./sight";
@@ -34,13 +35,18 @@ export interface AiSetup {
   chase: number;
   /** How often it shoots from a distance. */
   specials: number;
+  /** How often a rush goes on into a combo, each blow confirmed — the chase, a special — rather than a string thrown blind. */
+  combos: number;
 }
 
-export const AI_STANDING: AiSetup = { seed: 1, reaction: 12, aggression: 50, defence: 50, counters: 30, chase: 50, specials: 30 };
+export const AI_STANDING: AiSetup = { seed: 1, reaction: 12, aggression: 50, defence: 50, counters: 30, chase: 50, specials: 30, combos: 50 };
 
 /** Frames after a hit taken that a counter's guard may come, pause and all. */
 const REEL_EARLIEST = 10;
 const REEL_LATEST = 30;
+
+/** How far past a rush's reach a spent blow of his is still punished: his blow carried him in. */
+const PUNISH_REACH = 16;
 
 /** Close enough that a blow of his is worth answering. */
 const THREAT = 110;
@@ -66,7 +72,7 @@ export class Ai {
   input(now: Sight): WorldInput {
     this.seen.push(now);
     while (this.seen.length > this.setup.reaction + 1) this.seen.shift();
-    const s: Sight = { me: now.me, foe: this.seen[0].foe };
+    const s: Sight = { me: now.me, foe: this.seen[0].foe, landed: now.landed };
     this.react(s, this.last ?? s);
     this.last = s;
 
@@ -98,9 +104,22 @@ export class Ai {
       if (chance(this.setup.counters)) return this.begin(counter(false, 0));
       if (chance(this.setup.defence)) return this.begin(guard());
     }
-    // sent flying, by its blow or its last chase's
+    // his blow spent close by — blocked or missed: punished as he recovers, the rush pressed into the guard's end
+    const spent = s.foe.attacking && was.foe.canHit && !s.foe.canHit && !s.foe.gone;
+    if (spent && !s.me.stunned && !s.me.attacking && gap(s) < REACH + PUNISH_REACH && chance(this.setup.aggression)) {
+      return this.begin(combo(...route(this.random, s.me.ki)));
+    }
+    // walking into reach: a guard put up before his blow, which it could not see in time
+    const nears = gap(s) < THREAT && gap(was) >= THREAT && !s.foe.attacking;
+    if (nears && !s.me.attacking && !this.answering() && !this.comboing() && chance(this.setup.defence)) return this.begin(guard(this.random.between(15, 40)));
+    // sent flying, by its blow or its last chase's — a combo chases on its own
     const flies = s.foe.chaseable && (!was.foe.chaseable || s.foe.state !== was.foe.state);
-    if (flies && this.plan?.name.startsWith("chase") !== true && chance(this.setup.chase)) this.begin(chase(this.random.chance(0.25)));
+    if (flies && !this.comboing() && this.plan?.name.startsWith("chase") !== true && chance(this.setup.chase)) this.begin(chase(this.random.chance(0.25)));
+  }
+
+  /** In a combo, which goes on by what lands and nothing else. */
+  private comboing(): boolean {
+    return !!this.plan?.name.startsWith("combo");
   }
 
   /** In a plan that answers him — a guard or a counter — which a new blow does not replace. */

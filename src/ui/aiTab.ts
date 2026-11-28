@@ -12,6 +12,7 @@ const WEIGHTS: [AiKey, string][] = [
   ["aictr", "counters"],
   ["aichase", "chase"],
   ["aisp", "specials"],
+  ["aicombo", "combos"],
 ];
 
 /**
