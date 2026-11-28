@@ -1,0 +1,188 @@
+# Audit: the fight against Burst Limit and Sparking! Zero (2026-11-28)
+
+**Status: a dated record, written 2026-11-28, temporary.** The session that
+implements it takes each point to where it belongs — a decision to
+[`combat.md`](./combat.md), work to [`plan.md`](./plan.md), a bug to
+[`bugs.md`](./bugs.md), what the games do to [`inspiration.md`](./inspiration.md)
+— and then deletes this file. Git keeps it. Everything about our code is as of
+commit `727d52a`.
+
+Done in the owner's Burst Limit modding session: BL's PS3 code read
+(decompiled), the game measured live (a logger reading both fighters' action,
+ki and fatigue every frame during a VS fight), reviews and guides read.
+
+Marks: **[code]** read from BL's code · **[measured]** recorded in BL ·
+**[src]** a manual, review or guide (linked at the end) · **[players]** forum
+sentiment, not data · **`?`** not confirmed · **[rec]** a recommendation, the
+owner decides.
+
+## 1. Burst Limit, what it actually does
+
+**Ki** [code, measured]
+- A bar is 1000; the full gauge 3000. It **refills by itself** at a
+  per-fighter rate — measured ~190–360 ki/s, one bar in 3–5 s — and the
+  attacker gains **+81 to +91 per blow landed**. No manual charge in the
+  original (the X360 recomp adds one as a mod).
+- Costs measured: ki blast −100; ready-stance teleport −1000; heavy smash with
+  RT −1000; each pursuit link −1000; an ultimate the whole 3000.
+- Aura Spark drains 15 ki per update (a full gauge lasts ~3 s).
+
+**Fatigue** [code, measured] — a gauge of 1000.
+- What fills it: dodge **+50**, blocked blow **+12 to +20**, blow taken
+  **+21 to +42** (damage/4 in the code), big smash taken +72 to +93,
+  ready-stance teleport **+150**; a move may add its own amount.
+- **It drains by itself**: ~2.4/s normally (×2 with a full ki gauge),
+  **~45/s in Aura Spark** (owner). An ultimate also cleared part or all of it.
+- Full: not an immediate collapse. The next blow left him dizzy for ~4 s, then
+  **the gauge reset to ~0** and he could act at once.
+
+**Defence** [code, measured, src manual]
+- Guard held blocks. Guard **tapped as a blow lands = dodge** (five random dodge
+  animations), +50 fatigue, no ki. Away + guard as the blow lands = **ready
+  stance**: teleport behind the attacker, 1 bar + 150 fatigue; free of ki in
+  Aura Spark; the attacker gains 50 ki.
+- **No lockout against mashing** [code, measured]: a tap that meets no blow is
+  a plain guard. The owner tapped every ~0.1–0.2 s and got a dodge on every
+  blow that came (five in ~3 s). The brake is the price: fatigue.
+- Ki blasts are deflected with the same timing [src manual].
+
+**Pursuit** [measured, src manual]: RT after a knockback, 1 bar a link, again
+with RT + a direction. The owner's chain spent 4 bars in ~1.4 s and **ended
+when ki ran out** (the last link, with 228 ki, did not connect). How the
+defender escapes a pursuit was not found; Sparking! Zero's answer is taken
+instead (owner, §2).
+
+**Buttons** [src]: A guard, B ki (←/→ + B supers, ↑ + B ultimate), X rush,
+Y smash, A + X grab, A + Y taunt, LB Aura Spark, RB transform, LT blow-away
+attack, RT pursuit and the aura actions (RT + Y heavy smash, RT + B mega crush,
+RT + ←/→ + B EX super).
+
+**Reviews** [src: Den of Geek, HonestGamers; others only as snippets]
+- Praised: one guard button carries block, dodge and counter by timing;
+  no motion inputs; chains exist but are not required; ki refilling at a fixed
+  rate keeps fights a "seesaw"; audio cues help time the defence.
+- Criticised: too many buttons, a steep learning curve; the core loop (a string
+  that staggers, then a special) is old; defence timing is tricky for a
+  newcomer; few characters, and they play alike.
+
+## 2. Sparking! Zero, what is worth taking
+
+[src: Bandai Namco "Combos and Features", Insider Gaming, GINX — launch-era
+guides, later patches may differ]
+- **Escaping the chase = Z-Counter**: one button (R1) pressed just before the
+  chasing blow lands; back and forth until one side mistimes; **each link
+  raises the damage of the blow that finally lands**. The owner takes this
+  model for the pursuit.
+- **Two currencies**: ki for movement and offence (dashes, Vanishing Assault,
+  Z-Counter); a separate Skill Count for the strong defensive tools. Good
+  timing refills it (deflecting a ki blast).
+- **Sonic Sway**: a last-moment counter to a rush that also **drains the
+  attacker's ki**.
+- **Perception**: pressed *before* the blow — a read, not a reaction; a wrong
+  read is the risk.
+- **Revenge Counter**: escapes anything, mid-combo too, for a Skill Count — the
+  sure way out beside the timed one.
+- Vanishing Attack: the stick picks the launch direction. Up/down just before
+  hitting a wall or the floor recovers. A guard held too long is punished.
+- Windows [players]: the Super Counter's is ~2 frames; in a Z-Counter chain
+  each window is shorter than the last; no lockout confirmed.
+- Criticised [players, GamingTrend review]: counters too easy, so **teleport
+  duels that waste time**; a Z-Counter chain becomes a race **won by more ki**,
+  not by timing; some specials hit too hard, so few characters get played.
+
+## 3. Our code against them
+
+1. **Back + guard spends 20 ki by accident** (`combat/counterWindow.ts`). In
+   neutral, guard pressed with a direction held arms the counter; *away* is
+   `counter_away`, 20 ki. Walking back and pressing guard as a blow comes —
+   the most common 2D defence — teleports him if it lands within 9 frames. A
+   direction newly pressed while guard is held arms it too. → `bugs.md`.
+2. **The lockout is harsher than either game, and hidden.** A window run out
+   unmet locks the next press for 20 frames (`COUNTER_LOCKOUT`); nothing shows
+   it, and a mash every ~29 frames still covers ~9 of them. BL has none; SZ
+   has none confirmed. The owner finds it too harsh.
+3. **Fatigue never wears off** (`combat/fatigue.ts`): hits taken (5 each) and
+   counters (15/25) accumulate over the whole round, and a full gauge is a
+   collapse plus 300 frames tired. In BL it drains, a full gauge is one short
+   dizzy spell, and it is filled mostly by *defending* (block, dodge,
+   teleport) — ours leaves blocking free. Teleports in a row spend him; the
+   owner never ran out in BL or Budokai.
+4. **The chase loop uses two buttons**: RB to chase on, guard to counter it, so
+   an exchange switches buttons every beat. BL and SZ: one button.
+5. **No cheap timed defence**: guard tapped without a direction in neutral is a
+   plain block; the only timed option is the teleport. (The owner has no
+   sprites for a dodge.)
+6. **Manual ki charge (LB)**, while BL refills ki by itself and reviews praise
+   that; LB is also BL's Aura Spark button, and the aura is in `plan.md`.
+7. No tech roll after a knockdown (BL: any face button) and no ki-blast deflect
+   by guard timing (BL, SZ).
+8. Smaller, to decide: the throw is Attack + Smash (BL: guard + rush); the
+   counter's blow always lands (`forces`), so each counter is sure damage for
+   10 ki.
+
+## 4. Recommendations [rec]
+
+- **One vanish button in the chase loop** (→ `combat.md`): while a chase or an
+  exchange runs, the same button chases as the attacker and counters as the
+  one sent flying — SZ's Z-Counter. Guard stays the neutral defence.
+- **Arm the counter on the guard press only**, never on a direction pressed
+  while guard is held; *away* only with a direction pressed fresh with guard
+  (within a few frames), not held from before — keeps the away teleport the
+  owner wants as a choice, not a habit.
+- **Drop the lockout or shorten it** (try 6–10 on the debug bar's `lockout`)
+  and let the price brake spam, as BL does. If mashing still wins, a small
+  *visible* fatigue cost for a window run out unmet, not a hidden lockout.
+- **Better timing is cheaper** (owner's idea): the last frames of the window
+  are "perfect" — e.g. half the ki, no fatigue, its own flash and sound; or,
+  as SZ, a refund.
+- **Ki says whether he can, fatigue brakes spam**: let ki end a chase and an
+  exchange (the player sees the bars run out); let fatigue drain by itself
+  (fast outside combat or in the aura), filled by defending as well as by
+  hits; a full gauge a short dizzy spell and a reset, not a long punishment.
+- **An exchange must not be won by the bigger ki gauge**: a small fixed cost
+  per link, or paid by who starts it; keep the cap of three and the shrinking
+  windows; consider rising damage per link so it ends with a payoff.
+- **A defence that succeeds costs the attacker** (ki or fatigue), as Sonic Sway.
+- **The sure way out stays separate from the timed one**: the push-off out of
+  a combo (`plan.md`, "a shockwave") for a resource, the counter for timing.
+- **Ki refilling by itself** at least slowly, with Charge as a faster, risky
+  option — or none; and decide LB before the aura needs it.
+- Feedback for every timed action: a sound and a flash on a counter or a
+  perfect one; keep the button count low (BL's main criticism).
+- To consider: a tech roll after a knockdown; deflecting a ki blast by guard
+  timing (with the counter against projectiles in `plan.md`).
+
+## 5. The owner's decisions in this session (2026-11-28)
+
+- The **away teleport stays**: more resources for freedom — behind him, then
+  another attack. Also planned with the aura mode (BL's Aura Spark: LB +
+  direction vanishes behind, LB alone a vanishing attack).
+- A **push-off to break a combo**, as BL, is planned.
+- **No sprite-based dodge**; instead **better timing costs less**. A "blink"
+  with an afterimage (`fx/dissolve.ts`) is still to consider.
+- **The pursuit: Sparking! Zero's model is enough**; escaping it is not to be
+  looked for further in BL.
+- **The counter lockout is too harsh**: in those games the counter can be felt
+  for a little.
+
+## 6. Open
+
+- How a pursuit's defender escapes in BL (not needed after the decision above).
+- Rush, smash and their charging were not compared with BL in this audit.
+- BL's dodge window in frames was not measured.
+
+## Sources
+
+- Burst Limit manual (Xbox 360), the owner's scans (`inspiration.md`).
+- Burst Limit's PS3 code (BLES00231), decompiled, and live measurements, in the
+  owner's modding session.
+- X360 recomp: https://github.com/iExplosiveRage/DBZ-Burst-Limit-Recompiled
+  (fighter fields, layout, the ki-charge mod).
+- Den of Geek: https://www.denofgeek.com/games/dragon-ball-z-burst-limit-xbox-360-review
+- HonestGamers: https://www.honestgamers.com/7280/xbox-360/dragon-ball-z-burst-limit/review.html
+- Bandai Namco, SZ Combos and Features: https://en.bandainamcoent.eu/dragon-ball/news/dragon-ball-sparking-zero-combos-and-features
+- Insider Gaming, SZ defence guide: https://insider-gaming.com/dragon-ball-sparking-zero-defense-guide/
+- GINX, SZ dodge/vanish/counter: https://www.ginx.tv/en/?p=68381
+- Steam discussions (SZ counters): https://steamcommunity.com/app/1790600/discussions/0/596260925367937291 ,
+  https://steamcommunity.com/app/1790600/discussions/0/6687373800507159199
+- GamingTrend SZ review: https://gamingtrend.com/reviews/dragon-ball-sparking-zero-review-when-limits-push-back/

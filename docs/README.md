@@ -7,6 +7,9 @@
   plays a blow today.
 - [`inspiration.md`](./inspiration.md) — what the games we borrow from do;
   a reference shelf, not rules.
+- [`audit-2026-11-28-burst-limit.md`](./audit-2026-11-28-burst-limit.md) —
+  temporary: the fight against Burst Limit and Sparking! Zero, to be taken
+  into the files above and deleted.
 - [`data-format.md`](./data-format.md) — where an entity's files live and who
   writes them.
 - [`entity-editor.md`](./entity-editor.md) — the editor and its tabs.
