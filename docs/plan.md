@@ -65,6 +65,8 @@ hold for every fighter, not only one.
   pushes the attacker off with a wave around him — no timing, no damage, back
   to neutral, dear (ki or fatigue); the sure way out beside the counter's
   timed and cheaper one (`combat.md` §5).
+- **Shots meet** (owner, 2026-11-29): two shots that touch collide and burst,
+  rather than flying through each other (`match/projectiles.ts`).
 - **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
   vanish and its blow, guard the vanish alone, coming out beside him without
   striking — though the fight should not rest on vanishing and striking all
