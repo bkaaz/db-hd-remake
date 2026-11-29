@@ -10,6 +10,9 @@
 - [`audit-2026-11-28-burst-limit.md`](./audit-2026-11-28-burst-limit.md) —
   temporary: the fight against Burst Limit and Sparking! Zero, to be taken
   into the files above and deleted.
+- [`audit-2026-11-29-rush-smash.md`](./audit-2026-11-29-rush-smash.md) —
+  temporary: the rush's tempo, the four Smashes and the dash, proposals to be
+  taken into the files above and deleted.
 - [`data-format.md`](./data-format.md) — where an entity's files live and who
   writes them.
 - [`entity-editor.md`](./entity-editor.md) — the editor and its tabs.
