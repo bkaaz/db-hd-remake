@@ -478,9 +478,9 @@ describe("cancelBy closes the window a chain fires in", () => {
   });
 });
 
-describe("a string goes on once the swing is seen whole, hit or miss", () => {
+describe("a blow that connected cancels at once; one that missed once its swing is seen whole", () => {
   // punch: 2 frames of wind-up, 2 with a hit box, 6 of recovery; cancelBy 6,
-  // so a hit and a miss alike may cancel on frames 5 and 6.
+  // so a miss may cancel on frames 5 and 6, a hit from the frame it lands.
   const PUNCH = {
     steps: [
       { dur: 2, boxes: [{ type: "hurt" }] },
@@ -517,9 +517,22 @@ describe("a string goes on once the swing is seen whole, hit or miss", () => {
     expect(pressAfter(3)).toBe("punch");
   });
 
-  it("not while the hit box of a blow that landed is still out", () => {
-    expect(pressAfter(1, undefined, true)).toBe("punch");
-    expect(pressAfter(3, undefined, true)).toBe("punch");
+  it("a blow that landed, while its hit box is still out", () => {
+    expect(pressAfter(2, undefined, true)).toBe("kick");
+  });
+
+  it("a blow of several hits waits out its swing, landed or not, or it would cut off its own hits", () => {
+    const f = chained();
+    f.states.punch.rehit = 1;
+    const press = (frames: number): string => {
+      const sm = new StateMachine(f, { punch: PUNCH });
+      sm.update(ATTACK, QUIET);
+      for (let i = 0; i < frames; i++) sm.update(NONE, { ...QUIET, hitConfirmed: i >= 2 });
+      sm.update(MEDIUM, { ...QUIET, hitConfirmed: true });
+      return sm.current;
+    };
+    expect(press(2)).toBe("punch");
+    expect(press(4)).toBe("kick");
   });
 
   it("once the last hit box is gone", () => {
@@ -543,12 +556,11 @@ describe("a string goes on once the swing is seen whole, hit or miss", () => {
 
   it("keeps a press made early in the swing until the window opens: each press is one more blow", () => {
     const sm = new StateMachine(chained(), { punch: PUNCH });
-    const hit = { ...QUIET, hitConfirmed: true };
     sm.update(ATTACK, QUIET);
-    sm.update(MEDIUM, hit); // frame 1: pressed during the wind-up, once
-    for (let i = 0; i < 3; i++) sm.update(NONE, hit); // frames 2–4: the hit box is out
+    sm.update(MEDIUM, QUIET); // frame 1: pressed during the wind-up, once
+    sm.update(NONE, QUIET); // frame 2
     expect(sm.current).toBe("punch");
-    sm.update(NONE, hit); // frame 5: it is gone
+    sm.update(NONE, { ...QUIET, hitConfirmed: true }); // frame 3: it lands
     expect(sm.current).toBe("kick");
   });
 
@@ -564,11 +576,10 @@ describe("a string goes on once the swing is seen whole, hit or miss", () => {
     const sm = new StateMachine(f, { punch: PUNCH });
     const hit = { ...QUIET, hitConfirmed: true };
     sm.update(ATTACK, QUIET);
-    sm.update(MEDIUM, hit); // the next blow, pressed during the wind-up
-    sm.update({ ...NONE, smash: true }, hit); // and the one after, before the first is taken
-    for (let i = 0; i < 2; i++) sm.update(NONE, hit); // frames 3–4: the hit box is out
+    sm.update(MEDIUM, QUIET); // the next blow, pressed during the wind-up
+    sm.update({ ...NONE, smash: true }, QUIET); // and the one after, before the first is taken
     expect(sm.current).toBe("punch");
-    sm.update(NONE, hit); // the window: the first kept press wins
+    sm.update(NONE, hit); // it lands: the first kept press wins
     expect(sm.current).toBe("kick");
     sm.update(NONE, hit); // the second, handed on, with no press of its own
     expect(sm.current).toBe("slam");
@@ -587,9 +598,9 @@ describe("a string goes on once the swing is seen whole, hit or miss", () => {
     const sm = new StateMachine(f, { punch: PUNCH });
     const hit = { ...QUIET, hitConfirmed: true };
     sm.update(ATTACK, QUIET);
-    sm.update(MEDIUM, hit);
-    sm.update({ ...NONE, smash: true }, hit);
-    for (let i = 0; i < 4; i++) sm.update(NONE, hit);
+    sm.update(MEDIUM, QUIET);
+    sm.update({ ...NONE, smash: true }, QUIET);
+    for (let i = 0; i < 3; i++) sm.update(NONE, hit);
     expect(sm.current).toBe("kick");
     sm.update(ATTACK, hit); // the kick goes on to a jab: the smash, handed on once, is not handed again
     expect(sm.current).toBe("jab");

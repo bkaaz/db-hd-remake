@@ -99,6 +99,7 @@ export function renderChainGraph(
           on: e.when.replace(/pressed:|held:/g, ""),
           window: 0,
           opens: 0,
+          opensOnHit: 0,
           closes: 0,
           startup: 0,
           worst: 0,

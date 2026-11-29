@@ -27,8 +27,14 @@ export interface Link {
   on: string | null;
   /** Frames between the blow landing and the last frame it may be cancelled. */
   window: number;
-  /** Frame of the state the cancel opens on, once the swing is seen whole (`cancelWindow`). */
+  /** Frame of the state the cancel opens on for a miss, once the swing is seen whole (`cancelWindow`). */
   opens: number;
+  /**
+   * The earliest it opens for a blow that connected: the frame its hit box first
+   * appears, the cancel taken after the hit pause (`StateMachine.cancelable`).
+   * `opens` for a blow of several hits, which waits as a miss does.
+   */
+  opensOnHit: number;
   /** The last frame it may fire on — after `opens`, or the link never fires. */
   closes: number;
   /** Start-up of the attack being cancelled into. */
@@ -198,12 +204,14 @@ export function chainLinks(
     const startup = startupOf(anims[states[to]?.anim ?? ""]);
     const at = depth(from);
     const hitstun = scaledHitstun(attack.hitstun ?? baseHitstun, at);
+    const opens = cancelWindow(anim, attack.cancelBy)?.[0] ?? 1;
     return {
       from,
       to,
       on,
       window,
-      opens: cancelWindow(anim, attack.cancelBy)?.[0] ?? 1,
+      opens,
+      opensOnHit: attack.rehit === undefined ? Math.min(startupOf(anim) + 1, opens) : opens,
       closes,
       startup,
       worst: window + startup,

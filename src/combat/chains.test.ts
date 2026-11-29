@@ -123,6 +123,18 @@ describe("chainLinks", () => {
     expect(chainLinks(f, anims, 12).map((l) => l.launcher)).toEqual([false, false]);
   });
 
+  it("opens on the frame a blow can land if it connected, once its swing is over if it missed", () => {
+    const [link] = chainLinks(file(), anims, 12);
+    expect([link.opensOnHit, link.opens]).toEqual([5, 9]);
+  });
+
+  it("opens a blow of several hits as a miss, landed or not", () => {
+    const f = file();
+    f.states.a.rehit = 2;
+    const [link] = chainLinks(f, anims, 12);
+    expect(link.opensOnHit).toBe(link.opens);
+  });
+
   it("survives a chain authored as a loop", () => {
     const f = file();
     f.states.c.transitions = [{ when: ["cancelable", "pressed:attack"], to: "a" }];

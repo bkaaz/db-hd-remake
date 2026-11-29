@@ -1619,14 +1619,19 @@ export class StateMachine {
   }
 
   /**
-   * Inside this attack's cancel window (`cancelWindow`). A blow that connected
-   * in an animation the machine was not given has only its `cancelBy`.
+   * May this attack be cancelled now. A blow that connected may from its first
+   * frame after the hit pause — the pause stops this clock, so that is the next
+   * `update`; one that missed waits out its swing (`cancelWindow`), which is
+   * what punishes a string thrown at nothing. A blow of several hits (`rehit`)
+   * waits too, or the cancel would cut off its own later hits. `cancelBy`
+   * closes both.
    */
   private cancelable(connected: boolean): boolean {
     const by = this.def.cancelBy;
     const window = cancelWindow(this.anims[this.def.anim], by);
     const at = this.elapsed + this.animAt;
     if (window === null) return connected && (by === undefined || at <= by);
+    if (connected && this.def.rehit === undefined) return at <= window[1];
     return at >= window[0] && at <= window[1];
   }
 }

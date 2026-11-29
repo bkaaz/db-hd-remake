@@ -97,13 +97,12 @@ export function activeEndOf(anim: AnimSteps | undefined): number {
 }
 
 /**
- * The frames of its state, counted from 1 on entering, in which a blow may be
- * cancelled into the next: from the frame its last hit box is gone, so the
- * swing is seen whole and the next blow follows it rather than lands on top of
- * it (owner, 2026-11-24), to its `cancelBy`. A hit box drawn to the very end
- * opens it on the last frame, or it would never open. The same whether it
- * landed or missed, so a string keeps one rhythm; what punishes a miss comes
- * later. Null for an animation that cannot hit.
+ * The frames of its state, counted from 1 on entering, in which a blow that
+ * **missed** may be cancelled into the next: from the frame its last hit box is
+ * gone, so a string thrown at nothing is seen whole, to its `cancelBy`. One
+ * that connected opens as soon as it lands (`StateMachine.cancelable`; owner,
+ * 2026-11-29). A hit box drawn to the very end opens it on the last frame, or
+ * it would never open. Null for an animation that cannot hit.
  */
 export function cancelWindow(anim: AnimSteps | undefined, cancelBy: number | undefined): [number, number] | null {
   const end = activeEndOf(anim);

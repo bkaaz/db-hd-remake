@@ -19,6 +19,7 @@ const SWITCHES: [Toggle, string][] = [
   ["autoplay", "CPU"],
   ["boxes", "boxes"],
   ["readout", "readout"],
+  ["hitstun", "hitstun"],
 ];
 
 export class SwitchBar {

@@ -288,14 +288,17 @@ no frame before the next and the buffer keeps a press its whole window.
 - **Link** — the attack finishes, control returns, the defender is still in
   hitstun. It falls out of hitstun against recovery; nothing builds it.
 - **Cancel** — the attack is interrupted by the next one, through the
-  `cancelable` trigger: from the frame its last hit box is gone — the last
-  frame, if it is drawn to the end — up to its `cancelBy`, so the swing is
-  seen whole and the next blow follows it rather than lands on top of it
-  (owner, 2026-11-24; `cancelWindow` in `combat/swing.ts`). Its button,
-  pressed any time in the blow, is kept until then, not for the buffer's 12
-  frames. A miss gets the
-  same window as a hit, so a string goes on whether it lands or not — an
-  experiment; what punishes a whiffed string is still open.
+  `cancelable` trigger, up to its `cancelBy`. **A blow that landed or was
+  blocked cancels as soon as its hit pause ends; one that missed only once its
+  last hit box is gone** — the last frame, if it is drawn to the end — so a
+  string thrown at nothing is seen whole, and that is its price (owner,
+  2026-11-29, to be tried in the game; `StateMachine.cancelable`,
+  `cancelWindow` in `combat/swing.ts`). A blow of several hits (`rehit`) waits
+  as a miss does, or it would cut off its own hits. Its button, pressed any
+  time in the blow, is kept until then, not for the buffer's 12 frames.
+  `npm run chains` prints both openings. The debug scene's **hitstun** switch
+  (`H`) puts the hitstun bar over a reeling fighter: what he has left, what
+  the next blow has to land inside.
 
 **A link is a true combo only if** `hitstun ≥ window + start-up of the next
 blow`, counted from the frame the blow landed, at the blow's depth in the
@@ -578,7 +581,6 @@ those games do). None of it is settled in detail; what comes first:
 
 ## Open
 
-- What punishes a string thrown at nothing.
 - `stun` — a blow that holds the opponent long enough for something else; and a
   hit type for ki blasts.
 - Deferred, not rejected: an offensive vanish after one's own smash, a throw, an

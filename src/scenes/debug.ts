@@ -37,6 +37,7 @@ import { GridBackdrop } from "../arena/grid";
 import { GameView, VIEW } from "../view";
 import { describes, logEvent, tickLog } from "../log";
 import { Readouts } from "../ui/debug";
+import { HitstunBar } from "../debug/hitstunBar";
 import { Hud } from "../hud/hud";
 import { showMessage, showPrompt, type Notice } from "../ui/notices";
 
@@ -83,6 +84,8 @@ export class DebugScene implements Scene {
     private readonly effects: Effects,
     private readonly hud: Hud,
     private readonly readouts: Readouts,
+    /** The hitstun left over a reeling fighter, behind its switch (`debug/hitstunBar.ts`). */
+    private readonly hitstunBar: HitstunBar,
     /** Notices about broken data; they belong to this scene and go with it. */
     private readonly notices: Notice[],
     /** How the fight ends, when the KO switch lets it (`match/round.ts`). */
@@ -251,6 +254,7 @@ export class DebugScene implements Scene {
       effects,
       hud,
       new Readouts(ctx.page),
+      new HitstunBar(view.world, SPRITE_SCALE),
       notices,
       round,
       opening,
@@ -364,6 +368,7 @@ export class DebugScene implements Scene {
     this.view.scroll(this.camera.x, this.camera.y);
     this.stage.scroll(this.camera.x, this.camera.y, this.shake.offset);
     this.fighters.render(controls.keyboard.toggles.get("boxes"));
+    this.hitstunBar.draw(this.fighters.debug(), controls.keyboard.toggles.get("hitstun"));
     this.effects.render();
   }
 
@@ -384,6 +389,7 @@ export class DebugScene implements Scene {
     this.effects.destroy();
     this.hud.destroy();
     this.readouts.destroy();
+    this.hitstunBar.destroy();
     for (const notice of this.notices) notice.destroy();
     this.waiting?.prompt.destroy();
     this.again?.destroy();

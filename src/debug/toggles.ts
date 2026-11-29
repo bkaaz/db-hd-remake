@@ -1,5 +1,5 @@
 /**
- * The debug switches — the boxes, the state readout, autoplay (the dummy and
+ * The debug switches — the boxes, the state readout, the hitstun bar, autoplay (the dummy and
  * the AI moving or holding still, `debug/control.ts`), the intro, the KO, a sender's journeys, the recording and the settings panel — in one place, so that a key and the panel's switch
  * are two ways of flipping the same value and each sees what the other did.
  * All but the recording and the journeys are remembered across a reload: a
@@ -7,12 +7,12 @@
  * are off for good.
  */
 
-export type Toggle = "boxes" | "readout" | "autoplay" | "intro" | "ko" | "journeys" | "recording" | "settings";
+export type Toggle = "boxes" | "readout" | "hitstun" | "autoplay" | "intro" | "ko" | "journeys" | "recording" | "settings";
 
 /** Under this key in localStorage, as JSON. */
 export const REMEMBERED_TOGGLES = "db-hd-remake.toggles";
 
-const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "autoplay", "intro", "ko", "settings"];
+const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "hitstun", "autoplay", "intro", "ko", "settings"];
 /**
  * The settings open: who fights is in them (owner). **The journeys off, and
  * no switch or key for them** (owner, 2026-11-28): a sender only knocks him
@@ -20,7 +20,7 @@ const REMEMBERED: readonly Toggle[] = ["boxes", "readout", "autoplay", "intro", 
  * (`scenes/debug.ts`). To have them back, start them on, remember them, and
  * give them a switch again (`ui/switches.ts`) and a key (`input/keyboard.ts`).
  */
-const START: Record<Toggle, boolean> = { boxes: true, readout: true, autoplay: false, intro: false, ko: false, journeys: false, recording: false, settings: true };
+const START: Record<Toggle, boolean> = { boxes: true, readout: true, hitstun: false, autoplay: false, intro: false, ko: false, journeys: false, recording: false, settings: true };
 
 /** What `Toggles` needs of localStorage, so a test can hand it a map. */
 export type Memory = Pick<Storage, "getItem" | "setItem">;

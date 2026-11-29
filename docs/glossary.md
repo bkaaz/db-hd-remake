@@ -13,12 +13,13 @@ change.
 - **Alt** — player two's colours when both sides are the same fighter: the next palette record. → `rom.md`
 - **Arena** — the original's stage art behind a fight, layers scrolling at their own speeds, in a lighting; not the `Stage`, the playfield's numbers. → `data/arenas/`, ADR 0081
 - **Basic blow** — a short blow cut from one of a fighter's longer animations and closed by his stance, for a rush slot: `b_<name>`. → `entity/basics.ts`
-- **Cancel** — cutting your own attack short with the next, once its last hit box is gone and up to its `cancelBy`, hit or miss. → `combat.md` (Chaining)
+- **Cancel** — cutting your own attack short with the next, up to its `cancelBy`: as soon as it lands or is blocked, only once its swing is over if it missed. → `combat.md` (Chaining)
 - **`cancelBy`** — the last frame of an attack a cancel may fire on, counted from entering it. → `states.ts`
 - **Chain (string)** — attacks joined by cancels: a path through `states.json`, never a structure of its own. → `combat/chains.ts`, `npm run chains`
 - **Charging** — holding Charge (LB, `Q`): the state's `ki` rate fills the ki meter. → `combat.md` (The buttons)
 - **Colour set** — colours of our own for a fighter, a rule over his palette (`palettes.json`). → ADR 0063
 - **Combo** — a chain whose links hold: the defender never gets control back. → `combat.md`
+- **Hitstun bar** — the hitstun a reeling fighter has left, drawn over him by the debug scene's `hitstun` switch. → `debug/hitstunBar.ts`
 - **Command** — a special's input as the cartridge's table has it. → `input/command.ts`, ADR 0050
 - **Common states** — the states every fighter shares, by hand; his `states.json` is them on his numbers with his specials. → `data/template/states.json`, ADR 0038
 - **Defence** — an attribute taken off every blow a fighter takes, before scaling. → ADR 0019

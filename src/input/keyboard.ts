@@ -112,6 +112,7 @@ function isDirection(does: Action | Direction | undefined): does is Direction {
 const TOGGLE_KEYS: Record<string, Toggle | undefined> = {
   b: "boxes",
   o: "readout",
+  h: "hitstun",
   t: "autoplay",
   i: "intro",
   k: "ko",
