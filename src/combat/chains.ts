@@ -1,6 +1,7 @@
 import { pressIn, type StateDef, type StatesFile } from "../entity/states";
 import { scaledHitstun } from "./scaling";
-import { cancelWindow, startupOf, type AnimSteps } from "./swing";
+import { playedFrames } from "../entity/heldStep";
+import { activeEndOf, cancelWindow, startupOf, type AnimSteps } from "./swing";
 
 export type { AnimSteps };
 
@@ -221,6 +222,17 @@ export function chainLinks(
       launcher: floors(states[attack.onHit ?? ""]),
     };
   });
+}
+
+/**
+ * Frames he is still reeling once the attacker is free, if the string stops
+ * on this blow landed on its last active frame — the worst case: its hitstun
+ * less what is left of the state after it, a hold counted. Above 0 a blow of
+ * the line can begin again before he can act: the rush loops (audit
+ * 2026-11-29, §10). Hit types already applied (`withHitTypes`).
+ */
+export function stoppedAdvantage(def: StateDef, anim: AnimSteps | undefined, baseHitstun: number): number {
+  return (def.hitstun ?? baseHitstun) - (playedFrames(def, anim?.steps ?? []) - activeEndOf(anim));
 }
 
 /**

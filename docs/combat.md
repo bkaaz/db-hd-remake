@@ -98,6 +98,14 @@ pause (`ui/tuning.ts`); it keeps
 nothing — an accepted rush is its picks in his `rush.json`, and `npm run
 states` makes the rest. Which blow stands where is still to choose.
 
+**A rush stopped short leaves no advantage** (audit 2026-11-29, to be tried
+in the game): each blow the line goes on from holds his stance until the
+defender is free, however late in its active frames it landed (`safeStopped`
+in `combat/rushSlots.ts`, by `holdStep` and `holdFrames`), so no blow can
+begin again before he acts — the loop back into A1 is gone. Cancel on hit
+skips the hold, so a string that goes on is as fast as it was; stopping, or a
+miss let past its window, pays it. `npm run chains` prints it as "if stopped".
+
 **How each end of the rush is taken is a rule, the same for every fighter**
 (owner, 2026-11-25); only the animations are his. A4 and S1 send him off (`knockback`), S2 floors him (`down`), S3 lifts
 him (`launch`) for a ki follow-up — provisional, as `EFFECTS`

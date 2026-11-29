@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
 import { generatedFighters } from "../rom/fighterStates";
-import { chainLinks, type AnimSteps } from "./chains";
+import { chainLinks, stoppedAdvantage, type AnimSteps } from "./chains";
 import { withHitTypes } from "./hitTypes";
 import { aimed } from "./rushEntries";
 import { AIMS, CLOSE, DEFAULT_STEP, ENDERS, RUSH, SLOTS, withRush, type BlowAnim, type RushFile } from "./rushSlots";
@@ -74,6 +74,18 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP);
     const charged = (rush.charge ?? []).reduce((f, c) => (typeof c === "string" ? withCharge(f, anims, c) : withCharge(f, anims, c.ender, c)), rushed);
     expect(charged).toEqual(disk);
+  });
+
+  it("leaves no advantage if it stops before its last blow: no loop back into A1 (audit 2026-11-29, §10)", () => {
+    const anims = read<Record<string, AnimSteps>>(name, "animations.json");
+    const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
+    const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
+    const stops = [...line.slice(0, -1), ...(line.length > 1 && rush.picks[CLOSE] ? [CLOSE] : [])];
+    const left = stops
+      .filter((s) => !states.states[s].transitions?.some((t) => t.when === "animEnd" && t.to !== "idle"))
+      .map((s) => [s, stoppedAdvantage(states.states[s], anims[states.states[s].anim], hitstun)])
+      .filter(([, n]) => (n as number) > 0);
+    expect(left).toEqual([]);
   });
 
   it("plays what the owner accepted as a combo: the latest press still lands inside the hitstun", () => {

@@ -4,6 +4,7 @@ import {
   animationsWithNoState,
   chainLinks,
   openings,
+  stoppedAdvantage,
   unassigned,
   type AnimSteps,
 } from "../src/combat/chains";
@@ -36,6 +37,7 @@ if (links.length === 0) {
 }
 
 const pad = (s: string | number, n: number): string => String(s).padEnd(n);
+const signed = (n: number): string => (n > 0 ? `+${n}` : String(n));
 /** The two-letter code of a state's hit type, the way blows are written down. */
 const code = (state: string): string => HIT_TYPES[states.states[state]?.type ?? ""]?.code ?? "—";
 console.log(`${name} — ${links.length} cancels\n`);
@@ -46,7 +48,7 @@ for (const o of openings(states)) {
 }
 console.log();
 console.log(
-  pad("from", 16) + pad("type", 6) + pad("on", 9) + pad("→ into", 18) + pad("type", 6) + pad("hit/miss–by", 13) + pad("window", 8) + pad("start-up", 10) + pad("latest hit", 12) + pad("hitstun", 9) + pad("depth", 7) + "margin",
+  pad("from", 16) + pad("type", 6) + pad("on", 9) + pad("→ into", 18) + pad("type", 6) + pad("hit/miss–by", 13) + pad("window", 8) + pad("start-up", 10) + pad("latest hit", 12) + pad("hitstun", 9) + pad("depth", 7) + pad("margin", 8) + "if stopped",
 );
 
 for (const l of links.sort((a, b) => a.depth - b.depth || a.from.localeCompare(b.from))) {
@@ -63,7 +65,9 @@ for (const l of links.sort((a, b) => a.depth - b.depth || a.from.localeCompare(b
       pad(`+${l.worst}`, 12) +
       pad(l.hitstun, 9) +
       pad(l.depth, 7) +
-      `${l.margin >= 0 ? "+" : ""}${l.margin}${verdict}`,
+      pad(`${l.margin >= 0 ? "+" : ""}${l.margin}`, 8) +
+      signed(stoppedAdvantage(states.states[l.from], anims[states.states[l.from].anim], hitstun)) +
+      verdict,
   );
 }
 
@@ -82,5 +86,7 @@ console.log(
     "the hitstun this blow still gives at its depth in the chain.\n" +
     "hit/miss–by: of this blow's state, the frames the cancel may fire on — from the\n" +
     "first it can land, if it connected (taken after the hit pause), or from the one\n" +
-    "its last hit box is gone, if it missed; to its cancelBy.",
+    "its last hit box is gone, if it missed; to its cancelBy.\n" +
+    "if stopped: frames he is still reeling once the attacker is free, should the\n" +
+    "string stop on this blow landed late — above 0, a blow can begin again.",
 );

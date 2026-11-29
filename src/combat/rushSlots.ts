@@ -4,7 +4,7 @@ import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, closeIn, throwIn, type Aim } from "./rushEntries";
-import { startupOf, type AnimSteps } from "./swing";
+import { activeEndOf, startupOf, type AnimSteps } from "./swing";
 
 /**
  * A fighter's rush built from picks, one animation a slot — what the debug
@@ -144,7 +144,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
     const { anim, type: picked } = picks[slot]!;
     const startup = startupOf(anims[anim]);
-    const { cancelBy: _old, velAt: own, ...rest } = base;
+    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
     const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, step.windup], [startup, step.hit]];
     const velAt = goesOn(base, anim) ? own : STEPS.has(slot) ? made : undefined;
@@ -192,7 +192,25 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
     open.set(link.from, Math.min(open.get(link.from) ?? Infinity, by));
   }
   for (const [slot, by] of open) states[slot] = { ...states[slot], cancelBy: Math.min(states[slot].cancelBy!, by) };
+  const stopped: Slot[] = line.slice(0, -1);
+  if (line.length > 1 && picks[CLOSE]) stopped.push(CLOSE);
+  for (const slot of stopped) states[slot] = safeStopped(states[slot], anims[states[slot].anim], baseHitstun);
   return { ...file, states };
+}
+
+/**
+ * A blow the line goes on from, made to leave no advantage if the string stops
+ * on it (audit 2026-11-29, §10): its stance held until the defender is free,
+ * however late in its active frames it landed. Cancel on hit skips the hold,
+ * so a string that goes on is as fast as before; only stopping, or a miss
+ * past its window, pays it. A blow of several parts goes on by its
+ * animation's end and is left as it is.
+ */
+function safeStopped(def: StateDef, anim: BlowAnim | undefined, baseHitstun: number): StateDef {
+  if (!anim || def.transitions?.some(partEnd)) return def;
+  const hitstun = withHitTypes({ initial: "", states: { def } }).states.def.hitstun ?? baseHitstun;
+  const until = activeEndOf(anim) + hitstun;
+  return until > framesOf(anim) ? { ...def, holdStep: anim.steps.length - 1, holdFrames: until } : def;
 }
 
 /**

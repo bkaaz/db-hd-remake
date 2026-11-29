@@ -2,6 +2,11 @@
   "scripts": [
     {"name": "A1, again and again", "does": ["attack 1", 3]},
     {"name": "forward blast", "does": [30, "fwd blast", 120]},
-    {"name": "S1 into a chase, countering", "free": true, "counters": "boost", "does": [40, "fwd 50", "fwd smash 14", 12, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]}
+    {"name": "S1 into a chase, countering", "free": true, "counters": "boost", "does": [40, "fwd 50", "fwd smash 14", 12, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
+    {"name": "A1, then stop", "does": ["attack 1", 150]},
+    {"name": "A1 A2, then stop", "does": ["attack 1", 12, "attack 1", 150]},
+    {"name": "stands", "does": [600]},
+    {"name": "the whole rush", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
+    {"name": "S3 charged, then A in the air", "does": ["down smash 45", 24, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 200]}
   ]
 }

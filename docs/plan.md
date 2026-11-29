@@ -17,11 +17,11 @@ Items 1–7 are `audit-2026-11-29-rush-smash.md` in slices, in this order (owner
 `glossary.md` as it lands, and the last one deletes the audit. The audit's §
 is beside each.
 
-1. **A longer rush that is safe when stopped** (§2, §10.1–2). Done when: the
-   rush has room for six presses; a test holds every rush blow but the last
-   to ≤ 0 when the string stops there, and each to the next one's reach; the
-   last blow sends him past R1's reach. The blows are the owner's, picked in
-   the editor from §2's candidates.
+1. **A longer rush** (§2, §10.2). Done when: the rush has room for six
+   presses; a test holds each blow to the next one's reach; the last blow
+   sends him past R1's reach (Goku's and Gohan's A4 are a `heavy` today, by
+   pick). The blows are the owner's, picked in the editor from §2's
+   candidates.
 2. **Damage and scaling** (§8, §10.3): scaling per blow of the string, not
    per hit, with a floor for a move paid in ki; ki and fatigue from damage;
    defence as a percentage or none; the combo limits on again; starting

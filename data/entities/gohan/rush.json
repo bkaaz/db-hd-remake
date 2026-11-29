@@ -13,8 +13,7 @@
       "type": "flinch"
     },
     "rush_4": {
-      "anim": "b_bk4",
-      "type": "heavy"
+      "anim": "b_bk4"
     },
     "smash_1": {
       "anim": "b_a0",

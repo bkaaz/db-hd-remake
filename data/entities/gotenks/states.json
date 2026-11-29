@@ -2393,8 +2393,8 @@
       "anim": "m25",
       "rank": 3,
       "launch": [
-        -6,
-        -3
+        -5,
+        -5
       ],
       "airborne": true,
       "turn": false,

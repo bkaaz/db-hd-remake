@@ -1326,7 +1326,9 @@
           0.625
         ]
       ],
-      "cancelBy": 16
+      "cancelBy": 16,
+      "holdStep": 2,
+      "holdFrames": 38
     },
     "rush_3": {
       "anim": "b_bk3",
@@ -1409,7 +1411,9 @@
           0.625
         ]
       ],
-      "cancelBy": 15
+      "cancelBy": 15,
+      "holdStep": 2,
+      "holdFrames": 38
     },
     "rush_2": {
       "anim": "b_bk2",
@@ -1492,7 +1496,9 @@
           0.625
         ]
       ],
-      "cancelBy": 22
+      "cancelBy": 22,
+      "holdStep": 3,
+      "holdFrames": 44
     },
     "smash": {
       "anim": "b_zk",
@@ -2589,8 +2595,8 @@
       "anim": "m24",
       "rank": 3,
       "launch": [
-        -6,
-        -3
+        -5,
+        -5
       ],
       "airborne": true,
       "turn": false,
@@ -4655,7 +4661,7 @@
           "to": "idle"
         }
       ],
-      "type": "heavy",
+      "type": "knockback",
       "velAt": [
         [
           0,

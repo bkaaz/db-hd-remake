@@ -1457,7 +1457,9 @@
           1.25
         ]
       ],
-      "cancelBy": 14
+      "cancelBy": 14,
+      "holdStep": 5,
+      "holdFrames": 39
     },
     "rush_3": {
       "anim": "m92",
@@ -1596,7 +1598,9 @@
           1.25
         ]
       ],
-      "cancelBy": 10
+      "cancelBy": 10,
+      "holdStep": 4,
+      "holdFrames": 35
     },
     "smash": {
       "anim": "m93",
@@ -2562,8 +2566,8 @@
       "anim": "m24",
       "rank": 3,
       "launch": [
-        -6,
-        -3
+        -5,
+        -5
       ],
       "airborne": true,
       "turn": false,

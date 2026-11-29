@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
 import { picksOf } from "./rushAddress";
-import { framesOf } from "./chains";
+import { framesOf, stoppedAdvantage } from "./chains";
+import { withHitTypes } from "./hitTypes";
 import { HIT_TYPES } from "./hitTypes";
 import { DEFAULT_STEP, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
 
@@ -163,6 +164,20 @@ describe("withRush", () => {
     }
     // the line's last: no way on to time, Smash alone open to its end
     expect(made.states.rush_3.cancelBy).toBe(framesOf(anims.c));
+  });
+
+  it("leaves no advantage where the string stops, but on its last blow: a stopped rush does not loop", () => {
+    const typed = withHitTypes(made);
+    const left = (s: string) => stoppedAdvantage(typed.states[s], anims[typed.states[s].anim], 14);
+    expect([left("rush_1"), left("rush_2")]).toEqual([0, 0]);
+    // its stance held to the frame the defender is free, the animation itself untouched
+    expect(made.states.rush_1.holdStep).toBe(anims.a.steps.length - 1);
+    expect(made.states.rush_3.holdStep).toBeUndefined();
+  });
+
+  it("holds nothing where the blow's own recovery already outlasts the hitstun", () => {
+    const long = { ...anims, a: blow(6, 6, 60) };
+    expect(withRush(file, long, 14, three, step).states.rush_1.holdStep).toBeUndefined();
   });
 
   it("says when a link cannot be a combo however it is cancelled", () => {
