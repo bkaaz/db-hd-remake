@@ -115,7 +115,25 @@ already have: their sprites and the cartridge's animations, cut into blows.
   dashing blow**), Triangle Illusion `maa` (49), Rushing Uppercut `ma2`, his
   senders. With every journey closed, the senders are free animations.
 
-### Goku's rush, proposed
+### Choosing the blows — the owner's, in the editor
+
+**The proposals below are candidates read from the data, not picks** (owner,
+2026-11-29): the data gives frames, reach and the hit box's height, not the
+look, so the owner chooses in the editor with its preview. What the choice
+has to meet:
+
+- rules 2–6 and 10–12 above: start-up, one slow beat, short active frames,
+  reach kept, alternation;
+- **a rush blow never plays an ender's animation, nor one that looks like
+  it** — the player must tell R2 from S at a glance. Found on the proposals
+  below: Goku's A had `b_74w` (his stun, S) at R2 and `b_80` (his ↓ S) at R4;
+  Gohan's R2 cut (77 → 82) is the pose of his stun `b_bk2s`. Where a blow and
+  an ender share a pose, the ender takes the longer, heavier version (its
+  whole wind-up, its charge pose) and the rush the short one;
+- an overhead (§4) **slow on purpose**, ~20+ frames of start-up — a fast one
+  cannot be seen and is unfair; Goku's Spin Kick (24) is the right kind.
+
+### Goku's rush, candidates
 
 His blows to cut from, from the data (frames; reach and height of the hit
 box in sprite px, his body ~78 high). Which limb each is was judged from
@@ -162,7 +180,13 @@ Quad Kick itself**: the rush keeps its character and loses the dead frames.
 `b_116`, R4 `b_89` (the slow beat), R5 `b_119`; 9, 9, 10, 10, 12. Changes less
 of what was accepted; all high and middle, a shorter string.
 
-### Gohan's rush, proposed
+**Without his enders' animations** (`b_116` → S, `b_74w` S, `b_80` ↓ S, all
+accepted), what is left for the rush is fewer poses — a five-press variant:
+`b_78` (middle, 4), `b_82` (low, 5), `b_77` with a few frames of stance
+before it (the knee, ~4, reach 32 — short), `b_89` (the slow beat, 10),
+`b_119` (heavy, 5); 9, 9, 10, 10, 12. Still longer and lighter than Gohan's.
+
+### Gohan's rush, candidates
 
 Fewer blows than Goku, but clear families — the same sprite frames recurring
 across his animations (judged from the boxes, not seen):
@@ -267,6 +291,23 @@ from being chaos, **each own move fills one role of a short list** (owner,
 - **push-away** — space, the blow that ends pressure;
 - for back + Ki only: **a shot of a kind** the forward one is not (a beam
   against a volley, a ball, a trap).
+
+**↓ S is every fighter's anti-air already**, so anti-air as an ← S role
+doubles it — drop it from ← S's list.
+
+**Candidates from the data** (the owner picks by eye): Goku ← S an
+**overhead**, the Spin Kick (`ma6`, a hop forward, kicking down, start-up
+24); Goku ← Ki the **Large Ki Blast** (`large_ki`, 5 ki), a big slow ball
+against the beam. Gohan ← S the **dash-in**, the Knee Slasher (`ma4`); Gohan
+← Ki the **Renzoku** (`renzoku`, 5 ki), a volley against the beam. They
+complement: Goku buries him in blows, breaks a crouch, closes space with a
+slow ball; Gohan hits hard, comes in with the knee from afar, buries him in
+shots. The Knee Slasher beside the dash (§5): the dash only arrives and
+costs ki; the knee is a blow, free, slow and blockable.
+
+**Gohan's Smashes, candidates**: S his stun punch `b_bk2s` (the tap floors,
+the charge stuns), → S and ↓ S as today (`b_a0`, `b_a2`), ← S the Knee
+Slasher, the Zankuu Kyaku to the rush.
 
 The look and the details are his; the mechanics come from the list. Watch:
 ↓ S losing back + Ki loses its follow-up (the upward shot was the launcher's
