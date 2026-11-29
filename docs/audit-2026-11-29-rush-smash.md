@@ -4,7 +4,27 @@
 rush's tempo, what each Smash is for, how a fighter closes the distance —
 written down for the session that implements it, which takes what it needs
 into `combat.md`, `plan.md` and `glossary.md` and deletes this file. Nothing
-here is a rule until it is there. Read with
+here is a rule until it is there.
+
+**For the implementing session.** The owner decides while implementing
+(owner, 2026-11-29): what is marked "owner, 2026-11-29: agreed" is the
+direction he took in the conversation, not a final rule; everything else is
+a proposal with its reasons. Numbers are starting points for the balance
+tab. **Animations are the owner's to pick** in the editor; the names here
+are candidates read from the data, which shows frames, reach and height but
+not the look. The problems found, in short:
+
+- the rush is twice as slow as BL's, by the cancel waiting for the hit box
+  (§1);
+- a stopped rush leaves +6 to +16 and loops into R1 forever (§10);
+- the damage is either most of a round from one opening (scaling off,
+  today) or worthless for every resource (scaling on) (§8); subtracted
+  defence eats light blows; everything counts hits, not blows;
+- Smash alone is a forced move; the tap and the charge of S must differ
+  (§3); back + Ki loses the launcher its follow-up (§4);
+- nothing closes the distance fast (§5);
+- the chase's three a combo are long and add little (§9);
+- nothing stops the stun between combos (§10). Read with
 [`audit-2026-11-28-burst-limit.md`](./audit-2026-11-28-burst-limit.md), whose
 Burst Limit (BL) numbers it uses. Numbers marked `?` are from memory, not a
 source.
@@ -632,7 +652,84 @@ exchange of counters — the heart of it. **To check**: the 20-frame dimmed
 pause at every counter of an exchange may be too long for the faster fight
 — a slider, not a rule.
 
-## 10. Decided, open
+## 10. Spam — the rush's loop and the stun
+
+The owner (2026-11-29): there is only a short gap between one rush and the
+next, and if player two does not react the second goes straight in; the
+stun's spam had not been thought through either.
+
+### The rush loops — measured
+
+The advantage left when a rush is **stopped** at each depth — the victim's
+hitstun (26) less what the attacker has left of his blow from the frame it
+lands (scaling off, so the hitstun never shortens):
+
+| stopped after | Goku | Gohan |
+|---|---|---|
+| R1 | **+12** | **+16** |
+| R2 | **+12** | **+16** |
+| R3 | +6 | **+16** |
+| R4 (the rush's end) | −14 | +4 |
+
+The fastest R1 starts in 5–6 frames, so **any advantage above that is a
+true combo back into R1**: R1 R2, stop, R1 R2, stop… The victim of a reel
+is not pushed back (`flinch`, held where he stands) and hitstun scaling is
+off, so it is **an infinite loop**, Gohan's worst. Not a gap player two
+fails to use — a combo with no way out. BL's advantage is 0 by the third
+blow (`audit-2026-11-28`: X X X leaves both free together), so it has none.
+
+### Proposals for the rush
+
+1. **Cancel on hit separates speed from safety** — the key. Once a landed
+   blow is cancelled early (§2.1), its recovery is seen only when the
+   string is stopped or misses. So **R1 to the last-but-one may be given
+   long recoveries without slowing the rush**. The rule: **a stopped rush
+   leaves no advantage** — after any blow but the last the victim is free
+   no later than the attacker (≤ 0, BL's after X3). Goku's R1 would last ~31
+   frames rather than 19, the extra seen only when he stops: stopping costs
+   him his recovery. `npm run chains` (or a test) should hold every rush
+   blow to it.
+2. **The rush's last blow always sends him far**, past R1's reach: after a
+   whole rush, neutral. Back in only by the dash (5 ki, beatable from
+   afar) or the plain one.
+3. **Hitstun scaling on**, the backstop: should a loop survive somewhere,
+   each blow shortens the hitstun and the combo falls apart by itself. It
+   exists (floor 50%, `combat/scaling.ts`), switched off with the rest.
+4. **In reserve, a hard rule**: one rush a combo, a second only after the
+   stun — it fits the budget (§9): the stun is the extension that buys a
+   second rush. Likely not needed with 1; kept should play find loops.
+
+**Not to block**: going straight in when player two does nothing, as long
+as he truly has the first move. With ≤ 0 he can guard, counter on timing or
+dash away (Charge + ←); doing nothing is his choice, not a loop — ordinary
+pressure.
+
+### The stun across combos
+
+Inside a combo the stun is held by the budget (one of two extensions, §9).
+**Nothing holds it between combos.** The danger: S charged **braces**
+(blocks every blow for ki, `entity/block.ts`), so no blow stops it; its top
+breaks the guard and stuns; a combo; he gets up; charge again — a defender
+who guards has no way out.
+
+What answers it already: **a throw** takes a bracing charge; **the counter
+on timing** at the moment it is let go (a blow, so a counter arms); **going
+away**.
+
+Proposals:
+
+1. **Protection after a stun**: for ~5 s after a stun ends, another stun
+   only pushes him, no crumple — with a cue on him (a flash, a colour), so
+   both see it. Common in games with a stun `?`.
+2. **The guard broken only at the top**, as today: 10 ki and a long hold;
+   fatigue is the other way to a broken guard.
+3. **"A charge is broken by a throw"**, written as a rule: the throw already
+   takes a bracing charge (`combat.md`, The buttons); it is the answer the
+   defender must know.
+
+Recommended: 1 and 3; 2 unchanged.
+
+## 11. Decided, open
 
 Decided (owner, 2026-11-29):
 
@@ -660,4 +757,8 @@ Open:
 - The dash's numbers (§5): agreed as a start, to be tuned in the game; the
   neutral air dash optional.
 - Ki and fatigue per damage rather than per hit.
-- The rush's length and its blows, per fighter, from §2's list.
+- The rush's length and its blows, per fighter, from §2's candidates — the
+  owner's, in the editor.
+- The rush's safety when stopped (≤ 0), its last blow sending far, hitstun
+  scaling on; one rush a combo in reserve (§10).
+- The stun's protection between combos; a charge broken by a throw (§10).
