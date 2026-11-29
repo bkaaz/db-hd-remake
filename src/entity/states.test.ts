@@ -764,6 +764,14 @@ describe("the shipped knockdowns", () => {
     expect(states.reel_high.rank).toBe(states.reel_down.rank);
     expect(states.reel_high.rank).toBeGreaterThanOrEqual(states.reel_halt.rank ?? 0);
   });
+
+  it("takes a blow on a body S3 sent up as any body in the air: a rush blow juggles him, not lifts him again", () => {
+    // the cartridge's high knockdown sent every blow back into itself (`ifHitAgain`), each one a lift
+    for (const reeling of ["reel_high", "high_fall"]) {
+      expect(states[reeling].ifHitAgain).toBeUndefined();
+      expect(reactionFor("hurt_chain", { initial: "idle", states }, states[reeling])).toBe("juggle");
+    }
+  });
 });
 
 describe("within:N", () => {

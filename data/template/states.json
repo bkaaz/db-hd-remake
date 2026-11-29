@@ -1333,11 +1333,6 @@
         ]
       ],
       "sound": "voice_hurt",
-      "ifHitAgain": {
-        "to": "reel_high",
-        "times": 2,
-        "then": "reel_down"
-      },
       "transitions": [
         {
           "when": "falling",
@@ -1362,11 +1357,6 @@
           }
         ]
       ],
-      "ifHitAgain": {
-        "to": "reel_high",
-        "times": 2,
-        "then": "reel_down"
-      },
       "transitions": [
         {
           "when": "landed",
