@@ -25,7 +25,7 @@ change.
 - **Defence** — a fighter's per cent taken off every blow he takes, before scaling. → ADR 0019
 - **Depth** — how many blows landed before a link, by the longest route into it. → `combat.md` §3
 - **Double tap** — forward or back tapped twice and held: the dash without its button. → `input/doubleTap.ts`
-- **Fatigue** — a gauge of 100: a hit taken counts 2, a blocked one 1, a counter its own, and it wears off in a quiet moment; full, it stays full, and the next hit spends him: tired (`onTired`) once on his feet. → `combat.md` §8
+- **Fatigue** — a gauge of 100: damage taken counts (a whole rush's worth `perRush`), a blocked blow 1, a counter its own, and it wears off in a quiet moment; full, it stays full, and the next hit spends him: tired (`onTired`) once on his feet. → `combat.md` §8
 - **Finale** — a ball thrown at the floor, swelling into an explosion, then the arena white. → `match/finale.ts`, ADR 0035
 - **Frame advantage** — hitstun less the attacker's remaining recovery: who acts first after a blow. → `combat.md` §1
 - **Frees / freed** — one body's state letting the other's held step go on. → ADR 0035

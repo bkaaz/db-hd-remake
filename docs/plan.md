@@ -19,9 +19,8 @@ is beside each.
 
 1. **A5 and A6 for the other fighters** (§2; Goku's are picked): the
    owner's, in the editor from §2's candidates.
-2. **Ki and fatigue from damage** (§8): what a blow pays its attacker in ki
-   and costs its defender in fatigue counted from the damage it dealt, not
-   per hit; the scaling's numbers on the balance tab.
+2. **The scaling's numbers on the balance tab** (§8): its step, its floors and
+   the rush's budget, tried in the game before they are changed in code.
 3. **The four Smashes** (§3, §4, §9 "where a chase starts"): S tapped floors,
    charged stuns; ↓ S the launcher and anti-air; ← S and ← Ki the fighter's
    own, from the list of roles; the hop of Smash alone goes. Animations the
@@ -78,6 +77,12 @@ is beside each.
 - **Nothing checks that a `sound` or `hitFx` id exists**, as one does for `anim`.
 
 ## Not yet ordered
+
+- **Sending him to the next arena** (owner, 2026-11-30): the original's
+  senders, woven into the fight rather than an animation on a button of its
+  own — a choice with a purpose the attacker makes, fitting the system (what
+  it costs, what it gains, how it is answered), and quick, so neither player
+  waits out an animation. To think through with the owner first.
 
 - **A fighter's character as parameters** of the common states (walk, dash,
   jump, gravity, the get-up frame) in place of the same number overridden in

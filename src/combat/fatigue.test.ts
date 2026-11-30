@@ -1,16 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { Fatigue, FATIGUE_FULL, FATIGUE_TUNING } from "./fatigue";
+import { RUSH_DAMAGE } from "./rushSlots";
 
 const T = FATIGUE_TUNING;
 
 describe("fatigue", () => {
-  it("is full by the fiftieth hit, and stays full until it is emptied", () => {
+  it("fills by the damage taken, a whole rush's worth adding perRush, and stays full until it is emptied", () => {
     const f = new Fatigue();
-    for (let i = 1; i < FATIGUE_FULL / T.perHit; i++) f.hit();
-    expect([f.fraction, f.full]).toEqual([1 - T.perHit / FATIGUE_FULL, false]);
-    f.hit();
-    expect(f.full).toBe(true);
-    f.hit();
+    f.hit(RUSH_DAMAGE);
+    expect(f.fraction).toBeCloseTo(T.perRush / FATIGUE_FULL);
+    // split over blows of any size, the same damage adds the same
+    const g = new Fatigue();
+    for (let i = 0; i < 5; i++) g.hit(RUSH_DAMAGE / 5);
+    expect(g.fraction).toBeCloseTo(f.fraction);
+    while (!f.full) f.hit(RUSH_DAMAGE);
+    f.hit(RUSH_DAMAGE);
     expect(f.fraction).toBe(1);
     f.reset();
     expect([f.fraction, f.full]).toEqual([0, false]);

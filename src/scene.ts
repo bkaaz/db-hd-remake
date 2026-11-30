@@ -96,7 +96,7 @@ export interface DebugRequest {
   hitstop?: number;
   /** Ki each fighter gains a second by himself (`Entity.kiRegen`), the code's unless asked: the balance tab's. */
   kiregen?: number;
-  /** Ki a rush blow that lands pays its attacker (`Entity.kiPerRushHit`), the code's unless asked: the balance tab's. */
+  /** Ki a whole rush that lands pays its attacker (`Entity.kiPerRush`), the code's unless asked: the balance tab's. */
   kirush?: number;
   /**
    * The counter's numbers (`CounterTuning`), the code's unless asked — the

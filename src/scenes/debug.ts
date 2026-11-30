@@ -7,7 +7,7 @@ import { HIT_TYPES } from "../combat/hitTypes";
 import { stepOf, withRush, type RushFile } from "../combat/rushSlots";
 import { withCharges } from "../combat/smashCharge";
 import { COUNTER_TUNING, type CounterTuning } from "../combat/counterWindow";
-import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
+import { KI_PER_RUSH, KI_REGEN } from "../combat/kiGain";
 import { FATIGUE_TUNING, type FatigueTuning } from "../combat/fatigue";
 import { readData } from "../data/files";
 import { effectsNamed, spawnsNamed, validateStates } from "../entity/states";
@@ -123,7 +123,7 @@ export class DebugScene implements Scene {
     for (const body of this.fighters.bodies) {
       body.hitstopScale = request.hitstop ?? 1;
       body.kiRegen = request.kiregen ?? KI_REGEN;
-      body.kiPerRushHit = request.kirush ?? KI_PER_RUSH_HIT;
+      body.kiPerRush = request.kirush ?? KI_PER_RUSH;
       body.counterTuning = counterTuning(request);
       body.fatigueTuning = fatigueTuning(request);
     }
@@ -201,7 +201,7 @@ export class DebugScene implements Scene {
     for (const body of fighters.bodies) {
       body.hitstopScale = req.hitstop ?? 1;
       body.kiRegen = req.kiregen ?? KI_REGEN;
-      body.kiPerRushHit = req.kirush ?? KI_PER_RUSH_HIT;
+      body.kiPerRush = req.kirush ?? KI_PER_RUSH;
       body.counterTuning = counterTuning(req);
       body.fatigueTuning = fatigueTuning(req);
     }
@@ -437,7 +437,7 @@ function counterTuning(r: DebugRequest): CounterTuning {
 /** Fatigue's numbers as asked, the code's where not. */
 function fatigueTuning(r: DebugRequest): FatigueTuning {
   return {
-    perHit: r.fhit ?? FATIGUE_TUNING.perHit,
+    perRush: r.fhit ?? FATIGUE_TUNING.perRush,
     perBlock: r.fblock ?? FATIGUE_TUNING.perBlock,
     drain: r.fdrain ?? FATIGUE_TUNING.drain,
     quiet: r.fquiet ?? FATIGUE_TUNING.quiet,

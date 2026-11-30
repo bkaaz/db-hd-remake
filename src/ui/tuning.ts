@@ -1,6 +1,6 @@
 import type { DebugRequest } from "../scene";
 import { COUNTER_TUNING } from "../combat/counterWindow";
-import { KI_PER_RUSH_HIT, KI_REGEN } from "../combat/kiGain";
+import { KI_PER_RUSH, KI_REGEN } from "../combat/kiGain";
 import { FATIGUE_TUNING } from "../combat/fatigue";
 import type { Range } from "./controls";
 
@@ -32,13 +32,13 @@ export type Section = (typeof SECTIONS)[number];
 export const TUNABLES: readonly Tunable[] = [
   { key: "hitstop", section: "tempo", label: "hitstop ×", standing: 1, range: { min: 0, max: 2, step: 0.05 } },
   { key: "kiregen", section: "ki", label: "regen / s", standing: KI_REGEN, range: { min: 0, max: 600, step: 0.5 } },
-  { key: "kirush", section: "ki", label: "per rush hit", standing: KI_PER_RUSH_HIT, range: { min: 0, max: 60, step: 1 } },
+  { key: "kirush", section: "ki", label: "per whole rush", standing: KI_PER_RUSH, range: { min: 0, max: 60, step: 1 } },
   { key: "cwin", section: "counter", label: "window, guard towards", standing: COUNTER_TUNING.neutral, range: { min: 0, max: 60, step: 1 } },
   { key: "ctimed", section: "counter", label: "window, guard alone", standing: COUNTER_TUNING.timed, range: { min: 0, max: 60, step: 1 } },
   { key: "creact", section: "counter", label: "window, reeling", standing: COUNTER_TUNING.reaction, range: { min: 0, max: 60, step: 1 } },
   { key: "cpause", section: "counter", label: "pause, dimmed", standing: COUNTER_TUNING.pause, range: { min: 0, max: 60, step: 1 } },
   { key: "cslow", section: "counter", label: "slowed, 1 frame in", standing: COUNTER_TUNING.slow, range: { min: 1, max: 4, step: 1 } },
-  { key: "fhit", section: "fatigue", label: "per hit taken", standing: FATIGUE_TUNING.perHit, range: { min: 0, max: 60, step: 1 } },
+  { key: "fhit", section: "fatigue", label: "per whole rush taken", standing: FATIGUE_TUNING.perRush, range: { min: 0, max: 60, step: 1 } },
   { key: "fblock", section: "fatigue", label: "per blow blocked", standing: FATIGUE_TUNING.perBlock, range: { min: 0, max: 60, step: 1 } },
   { key: "fdrain", section: "fatigue", label: "wears off / s", standing: FATIGUE_TUNING.drain, range: { min: 0, max: 60, step: 1 } },
   { key: "fquiet", section: "fatigue", label: "after quiet, s", standing: FATIGUE_TUNING.quiet, range: { min: 0, max: 60, step: 1 } },

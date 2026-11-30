@@ -91,7 +91,7 @@ export class Throws {
       // thrown backwards, as he faces: over the thrower's back facing his way ($20:8285),
       // or ahead of him, still facing him (`ahead`, Vegeta's) — $0F:B321's facing
       other.facing = grab.launch.ahead ? (thrower.facing === 1 ? -1 : 1) : thrower.facing;
-      other.hurtBy(grab.launch.damage);
+      const taken = other.hurtBy(grab.launch.damage);
       if (grab.shocks) other.shock(false);
       const from = grab.flips && heldAt(grab.at[other.name], thrower.animStep, { ...thrower.placement, y: thrower.y });
       if (from) [other.x, other.y] = [from.x, from.y];
@@ -101,7 +101,7 @@ export class Throws {
       if (grab.launch.flash) world?.flash(grab.launch.flash);
       other.release(grab.launch.reaction, grab.launch.vel, grab.launch.quiet);
       // a hit like any other, counted after the reaction ($0F:B39A)
-      other.tire();
+      other.tire(taken);
       hold.launched = true;
     }
   }
@@ -116,9 +116,9 @@ export function throwFoe(thrower: Entity, other: Entity, effect: (name: string, 
   const t = thrower.throwsFoe;
   if (!t || thrower.stateFrame - 1 !== t.frame) return;
   other.facing = t.ahead ? (thrower.facing === 1 ? -1 : 1) : thrower.facing;
-  other.hurtBy(t.damage);
+  const taken = other.hurtBy(t.damage);
   other.release(t.reaction, t.vel);
-  other.tire();
+  other.tire(taken);
   if (!t.fx) return;
   const { scale, facing } = thrower.placement;
   effect(t.fx.name, other.x + facing * t.fx.at[0] * scale, other.y + t.fx.at[1] * scale);

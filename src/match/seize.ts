@@ -301,9 +301,9 @@ export class Seizures {
     held.hide(false);
     // an ordinary blow he takes facing it ($20:E2A7's), or thrown over his back
     held.facing = release.ahead ? (seizer.facing === 1 ? -1 : 1) : seizer.facing;
-    held.hurtBy(release.damage);
+    const taken = held.hurtBy(release.damage);
     held.release(release.reaction, release.vel);
-    held.tire();
+    held.tire(taken);
     if (release.burns) held.setBurning();
     if (release.flash) world.flash(release.flash);
     if (release.fx) world.effect(release.fx, held.x, held.y - (release.fxAbove ?? BURST_ABOVE) * held.scaleOf);

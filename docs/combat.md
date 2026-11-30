@@ -39,8 +39,11 @@ its command row's price, and it does not come out without it. The meter holds
 60 — six levels of 10, the HUD's six bars, so a cost of 5 or 10 is half a
 level or one — and every fighter starts a fight with 30 (owner, 2026-11-24).
 **Ki comes three ways** (owner, 2026-11-28; `combat/kiGain.ts`): the charge,
-fast and risky; **1 a second by itself**, a bar in ten seconds; and **3 for
-each rush blow that lands** on an open body (Attack's line), paid to the attacker — a
+fast and risky; **1 a second by itself**, a bar in ten seconds; and **a rush
+that lands** on an open body (Attack's line) pays the attacker `KI_PER_RUSH`
+for the whole of it, each blow its share by its damage before scaling (owner,
+2026-11-29: six light blows pay what four heavier do, and a long combo does
+not stop paying; `rushKi`) — a
 whole rush pays for a Kamehameha, so a special after a rush is earned by
 attacking, against a fight of keeping away. Nothing else that lands pays: a
 chase or a counter that paid would pay for itself, and a chase still ends
@@ -504,9 +507,10 @@ is `invulnerable`.
 
 ### 8. Fatigue
 
-Hits taken, counted (owner, 2026-11-24): every hit counts 2 of a gauge of 100,
-about Burst Limit's (owner, 2026-11-28; it was 5) — a blow, a shot, a throw,
-a scene's last blow — **a blocked one 1**, so a guard that only guards wears
+Damage taken, counted (owner, 2026-11-29; hits counted 2 each before): a
+gauge of 100, a whole rush's damage adding `perRush` of it — about Burst
+Limit's — whatever dealt it: a blow, a shot, a throw, a scene's last blow;
+the damage it actually cost him, after scaling. **A blocked blow 1**, so a guard that only guards wears
 out, in place of a guard break not yet there (`plan.md`); a counter costs its
 own (§5). **It wears off by itself**, 1 a second, once 3 seconds have passed
 without a hit, a block or a counter — never off a full gauge, which waits for

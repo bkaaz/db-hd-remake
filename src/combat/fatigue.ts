@@ -1,6 +1,8 @@
+import { RUSH_DAMAGE } from "./rushSlots";
+
 /**
- * Fatigue: a gauge of 100. A hit taken counts, a blocked blow counts half, a
- * counter its own (owner, 2026-11-24/28): simpler than the original's stun
+ * Fatigue: a gauge of 100. A hit taken counts by the damage it dealt (owner,
+ * 2026-11-29), a blocked blow a fixed point, a counter its own (2026-11-24/28): simpler than the original's stun
  * gauge (field `0x68`), where each blow takes its own amount. A guard that
  * only guards wears out — in place of a guard break, not yet there.
  *
@@ -15,8 +17,8 @@ export const FATIGUE_FULL = 100;
 
 /** The gauge's numbers the balance tab tunes (`ui/tuning.ts`). */
 export interface FatigueTuning {
-  /** What a hit taken adds. */
-  perHit: number;
+  /** What a whole rush's damage taken adds (`RUSH_DAMAGE`); a hit adds its share by what it dealt. */
+  perRush: number;
   /** What a blocked blow adds. */
   perBlock: number;
   /** What wears off a second, in a quiet moment. */
@@ -25,8 +27,8 @@ export interface FatigueTuning {
   quiet: number;
 }
 
-/** Fifty hits fill it, about Burst Limit's (owner, 2026-11-28; a hit was 5). */
-export const FATIGUE_TUNING: Readonly<FatigueTuning> = { perHit: 2, perBlock: 1, drain: 1, quiet: 3 };
+/** About eight rushes' damage fill it — what fifty hits of 2 did (owner, 2026-11-28/29). */
+export const FATIGUE_TUNING: Readonly<FatigueTuning> = { perRush: 12, perBlock: 1, drain: 1, quiet: 3 };
 
 export class Fatigue {
   private points = 0;
@@ -34,9 +36,9 @@ export class Fatigue {
   private still = 0;
   tuning: FatigueTuning = { ...FATIGUE_TUNING };
 
-  /** One more hit taken. */
-  hit(): void {
-    this.add(this.tuning.perHit);
+  /** One more hit taken, of `damage` dealt. */
+  hit(damage: number): void {
+    this.add((damage * this.tuning.perRush) / RUSH_DAMAGE);
   }
 
   /** One more blow blocked. */
