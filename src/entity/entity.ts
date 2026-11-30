@@ -45,6 +45,7 @@ import { moveOf, type Shoved } from "../combat/corner";
 import { approachSpeed, rushing, rushStep } from "./approach";
 import { afterDefence, type ScalingTuning } from "../combat/scaling";
 import { AttackRest } from "../combat/attackRest";
+import { FLASH_HOLD, SuperFlash } from "../combat/superFlash";
 import { InputBuffer } from "../input/buffer";
 import { commandsMet, padFrame, PadHistory, tablesFor } from "../input/command";
 import { DoubleTap } from "../input/doubleTap";
@@ -320,6 +321,7 @@ export class Entity {
   /** The opponent's state let this one's held script go on (`freed`), this state. */
   private freed = false;
   private readonly attackRest = new AttackRest();
+  private readonly superFlash = new SuperFlash();
   /** What this entity's `finale` has done, this state: its ball landed, it ended. */
   private finaleSaid = { ballLanded: false, finaleDone: false };
   /** Its state's clock and animation stand still — while Saiyan Meteor's ball flies. */
@@ -1066,6 +1068,22 @@ export class Entity {
     this.stunAsk = ask;
   }
 
+  /**
+   * A special paid in ki — begun by forward or back + Ki (`startedBySideKi`),
+   * not the ultimate's down + Ki (owner, 2026-11-30) — off a blow while he
+   * reels holds him on a share of its start-up (`combat/superFlash.ts`).
+   */
+  private flashOn(def: StateDef): void {
+    if (this.superFlash.on) this.superFlash.enter(def);
+    else if (this.sm?.startedBySideKi && (def.cost ?? 0) > 0 && this.foe?.stunned) {
+      this.superFlash.begin();
+      this.superFlash.enter(def);
+    }
+  }
+
+  /** The share of a special's start-up out of a combo he holds the opponent on, per cent — the balance tab's. */
+  flashHold = FLASH_HOLD;
+
   takeFoeFreeze(): number {
     const frames = this.foeFreeze;
     this.foeFreeze = 0;
@@ -1730,6 +1748,7 @@ export class Entity {
   private enterState(restart = false): void {
     if (!this.sm) return;
     this.attackRest.enter(this.sm.def);
+    this.flashOn(this.sm.def);
     this.opened = false;
     const least = this.sm.def.stunsAtLeast;
     if (least) this.foeStun = { ...this.foeStun, atLeast: Math.max(this.foeStun.atLeast, least) };
@@ -1988,6 +2007,11 @@ export class Entity {
     const blowless = this.attackReaction === undefined && this.attackDamage === 0;
     // not one gone in a counter of it: he holds this one, and neither would move again
     if (this.sm?.def.stillsFoe && (blowless || !this.swing.spent) && !this.countered && !opponent?.hidden) this.foeFreeze = 1;
+    // a special out of a combo holds him on a share of its start-up
+    if (this.superFlash.on) {
+      if (this.superFlash.holds(this.flashHold)) this.foeFreeze = 1;
+      this.superFlash.tick();
+    }
     if (this.sm?.def.holdsStun) this.foeStun = { ...this.foeStun, hold: true };
     if (this.previewing) {
       // a hold's drawings go step for step with the thrower, who waits out a freeze too

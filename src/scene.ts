@@ -122,6 +122,8 @@ export interface DebugRequest {
   sfloor?: number;
   spaid?: number;
   sstun?: number;
+  /** The share of a special's start-up out of a combo that holds him, per cent (`FLASH_HOLD`) — the balance tab's. */
+  sflash?: number;
   /**
    * The AI's setup (`ai/address.ts`), the standing one unless asked — the AI
    * tab's: its seed (one seed against the same hands, the same fight), its
@@ -138,7 +140,7 @@ export interface DebugRequest {
 }
 
 /** The counter's, the fatigue's and the scaling's numbers in the address, as `DebugRequest` names them: the balance tab's. */
-export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit", "fblock", "fdrain", "fquiet", "sstep", "sfloor", "spaid", "sstun"] as const;
+export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit", "fblock", "fdrain", "fquiet", "sstep", "sfloor", "spaid", "sstun", "sflash"] as const;
 
 /** Whether a colours pick names a set of ours rather than "1" or "2". */
 export const isColourSet = (pal: string | undefined): pal is string => pal !== undefined && pal !== "1" && pal !== "2";

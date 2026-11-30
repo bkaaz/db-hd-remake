@@ -1420,6 +1420,9 @@ export class StateMachine {
    */
   startsStopped = false;
 
+  /** The state just entered was asked for by forward or back + Ki: a special a combo may hold him for (`combat/superFlash.ts`); not down + Ki, the ultimate. */
+  startedBySideKi = false;
+
   /** The button of the last command taken: it stays through the states the move goes on in. */
   commandPress: string | null = null;
 
@@ -1487,6 +1490,7 @@ export class StateMachine {
   private enter(name: string): void {
     this.startedByCommand = false;
     this.startsStopped = false;
+    this.startedBySideKi = false;
     this.current = name;
     this.elapsed = 0;
     this.animAt = 0;
@@ -1625,6 +1629,7 @@ export class StateMachine {
     const triggers = triggersOf(t.when);
     this.startedByCommand = triggers.some((k) => k.startsWith("command:"));
     this.startsStopped = this.startedByCommand || (triggers.includes("pressed:blast") && triggers.some((k) => DIRECTED.has(k)));
+    this.startedBySideKi = triggers.includes("pressed:blast") && (triggers.includes("held:fwd") || triggers.includes("held:back"));
     if (this.startedByCommand) this.commandPress = press;
     this.pressSpent = press;
     return this.current;

@@ -80,4 +80,5 @@ change.
 - **Song** — one of the cartridge's pieces of music, by its number. → ADR 0092
 - **Spawn** — anything a state brings into the world, an ordinary `Entity`. → ADR 0014
 - **Startup** — the frames from the press to the hit box. → `combat.md` §1
+- **Super flash** — a special paid in ki begun off a blow while he reels holds him still on a share of its start-up (half), no dimmed screen. → `combat.md` (The buttons), `combat/superFlash.ts`
 - **Vanish** — guard tapped just before a blow lands: a teleport behind the attacker. → `combat.md` §5

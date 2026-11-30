@@ -3,6 +3,7 @@ import { COUNTER_TUNING } from "../combat/counterWindow";
 import { KI_PER_RUSH, KI_REGEN } from "../combat/kiGain";
 import { FATIGUE_TUNING } from "../combat/fatigue";
 import { SCALING_TUNING } from "../combat/scaling";
+import { FLASH_HOLD } from "../combat/superFlash";
 import type { Range } from "./controls";
 
 /**
@@ -15,7 +16,7 @@ import type { Range } from "./controls";
  */
 
 /** The request's numbers this panel tunes. */
-export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "cslow" | "fhit" | "fblock" | "fdrain" | "fquiet" | "ftire" | "ftirereact" | "sstep" | "sfloor" | "spaid" | "sstun";
+export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "cslow" | "fhit" | "fblock" | "fdrain" | "fquiet" | "ftire" | "ftirereact" | "sstep" | "sfloor" | "spaid" | "sstun" | "sflash";
 
 /** One number: the part of the rules it is in, what it is called, what it is unless asked. */
 export interface Tunable {
@@ -32,6 +33,7 @@ export type Section = (typeof SECTIONS)[number];
 
 export const TUNABLES: readonly Tunable[] = [
   { key: "hitstop", section: "tempo", label: "hitstop ×", standing: 1, range: { min: 0, max: 2, step: 0.05 } },
+  { key: "sflash", section: "tempo", label: "special in a combo holds %", standing: FLASH_HOLD, range: { min: 0, max: 100, step: 5 } },
   { key: "kiregen", section: "ki", label: "regen / s", standing: KI_REGEN, range: { min: 0, max: 600, step: 0.5 } },
   { key: "kirush", section: "ki", label: "per whole rush", standing: KI_PER_RUSH, range: { min: 0, max: 60, step: 1 } },
   { key: "cwin", section: "counter", label: "window, guard towards", standing: COUNTER_TUNING.neutral, range: { min: 0, max: 60, step: 1 } },

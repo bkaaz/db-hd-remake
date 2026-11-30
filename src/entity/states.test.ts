@@ -675,6 +675,22 @@ describe("a `when` of several triggers needs all of them", () => {
   });
 });
 
+describe("startedBySideKi", () => {
+  it("is forward or back + Ki's way in, not down + Ki's, the ultimate", () => {
+    const by = (dir: "fwd" | "back" | "down") => {
+      // first, ahead of idle's own walks
+      const f = withAttack();
+      f.states.idle.transitions = [{ when: [`held:${dir}`, "pressed:blast"], to: "punch" }, ...(f.states.idle.transitions ?? [])];
+      const sm = new StateMachine(f);
+      sm.update({ ...NONE, [dir]: true, blast: true }, QUIET);
+      return [sm.current, sm.startedBySideKi];
+    };
+    expect(by("fwd")).toEqual(["punch", true]);
+    expect(by("back")).toEqual(["punch", true]);
+    expect(by("down")).toEqual(["punch", false]);
+  });
+});
+
 describe("resting:<name>", () => {
   it("holds back only the attack rested after: the same again waits, any other goes at once", () => {
     const at = (restingFrom: string | undefined) => {

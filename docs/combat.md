@@ -264,6 +264,16 @@ ours are asked for comes with the rework, one move at a time (owner,
   (owner, 2026-11-30; audit §4): Goku's Large Ki Blast, a big slow ball, in
   place of his upward Kamehameha; Gohan's Renzoku, a volley, in place of his
   Masenko. Those two have no way in now.
+- **A special out of a combo holds him, half** (owner, 2026-11-30;
+  `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
+  not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its
+  start-up's frames (`FLASH_HOLD`, 50%: his hitstun runs half as fast), no
+  dimmed screen — so one pressed early joins the combo, one pressed late does
+  not. RB's charge at once, paid with a bar, stays the sure way. It ends as
+  the shot leaves, or as the attacker holds on into the charge's next state:
+  time runs on, so a longer charge is a risk. Out of neutral a special is not
+  helped, to be seen coming. The balance tab tunes the share. Goku's rush,
+  three blows, into a Kamehameha let go at once: the beam lands (33).
 - **Down + Ki** is the **ultimate**: the move the cartridge kept for health 80
   or less, now for any health at 30 ki. Cell has two: Bakuretsu Rush on
   down + Ki, Tri Eruption with Charge held as well. Vegeta's Galactic

@@ -38,6 +38,7 @@ import { GameView, VIEW } from "../view";
 import { describes, logEvent, tickLog } from "../log";
 import { Readouts } from "../ui/debug";
 import { SCALING_TUNING, type ScalingTuning } from "../combat/scaling";
+import { FLASH_HOLD } from "../combat/superFlash";
 import { HitstunBar } from "../debug/hitstunBar";
 import { Hud } from "../hud/hud";
 import { showMessage, showPrompt, type Notice } from "../ui/notices";
@@ -125,6 +126,7 @@ export class DebugScene implements Scene {
       body.hitstopScale = request.hitstop ?? 1;
       body.kiRegen = request.kiregen ?? KI_REGEN;
       body.kiPerRush = request.kirush ?? KI_PER_RUSH;
+      body.flashHold = request.sflash ?? FLASH_HOLD;
       body.counterTuning = counterTuning(request);
       body.fatigueTuning = fatigueTuning(request);
       body.scalingTuning = scalingTuning(request);
@@ -204,6 +206,7 @@ export class DebugScene implements Scene {
       body.hitstopScale = req.hitstop ?? 1;
       body.kiRegen = req.kiregen ?? KI_REGEN;
       body.kiPerRush = req.kirush ?? KI_PER_RUSH;
+      body.flashHold = req.sflash ?? FLASH_HOLD;
       body.counterTuning = counterTuning(req);
       body.fatigueTuning = fatigueTuning(req);
       body.scalingTuning = scalingTuning(req);
