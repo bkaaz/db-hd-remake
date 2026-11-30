@@ -28,5 +28,26 @@
         "dur": 4
       }
     ]
+  },
+  "look": {
+    "loop": false,
+    "steps": [
+      {
+        "frame": "3",
+        "dur": 6
+      },
+      {
+        "frame": "0",
+        "dur": 6
+      },
+      {
+        "frame": "1",
+        "dur": 6
+      },
+      {
+        "frame": "2",
+        "dur": 4
+      }
+    ]
   }
 }

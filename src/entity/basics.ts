@@ -1,4 +1,4 @@
-import type { Anim, Step } from "./entityFile";
+import type { Anim, Box, Step } from "./entityFile";
 
 /**
  * A fighter's basic blows: short blows cut out of his longer animations — an
@@ -18,7 +18,9 @@ import type { Anim, Step } from "./entityFile";
  * by step: a kick whose swing the string played in the part before it;
  * `quiet` takes them off steps of `from` — a swing a charge would sound on
  * the pose it holds (owner, 2026-11-26). `durs` sets how long a step of
- * `from` lasts: a wind-up held too long for a rush.
+ * `from` lasts: a wind-up held too long for a rush. `strike` gives a step of
+ * `from` a hit box it lacks: a pose whose blow the cartridge left to an object,
+ * Vegeta's palms and his Energy Dash's spray.
  */
 export interface Cut {
   from: string;
@@ -27,12 +29,15 @@ export interface Cut {
   sfx?: Record<string, number[]>;
   quiet?: number[];
   durs?: Record<string, number>;
+  strike?: Record<string, Omit<Box, "type">>;
 }
 
 /**
  * Section file `basics.json`: each blow by name, one cut or several played in
  * turn — a kick of a string whose wind-up ends the part before it. `slow`
- * plays every step of it that many times as long.
+ * plays every step of it that many times as long. The one named `stance` is
+ * not a blow but the step the others close on, where his stance is not
+ * `m90`'s first pose — Vegeta's is the first move of his Cross Punch.
  */
 export type BasicsFile = Record<string, (Cut | { parts: Cut[] }) & { slow?: number }>;
 
@@ -41,8 +46,9 @@ export const BASIC = "b_";
 
 /** Frames of stance after the blow. */
 const STANCE_FRAMES = 4;
-/** His stance is the pose his standing punch begins in. */
+/** His stance is the pose his standing punch begins in, unless his recipes name one. */
 const STANCE_FROM = "m90";
+const STANCE = "stance";
 /**
  * A blow landing (`hit_09`): a scene's script plays it with the blow, and puts
  * out its spark, as the blow cannot miss there; in a fight the engine does
@@ -56,29 +62,32 @@ const LANDING = 9;
  * ones drawn where he stands (`inPlace`).
  */
 export function basicAnims(recipes: BasicsFile, anims: Record<string, Anim>, frames: Record<string, unknown> = {}): Record<string, Anim> {
-  const stance = anims[STANCE_FROM]?.steps[0];
+  const own = recipes[STANCE];
+  const stance = own ? cut(STANCE, "parts" in own ? own.parts[0] : own, anims)[0] : anims[STANCE_FROM]?.steps[0];
   if (!stance) throw new Error(`no ${STANCE_FROM} to take his stance from`);
   const still: Step = { ...without(stance), dur: STANCE_FRAMES };
   return Object.fromEntries(
-    Object.entries(recipes).map(([name, recipe]) => {
-      const cuts = "parts" in recipe ? recipe.parts : [recipe];
-      const steps = onceEach(cuts.flatMap((c) => cut(name, c, anims)))
-        .map((st) => inPlace(st, frames))
-        .map((st) => ({ ...st, dur: Math.round(st.dur * (recipe.slow ?? 1)) }));
-      return [`${BASIC}${name}`, { loop: false, steps: [...steps, still] }];
-    }),
+    Object.entries(recipes)
+      .filter(([name]) => name !== STANCE)
+      .map(([name, recipe]) => {
+        const cuts = "parts" in recipe ? recipe.parts : [recipe];
+        const steps = onceEach(cuts.flatMap((c) => cut(name, c, anims)))
+          .map((st) => inPlace(st, frames))
+          .map((st) => ({ ...st, dur: Math.round(st.dur * (recipe.slow ?? 1)) }));
+        return [`${BASIC}${name}`, { loop: false, steps: [...steps, still] }];
+      }),
   );
 }
 
 /** One cut's steps, without what a script puts out for a blow sure to land; what is not there throws. */
-function cut(name: string, { from, steps: [first, last], hits = [first, last], sfx = {}, quiet = [], durs = {} }: Cut, anims: Record<string, Anim>): Step[] {
+function cut(name: string, { from, steps: [first, last], hits = [first, last], sfx = {}, quiet = [], durs = {}, strike = {} }: Cut, anims: Record<string, Anim>): Step[] {
   const source = anims[from]?.steps;
   if (!source) throw new Error(`basic "${name}": no animation ${from}`);
   if (!(first >= 0 && last >= first && last < source.length)) throw new Error(`basic "${name}": ${from} has no steps ${first}–${last}`);
   const [firstHit, lastHit] = hits;
   if (firstHit !== undefined && !(firstHit >= first && lastHit! >= firstHit && lastHit! <= last)) throw new Error(`basic "${name}": hits ${firstHit}–${lastHit} are not among its steps ${first}–${last}`);
   const striking = (at: number) => firstHit !== undefined && at >= firstHit && at <= lastHit!;
-  for (const at of [...Object.keys(sfx), ...Object.keys(durs)].map(Number).concat(quiet)) {
+  for (const at of [...Object.keys(sfx), ...Object.keys(durs), ...Object.keys(strike)].map(Number).concat(quiet)) {
     if (!(at >= first && at <= last)) throw new Error(`basic "${name}": step ${at} is not among its steps ${first}–${last}`);
   }
   return source.slice(first, last + 1).map((step, i) => {
@@ -86,7 +95,9 @@ function cut(name: string, { from, steps: [first, last], hits = [first, last], s
     const drawn: Step = withoutLanding(striking(first + i) ? step : harmless(step));
     const { sfx: _sounds, ...silent } = drawn;
     const kept: Step = quiet.includes(first + i) ? silent : drawn;
-    const timed: Step = { ...kept, dur: durs[first + i] ?? kept.dur };
+    const box = strike[first + i];
+    const armed: Step = box ? { ...kept, boxes: [...(kept.boxes ?? []), { type: "hit", ...box }] } : kept;
+    const timed: Step = { ...armed, dur: durs[first + i] ?? armed.dur };
     return added.length > 0 ? { ...timed, sfx: [...(timed.sfx ?? []), ...added] } : timed;
   });
 }

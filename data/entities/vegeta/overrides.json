@@ -68,16 +68,6 @@
       0
     ]
   },
-  "rush_1": {
-    "type": "heavy",
-    "damage": 26
-  },
-  "rush_3": {
-    "damage": 28
-  },
-  "rush_2": {
-    "damage": 28
-  },
   "crouch_y": {
     "damage": 29
   },
@@ -133,5 +123,9 @@
       -2.8984375,
       0
     ]
+  },
+  "smash": {
+    "anim": "b_9a",
+    "damage": 14
   }
 }

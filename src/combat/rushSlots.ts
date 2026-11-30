@@ -36,6 +36,8 @@ export const SLOTS: readonly Slot[] = ["rush_1", CLOSE, ...RUSH.slice(1), ...END
 export interface Pick {
   anim: string;
   type?: string;
+  /** What the blow puts out as it starts, for the look: Vegeta's A5, his Energy Dash's spray without its blow. */
+  fires?: StateDef["fires"];
 }
 /** A slot not picked is not in the rush: Attack's line stops at its first gap. */
 export type Picks = Partial<Record<Slot, Pick>>;
@@ -179,7 +181,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
   const enders = ENDERS.filter((e) => picks[e]);
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
-    const { anim, type: picked } = picks[slot]!;
+    const { anim, type: picked, fires } = picks[slot]!;
     const startup = startupOf(anims[anim]);
     const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
@@ -192,6 +194,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       anim,
       ...((picked ?? type) !== undefined && { type: picked ?? type }),
       ...(velAt && { velAt }),
+      ...(fires && { fires }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
       rests: ATTACK_REST,
       restsAs: "rush",
