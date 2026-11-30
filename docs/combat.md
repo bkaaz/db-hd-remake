@@ -433,8 +433,9 @@ counts: the opener lands on someone in control of themselves.
 
 **The chase is built** (owner, 2026-11-26): while the opponent flies off a
 charged S1 (`sent_off`, `chaseable`), or off S3 or Smash at any level (their
-blow `opensChase` on whatever it sends him into), RB pressed (`pressed:boost`) spends a bar
-and he vanishes — his drawing left behind thinning into a lattice of pixels,
+blow `opensChase` on whatever it sends him into), RB pressed (`pressed:boost`)
+— **without forward**, which is the dash after him (below; owner,
+2026-11-30) — spends a bar and he vanishes — his drawing left behind thinning into a lattice of pixels,
 to the teleport's sound, and built up again where he comes out (`fx/dissolve.ts`) — comes out — pressed early, only once the opponent has flown a little
 (`flown:N`) or once his flight is about to end (`landing`), later at once, the
 opponent hanging where he is from then on, so a low flight stays in reach; not
@@ -640,8 +641,18 @@ back in the dash's stop (`dash_clash`), nobody hit, a spark and a guard's
 sound between them.
 
 Measured on Goku: from 224 px set down at 56 in 37 frames, A1 landing from 50;
-away 120 px in 24; two dashes clashing at 68 px, each thrown back 52. A dash
-after a body in flight: `plan.md`.
+away 120 px in 24; two dashes clashing at 68 px, each thrown back 52.
+
+**The dash after a body in flight** (owner, 2026-11-30; audit §5, §9;
+`dash_chase`): RB + forward all the while he flies off a blow a vanish could
+chase (§5, `flown:1`) — 4 frames, and pressed early it waits there until he
+has flown 12 (`flown:12`), lands or is down, so a dash begun at once flies the
+same as one well timed rather than arriving before he has gone — then along the ground at twice the homing
+dash's speed, stopping at arm's length under him. Arriving holds him still 8
+frames (`freezesFoe`), however soon the attacker strikes, so the player sees
+the moment is his. On the ground only: flying up after him looked wrong
+(owner, 2026-11-30). 5 ki against the vanish's 10: cheaper, and his to land.
+Measured on Goku: S1 charged, the dash 20 frames later, A1 landing on him.
 
 ## Where the fight happens
 

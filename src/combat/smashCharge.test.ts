@@ -241,7 +241,8 @@ describe("withCharge on S1", () => {
   it("chases the opponent its top sends flying: RB, a bar, gone, out past him, its first level again, three times a combo", () => {
     // a blow's button waiting goes first: the Kamehameha off S1 with RB (owner, 2026-11-27)
     const yields = ["!pressed:attack", "!pressed:smash", "!pressed:blast", "!pressed:strike"];
-    const way = { when: ["chase", "pressed:boost", "!chased:3", ...yields], to: "smash_1_vanish" };
+    // RB alone: RB and forward is the dash after him (owner, 2026-11-30)
+    const way = { when: ["chase", "pressed:boost", "!held:fwd", "!chased:3", ...yields], to: "smash_1_vanish" };
     // out beside him, past the blow's far edge: the fixture's 20 + 20, and 12 more
     expect(s1.states.smash_1_vanish).toMatchObject({ hidden: true, invulnerable: true, cost: 10, sound: "teleport_29", vanishes: true });
     // the opponent flies on while he waits, and hangs where he is while he comes out

@@ -1899,7 +1899,8 @@
       ],
       "inputsOf": {
         "state": "idle",
-        "only": "buttons"
+        "only": "buttons",
+        "from": 1
       }
     },
     "dash_home_fly": {
@@ -2002,7 +2003,8 @@
       "holdStep": 0,
       "inputsOf": {
         "state": "idle",
-        "only": "buttons"
+        "only": "buttons",
+        "from": 1
       },
       "transitions": [
         {
@@ -2057,6 +2059,110 @@
           "to": "idle"
         }
       ]
+    },
+    "dash_chase": {
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
+      "anim": "m0a",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": true,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons",
+        "from": 1
+      },
+      "transitions": [
+        {
+          "when": [
+            "frames:4",
+            "flown:12"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "landing"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!flown:1"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!ki:5"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": "frames:60",
+          "to": "idle"
+        }
+      ]
+    },
+    "dash_chase_fly": {
+      "anim": "m0a",
+      "animLoops": true,
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "cost": 5,
+      "sound": "swing_07",
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      },
+      "clashes": true,
+      "rush": {
+        "from": 0,
+        "speed": 12,
+        "stop": 29,
+        "until": 40,
+        "keepsCloser": true
+      },
+      "transitions": [
+        {
+          "when": "arrived",
+          "to": "dash_chase_arrive"
+        },
+        {
+          "when": "frames:40",
+          "to": "idle"
+        }
+      ]
+    },
+    "dash_chase_arrive": {
+      "_comment": "The dash after him arrived: the opponent held still 8 frames (freezesFoe), however soon he strikes, the buttons live, so he sees he may strike (owner, 2026-11-30).",
+      "anim": "m0a",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      },
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "idle"
+        }
+      ],
+      "freezesFoe": 8
     },
     "ki_fire": {
       "anim": "m9b_2",
@@ -5302,7 +5408,7 @@
       "restsAs": "smash_3"
     },
     "counter": {
-      "anim": "m93",
+      "anim": "m0a",
       "vel": [
         0,
         0
@@ -5334,7 +5440,7 @@
       ]
     },
     "counter_timed": {
-      "anim": "m93",
+      "anim": "m0a",
       "vel": [
         0,
         0
@@ -5366,18 +5472,19 @@
       ]
     },
     "counter_strike": {
-      "anim": "m93",
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
+      "anim": "m0a",
       "vel": [
         0,
         0
       ],
-      "turn": false,
-      "type": "knockback",
-      "damage": 14,
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "rests": 30,
-      "restsAs": "smash_1",
+      "turn": true,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons",
+        "from": 1
+      },
       "appears": 40,
       "appearsNear": 40,
       "appearsBehind": true,
@@ -5387,7 +5494,35 @@
       "stillsFoe": true,
       "transitions": [
         {
-          "when": "animEnd",
+          "when": [
+            "frames:4",
+            "flown:12"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "landing"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!flown:1"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!ki:5"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": "frames:60",
           "to": "idle"
         }
       ]

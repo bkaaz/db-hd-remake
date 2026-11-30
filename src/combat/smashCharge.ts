@@ -409,9 +409,11 @@ function reachOf(step: AnimSteps["steps"][number] | undefined): number {
  * from the blow. Made after S1's, none without it.
  */
 function opening(states: Record<string, StateDef>, own: string[]): void {
-  const ways = (states.idle?.transitions ?? []).filter((t) => states[t.to]?.vanishes);
+  // the vanishes and the dash after him alike
+  const chasing = (t: Transition) => !!states[t.to]?.vanishes || t.to === DASH_CHASE;
+  const ways = (states.idle?.transitions ?? []).filter(chasing);
   for (const name of own.filter((n) => states[n])) {
-    const rest = (states[name].transitions ?? []).filter((t) => !states[t.to]?.vanishes);
+    const rest = (states[name].transitions ?? []).filter((t) => !chasing(t));
     states[name] = { ...states[name], opensChase: true, transitions: [...ways, ...rest] };
   }
 }
@@ -485,14 +487,20 @@ function chased(states: Record<string, StateDef>, blow: string, { vanish, chase,
   };
 }
 
+/** The dash after a body in flight (the common states'): asked where a vanish is, with forward. */
+const DASH_CHASE = "dash_chase";
+
 /** A blow's button waiting: what it asks for goes first, if it can, and RB vanishes only once it is gone (owner, 2026-11-27). */
 const YIELDS_TO = ["!pressed:attack", "!pressed:smash", "!pressed:blast", "!pressed:strike"];
 
 /** The ways into the vanishes, in the order they are asked, from where he may be and off every chase — that one only once its blow has landed. */
 function chasedFrom(states: Record<string, StateDef>, own: string[], all: Chase[]): void {
-  const ways = all.map((c): Transition => ({ when: ["chase", "pressed:boost", ...c.asks, `!chased:${VANISH_LIMIT}`, ...YIELDS_TO], to: c.vanish }));
+  // RB alone is the vanish, RB and down its spike; RB and forward the dash after him (owner, 2026-11-30)
+  const ways = all.map((c): Transition => ({ when: ["chase", "pressed:boost", ...(c.asks.length === 0 ? ["!held:fwd"] : c.asks), `!chased:${VANISH_LIMIT}`, ...YIELDS_TO], to: c.vanish }));
+  // all his flight long (`flown`), not only while a vanish's blow would still reach him: it strikes nothing
+  if (states[DASH_CHASE]) ways.push({ when: ["flown:1", "pressed:boost", "held:fwd", ...YIELDS_TO], to: DASH_CHASE });
   for (const name of [...CHASE_FROM, ...own, ...all.map((c) => c.chase)].filter((n) => states[n])) {
-    const rest = (states[name].transitions ?? []).filter((t) => !all.some((c) => c.vanish === t.to));
+    const rest = (states[name].transitions ?? []).filter((t) => !all.some((c) => c.vanish === t.to) && t.to !== DASH_CHASE);
     // off a chase a quick second press is not a second vanish before its blow lands
     const off = all.some((c) => c.chase === name);
     states[name] = { ...states[name], transitions: [...ways.map((w) => (off ? { ...w, when: [...[w.when].flat(), "connected"] } : w)), ...rest] };

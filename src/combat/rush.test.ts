@@ -131,6 +131,20 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     expect(exits(states, "dash_home_fly")).toContain("arrived>idle");
   });
 
+  it("has the dash after a body in flight: RB + forward where a vanish is, flown fast on the floor, him held still on arrival", () => {
+    expect(states.states.dash_chase_fly?.rush?.speed).toBeGreaterThan(states.states.dash_home_fly?.rush?.speed ?? 0);
+    expect(exits(states, "dash_chase_fly")).toContain("arrived>dash_chase_arrive");
+    expect(states.states.dash_chase_arrive?.freezesFoe).toBe(8);
+    // pressed early it waits until he has flown off: a dash begun close arrives before he has gone
+    const flies = (states.states.dash_chase?.transitions ?? []).filter((t) => t.to === "dash_chase_fly").map((t) => [t.when].flat().join("+"));
+    expect(flies).toEqual(["frames:4+flown:12", "frames:4+landing", "frames:4+!flown:1"]);
+    // their windows read buttons from their second frame: the press that began one does not begin another
+    for (const name of ["dash_home", "dash_away", "dash_chase"]) expect(states.states[name]?.inputsOf).toEqual({ state: "idle", only: "buttons", from: 1 });
+    // asked where a vanish is: none for a fighter with no chase yet
+    const vanishes = Object.values(states.states).some((d) => d.vanishes);
+    expect(exits(states, "idle").some((e) => e.startsWith("flown:1+pressed:boost+held:fwd") && e.endsWith(">dash_chase"))).toBe(vanishes);
+  });
+
   it("plays what the owner accepted as a combo: the latest press still lands inside the hitstun", () => {
     const accepted = ACCEPTED[name] ?? (() => false);
     const goesOn = (from: string) => links.some((l) => l.from === from && l.to.startsWith("rush_"));

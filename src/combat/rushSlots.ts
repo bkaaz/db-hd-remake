@@ -277,7 +277,7 @@ function safeStopped(def: StateDef, anim: BlowAnim | undefined, baseHitstun: num
  * his A1 lands with the near edge of its box, against himself.
  */
 function dashTo(file: StatesFile, states: Record<string, StateDef>, anims: Record<string, BlowAnim>, first: string | undefined): void {
-  for (const [fly, run] of [["dash_home_fly", "m0a_2"], ["dash_home_fly_s", "m0a_2"], ["dash_away_fly", "m0b_2"], ["dash_clash", "m0a_3"]] as const) {
+  for (const [fly, run] of [["dash_home_fly", "m0a_2"], ["dash_home_fly_s", "m0a_2"], ["dash_chase_fly", "m0a_2"], ["dash_away_fly", "m0b_2"], ["dash_clash", "m0a_3"]] as const) {
     if (states[fly] && anims[run]) states[fly] = { ...states[fly], anim: run };
   }
   if (!first) return;
@@ -285,7 +285,7 @@ function dashTo(file: StatesFile, states: Record<string, StateDef>, anims: Recor
   const close = a1Close(side, side, first);
   if (!Number.isFinite(close)) return;
   // the same flight with Smash pressed in it sets him down where the plain one does
-  for (const name of ["dash_home_fly", "dash_home_fly_s"]) {
+  for (const name of ["dash_home_fly", "dash_home_fly_s", "dash_chase_fly"]) {
     const fly = states[name];
     if (fly?.rush) states[name] = { ...fly, rush: { ...fly.rush, stop: Math.max(0, Math.floor(close)) } };
   }

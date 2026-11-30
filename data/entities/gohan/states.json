@@ -132,6 +132,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -139,6 +140,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": "held:down",
@@ -309,6 +322,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -316,6 +330,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": "held:down",
@@ -482,6 +508,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -489,6 +516,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": "held:down",
@@ -1089,6 +1128,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -1096,6 +1136,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -1237,6 +1289,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -1244,6 +1297,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -1889,7 +1954,8 @@
       ],
       "inputsOf": {
         "state": "idle",
-        "only": "buttons"
+        "only": "buttons",
+        "from": 1
       }
     },
     "dash_home_fly": {
@@ -1992,7 +2058,8 @@
       "holdStep": 0,
       "inputsOf": {
         "state": "idle",
-        "only": "buttons"
+        "only": "buttons",
+        "from": 1
       },
       "transitions": [
         {
@@ -2047,6 +2114,110 @@
           "to": "idle"
         }
       ]
+    },
+    "dash_chase": {
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
+      "anim": "m0a",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": true,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons",
+        "from": 1
+      },
+      "transitions": [
+        {
+          "when": [
+            "frames:4",
+            "flown:12"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "landing"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!flown:1"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!ki:5"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": "frames:60",
+          "to": "idle"
+        }
+      ]
+    },
+    "dash_chase_fly": {
+      "anim": "m0a_2",
+      "animLoops": true,
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "cost": 5,
+      "sound": "swing_07",
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      },
+      "clashes": true,
+      "rush": {
+        "from": 0,
+        "speed": 12,
+        "stop": 47,
+        "until": 40,
+        "keepsCloser": true
+      },
+      "transitions": [
+        {
+          "when": "arrived",
+          "to": "dash_chase_arrive"
+        },
+        {
+          "when": "frames:40",
+          "to": "idle"
+        }
+      ]
+    },
+    "dash_chase_arrive": {
+      "_comment": "The dash after him arrived: the opponent held still 8 frames (freezesFoe), however soon he strikes, the buttons live, so he sees he may strike (owner, 2026-11-30).",
+      "anim": "m0a",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      },
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "idle"
+        }
+      ],
+      "freezesFoe": 8
     },
     "ki_fire": {
       "anim": "m9b_2",
@@ -4932,6 +5103,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -4939,6 +5111,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5065,6 +5249,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5072,6 +5257,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5323,6 +5520,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5330,6 +5528,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5403,6 +5613,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5410,6 +5621,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5484,6 +5707,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5491,6 +5715,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5566,6 +5802,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5573,6 +5810,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5713,6 +5962,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5721,6 +5971,19 @@
             "connected"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike",
+            "connected"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -5867,6 +6130,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -5875,6 +6139,19 @@
             "connected"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike",
+            "connected"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -6065,6 +6342,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -6072,6 +6350,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -6138,6 +6428,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -6145,6 +6436,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -6212,6 +6515,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -6219,6 +6523,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -6287,6 +6603,7 @@
           "when": [
             "chase",
             "pressed:boost",
+            "!held:fwd",
             "!chased:3",
             "!pressed:attack",
             "!pressed:smash",
@@ -6294,6 +6611,18 @@
             "!pressed:strike"
           ],
           "to": "smash_1_vanish"
+        },
+        {
+          "when": [
+            "flown:1",
+            "pressed:boost",
+            "held:fwd",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "dash_chase"
         },
         {
           "when": [
@@ -6662,7 +6991,7 @@
       ]
     },
     "counter": {
-      "anim": "mc9",
+      "anim": "m0a",
       "vel": [
         0,
         0
@@ -6694,7 +7023,7 @@
       ]
     },
     "counter_timed": {
-      "anim": "mc9",
+      "anim": "m0a",
       "vel": [
         0,
         0
@@ -6726,64 +7055,62 @@
       ]
     },
     "counter_strike": {
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
       "anim": "b_a0",
       "vel": [
         0,
         0
       ],
-      "turn": false,
-      "damage": 20,
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "sendoff",
-      "cancelBy": 40,
-      "rests": 30,
-      "restsAs": "smash_1",
-      "paid": true,
-      "launches": {
-        "sent_off": [
-          -11.65,
-          -3
-        ]
+      "turn": true,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons",
+        "from": 1
       },
-      "replays": true,
-      "forces": true,
-      "stillsFoe": true,
-      "airborne": true,
-      "air": [
-        [
-          5,
-          {
-            "vx": 0,
-            "vy": 0,
-            "gravity": 0
-          }
-        ]
-      ],
       "startsAt": 5,
       "appears": 55,
       "appearsNear": 55,
       "appearsBehind": true,
+      "replays": true,
+      "forces": true,
+      "paid": true,
+      "stillsFoe": true,
       "transitions": [
         {
           "when": [
-            "cancelable",
-            "held:fwd",
-            "!held:down",
-            "!held:up",
-            "pressed:blast"
+            "frames:4",
+            "flown:12"
           ],
-          "to": "kame_charge"
+          "to": "dash_chase_fly"
         },
         {
-          "when": "connected",
-          "to": "jump_fall"
+          "when": [
+            "frames:4",
+            "landing"
+          ],
+          "to": "dash_chase_fly"
         },
         {
-          "when": "animEnd",
-          "to": "jump_fall"
+          "when": [
+            "frames:4",
+            "!flown:1"
+          ],
+          "to": "dash_chase_fly"
+        },
+        {
+          "when": [
+            "frames:4",
+            "!ki:5"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": "frames:60",
+          "to": "idle"
         }
-      ]
+      ],
+      "damage": 0
     }
   }
 }

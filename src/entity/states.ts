@@ -502,6 +502,8 @@ export interface StateDef {
   stillsFoe?: boolean;
   /** A dash's flight: two that meet are both thrown back, nobody hit (`combat/dashClash.ts`). */
   clashes?: boolean;
+  /** Arriving here holds the opponent still this many frames, whatever this one does meanwhile: the dash after him, arrived (owner, 2026-11-30). */
+  freezesFoe?: number;
   /** A stunned opponent's stun stands still while he is in this state: a charge begun in a combo (`combat/stunHold.ts`). */
   holdsStun?: boolean;
   /** Arriving here goes on with the stun he came in with, where any other state starts free: a reaction's second pose (the crumple's panting). */

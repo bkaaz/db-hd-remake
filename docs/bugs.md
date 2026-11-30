@@ -19,6 +19,11 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
+- **RB pressed in a hit pause is lost** — *annoying*. RB is read as it is
+  pressed (`input.boost`), never buffered as the other buttons are, so a press
+  inside a blow's pause (S1 charged: 12 frames) starts nothing — no vanish, no
+  dash after him; the same press 2 frames after the pause does. Seen in a
+  dummy check 2026-11-30.
 - **Hit in the air, he is on the ground at once** — *breaks play*. Gohan
   (player one) in the air, Goku's punch lands on him: Gohan's reaction plays
   standing on the floor, as if teleported down, instead of reeling in the air.

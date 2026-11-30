@@ -1754,6 +1754,8 @@ export class Entity {
     if (!this.sm) return;
     this.attackRest.enter(this.sm.def);
     this.flashOn(this.sm.def);
+    // he is held still from here, however soon this one strikes
+    if (this.sm.def.freezesFoe) this.foeFreeze = Math.max(this.foeFreeze, this.sm.def.freezesFoe);
     this.opened = false;
     const least = this.sm.def.stunsAtLeast;
     if (least) this.foeStun = { ...this.foeStun, atLeast: Math.max(this.foeStun.atLeast, least) };
