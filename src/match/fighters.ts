@@ -4,6 +4,13 @@ import type { Camera } from "../camera/camera";
 import type { ShakeDef } from "../camera/shake";
 import type { ScreenCue } from "../screen";
 import { bodyOverlap, pushApart, separate, type Bounds } from "../combat/push";
+import { clashing } from "../combat/dashClash";
+
+/** Where two dashes that meet go, what is heard and seen, and how high over their feet. */
+const DASH_CLASH = "dash_clash";
+const CLASH_SOUND = "block_17";
+const CLASH_FX = "hit_spark";
+const CLASH_HEIGHT = 40;
 import { contact } from "../combat/hit";
 import { Entity, type WorldInput } from "../entity/entity";
 import { VIEW } from "../view";
@@ -114,6 +121,8 @@ export class Fighters {
 
   /** Passed to every blow that lands: what it sounds like and what it leaves. */
   private readonly impact: BlowContext;
+  /** World px a sprite px. */
+  private readonly scale: number;
   /** Turns what happens between the two into lines — see ./record.ts. */
   private readonly recorder = new Recorder();
   private readonly throws = new Throws();
@@ -138,6 +147,7 @@ export class Fighters {
   private inFront: Entity;
 
   constructor({ world, p1, p2, scale, audio, effects, projectiles, opens, rules }: FightersSetup) {
+    this.scale = scale;
     this.impact = { effects, opens };
     this.projectiles = projectiles;
     // a side each, so that one's sound never cuts the other's (src/audio/playback.ts)
@@ -334,6 +344,13 @@ export class Fighters {
     const { player, opponent } = this;
     if (!opponent) return;
     if (player.frozen || opponent.frozen) return;
+    // two dashes meeting: both thrown back, nobody hit, a spark between them (combat/dashClash.ts)
+    if (clashing(player, opponent, this.scale)) {
+      for (const body of [player, opponent]) body.forceState(DASH_CLASH);
+      player.sound(CLASH_SOUND);
+      this.impact.effects.spawn(CLASH_FX, (player.x + opponent.x) / 2, Math.min(player.y, opponent.y) - CLASH_HEIGHT * this.scale);
+      return;
+    }
     if (player.pushless || opponent.pushless) {
       player.setPressed(false);
       opponent.setPressed(false);

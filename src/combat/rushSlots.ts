@@ -270,13 +270,14 @@ function safeStopped(def: StateDef, anim: BlowAnim | undefined, baseHitstun: num
 }
 
 /**
- * The dashes made his: flown in his free dash's run (`m0a_2`, `m0b_2`) where
- * he has one, its first pose where not (owner, 2026-11-30); the homing one set
+ * The dashes made his: flown in his free dash's run (`m0a_2`, `m0b_2`), a
+ * clash thrown back in its stop (`m0a_3`), where he has them, its first pose
+ * where not (owner, 2026-11-30); the homing one set
  * down close (`stop`; at the tip of A1's reach it stopped too far off), where
  * his A1 lands with the near edge of its box, against himself.
  */
 function dashTo(file: StatesFile, states: Record<string, StateDef>, anims: Record<string, BlowAnim>, first: string | undefined): void {
-  for (const [fly, run] of [["dash_home_fly", "m0a_2"], ["dash_home_fly_s", "m0a_2"], ["dash_away_fly", "m0b_2"]] as const) {
+  for (const [fly, run] of [["dash_home_fly", "m0a_2"], ["dash_home_fly_s", "m0a_2"], ["dash_away_fly", "m0b_2"], ["dash_clash", "m0a_3"]] as const) {
     if (states[fly] && anims[run]) states[fly] = { ...states[fly], anim: run };
   }
   if (!first) return;

@@ -1440,6 +1440,11 @@ export class Entity {
    * and the blow is not taken. Its fatigue may fill the gauge: it stays full,
    * and only the next hit taken spends him (`tire`).
    */
+  /** Flying a dash that clashes with another (`clashes`). */
+  get clashes(): boolean {
+    return !!this.sm?.def.clashes;
+  }
+
   counters(): boolean {
     const to = this.counterWindow.armed;
     const def = to && this.def.states?.states[to];

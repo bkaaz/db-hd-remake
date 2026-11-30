@@ -1962,7 +1962,8 @@
         "fx": "dust",
         "every": 4,
         "from": 0
-      }
+      },
+      "clashes": true
     },
     "dash_home_fly_s": {
       "anim": "m0a_2",
@@ -2005,7 +2006,8 @@
           "when": "frames:40",
           "to": "idle"
         }
-      ]
+      ],
+      "clashes": true
     },
     "dash_away": {
       "_comment": "RB + back, or back tapped twice (owner, 2026-11-30): the escape — a short window in which another button turns it into what that asks, then flown back a fixed way (about 120 px). 5 ki, paid as he flies; without it the free dash back (`dash_back`). Only out of neutral, never out of a guard or a reaction: the away teleport is that.",
@@ -2055,7 +2057,24 @@
         "fx": "dust",
         "every": 4,
         "from": 0
-      }
+      },
+      "clashes": true
+    },
+    "dash_clash": {
+      "_comment": "Two dashes that met (owner, 2026-11-30; audit §5): thrown back in the dash's stop pose, nobody hit, then standing.",
+      "anim": "m0a_3",
+      "vel": [
+        -4,
+        0
+      ],
+      "turn": false,
+      "holdStep": 0,
+      "transitions": [
+        {
+          "when": "frames:14",
+          "to": "idle"
+        }
+      ]
     },
     "ki_fire": {
       "anim": "m9b_2",

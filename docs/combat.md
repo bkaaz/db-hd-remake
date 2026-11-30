@@ -628,14 +628,20 @@ behind him as he flies.
   back. Free at once on arrival: the blow pressed then is A1 landing. Smash
   pressed in its flight is kept, and S1 comes on arrival, from close
   (`dash_home_fly_s`; owner, 2026-11-30). Its body can be hit in flight; down
-  + Smash is its answer.
+  + Smash is its answer. Every shot hits it as it would him standing (owner,
+  2026-11-30: not through ordinary shots, as the audit had it).
 - **Back, the escape**: 4 frames, then flown back a fixed way, about 120 px.
   Only out of neutral, never out of a guard or a reaction: the away teleport
   is that.
 
+**Two dashes that meet clash** (`clashes`, `combat/dashClash.ts`): within 80 px
+of each other — past where a homing dash would set him down — both are thrown
+back in the dash's stop (`dash_clash`), nobody hit, a spark and a guard's
+sound between them.
+
 Measured on Goku: from 224 px set down at 56 in 37 frames, A1 landing from 50;
-away 120 px in 24. Shots met on the way, two dashes meeting and a dash after a
-body in flight: `plan.md`.
+away 120 px in 24; two dashes clashing at 68 px, each thrown back 52. A dash
+after a body in flight: `plan.md`.
 
 ## Where the fight happens
 

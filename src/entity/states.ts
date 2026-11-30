@@ -500,6 +500,8 @@ export interface StateDef {
   rises?: number;
   /** The opponent stands still while he is in this state, until its blow has landed: a vanish's chase. */
   stillsFoe?: boolean;
+  /** A dash's flight: two that meet are both thrown back, nobody hit (`combat/dashClash.ts`). */
+  clashes?: boolean;
   /** A stunned opponent's stun stands still while he is in this state: a charge begun in a combo (`combat/stunHold.ts`). */
   holdsStun?: boolean;
   /** Arriving here goes on with the stun he came in with, where any other state starts free: a reaction's second pose (the crumple's panting). */
