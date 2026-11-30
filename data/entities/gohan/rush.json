@@ -15,6 +15,13 @@
     "rush_4": {
       "anim": "b_bk4"
     },
+    "rush_5": {
+      "anim": "b_95",
+      "type": "flinch"
+    },
+    "rush_6": {
+      "anim": "b_zk"
+    },
     "smash_1": {
       "anim": "b_a0",
       "type": "stagger"

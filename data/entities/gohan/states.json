@@ -1394,7 +1394,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 13,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1489,7 +1489,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 13,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1576,7 +1576,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 12,
+      "damage": 9,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5047,10 +5047,17 @@
         0
       ],
       "turn": false,
-      "damage": 12,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
+        {
+          "when": [
+            "cancelable",
+            "pressed:attack"
+          ],
+          "to": "rush_5"
+        },
         {
           "when": [
             "cancelable",
@@ -5103,7 +5110,7 @@
           "to": "idle"
         }
       ],
-      "type": "knockback",
+      "type": "flinch",
       "velAt": [
         [
           0,
@@ -5114,9 +5121,11 @@
           0.625
         ]
       ],
-      "cancelBy": 34,
+      "cancelBy": 24,
       "rests": 30,
-      "restsAs": "rush"
+      "restsAs": "rush",
+      "holdStep": 5,
+      "holdFrames": 44
     },
     "smash_1": {
       "anim": "b_a0",
@@ -5381,6 +5390,169 @@
         "needs": 20
       },
       "opensChase": true
+    },
+    "rush_5": {
+      "anim": "b_95",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "damage": 9,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "transitions": [
+        {
+          "when": [
+            "cancelable",
+            "pressed:attack"
+          ],
+          "to": "rush_6"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_1"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash"
+          ],
+          "to": "smash_3"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:back",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "knee_slasher"
+        },
+        {
+          "when": [
+            "cancelable",
+            "pressed:smash"
+          ],
+          "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "kame_charge"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "type": "flinch",
+      "restsAs": "rush",
+      "velAt": [
+        [
+          0,
+          1.1875
+        ],
+        [
+          4,
+          0.625
+        ]
+      ],
+      "cancelBy": 14,
+      "rests": 30
+    },
+    "rush_6": {
+      "anim": "b_zk",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "damage": 8,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "transitions": [
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_1"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash"
+          ],
+          "to": "smash_3"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:back",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "knee_slasher"
+        },
+        {
+          "when": [
+            "cancelable",
+            "pressed:smash"
+          ],
+          "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "kame_charge"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "type": "knockback",
+      "restsAs": "rush",
+      "velAt": [
+        [
+          0,
+          1.1875
+        ],
+        [
+          10,
+          0.625
+        ]
+      ],
+      "cancelBy": 45,
+      "rests": 30
     },
     "smash_1_charge_0": {
       "anim": "b_a0",
