@@ -123,9 +123,9 @@ function action([verb, ...rest]: string[]): ((r: Random) => Plan) | string {
     case "rush":
       return () => rush(n(0, 3), (rest[1] ?? "none") as Parameters<typeof rush>[1]);
     case "combo": {
-      const name = rest.slice(0, rest[1] === "up" ? 2 : 1).join(" ") as RouteName;
+      const name = rest.slice(0, (ROUTES as readonly string[]).includes(rest.slice(0, 2).join(" ")) ? 2 : 1).join(" ") as RouteName;
       if (!ROUTES.includes(name)) return `"${name}" is not a route — ${ROUTES.join(", ")}`;
-      const count = n(name === "kame up" ? 2 : 1, 1);
+      const count = n(name === "back ki" ? 2 : 1, 1);
       return (r) => combo(...routeNamed(r, name, 2, count));
     }
     case "counter":

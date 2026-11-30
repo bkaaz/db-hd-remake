@@ -33,7 +33,7 @@ const BAR = 10;
 const rushOf = (n: number): Beat[] => Array.from({ length: n }, () => ({ blow: "attack" }) as const);
 
 /** The routes, by name: what a script asks for (`ai/script.ts`). */
-export const ROUTES = ["chase", "spike", "kame up", "kame", "plain"] as const;
+export const ROUTES = ["chase", "spike", "back ki", "kame", "plain"] as const;
 export type RouteName = (typeof ROUTES)[number];
 
 /** A route for what it can pay for: plainer the less ki it has. */
@@ -42,7 +42,7 @@ export function route(r: Random, ki: number): [name: string, beats: Beat[]] {
   const name = r.pick<RouteName>([
     ["chase", chases >= 1 ? 3 : 0],
     ["spike", ki >= BAR ? 1 : 0],
-    ["kame up", ki >= BAR ? 1 : 0],
+    ["back ki", ki >= BAR ? 1 : 0],
     ["kame", ki >= BAR ? 1 : 0],
     ["plain", 1],
   ]);
@@ -59,8 +59,9 @@ export function routeNamed(r: Random, name: RouteName, hits: number, chases = 1)
       return [`chase ×${chases}`, [...rush, s1, ...Array.from({ length: chases }, () => ({ chase: true }) as const)]];
     case "spike":
       return ["spike", [...rush, s3, { chase: true, down: true }, ...rushOf(2)]];
-    case "kame up":
-      return ["kame up", [...rush, s3, { blow: "blast", dirs: ["back"] }]];
+    // the launcher, then back + Ki: his own special there (`combat.md`, The buttons)
+    case "back ki":
+      return ["back ki", [...rush, s3, { blow: "blast", dirs: ["back"] }]];
     case "kame":
       return ["kame", [...rush, { blow: "blast", dirs: ["fwd"] }]];
     case "plain":

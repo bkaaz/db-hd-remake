@@ -35,7 +35,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "kame_up"
+      "to": "large_ki"
     },
     {
       "from": [
@@ -1645,7 +1645,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [

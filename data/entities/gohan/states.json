@@ -161,7 +161,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -324,7 +324,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -483,7 +483,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -608,7 +608,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -710,7 +710,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -806,7 +806,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -4884,7 +4884,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -5859,7 +5859,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -5932,7 +5932,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -6006,7 +6006,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [
@@ -6081,7 +6081,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [

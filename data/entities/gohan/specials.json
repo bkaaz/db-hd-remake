@@ -60,7 +60,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "masenko"
+      "to": "renzoku"
     },
     {
       "from": [
@@ -1639,7 +1639,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "masenko"
+          "to": "renzoku"
         },
         {
           "when": [

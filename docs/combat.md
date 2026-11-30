@@ -134,10 +134,10 @@ second rush after one still comes.
 whichever slot it is (owner, 2026-11-29), and S1 send him off (`knockback`), S2 floors him (`down`), S3 lifts
 him (`launch`) for a ki follow-up — provisional, as `EFFECTS`
 in `combat/rushSlots.ts` says; the panel tries another effect on any slot.
-Goku's S3 cancels into back + Ki, his upward Kamehameha, and every A and S
-of his into forward + Ki, from the frame its hit box is gone (owner,
-2026-11-25); Gohan's the same, his S3 into back + Ki, his Masenko (owner,
-2026-11-26). A slot's own ways out stay through a new pick.
+Goku's S3 cancels into back + Ki, and every A and S of his into forward + Ki,
+from the frame its hit box is gone (owner, 2026-11-25); Gohan's the same
+(2026-11-26). Back + Ki is his own there as everywhere: Goku's Large Ki
+Blast, Gohan's Renzoku (owner, 2026-11-30). A slot's own ways out stay through a new pick.
 
 **A direction + Smash asks for an ender wherever Smash is pressed** (owner,
 2026-11-25), for every fighter: forward + S is S1, back + S is S2 (swapped
@@ -259,7 +259,11 @@ ours are asked for comes with the rework, one move at a time (owner,
 - **Forward + Ki**: every fighter's ↓ ↙ → Ki move — the Kamehameha and its
   kind, or what the fighter has there instead.
 - **Back + Ki**: every fighter's ← ↙ ↓ ↘ → Ki move (owner, 2026-11-25) —
-  Goku's upward Kamehameha, Big Bang, Death Ball, Masenko and their kind.
+  Big Bang, Death Ball and their kind — or **his own**, a shot of another
+  kind than his forward one, from the same list of roles as back + Smash
+  (owner, 2026-11-30; audit §4): Goku's Large Ki Blast, a big slow ball, in
+  place of his upward Kamehameha; Gohan's Renzoku, a volley, in place of his
+  Masenko. Those two have no way in now.
 - **Down + Ki** is the **ultimate**: the move the cartridge kept for health 80
   or less, now for any health at 30 ki. Cell has two: Bakuretsu Rush on
   down + Ki, Tri Eruption with Charge held as well. Vegeta's Galactic

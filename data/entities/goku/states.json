@@ -170,7 +170,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -341,7 +341,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -508,7 +508,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -641,7 +641,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -743,7 +743,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -838,7 +838,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -5049,7 +5049,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -6202,7 +6202,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -6275,7 +6275,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -6349,7 +6349,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [
@@ -6424,7 +6424,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "kame_up"
+          "to": "large_ki"
         },
         {
           "when": [

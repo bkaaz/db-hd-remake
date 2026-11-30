@@ -7,6 +7,8 @@
     {"name": "A1 A2, then stop", "does": ["attack 1", 12, "attack 1", 150]},
     {"name": "stands", "does": [600]},
     {"name": "S tapped", "does": [20, "smash 1", 250]},
+    {"name": "back Ki", "does": [20, "back blast 1", 200]},
+    {"name": "down S, then back Ki", "does": [20, "down smash 1", 10, "back blast 1", 200]},
     {"name": "S, then A mashed", "does": [20, "smash 1", 12, "attack 1", 4, "attack 1", 4, "attack 1", 4, "attack 1", 4, "attack 1", 4, "attack 1", 200]},
     {"name": "fwd S, then S mashed", "does": [20, "fwd smash 1", 12, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 4, "smash 1", 200]},
     {"name": "back S, then S mashed", "does": [20, "back smash 1", 24, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 3, "smash 1", 200]},
