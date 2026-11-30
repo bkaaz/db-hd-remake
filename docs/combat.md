@@ -147,8 +147,8 @@ the rush, where Smash alone is Smash (`AIMS`, `combat/rushEntries.ts`).
 `back` in his `rush.json`, audit §4): one role of a short list — an overhead,
 a dash-in, a blow of several hits, a push away — Goku's Spin Kick, an
 overhead that beats a crouch, slow enough to see, 10 + 6; Gohan's Knee
-Slasher, a dash-in. Off any blow of the rush too, never out of the ki charge (Charge +
-back is the dash away). Goku's Spin Kick that **landed** takes Smash into his
+Slasher, a dash-in. Off any blow of the rush too, never out of the ki charge, whose ways
+out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
 `specials.json`; owner, 2026-11-30: from high up it looked wrong): the
 original's knee, slash and rise up and across, 10 + 8 + 6 — the whole of it
@@ -608,13 +608,34 @@ in `adr/` (0003, 0013, 0014, 0019, 0035).
 ## Movement
 
 The walk is a bob — the sheet has no walking legs — so the fighter really moves
-by **dashing**: a slow dash that is free and a fast one that costs ki. Neither
-is built. The dash will decide how the corner and spacing play.
+by **dashing**: a slow dash that is free and a fast one that costs ki.
 
-**The dash is forward or back tapped twice and held**, the taps up to 12
-frames apart (`input/doubleTap.ts`). It took the original's hop's gesture, and
-the hop is gone (owner, 2026-11-24); its button went to the charge, RB to the
-boost (owner, 2026-11-26).
+**The dash is RB with a direction, or the direction tapped twice** (owner,
+2026-11-30; audit §5; `dash_home`, `dash_away` in the common states), the taps
+up to 12 frames apart (`input/doubleTap.ts`). Its start-up is a window: any
+other button in it turns it into what that asks — RB + forward then Ki is the
+Kamehameha charged at once, as before. Each costs 5 ki, paid as he flies;
+without the ki the free dash runs instead (`dash_fwd`, `dash_back`). A dash may
+follow a dash at once: the ki is its only price (owner, 2026-11-30). It is drawn in
+the free dash's own poses — its start, its run, its stop on arrival, where the
+buttons are live at once — sounds as he takes off (`swing_07`, a kick's swing, lower) and raises dust
+behind him as he flies.
+
+- **Forward, the homing dash**: 8 frames, then flown at 6 px a frame straight
+  at him, homing on where he is now, and set down close — where his A1 lands
+  with the near edge of its box (`stop`, worked out by `npm run states` from
+  the fighter's own A1) — or left where he is when already closer, never set
+  back. Free at once on arrival: the blow pressed then is A1 landing. Smash
+  pressed in its flight is kept, and S1 comes on arrival, from close
+  (`dash_home_fly_s`; owner, 2026-11-30). Its body can be hit in flight; down
+  + Smash is its answer.
+- **Back, the escape**: 4 frames, then flown back a fixed way, about 120 px.
+  Only out of neutral, never out of a guard or a reaction: the away teleport
+  is that.
+
+Measured on Goku: from 224 px set down at 56 in 37 frames, A1 landing from 50;
+away 120 px in 24. Shots met on the way, two dashes meeting and a dash after a
+body in flight: `plan.md`.
 
 ## Where the fight happens
 

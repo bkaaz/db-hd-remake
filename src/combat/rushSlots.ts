@@ -5,7 +5,7 @@ import type { HitLightKind } from "./hitLight";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, bare, closeIn, KI_CHARGE, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
-import { withReach } from "./rushReach";
+import { a1Close, withReach } from "./rushReach";
 
 /**
  * A fighter's rush built from picks, one animation a slot — what the debug
@@ -230,7 +230,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   if (states.smash) states.smash = { ...states.smash, rests: ATTACK_REST, restsAs: "smash" };
   if (back) restsAlong(states, back);
   aimsIn(states, [...enders.map((e): [string, Aim] => [e, AIMS[e]]), ...(back ? [[back, "back"] as [string, Aim]] : [])], [...ENDERS, ...(back ? [back] : [])]);
-  // not out of the ki charge: Charge + back is the dash away there (audit 2026-11-29, §5)
+  // not out of the ki charge, whose ways into an ender withCharge makes, and only those
   for (const name of KI_CHARGE) if (back && states[name]) states[name] = { ...states[name], transitions: (states[name].transitions ?? []).filter((t) => t.to !== back) };
   // last, so the ways in made above wait out the rest too
   const smashes = ["smash", ...ENDERS, ...(back ? [back] : [])];
@@ -250,6 +250,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   if (line.length > 1 && picks[CLOSE]) stopped.push(CLOSE);
   for (const slot of stopped) states[slot] = safeStopped(states[slot], anims[states[slot].anim], baseHitstun);
   withReach(file, states, anims, line, baseHitstun);
+  dashTo(file, states, anims, line[0]);
   return { ...file, states };
 }
 
@@ -266,6 +267,27 @@ function safeStopped(def: StateDef, anim: BlowAnim | undefined, baseHitstun: num
   const hitstun = withHitTypes({ initial: "", states: { def } }).states.def.hitstun ?? baseHitstun;
   const until = activeEndOf(anim) + hitstun;
   return until > framesOf(anim) ? { ...def, holdStep: anim.steps.length - 1, holdFrames: until } : def;
+}
+
+/**
+ * The dashes made his: flown in his free dash's run (`m0a_2`, `m0b_2`) where
+ * he has one, its first pose where not (owner, 2026-11-30); the homing one set
+ * down close (`stop`; at the tip of A1's reach it stopped too far off), where
+ * his A1 lands with the near edge of its box, against himself.
+ */
+function dashTo(file: StatesFile, states: Record<string, StateDef>, anims: Record<string, BlowAnim>, first: string | undefined): void {
+  for (const [fly, run] of [["dash_home_fly", "m0a_2"], ["dash_home_fly_s", "m0a_2"], ["dash_away_fly", "m0b_2"]] as const) {
+    if (states[fly] && anims[run]) states[fly] = { ...states[fly], anim: run };
+  }
+  if (!first) return;
+  const side = { states: withHitTypes({ ...file, states }), anims };
+  const close = a1Close(side, side, first);
+  if (!Number.isFinite(close)) return;
+  // the same flight with Smash pressed in it sets him down where the plain one does
+  for (const name of ["dash_home_fly", "dash_home_fly_s"]) {
+    const fly = states[name];
+    if (fly?.rush) states[name] = { ...fly, rush: { ...fly.rush, stop: Math.max(0, Math.floor(close)) } };
+  }
 }
 
 /** The states a fighter stands, walks, crouches, jumps or lands in: where a move he started ends. */

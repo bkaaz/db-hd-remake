@@ -9,7 +9,7 @@ import type { StateDef, Transition } from "../entity/states";
  * Pure: plain data in and out.
  */
 
-/** The ki charge's states: a direction + Smash out of them is an ender's, never back + Smash's own move (Charge + back is the dash away). */
+/** The ki charge's states: a direction + Smash out of them is an ender's (`withCharge` makes those), never back + Smash's own move. */
 export const KI_CHARGE = ["charge_start", "charge"];
 
 /** A way in as it reads without its rest (`restIn`), so one already resting is still known for what it is. */

@@ -251,17 +251,31 @@
         },
         {
           "when": [
+            "pressed:boost",
+            "held:fwd"
+          ],
+          "to": "dash_home"
+        },
+        {
+          "when": [
+            "pressed:boost",
+            "held:back"
+          ],
+          "to": "dash_away"
+        },
+        {
+          "when": [
             "held:fwd",
             "pressed:dash"
           ],
-          "to": "dash_fwd"
+          "to": "dash_home"
         },
         {
           "when": [
             "held:back",
             "pressed:dash"
           ],
-          "to": "dash_back"
+          "to": "dash_away"
         },
         {
           "when": "held:fwd",
@@ -421,17 +435,31 @@
         },
         {
           "when": [
+            "pressed:boost",
+            "held:fwd"
+          ],
+          "to": "dash_home"
+        },
+        {
+          "when": [
+            "pressed:boost",
+            "held:back"
+          ],
+          "to": "dash_away"
+        },
+        {
+          "when": [
             "held:fwd",
             "pressed:dash"
           ],
-          "to": "dash_fwd"
+          "to": "dash_home"
         },
         {
           "when": [
             "held:back",
             "pressed:dash"
           ],
-          "to": "dash_back"
+          "to": "dash_away"
         },
         {
           "when": "held:up",
@@ -587,17 +615,31 @@
         },
         {
           "when": [
+            "pressed:boost",
+            "held:fwd"
+          ],
+          "to": "dash_home"
+        },
+        {
+          "when": [
+            "pressed:boost",
+            "held:back"
+          ],
+          "to": "dash_away"
+        },
+        {
+          "when": [
             "held:fwd",
             "pressed:dash"
           ],
-          "to": "dash_fwd"
+          "to": "dash_home"
         },
         {
           "when": [
             "held:back",
             "pressed:dash"
           ],
-          "to": "dash_back"
+          "to": "dash_away"
         },
         {
           "when": "held:up",
@@ -1623,6 +1665,168 @@
           "to": "idle"
         }
       ]
+    },
+    "dash_home": {
+      "_comment": "RB + forward, or forward tapped twice (owner, 2026-11-30; audit §5): its start-up a window in which any other button turns it into what that asks — RB + forward then Ki is the Kamehameha charged at once, as before — then flown straight at him, homing on where he is now, and set down close, where his A1 lands with the near edge of its box (`stop`, by withRush); left where he is when already closer. Free at once on arrival. 5 ki, paid as he flies; without it the free dash runs instead (`dash_fwd`). It sounds as he takes off and raises dust behind him as he flies (owner, 2026-11-30). Smash in its flight is S1 on arrival (`dash_home_fly_s`; owner, 2026-11-30).",
+      "anim": "m0a",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": true,
+      "holdStep": 0,
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "dash_home_fly"
+        },
+        {
+          "when": "frames:8",
+          "to": "dash_fwd"
+        }
+      ],
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      }
+    },
+    "dash_home_fly": {
+      "anim": "m0a_2",
+      "animLoops": true,
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "rush": {
+        "from": 0,
+        "speed": 6,
+        "stop": 60,
+        "until": 40,
+        "keepsCloser": true
+      },
+      "transitions": [
+        {
+          "when": [
+            "pressed:smash",
+            "!resting:smash_1"
+          ],
+          "to": "dash_home_fly_s"
+        },
+        {
+          "when": "arrived",
+          "to": "dash_fwd_end"
+        },
+        {
+          "when": "arrived",
+          "to": "idle"
+        },
+        {
+          "when": "frames:40",
+          "to": "idle"
+        }
+      ],
+      "cost": 5,
+      "sound": "swing_07",
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      }
+    },
+    "dash_home_fly_s": {
+      "anim": "m0a_2",
+      "animLoops": true,
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "rush": {
+        "from": 0,
+        "speed": 6,
+        "stop": 60,
+        "until": 40,
+        "keepsCloser": true
+      },
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      },
+      "_comment": "The homing dash with Smash pressed in its flight (owner, 2026-11-30): flown on the same, then S1 on arrival rather than the stop — a kick that sends him off, from close.",
+      "transitions": [
+        {
+          "when": [
+            "arrived",
+            "!resting:smash_1"
+          ],
+          "to": "smash_1"
+        },
+        {
+          "when": "arrived",
+          "to": "dash_fwd_end"
+        },
+        {
+          "when": "arrived",
+          "to": "idle"
+        },
+        {
+          "when": "frames:40",
+          "to": "idle"
+        }
+      ]
+    },
+    "dash_away": {
+      "_comment": "RB + back, or back tapped twice (owner, 2026-11-30): the escape — a short window in which another button turns it into what that asks, then flown back a fixed way (about 120 px). 5 ki, paid as he flies; without it the free dash back (`dash_back`). Only out of neutral, never out of a guard or a reaction: the away teleport is that.",
+      "anim": "m0b",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": true,
+      "holdStep": 0,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      },
+      "transitions": [
+        {
+          "when": "frames:4",
+          "to": "dash_away_fly"
+        },
+        {
+          "when": "frames:4",
+          "to": "dash_back"
+        }
+      ]
+    },
+    "dash_away_fly": {
+      "anim": "m0b_2",
+      "vel": [
+        -6,
+        0
+      ],
+      "turn": false,
+      "holdStep": 0,
+      "cost": 5,
+      "transitions": [
+        {
+          "when": "frames:20",
+          "to": "dash_back_end"
+        },
+        {
+          "when": "frames:20",
+          "to": "idle"
+        }
+      ],
+      "sound": "swing_07",
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      },
+      "damage": 0
     },
     "ki_fire": {
       "anim": "m9b_2",

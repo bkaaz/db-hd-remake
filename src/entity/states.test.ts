@@ -1919,6 +1919,14 @@ describe("inputsOf", () => {
     expect(sm.update(ATTACK, QUIET)).toBe("punch");
   });
 
+  it("borrows a way in that waits out the rest after an attack: A1 off a landing", () => {
+    const f = lending({ state: "idle", only: "buttons" });
+    const rest = (f.states.idle.transitions ?? []).filter((t) => t.when !== "pressed:attack");
+    f.states.idle.transitions = [{ when: ["pressed:attack", "!resting:rush"], to: "punch" }, ...rest];
+    expect(new StateMachine(f).update(ATTACK, QUIET)).toBe("punch");
+    expect(new StateMachine(f).update(ATTACK, { ...QUIET, restingFrom: "rush" })).toBeNull();
+  });
+
   it("with only buttons, takes commands and presses but not the directions nor the dash", () => {
     const sm = new StateMachine(lending({ state: "idle", only: "buttons" }));
     expect(sm.update(FWD, QUIET)).toBeNull();

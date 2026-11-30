@@ -113,6 +113,24 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     if (past !== null) expect(past).toBeGreaterThan(0);
   });
 
+  it("has the homing dash and the dash away: RB or a double tap with a direction, flown for ki, the free dash without (owner, 2026-11-30)", () => {
+    const idle = exits(states, "idle");
+    for (const way of ["pressed:boost+held:fwd>dash_home", "held:fwd+pressed:dash>dash_home", "pressed:boost+held:back>dash_away", "held:back+pressed:dash>dash_away"]) expect(idle).toContain(way);
+    expect(exits(states, "dash_home")).toEqual(["frames:8>dash_home_fly", "frames:8>dash_fwd"]);
+    expect(exits(states, "dash_away")).toEqual(["frames:4>dash_away_fly", "frames:4>dash_back"]);
+    expect([states.states.dash_home_fly?.cost, states.states.dash_away_fly?.cost]).toEqual([5, 5]);
+    // Smash in its flight is S1 on arrival, the flight the same (owner, 2026-11-30)
+    expect(exits(states, "dash_home_fly")[0]).toBe("pressed:smash+!resting:smash_1>dash_home_fly_s");
+    // S1 waits out its own rest as every way into it does; resting, the stop as the plain dash's
+    expect(exits(states, "dash_home_fly_s")[0]).toBe("arrived+!resting:smash_1>smash_1");
+    expect(exits(states, "dash_home_fly_s")).toContain("arrived>idle");
+    expect(states.states.dash_home_fly_s?.rush).toEqual(states.states.dash_home_fly?.rush);
+    expect(states.states.dash_home_fly_s?.cost).toBeUndefined();
+    const fly = states.states.dash_home_fly;
+    expect(fly?.rush?.stop).toBeGreaterThan(0);
+    expect(exits(states, "dash_home_fly")).toContain("arrived>idle");
+  });
+
   it("plays what the owner accepted as a combo: the latest press still lands inside the hitstun", () => {
     const accepted = ACCEPTED[name] ?? (() => false);
     const goesOn = (from: string) => links.some((l) => l.from === from && l.to.startsWith("rush_"));

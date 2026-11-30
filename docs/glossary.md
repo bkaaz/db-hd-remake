@@ -40,6 +40,7 @@ change.
 - **Hit type** — what a blow does to whoever it hits, every number but its damage; written `fl30`, its code and a frame of the move. → `data/hit-types.json`, ADR 0019
 - **Hitstop** — the freeze on contact, the same for both fighters. → `combat.md` §1
 - **Hitstun** — how long the defender is helpless after a blow, set by its type. → `combat.md` §1
+- **Homing dash** (`dash_home`) — RB + forward, or forward tapped twice: flown straight at him for 5 ki, set down close, where A1 lands; back (`dash_away`) the escape. → `combat.md` (Movement)
 - **HUD** — the corners over the fight: face, ki, health in layers, fatigue, the name; under them the hit counter. → `src/hud/`, ADR 0032
 - **Inputs of** (`inputsOf`) — a state starting what another state's inputs would. → ADR 0013
 - **Intro** — a fighter's opening pose on the arena before READY and FIGHT!. → `match/opening.ts`, ADR 0064

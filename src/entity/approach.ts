@@ -37,6 +37,8 @@ export interface Rush {
   stop: number;
   /** The state's frame it stops on, arrived or not — Energy Dash's 68 ($20:998C). */
   until?: number;
+  /** Already closer than `stop`, he stays where he is rather than being set back to it: the homing dash (owner, 2026-11-30). */
+  keepsCloser?: boolean;
 }
 
 /** Whether a rush is still going on `frame` of its state. */
@@ -53,6 +55,7 @@ export function rushing(rush: Rush, frame: number): boolean {
 export function rushStep(rush: Rush, distance: number): { dx: number; arrived: boolean } {
   const arrived = distance > 0 ? distance <= rush.stop : -distance < rush.stop;
   if (!arrived) return { dx: Math.sign(distance) * rush.speed, arrived };
+  if (rush.keepsCloser && Math.abs(distance) < rush.stop) return { dx: 0, arrived };
   // set down `stop` short, on the side it came from
   return { dx: distance - Math.sign(distance) * rush.stop, arrived };
 }

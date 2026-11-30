@@ -51,4 +51,12 @@ describe("rushing", () => {
     expect([0, 1, 40, 41].map((f) => rushing(dash, f))).toEqual([false, true, true, false]);
     expect(rushing({ from: 1, speed: 4, stop: 48 }, 500)).toBe(true);
   });
+
+  it("leaves one already closer than `stop` where he is, when it keeps him closer: no step back", () => {
+    const dash = { from: 0, speed: 8, stop: 85, keepsCloser: true };
+    expect(rushStep(dash, 60)).toEqual({ dx: 0, arrived: true });
+    expect(rushStep(dash, -60)).toEqual({ dx: 0, arrived: true });
+    // and one not keeping him closer is set down at `stop`, as Saiyan Meteor's
+    expect(rushStep({ ...dash, keepsCloser: undefined }, 60).dx).toBe(-25);
+  });
 });

@@ -30,6 +30,23 @@ export interface Side {
   anims: Record<string, ReachAnim>;
 }
 
+/** How far apart A1 (`first`) lands at its furthest: its first active frame, its box's tip on his body's front. -Infinity when its boxes have no place. */
+export function a1Reach(attacker: Side, defender: Side, first: string): number {
+  const blow = attacker.states.states[first];
+  const anim = attacker.anims[blow?.anim ?? ""];
+  const idle = defender.anims[defender.states.states.idle?.anim ?? ""];
+  return front(anim, startupOf(anim) + 1, "hit") + front(idle, 1, "hurt");
+}
+
+/** How far apart A1 (`first`) lands with the near edge of its box on his body's front: well inside its reach. -Infinity when its boxes have no place. */
+export function a1Close(attacker: Side, defender: Side, first: string): number {
+  const blow = attacker.states.states[first];
+  const anim = attacker.anims[blow?.anim ?? ""];
+  const idle = defender.anims[defender.states.states.idle?.anim ?? ""];
+  const boxes = (stepAt(anim, startupOf(anim) + 1)?.boxes ?? []).filter((b) => b.type === "hit" && b.x !== undefined);
+  return boxes.length === 0 ? -Infinity : Math.min(...boxes.map((b) => b.x!)) + front(idle, 1, "hurt");
+}
+
 /** One link of the line, in px: how far the next blow's box reached into him (below 0, how far short), and how far apart they stood then. */
 export interface Reach {
   from: string;
@@ -98,10 +115,7 @@ export function rushReach(attacker: Side, defender: Side, line: readonly string[
 function played(attacker: Side, defender: Side, line: readonly string[], baseHitstun: number, start: number | undefined, early: boolean): Reach[] {
   if (line.length < 2) return [];
   const { states } = attacker.states;
-  const first = states[line[0]];
-  const idle = defender.anims[defender.states.states.idle?.anim ?? ""];
-  // A1's first active frame, its box's tip on his body's front: as far as it reaches
-  let d = start ?? front(attacker.anims[first.anim], startupOf(attacker.anims[first.anim]) + 1, "hit") + front(idle, 1, "hurt");
+  let d = start ?? a1Reach(attacker, defender, line[0]);
   // boxes with no place, as a test's: nothing to measure
   if (!Number.isFinite(d)) return [];
   const reach: Reach[] = [];

@@ -19,8 +19,8 @@ export interface InputsOf {
   only?: "buttons";
 }
 
-/** What a player does or what holds of the two: never the lender's own clock (`animEnd`, `frames:`). */
-const INPUT = /^!?(held|pressed|released|command|close|grab|health)\b/;
+/** What a player does or what holds of the two — the rest after an attack too, which is his — never the lender's own clock (`animEnd`, `frames:`). */
+const INPUT = /^!?(held|pressed|released|command|close|grab|health|resting)\b/;
 
 /** Whether every trigger of a transition is an input — the rest are the lender's own business. */
 function isInput(t: Transition): boolean {

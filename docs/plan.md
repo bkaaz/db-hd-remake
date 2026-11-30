@@ -19,8 +19,9 @@ is beside each.
 
 1. **A5 and A6 for the other fighters** (§2; Goku's are picked): the
    owner's, in the editor from §2's candidates.
-2. **The homing dash** (§5): Charge + → for ki, stopping at his R1's reach;
-   Charge + ← away; a hurt box in flight; two dashes clash.
+2. **The rest of the dash** (§5): through ordinary shots, a beam hitting it;
+   two dashes clash; the dash after a body in flight (the launcher's
+   follow-up, §9).
 3. **One budget of two extensions a combo** (§9): a chase, the stun, a dash
    after a body in flight; the spike ends it; in the air after a dash
    Attack hits, Smash sends on.
