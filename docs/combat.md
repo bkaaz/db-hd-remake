@@ -77,9 +77,7 @@ air, nothing a charge can stop on, so his S2 is a punch, to try, his A2's
 own (`b_bk2s`, its wind-up 2 frames shorter, for A3 into it: owner,
 2026-11-28): the role is S2's, the stun, only the way in his (owner,
 2026-11-27; which punch is picked per fighter, not by a rule) — and
-his S3 the Rushing Uppercut. Gohan's Smash alone is the Zankuu Kyaku, a
-leaping kick he charges crouched as the original starts it (`stopOn` in his
-`rush.json`: a charge may stop on a pose earlier than the last). **Each press is
+his S3 the Rushing Uppercut. **Each press is
 one blow**, each seen whole, Attack's stepping forward — its last too, or it falls
 short — and every S thrown where he stands: a press made any time
 during a blow is kept until its cancel opens (`StateMachine`, `cancelable`),
@@ -205,14 +203,14 @@ states are the charge (`charging`): the enders' are made so
 the ki the move goes at once uncharged — standing, crouching, in the rush,
 or breaking off the ki charge.
 
-**Goku's Smash alone is his up sender's hop** (owner, 2026-11-26; `m9f`,
-his `overrides.json`): he crouches, hops forward on the blow and lands into
-`land`, sending nobody anywhere. It charges as the enders do, and lifts him
-at every level (`lift`): its blow takes him along (`carries`), flying as Goku
-does, so the two stay level the whole way, higher each level. Once his blow
-is spent he has a jump's moves (`inputsOf` `jump_fall`): the air Attack and
-Smash and the dive — no chain of the air's own (owner, 2026-11-26). Lifted,
-he is a reaction of the lowest rank, so a blow in the air juggles him. An ender new to a rush takes only Smash's
+**Smash alone: tapped it floors him, charged it stuns** (owner, 2026-11-29;
+audit §3): the tap a knockdown (`down`), the attacker's momentum, an ending;
+held, every level a stun (`crumple`), a new combo's opening, its top breaking
+a guard — the easiest input the strongest tool, its price the time held. Its
+blow is the punch that was S2's: Goku's `b_74w`, Gohan's `b_bk2s` (their
+`overrides.json`), 14 like an ender. The hop that was Goku's Smash alone
+(`m9f`) is his A6's knee now, Gohan's Zankuu Kyaku a blow for his rush to
+pick. An ender new to a rush takes only Smash's
 blow — its cost, sounds and type — never how it moves (`rushSlots.ts`).
 
 **In the air** (owner, 2026-11-26), forward + S is the fighter's dive: the
@@ -298,8 +296,8 @@ a blow that needs another reaction is another type.
 | high | `hi` | the original's high knockdown (move `1e`): thrown steeply up, hittable until it lands |
 | trip | `tr` | the original's short knockdown (move `19`): no bounce, up again 12 frames after landing |
 | halt | `ha` | the original's heavy reel stopped dead, no push (`$0D:D622`) — Saiyan Meteor's opening blow |
-| crumple | `cr` `cl` `cx` | pushed back and stunned on his feet, the light reel's pose, then bent over panting (`crumple_pant`) while 20 frames or more are left, no pause on the blow, 40, 55 or 70 frames, open to a new combo, then standing; once a combo — a charged S2 |
-| lift | `lf` | taken up along with the attacker, level with him the whole flight (`carries`), down flat on landing — Smash alone, charged or not |
+| crumple | `cr` `cl` `cx` | pushed back and stunned on his feet, the light reel's pose, then bent over panting (`crumple_pant`) while 20 frames or more are left, no pause on the blow, 40, 55 or 70 frames, open to a new combo, then standing; once a combo — a charged Smash alone |
+| lift | `lf` | taken up along with the attacker, level with him the whole flight (`carries`), down flat on landing — no blow of the rush's takes it now |
 | sendoff | `so` | thrown flat across the screen; off its edge he bounces back, a little health and a thud, no burst yet, and can be hit on the way (`wall_bounce`) before he lands and lies, or chased on (`chaseable`) — a charged S1 |
 
 In conversation a blow is written as its code plus **any frame of the move** —

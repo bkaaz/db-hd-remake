@@ -126,14 +126,8 @@
     "holdStep": 2
   },
   "smash": {
-    "anim": "b_zk",
-    "holdStep": 10,
-    "transitions": [
-      {
-        "when": "landed",
-        "to": "land"
-      }
-    ]
+    "anim": "b_bk2s",
+    "damage": 14
   },
   "rush_1": {
     "transitions": [

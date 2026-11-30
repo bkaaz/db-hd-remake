@@ -215,16 +215,14 @@ describe("withCharge on S1", () => {
     expect(kneed.states.smash_1).toMatchObject({ holdStep: 2, holdFrames: 4 + 6 + 6 + 6 });
   });
 
-  it("hops Smash alone higher each level and takes him up along, a lift at every level", () => {
+  it("floors him with Smash alone tapped and stuns him charged, the top breaking a guard, where he stands (owner, 2026-11-29)", () => {
     const plain = withCharge({ ...s1File, states: { ...s1File.states, smash: { ...s1File.states.smash_1, type: "heavy" } } }, anims, "smash");
-    const rises = [0, 1, 2, 3].map((n) => (plain.states[`smash_lv${n}`].air![0][1] as { vy: number }).vy);
-    expect(rises).toEqual([...rises].sort((a, b) => b - a));
-    expect(new Set(rises).size).toBe(4);
-    expect([0, 1, 2, 3].map((n) => [plain.states[`smash_lv${n}`].type, plain.states[`smash_lv${n}`].carries])).toEqual(Array(4).fill(["lift", true]));
-    // the blow spent, a jump's moves in the air: no chain of the air's own
-    expect(plain.states.smash_lv2.inputsOf).toEqual({ state: "jump_fall", only: "buttons", from: 6 });
-    // off the floor a frame before the blow is out, so it has a flight to take him on
-    expect(plain.states.smash.air![0][0]).toBe(4);
+    expect([0, 1, 2, 3].map((n) => plain.states[`smash_lv${n}`].type)).toEqual(["down", "crumple", "crumple_2", "crumple_3"]);
+    expect([0, 1, 2, 3].map((n) => plain.states[`smash_lv${n}`].breaksGuard)).toEqual([undefined, undefined, undefined, true]);
+    // stunned, he stays in reach for the new combo; floored, he takes the knockdown's own push
+    expect([0, 1, 2, 3].map((n) => plain.states[`smash_lv${n}`].pushes)).toEqual([undefined, 0, 0, 0]);
+    // no hop any more: nothing takes him off the floor
+    expect([0, 1, 2, 3].map((n) => plain.states[`smash_lv${n}`].carries)).toEqual([undefined, undefined, undefined, undefined]);
   });
 
   it("leaves S3 where he stands", () => {

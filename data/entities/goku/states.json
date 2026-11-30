@@ -1548,42 +1548,17 @@
       "holdFrames": 44
     },
     "smash": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "type": "lift",
-      "damage": 29,
+      "type": "down",
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "held:down",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish_down"
-        },
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish"
-        },
         {
           "when": [
             "held:boost",
@@ -1594,8 +1569,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:3",
+            "!frames:5",
             "held:smash",
             "combo"
           ],
@@ -1603,8 +1578,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:3",
+            "!frames:5",
             "held:smash"
           ],
           "to": "smash_charge_0"
@@ -1618,26 +1593,15 @@
           "to": "throw"
         },
         {
-          "when": "landed",
-          "to": "land"
+          "when": "animEnd",
+          "to": "idle"
         }
       ],
-      "air": [
-        [
-          7,
-          {
-            "vx": 2,
-            "vy": -4.5,
-            "gravity": "own"
-          }
+      "launches": {
+        "reel_down": [
+          -2,
+          -4
         ]
-      ],
-      "holdStep": 3,
-      "trail": {
-        "fx": "dust",
-        "every": 4,
-        "from": 7,
-        "to": 8
       },
       "replays": true,
       "boosts": {
@@ -1646,13 +1610,24 @@
         "bar": 10,
         "needs": 20
       },
-      "carries": true,
-      "inputsOf": {
-        "state": "jump_fall",
-        "only": "buttons",
-        "from": 16
-      },
-      "opensChase": true
+      "holdStep": 1,
+      "holdFrames": 12,
+      "velAt": [
+        [
+          5,
+          0.6
+        ],
+        [
+          12,
+          0
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 5,
+        "to": 12
+      }
     },
     "attack_x": {
       "anim": "m9a",
@@ -6152,8 +6127,7 @@
           "when": "frames:15",
           "to": "smash_2_lv3"
         }
-      ],
-      "sound": "line_01"
+      ]
     },
     "smash_2_lv0": {
       "anim": "b_74w",
@@ -6282,12 +6256,6 @@
         "from": 0,
         "to": 9
       },
-      "hitLight": "ball",
-      "hitLightSize": 0.75,
-      "hitShake": {
-        "pattern": 2,
-        "frames": 16
-      },
       "pushes": 0,
       "transitions": [
         {
@@ -6338,11 +6306,6 @@
         "to": 10
       },
       "hitFlash": 8,
-      "hitLight": "ball",
-      "hitShake": {
-        "pattern": 3,
-        "frames": 24
-      },
       "breaksGuard": true,
       "pushes": 0,
       "transitions": [
@@ -6781,7 +6744,7 @@
       "opensChase": true
     },
     "smash_charge_0": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
@@ -6797,13 +6760,13 @@
           "to": "smash_lv0"
         },
         {
-          "when": "frames:4",
+          "when": "frames:7",
           "to": "smash_charge_1"
         }
       ]
     },
     "smash_charge_1": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
@@ -6830,7 +6793,7 @@
       ]
     },
     "smash_charge_1_combo": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
@@ -6858,7 +6821,7 @@
       "holdsStun": true
     },
     "smash_charge_2": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
@@ -6888,7 +6851,7 @@
       "stunsAtLeast": 6
     },
     "smash_charge_3": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
@@ -6909,278 +6872,176 @@
           "when": "frames:15",
           "to": "smash_lv3"
         }
-      ]
+      ],
+      "sound": "line_01"
     },
     "smash_lv0": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "type": "lift",
-      "damage": 29,
+      "type": "down",
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "air": [
+      "launches": {
+        "reel_down": [
+          -2,
+          -4
+        ]
+      },
+      "holdStep": 1,
+      "holdFrames": 7,
+      "velAt": [
         [
           0,
-          {
-            "vx": 2,
-            "vy": -4.5,
-            "gravity": "own"
-          }
+          0.6
+        ],
+        [
+          7,
+          0
         ]
       ],
-      "holdStep": 3,
       "trail": {
         "fx": "dust",
         "every": 4,
         "from": 0,
-        "to": 1
-      },
-      "carries": true,
-      "inputsOf": {
-        "state": "jump_fall",
-        "only": "buttons",
-        "from": 8
+        "to": 7
       },
       "transitions": [
         {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "held:down",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish_down"
-        },
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish"
-        },
-        {
-          "when": "landed",
-          "to": "land"
+          "when": "animEnd",
+          "to": "idle"
         }
-      ],
-      "opensChase": true
+      ]
     },
     "smash_lv1": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "type": "lift",
-      "damage": 41,
+      "type": "crumple",
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "air": [
+      "holdStep": 1,
+      "holdFrames": 8,
+      "velAt": [
         [
           0,
-          {
-            "vx": 2,
-            "vy": -6,
-            "gravity": "own"
-          }
+          1
+        ],
+        [
+          8,
+          0
         ]
       ],
-      "holdStep": 3,
       "trail": {
         "fx": "dust",
         "every": 4,
         "from": 0,
-        "to": 1
+        "to": 8
       },
-      "carries": true,
-      "inputsOf": {
-        "state": "jump_fall",
-        "only": "buttons",
-        "from": 8
-      },
+      "pushes": 0,
       "transitions": [
         {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "held:down",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish_down"
-        },
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish"
-        },
-        {
-          "when": "landed",
-          "to": "land"
+          "when": "animEnd",
+          "to": "idle"
         }
-      ],
-      "opensChase": true
+      ]
     },
     "smash_lv2": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "type": "lift",
-      "damage": 52,
+      "type": "crumple_2",
+      "damage": 25,
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "air": [
+      "paid": true,
+      "holdStep": 1,
+      "holdFrames": 9,
+      "velAt": [
         [
           0,
-          {
-            "vx": 2,
-            "vy": -8,
-            "gravity": "own"
-          }
+          1.4
+        ],
+        [
+          9,
+          0
         ]
       ],
-      "holdStep": 3,
       "trail": {
         "fx": "dust",
         "every": 4,
         "from": 0,
-        "to": 1
+        "to": 9
       },
-      "paid": true,
-      "carries": true,
-      "inputsOf": {
-        "state": "jump_fall",
-        "only": "buttons",
-        "from": 8
+      "hitLight": "ball",
+      "hitLightSize": 0.75,
+      "hitShake": {
+        "pattern": 2,
+        "frames": 16
       },
+      "pushes": 0,
       "transitions": [
         {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "held:down",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish_down"
-        },
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish"
-        },
-        {
-          "when": "landed",
-          "to": "land"
+          "when": "animEnd",
+          "to": "idle"
         }
-      ],
-      "opensChase": true
+      ]
     },
     "smash_lv3": {
-      "anim": "m9f",
+      "anim": "b_74w",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "type": "lift",
-      "damage": 62,
+      "type": "crumple_3",
+      "damage": 30,
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "air": [
+      "paid": true,
+      "holdStep": 1,
+      "holdFrames": 10,
+      "velAt": [
         [
           0,
-          {
-            "vx": 2,
-            "vy": -10,
-            "gravity": "own"
-          }
+          1.8
+        ],
+        [
+          10,
+          0
         ]
       ],
-      "holdStep": 3,
       "trail": {
         "fx": "dust",
         "every": 4,
         "from": 0,
-        "to": 1
-      },
-      "paid": true,
-      "carries": true,
-      "inputsOf": {
-        "state": "jump_fall",
-        "only": "buttons",
-        "from": 8
+        "to": 10
       },
       "hitFlash": 8,
+      "hitLight": "ball",
+      "hitShake": {
+        "pattern": 3,
+        "frames": 24
+      },
+      "breaksGuard": true,
+      "pushes": 0,
       "transitions": [
         {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "held:down",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish_down"
-        },
-        {
-          "when": [
-            "chase",
-            "pressed:boost",
-            "!chased:3",
-            "!pressed:attack",
-            "!pressed:smash",
-            "!pressed:blast",
-            "!pressed:strike"
-          ],
-          "to": "smash_1_vanish"
-        },
-        {
-          "when": "landed",
-          "to": "land"
+          "when": "animEnd",
+          "to": "idle"
         }
-      ],
-      "opensChase": true
+      ]
     },
     "counter": {
       "anim": "m97",

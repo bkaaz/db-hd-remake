@@ -91,8 +91,15 @@ const SENDING: Record<string, Sending> = {
     lunge: { hold: [2, 3, 4, 5], speed: [0.6, 1, 1.4, 1.8] },
   },
   smash_3: { lift: [0.5, 1.1, 1.2, 1.35], send: [1, 1.3, 1.6, 2], opensChase: true },
-  // a level lower each since 2026-11-26: the top was too high
-  smash: { lift: [1, 1, 1, 1], send: [1, 1, 1, 1], types: ["lift", "lift", "lift", "lift"], hop: { rise: [4.5, 6, 8, 10], ahead: 2 }, carries: true, opensChase: true },
+  // tapped it floors him, the attacker's momentum; charged it stuns, a new combo's opening, its top breaking a guard (owner, 2026-11-29)
+  smash: {
+    lift: [1, 1, 1, 1],
+    send: [1, 1, 1, 1],
+    types: ["down", "crumple", "crumple_2", "crumple_3"],
+    breaksFrom: 3,
+    push: [undefined, 0, 0, 0],
+    lunge: { hold: [2, 3, 4, 5], speed: [0.6, 1, 1.4, 1.8] },
+  },
 };
 /** The level the charge's light and shake begin at: the first is a plain blow still (owner, 2026-11-27). */
 const EFFECTS_FROM = 2;
