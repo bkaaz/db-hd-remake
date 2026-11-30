@@ -5,6 +5,7 @@ import type { HitLightKind } from "./hitLight";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, closeIn, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
+import { withReach } from "./rushReach";
 
 /**
  * A fighter's rush built from picks, one animation a slot — what the debug
@@ -213,6 +214,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const stopped: Slot[] = line.slice(0, -1);
   if (line.length > 1 && picks[CLOSE]) stopped.push(CLOSE);
   for (const slot of stopped) states[slot] = safeStopped(states[slot], anims[states[slot].anim], baseHitstun);
+  withReach(file, states, anims, line, baseHitstun);
   return { ...file, states };
 }
 
@@ -279,5 +281,6 @@ export const DEFAULT_STEP: Step = { windup: 1.1875, hit: 0.625 };
 export function stepOf(file: StatesFile): Step {
   const velAt = file.states.rush_1?.velAt;
   if (!velAt || velAt.length === 0) return DEFAULT_STEP;
+  // the last is the hit's pace, a reach's more (`withReach`) given back before it
   return { windup: velAt[0][1], hit: velAt[velAt.length - 1][1] };
 }

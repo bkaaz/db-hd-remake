@@ -9,6 +9,8 @@ import {
   type AnimSteps,
 } from "../src/combat/chains";
 import { HIT_TYPES, withHitTypes } from "../src/combat/hitTypes";
+import { rushReach, thrownPast, type ReachAnim } from "../src/combat/rushReach";
+import { RUSH } from "../src/combat/rushSlots";
 import type { StatesFile } from "../src/entity/states";
 
 /**
@@ -78,6 +80,20 @@ for (const l of links.sort((a, b) => a.depth - b.depth || a.from.localeCompare(b
       signed(stoppedAdvantage(states.states[l.from], anims[states.states[l.from].anim], hitstun)) +
       verdict,
   );
+}
+
+// the rush's reach against himself, A1 landed at its tip (combat/rushReach.ts)
+// A1, then each slot a cancel of the one before leads to
+const line: string[] = states.states[RUSH[0]] ? [RUSH[0]] : [];
+for (const r of RUSH.slice(1)) if (links.some((l) => l.from === line[line.length - 1] && l.to === r)) line.push(r);
+const sides = { states, anims: anims as unknown as Record<string, ReachAnim> };
+const reach = rushReach(sides, sides, line, hitstun);
+if (reach.length > 0) {
+  const { gravity } = read<{ gravity: number }>("attributes.json");
+  console.log("\nreach, A1 landed at its tip, against himself:");
+  for (const r of reach) console.log(`  ${pad(`${r.from} → ${r.to}`, 22)}${pad(`${r.distance} px apart`, 14)}${signed(r.margin)} px${r.margin < 0 ? "  ✗ SHORT" : ""}`);
+  const past = thrownPast(sides, sides, line, hitstun, gravity);
+  if (past !== null) console.log(`  ${pad(`${line[line.length - 1]} throws him`, 36)}${signed(past)} px past A1's reach${past <= 0 ? "  ✗ IN REACH" : ""}`);
 }
 
 const waiting = unassigned(states);

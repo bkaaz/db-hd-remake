@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
 import { generatedFighters } from "../rom/fighterStates";
 import { chainLinks, stoppedAdvantage, type AnimSteps } from "./chains";
+import { rushReach, thrownPast, type ReachAnim } from "./rushReach";
 import { withHitTypes } from "./hitTypes";
 import { aimed } from "./rushEntries";
 import { AIMS, CLOSE, DEFAULT_STEP, ENDERS, RUSH, SLOTS, withRush, type BlowAnim, type RushFile } from "./rushSlots";
@@ -86,6 +87,23 @@ describe.each(generatedFighters())("%s's rush", (name) => {
       .map((s) => [s, stoppedAdvantage(states.states[s], anims[states.states[s].anim], hitstun)])
       .filter(([, n]) => (n as number) > 0);
     expect(left).toEqual([]);
+  });
+
+  it("reaches him with every blow of the line, the next press as late as its window allows (audit 2026-11-29, §2.10)", () => {
+    const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
+    const side = (who: string) => ({ states: withHitTypes(read<StatesFile>(who, "states.json")), anims: read<Record<string, ReachAnim>>(who, "animations.json") });
+    const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
+    const short = rushReach(side(name), side("goku"), line, hitstun).filter((r) => r.margin < 0);
+    expect(short).toEqual([]);
+  });
+
+  it("throws him past A1's reach with the line's last blow: a finished rush ends in neutral (audit 2026-11-29, §10.2)", () => {
+    const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
+    const side = (who: string) => ({ states: withHitTypes(read<StatesFile>(who, "states.json")), anims: read<Record<string, ReachAnim>>(who, "animations.json") });
+    const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
+    const { gravity } = read<{ gravity: number }>("goku", "attributes.json");
+    const past = thrownPast(side(name), side("goku"), line, hitstun, gravity);
+    if (past !== null) expect(past).toBeGreaterThan(0);
   });
 
   it("plays what the owner accepted as a combo: the latest press still lands inside the hitstun", () => {

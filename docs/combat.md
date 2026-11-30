@@ -107,6 +107,13 @@ begin again before he acts — the loop back into A1 is gone. Cancel on hit
 skips the hold, so a string that goes on is as fast as it was; stopping, or a
 miss let past its window, pays it. `npm run chains` prints it as "if stopped".
 
+**Each blow reaches the next, A1 landed at its very tip** (owner, 2026-11-29;
+`withReach` in `combat/rushReach.ts`), the next press made as early or as
+late as it can be: a blow that would fall short of a body pushed back steps
+in faster through its own wind-up, just enough — the wind-up plays however
+the press was timed — computed by `npm run states`, never picked. The line's last blow throws him past A1's
+reach, so a finished rush ends in neutral. `npm run chains` prints both.
+
 **After a rush, finished or stopped, no new A1 for a while** (owner,
 2026-11-29; `RUSH_REST` in `combat/rushSlots.ts`, `combat/rushRest.ts`):
 leaving any blow of Attack's line starts the rest, and every way into A1 asks

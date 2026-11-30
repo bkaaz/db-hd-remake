@@ -17,10 +17,8 @@ Items 1–7 are `audit-2026-11-29-rush-smash.md` in slices, in this order (owner
 `glossary.md` as it lands, and the last one deletes the audit. The audit's §
 is beside each.
 
-1. **The rush's reach** (§2.10). Done when: a test holds each blow to the
-   next one's reach, the step against the push; the last blow sends him past
-   A1's reach. Then A5 and A6 for the other fighters (Goku's are picked),
-   the owner's, in the editor from §2's candidates.
+1. **A5 and A6 for the other fighters** (§2; Goku's are picked): the
+   owner's, in the editor from §2's candidates.
 2. **Damage and scaling** (§8, §10.3): scaling per blow of the string, not
    per hit, with a floor for a move paid in ki; ki and fatigue from damage;
    defence as a percentage or none; the combo limits on again; starting
