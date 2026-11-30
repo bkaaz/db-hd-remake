@@ -951,7 +951,7 @@ export interface InputSnapshot {
   blast: boolean;
   strike: boolean;
   dash: boolean;
-  /** RB pressed this frame: a vanish (`pressed:boost`); held, the boost reads `held:boost`. */
+  /** RB pressed, buffered as the other buttons are: a vanish (`pressed:boost`); held, the boost reads `held:boost`. */
   boost?: boolean;
   /**
    * The cartridge's commands met this frame (`input/command.ts`): the move

@@ -2039,6 +2039,8 @@ export class Entity {
     if (input.blast) this.buffer.press("blast");
     if (input.strike) this.buffer.press("strike");
     if (input.dash) this.buffer.press("dash");
+    // RB's press only (`pressed:boost`), kept as the others are: one in a blow's pause was lost; held, it is read as held
+    if (input.boost) this.buffer.press("boost");
     // guard as a blow comes arms a counter, read before a hit pause as every press is;
     // a pause ages no window, or one pressed in a counter's pause would be gone by its strike
     if (!this.frozen) this.counterWindow.tick();
@@ -2151,7 +2153,7 @@ export class Entity {
         attack: this.buffer.has("attack"),
         guard: this.buffer.has("guard"),
         smash: this.buffer.has("smash"),
-        boost: input.boost,
+        boost: this.buffer.has("boost"),
         blast: this.buffer.has("blast"),
         strike: this.buffer.has("strike"),
         dash: this.buffer.has("dash"),
