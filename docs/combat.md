@@ -650,8 +650,10 @@ has flown 12 (`flown:12`), lands or is down, so a dash begun at once flies the
 same as one well timed rather than arriving before he has gone — then along the ground at twice the homing
 dash's speed, stopping at arm's length under him. Arriving holds him still 8
 frames (`freezesFoe`), however soon the attacker strikes, so the player sees
-the moment is his. On the ground only: flying up after him looked wrong
-(owner, 2026-11-30). 5 ki against the vanish's 10: cheaper, and his to land.
+the moment is his. On the ground only: where he flies higher than the attacker's own jump
+rises (`high`) it stops right under him, 12 px short so he is never passed
+and turned round (`dash_chase_under`) — flying up looked wrong, and
+afterimages in its place looked like a vanish (owner, 2026-11-30). 5 ki against the vanish's 10: cheaper, and his to land.
 Measured on Goku: S1 charged, the dash 20 frames later, A1 landing on him.
 
 ## Where the fight happens

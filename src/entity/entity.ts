@@ -2192,6 +2192,7 @@ export class Entity {
         chased: this.chases,
         flown: opponent?.flown ?? 0,
         landing: opponent?.chaseable === true && opponent.nearGround === true,
+        high: opponent?.y !== undefined && (this.groundY - opponent.y) / this.scale > this.jumpPeak,
       }
     );
     const changed = this.sm.update(snapshot(), signals());

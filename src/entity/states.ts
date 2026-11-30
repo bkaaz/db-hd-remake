@@ -1058,6 +1058,8 @@ export interface Signals {
   stunLeft?: number;
   /** That flight about to end on the floor: `landing`. */
   landing?: boolean;
+  /** The opponent's feet higher above the floor than this one's own jump rises: `high`. */
+  high?: boolean;
   /**
    * The opponent is still reeling from a blow that hit him — the `combo` trigger: a charge
    * begun in the rush starts a level up. Not his combo count, which runs on
@@ -1102,6 +1104,7 @@ export const TRIGGERS = [
   "combo",
   "chase",
   "landing",
+  "high",
   "pressed:boost",
   "falling",
   "nearGround",
@@ -1233,6 +1236,9 @@ function evaluate(trigger: string, input: InputSnapshot, signals: Signals): bool
       break;
     case "landing":
       value = signals.landing === true;
+      break;
+    case "high":
+      value = signals.high === true;
       break;
     case "pressed:boost":
       value = input.boost === true;

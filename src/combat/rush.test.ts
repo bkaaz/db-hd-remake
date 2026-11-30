@@ -138,6 +138,12 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     // pressed early it waits until he has flown off: a dash begun close arrives before he has gone
     const flies = (states.states.dash_chase?.transitions ?? []).filter((t) => t.to === "dash_chase_fly").map((t) => [t.when].flat().join("+"));
     expect(flies).toEqual(["frames:4+flown:12", "frames:4+landing", "frames:4+!flown:1"]);
+    // higher than his own jump, along the floor to right under him, never past: not turned round
+    expect(states.states.dash_chase?.transitions?.[0]).toEqual({ when: ["frames:4", "flown:12", "high"], to: "dash_chase_under" });
+    const under = states.states.dash_chase_under;
+    expect(under?.rush?.stop).toBeLessThan(states.states.dash_chase_fly?.rush?.stop ?? 0);
+    expect(under?.rush?.stop).toBeGreaterThan(0);
+    expect(under?.transitions?.find((t) => t.when === "arrived")?.to).toBe("dash_chase_arrive");
     // their windows read buttons from their second frame: the press that began one does not begin another
     for (const name of ["dash_home", "dash_away", "dash_chase"]) expect(states.states[name]?.inputsOf).toEqual({ state: "idle", only: "buttons", from: 1 });
     // asked where a vanish is: none for a fighter with no chase yet

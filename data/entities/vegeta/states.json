@@ -1935,7 +1935,7 @@
       ]
     },
     "dash_chase": {
-      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land. Higher than his own jump rises (`high`) it stops right under him instead (dash_chase_under).",
       "anim": "m0a",
       "vel": [
         0,
@@ -1949,6 +1949,14 @@
         "from": 1
       },
       "transitions": [
+        {
+          "when": [
+            "frames:4",
+            "flown:12",
+            "high"
+          ],
+          "to": "dash_chase_under"
+        },
         {
           "when": [
             "frames:4",
@@ -2016,6 +2024,41 @@
           "to": "idle"
         }
       ]
+    },
+    "dash_chase_under": {
+      "anim": "m0a_2",
+      "animLoops": true,
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "cost": 5,
+      "sound": "swing_07",
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 0
+      },
+      "clashes": true,
+      "rush": {
+        "from": 0,
+        "speed": 12,
+        "stop": 12,
+        "until": 40,
+        "keepsCloser": true
+      },
+      "transitions": [
+        {
+          "when": "arrived",
+          "to": "dash_chase_arrive"
+        },
+        {
+          "when": "frames:40",
+          "to": "idle"
+        }
+      ],
+      "_comment": "The dash after him where he flies higher than a jump (owner, 2026-11-30): along the floor as ever, stopping right under him, 12 px short so he is never passed and turned round; not up into the air, which looked wrong, nor as afterimages, which looked like a vanish."
     },
     "dash_chase_arrive": {
       "_comment": "The dash after him arrived: the opponent held still 8 frames (freezesFoe), however soon he strikes, the buttons live, so he sees he may strike (owner, 2026-11-30).",
@@ -6844,7 +6887,7 @@
       ]
     },
     "counter_strike": {
-      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land.",
+      "_comment": "RB + forward off a body in flight a vanish could chase (owner, 2026-11-30; audit §5, §9): the dash after him, on the floor — 4 frames — pressed early, held until he has flown 12 frames, or lands, or is down — then flown at him fast enough to catch a body S1 kicked hard, and on arrival he is held still a moment (dash_chase_arrive), so the attacker sees he may strike. 5 ki, paid as he flies; a vanish is RB alone, 10 ki and a blow of its own: sure and dear against cheaper and his to land. Higher than his own jump rises (`high`) it stops right under him instead (dash_chase_under).",
       "anim": "m0a",
       "vel": [
         0,
@@ -6865,6 +6908,14 @@
       "paid": true,
       "stillsFoe": true,
       "transitions": [
+        {
+          "when": [
+            "frames:4",
+            "flown:12",
+            "high"
+          ],
+          "to": "dash_chase_under"
+        },
         {
           "when": [
             "frames:4",
