@@ -25,6 +25,7 @@ function body(type: "hit" | "hurt", extra: Partial<Entity> = {}): Entity {
     placement: { x: 0, y: 0, facing: 1 as const, scale: 1 },
     boxes: (want: string) => (want === type ? [{ type, x: 0, y: -10, w: 10, h: 10 }] : []),
     attackDamage: 7,
+    swingLanded: false,
     health: 100,
     attackHitstop: 6,
     attackReaction: "hurt",
@@ -262,13 +263,22 @@ describe("landBlow", () => {
     const defender = body("hurt");
     const result = landBlow(attacker, defender, context());
     expect(result).not.toBeNull();
-    expect(defender.hurtBy).toHaveBeenCalledWith(7);
+    expect(defender.hurtBy).toHaveBeenCalledWith(7, false);
     expect(defender.gotHit).toHaveBeenCalledWith({
       reaction: "hurt",
       relaunch: false,
       hitstun: 12,
       burns: false,
+      again: false,
     });
+  });
+
+  it("hands on that a hit is one more of a blow already landed, which scales as that blow", () => {
+    const attacker = body("hit", { swingLanded: true } as Partial<Entity>);
+    const defender = body("hurt");
+    landBlow(attacker, defender, context());
+    expect(defender.hurtBy).toHaveBeenCalledWith(7, true);
+    expect(defender.gotHit).toHaveBeenCalledWith(expect.objectContaining({ again: true }));
   });
 
   it("decides the reaction before the blow is added to the combo", () => {
@@ -347,7 +357,7 @@ describe("landBlow", () => {
     const attacker = body("hit");
     const defender = body("hurt");
     expect(landBlow(attacker, defender, context())?.damage).toBe(5);
-    expect(defender.hurtBy).toHaveBeenCalledWith(7);
+    expect(defender.hurtBy).toHaveBeenCalledWith(7, false);
   });
 
   it("costs a blocking defender nothing", () => {

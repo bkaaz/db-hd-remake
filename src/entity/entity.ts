@@ -164,6 +164,8 @@ export const NO_INPUT: WorldInput = {
  * it holds them.
  */
 export interface Blow {
+  /** A later hit of a blow already landed (`rehit`): one blow to the combo's scaling, not another. */
+  again?: boolean;
   /** The reaction the attacker's state names, if any; the defender's default otherwise. */
   reaction?: string;
   /** Whether it may lift or floor a body that is already helpless. */
@@ -1195,6 +1197,11 @@ export class Entity {
   }
 
   /** Record that the current attack connected; it cannot land again. */
+  /** This attack has already landed this swing: a hit now is one more of the same blow. */
+  get swingLanded(): boolean {
+    return this.swing.spent && !this.swing.blocked;
+  }
+
   markHit(): void {
     this.swing.hit(this.sm?.def.rehit);
   }
@@ -1570,13 +1577,13 @@ export class Entity {
    *
    * Health floors at zero; what comes of that is the round's (`match/round.ts`).
    */
-  hurtBy(amount: number): number {
-    const dealt = this.combo.worth(afterDefence(amount, this.defence));
+  hurtBy(amount: number, again = false): number {
+    const dealt = this.combo.worth(afterDefence(amount, this.defence), again);
     this.hp = Math.max(0, this.hp - dealt);
     // Counted here rather than beside the reaction, because a blow that is
     // refused a reaction — a jab at someone already on the floor — still landed
     // and is still part of the combo.
-    this.combo.hit(dealt);
+    this.combo.hit(dealt, again);
     return dealt;
   }
 
@@ -1596,7 +1603,7 @@ export class Entity {
     if (instead !== undefined) this.combo.give(chosen);
     // Read before entering anything: arriving in a state can reset the combo,
     // and the hold this blow earns is decided by the beating up to it.
-    const stun = this.combo.hold(blow.hitstun);
+    const stun = this.combo.hold(blow.hitstun, blow.again);
     // Counted only now, because a reaction rank refused changed nothing.
     if (blow.relaunch) this.combo.relaunch();
     if (!this.forceState(state)) return false;

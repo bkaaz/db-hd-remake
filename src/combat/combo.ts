@@ -41,6 +41,8 @@ export class Combo {
   constructor(private readonly limited = true) {}
 
   private count = 0;
+  /** Blows, where `count` is hits: a blow of several hits (`rehit`) is one, and scales once. */
+  private struck = 0;
   private total = 0;
   private relaunches = 0;
   /** Severity of the state the fighter is in — 0 while they have control. */
@@ -91,19 +93,29 @@ export class Combo {
     return !this.limited || this.rank === 0 || this.relaunches < RELAUNCH_LIMIT;
   }
 
-  /** What the next blow's damage is worth after the combo so far has scaled it. */
-  worth(damage: number): number {
-    return this.limited ? scaledDamage(damage, this.count) : damage;
+  /**
+   * Blows before this one, which is what scaling counts: hits would scale a
+   * blow of three hits three times (owner, 2026-11-29). `again` is a later hit
+   * of a blow already counted, worth what its first hit was.
+   */
+  private before(again: boolean): number {
+    return again ? Math.max(0, this.struck - 1) : this.struck;
   }
 
-  /** How long the next blow holds its victim after the combo so far has shortened it. */
-  hold(hitstun: number): number {
-    return this.limited ? scaledHitstun(hitstun, this.count) : hitstun;
+  /** What the next hit's damage is worth after the combo so far has scaled it. */
+  worth(damage: number, again = false): number {
+    return this.limited ? scaledDamage(damage, this.before(again)) : damage;
   }
 
-  /** A blow landed on this fighter. Blocked blows are not combo hits. */
-  hit(damage: number): void {
+  /** How long the next hit holds its victim after the combo so far has shortened it. */
+  hold(hitstun: number, again = false): number {
+    return this.limited ? scaledHitstun(hitstun, this.before(again)) : hitstun;
+  }
+
+  /** A hit landed on this fighter — `again`, one more of a blow already landed. Blocked blows are not combo hits. */
+  hit(damage: number, again = false): void {
     this.count++;
+    if (!again) this.struck++;
     this.total += damage;
   }
 
@@ -129,6 +141,7 @@ export class Combo {
     this.rank = rank;
     if (rank === 0) {
       this.count = 0;
+      this.struck = 0;
       this.total = 0;
       this.relaunches = 0;
       this.given.clear();

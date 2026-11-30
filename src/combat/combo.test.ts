@@ -140,4 +140,21 @@ describe("Combo without our limits", () => {
     c.enter(0);
     expect(c.gave("crumple")).toBe(false);
   });
+
+  it("scales by blows, not hits: a blow's later hits are worth its first, and the next blow counts it once", () => {
+    const c = new Combo();
+    c.hit(10); // a blow of one hit
+    const first = c.worth(100);
+    c.hit(10); // a blow of three hits
+    expect(c.worth(100, true)).toBe(first);
+    c.hit(10, true);
+    c.hit(10, true);
+    expect(c.hits).toBe(4);
+    // the next blow is the third, scaled once for each of the two before it
+    const three = new Combo();
+    three.hit(10);
+    three.hit(10);
+    expect(c.worth(100)).toBe(three.worth(100));
+    expect(c.hold(20)).toBe(three.hold(20));
+  });
 });

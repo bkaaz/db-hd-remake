@@ -366,7 +366,10 @@ Each blow in a combo is worth less than the one before it, in **damage** and in
 **hitstun**, down to a floor (`combat/scaling.ts`). Damage scaling keeps a long
 combo from being a round; hitstun scaling ends a ground loop by itself, because
 the defender eventually recovers before the next blow. **Launch** scaling — each
-lift raising less — is not built yet.
+lift raising less — is not built yet. **Counted in blows, not hits** (owner,
+2026-11-29; `Combo` in `combat/combo.ts`): a blow of several hits (`rehit`)
+scales once, its later hits worth what its first was; the HUD's counter still
+shows hits.
 
 **Off while the port stands** (owner, 2026-10-29): `comboLimits: false` in
 `data/rules.json` switches off this and the relaunch budget (§4) for both

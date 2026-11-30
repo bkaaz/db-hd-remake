@@ -75,6 +75,8 @@ export function landBlow(
     defender.freeze(defender.counterPause);
     return { attack, damage: 0, blocked: false, countered: true, took, flash: 0 };
   }
+  // read before it is marked: one more hit of a blow already landed scales as that blow
+  const again = attacker.swingLanded;
   attacker.markHit();
   // Before anything is applied: a blow turns the fighter taking it. Every
   // reaction's knockback is facing-relative and no airborne state keeps facing
@@ -124,8 +126,9 @@ export function landBlow(
       carry: attacker.attackCarry,
       opensChase: attacker.attackOpensChase,
       forces: attacker.attackForces,
+      again,
     });
-    if (!away) dealt = defender.hurtBy(attacker.attackDamage);
+    if (!away) dealt = defender.hurtBy(attacker.attackDamage, again);
     // counted at no health too, where the KO switch is off and the fight goes on (owner,
     // 2026-11-28); the original skips it on a KO ($0F:B34E), which ends a round anyway
     defender.tire();
