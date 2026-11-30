@@ -85,7 +85,9 @@ export class RushPicks {
     const buttons = document.createElement("span");
     buttons.className = "buttons";
     buttons.append(copyButton(picksLine(name, picks, tempo)), button("reset", rush === undefined && tempo === 1, () => go({})));
-    const preview = blowThumbs(picks, f.anims, f.sheet, f.frames);
+    // his own back + Smash in S2's place shows its own drawing
+    const ownAnim = ownS2 ? f.states.states[f.back!]?.anim : undefined;
+    const preview = blowThumbs(ownAnim ? { ...picks, smash_2: { anim: ownAnim } } : picks, f.anims, f.sheet, f.frames);
     return [...slots, field("blows", preview), field("tempo %", pace), field("rush", buttons)];
   }
 
