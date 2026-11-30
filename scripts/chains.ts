@@ -52,7 +52,16 @@ console.log(
 );
 
 for (const l of links.sort((a, b) => a.depth - b.depth || a.from.localeCompare(b.from))) {
-  const verdict = l.opens > l.closes ? "  ✗ NEVER OPENS" : l.launcher ? "  (launcher — chain ends here)" : l.margin < 0 ? "  ✗ DROPS" : "";
+  const verdict =
+    l.opensOnHit > l.closes
+      ? "  ✗ NEVER OPENS"
+      : l.launcher
+        ? "  (launcher — chain ends here)"
+        : l.margin < 0
+          ? "  ✗ DROPS"
+          : l.opens > l.closes
+            ? "  (a miss goes on at its frame only)"
+            : "";
   console.log(
     pad(l.from, 16) +
       pad(code(l.from), 6) +

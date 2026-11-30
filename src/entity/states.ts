@@ -504,6 +504,8 @@ export interface StateDef {
   holdsStun?: boolean;
   /** Arriving here goes on with the stun he came in with, where any other state starts free: a reaction's second pose (the crumple's panting). */
   keepsStun?: boolean;
+  /** Leaving it, no new A1 for this many frames: the rush's last blow (`combat/rushRest.ts`). */
+  restsRush?: number;
   /** Entering it, a stunned opponent is left at least this much stun: the charge's second level, let go at once, still lands. */
   stunsAtLeast?: number;
   /** Its blow's reaction is taken whatever he is in, no `ifHitAgain` of his turning it: a chase's, off S3's high reel too. */
@@ -1006,6 +1008,8 @@ export interface Signals {
   arrived?: boolean;
   /** The opponent's state `frees` this one, since it entered its state. */
   freed?: boolean;
+  /** The rush rests after its last blow: no way into A1 (`combat/rushRest.ts`). */
+  rushRest?: boolean;
   /** The ball of this entity's `finale` has reached the floor, this state. */
   ballLanded?: boolean;
   /** This entity's `finale` is over — the white gone — this state. */
@@ -1100,6 +1104,7 @@ export const TRIGGERS = [
   "blocked",
   "arrived",
   "freed",
+  "rushRest",
   "ballLanded",
   "finaleDone",
 ] as const;
@@ -1258,6 +1263,9 @@ function evaluate(trigger: string, input: InputSnapshot, signals: Signals): bool
       break;
     case "freed":
       value = signals.freed === true;
+      break;
+    case "rushRest":
+      value = signals.rushRest === true;
       break;
     case "ballLanded":
       value = signals.ballLanded === true;
@@ -1624,7 +1632,9 @@ export class StateMachine {
    * `update`; one that missed waits out its swing (`cancelWindow`), which is
    * what punishes a string thrown at nothing. A blow of several hits (`rehit`)
    * waits too, or the cancel would cut off its own later hits. `cancelBy`
-   * closes both.
+   * closes both, but never before a miss's window opens: one narrowed for a
+   * combo keeps that one frame, so a string thrown at nothing goes on to its
+   * end (owner, 2026-11-29) — a press kept from earlier waits for it.
    */
   private cancelable(connected: boolean): boolean {
     const by = this.def.cancelBy;
@@ -1632,7 +1642,7 @@ export class StateMachine {
     const at = this.elapsed + this.animAt;
     if (window === null) return connected && (by === undefined || at <= by);
     if (connected && this.def.rehit === undefined) return at <= window[1];
-    return at >= window[0] && at <= window[1];
+    return at >= window[0] && at <= Math.max(window[1], window[0]);
   }
 }
 

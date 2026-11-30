@@ -22,7 +22,7 @@ export interface RushAsk {
 
 /**
  * Player one's rush under his readout: a blow and an effect for each slot —
- * Attack's A1–A4, Smash's S1–S3 off each depth — its tempo, a button that
+ * Attack's A1–A6, Smash's S1–S3 off each depth — its tempo, a button that
  * copies the picks to hand over and one that puts his own back. It tries a rush, never keeps one: a pick
  * is the scene's address (`rush1`), as every pick of the bar is (`setup.ts`),
  * and the fighter's data stays as it is.

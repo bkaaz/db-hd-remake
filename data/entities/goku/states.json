@@ -193,12 +193,16 @@
         {
           "when": [
             "pressed:attack",
-            "close:attack"
+            "close:attack",
+            "!rushRest"
           ],
           "to": "rush_1_close"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -354,12 +358,16 @@
         {
           "when": [
             "pressed:attack",
-            "close:attack"
+            "close:attack",
+            "!rushRest"
           ],
           "to": "rush_1_close"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -511,12 +519,16 @@
         {
           "when": [
             "pressed:attack",
-            "close:attack"
+            "close:attack",
+            "!rushRest"
           ],
           "to": "rush_1_close"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -825,12 +837,16 @@
         {
           "when": [
             "pressed:attack",
-            "close:attack"
+            "close:attack",
+            "!rushRest"
           ],
           "to": "rush_1_close"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -1355,6 +1371,7 @@
         ]
       ],
       "cancelBy": 19,
+      "restsRush": 30,
       "holdStep": 3,
       "holdFrames": 41
     },
@@ -1440,6 +1457,7 @@
         ]
       ],
       "cancelBy": 24,
+      "restsRush": 30,
       "holdStep": 5,
       "holdFrames": 45
     },
@@ -1525,6 +1543,7 @@
         ]
       ],
       "cancelBy": 22,
+      "restsRush": 30,
       "holdStep": 3,
       "holdFrames": 44
     },
@@ -3211,6 +3230,107 @@
         }
       ]
     },
+    "rush_6": {
+      "_comment": "A6, the knee: it hangs in the air a moment (owner, 2026-11-29) — a hop on its hit frame, the pose held till he lands, then rush_6_land. The rest is the rush's (rush.json).",
+      "anim": "b_9f",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "damage": 27,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "air": [
+        [
+          8,
+          {
+            "vx": 1,
+            "vy": -4,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "transitions": [
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_1"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:back",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_2"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash"
+          ],
+          "to": "smash_3"
+        },
+        {
+          "when": [
+            "cancelable",
+            "pressed:smash"
+          ],
+          "to": "smash"
+        },
+        {
+          "when": "landed",
+          "to": "rush_6_land"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "type": "knockback",
+      "velAt": [
+        [
+          0,
+          1.1875
+        ],
+        [
+          8,
+          0.625
+        ]
+      ],
+      "cancelBy": 32,
+      "restsRush": 30
+    },
+    "rush_6_land": {
+      "_comment": "A6's landing: no buttons for its frames (owner, 2026-11-29), and the rush's rest (RUSH_REST) counted again from its end, so a knee missed or blocked can be punished.",
+      "anim": "m3b",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "sound": "land_0c",
+      "holdStep": 0,
+      "holdFrames": 10,
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "restsRush": 30
+    },
     "throw": {
       "anim": "m9d",
       "vel": [
@@ -4625,6 +4745,13 @@
         {
           "when": [
             "cancelable",
+            "pressed:attack"
+          ],
+          "to": "rush_5"
+        },
+        {
+          "when": [
+            "cancelable",
             "held:fwd",
             "!held:down",
             "!held:up",
@@ -4674,7 +4801,7 @@
           "to": "idle"
         }
       ],
-      "type": "knockback",
+      "type": "flinch",
       "velAt": [
         [
           0,
@@ -4685,7 +4812,10 @@
           0.625
         ]
       ],
-      "cancelBy": 46
+      "cancelBy": 18,
+      "restsRush": 30,
+      "holdStep": 5,
+      "holdFrames": 47
     },
     "smash_1": {
       "anim": "b_116",
@@ -5060,8 +5190,95 @@
         ]
       ],
       "cancelBy": 12,
+      "restsRush": 30,
       "holdStep": 1,
       "holdFrames": 34
+    },
+    "rush_5": {
+      "anim": "b_dp1",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "damage": 27,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "transitions": [
+        {
+          "when": [
+            "cancelable",
+            "pressed:attack"
+          ],
+          "to": "rush_6"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_1"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:back",
+            "!held:down",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "smash_2"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash"
+          ],
+          "to": "smash_3"
+        },
+        {
+          "when": [
+            "cancelable",
+            "pressed:smash"
+          ],
+          "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "kame_charge"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "type": "flinch",
+      "velAt": [
+        [
+          0,
+          1.1875
+        ],
+        [
+          6,
+          0.625
+        ]
+      ],
+      "cancelBy": 14,
+      "restsRush": 30,
+      "holdStep": 2,
+      "holdFrames": 42
     },
     "smash_1_charge_0": {
       "anim": "b_116",

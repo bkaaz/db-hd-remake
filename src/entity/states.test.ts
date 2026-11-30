@@ -621,6 +621,23 @@ describe("a blow that connected cancels at once; one that missed once its swing 
     expect(pressAfter(6, undefined, true)).toBe("punch");
   });
 
+  it("keeps a miss its one frame where the window closed before the swing ended: a string at nothing goes on", () => {
+    const narrowed = (frames: number, hit: boolean): string => {
+      const f = chained();
+      f.states.punch.cancelBy = 3;
+      const sm = new StateMachine(f, { punch: PUNCH });
+      sm.update(ATTACK, QUIET);
+      sm.update(MEDIUM, QUIET); // pressed early, kept
+      for (let i = 1; i < frames; i++) sm.update(NONE, { ...QUIET, hitConfirmed: hit && i >= 2 });
+      return sm.current;
+    };
+    // a miss: nothing until the hit box is gone (frame 5), then the kept press
+    expect(narrowed(4, false)).toBe("punch");
+    expect(narrowed(5, false)).toBe("kick");
+    // a hit on frame 3 cancels there, inside its narrowed window
+    expect(narrowed(3, true)).toBe("kick");
+  });
+
   it("never when the machine does not know the animation", () => {
     expect(pressAfter(4, {})).toBe("punch");
   });

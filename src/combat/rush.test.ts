@@ -29,17 +29,17 @@ function fighter(name: string) {
 const exits = (states: StatesFile, name: string): string[] =>
   (states.states[name]?.transitions ?? []).map((t) => `${[t.when].flat().join("+")}>${t.to}`);
 
-/** A depth's own ways on: Attack down the line, and before A4 each ender a direction asks for (owner, 2026-11-26). */
-function ownWay(from: string, to: string): boolean {
+/** A depth's own ways on: Attack down the line, and off every blow but the line's last each ender a direction asks for (owner, 2026-11-29). */
+function ownWay(from: string, to: string, goesOn: boolean): boolean {
   const depth = from === CLOSE ? 0 : RUSH.indexOf(from as (typeof RUSH)[number]);
-  return to === RUSH[depth + 1] || (depth < ENDERS.length && (ENDERS as readonly string[]).includes(to));
+  return to === RUSH[depth + 1] || (goesOn && (ENDERS as readonly string[]).includes(to));
 }
 
 /** The links the owner has accepted as combos (2026-11-25): Goku's own ways on, Freeza's Attack line; Gohan's own ways on (2026-11-26). */
-const ACCEPTED: Record<string, (from: string, to: string) => boolean> = {
+const ACCEPTED: Record<string, (from: string, to: string, goesOn: boolean) => boolean> = {
   goku: ownWay,
   gohan: ownWay,
-  freeza: (from, to) => ownWay(from, to) && to.startsWith("rush_"),
+  freeza: (from, to, goesOn) => ownWay(from, to, goesOn) && to.startsWith("rush_"),
 };
 
 describe.each(generatedFighters())("%s's rush", (name) => {
@@ -47,7 +47,7 @@ describe.each(generatedFighters())("%s's rush", (name) => {
 
   it("opens from standing: Attack into rush_1, Smash into smash, a direction + Smash into its ender", () => {
     const smash = ENDERS.map((e) => `${aimed(AIMS[e]).join("+")}>${e}`);
-    expect(exits(states, "idle")).toEqual(expect.arrayContaining(["pressed:attack>rush_1", ...smash, "pressed:smash>smash"]));
+    expect(exits(states, "idle")).toEqual(expect.arrayContaining(["pressed:attack+!rushRest>rush_1", ...smash, "pressed:smash>smash"]));
     const idle = exits(states, "idle");
     for (const s of smash) expect(idle.indexOf(s)).toBeLessThan(idle.indexOf("pressed:smash>smash"));
   });
@@ -90,6 +90,7 @@ describe.each(generatedFighters())("%s's rush", (name) => {
 
   it("plays what the owner accepted as a combo: the latest press still lands inside the hitstun", () => {
     const accepted = ACCEPTED[name] ?? (() => false);
-    expect(links.filter((l) => accepted(l.from, l.to) && (l.opens > l.closes || !(l.margin >= 0)))).toEqual([]);
+    const goesOn = (from: string) => links.some((l) => l.from === from && l.to.startsWith("rush_"));
+    expect(links.filter((l) => accepted(l.from, l.to, goesOn(l.from)) && (l.opensOnHit > l.closes || !(l.margin >= 0)))).toEqual([]);
   });
 });

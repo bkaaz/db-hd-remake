@@ -198,7 +198,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -359,7 +362,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -516,7 +522,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -919,7 +928,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {

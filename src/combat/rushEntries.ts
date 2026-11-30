@@ -19,11 +19,27 @@ export function aimed(aim: Aim): string[] {
 }
 
 /**
+ * Every way into the rush's first blow waits out its rest (`combat/rushRest.ts`;
+ * owner, 2026-11-29): no new rush straight after one, finished or not.
+ */
+export function restIn(states: Record<string, StateDef>, firsts: readonly string[]): void {
+  for (const [name, def] of Object.entries(states)) {
+    const was = def.transitions ?? [];
+    const transitions = was.map((t) => {
+      const when = [t.when].flat();
+      return firsts.includes(t.to) && !when.includes("cancelable") && !when.includes("!rushRest") ? { ...t, when: [...when, "!rushRest"] } : t;
+    });
+    if (transitions.some((t, i) => t !== was[i])) states[name] = { ...def, transitions };
+  }
+}
+
+/**
  * The way into A1c, where Attack starts A1: the same press with the opponent
  * close, ahead of it.
  */
 export function closeIn(states: Record<string, StateDef>, close: string, picked: boolean): void {
-  const asksA1 = (t: Transition) => t.to === "rush_1" && [t.when].flat().join() === "pressed:attack";
+  // its rest (`restIn`) is put back after, so a way in already resting is still A1's
+  const asksA1 = (t: Transition) => t.to === "rush_1" && [t.when].flat().filter((w) => w !== "!rushRest").join() === "pressed:attack";
   rewrite(states, (t) => t.to === close, (t) => (picked && asksA1(t) ? [{ when: ["pressed:attack", "close:attack"], to: close }] : []));
 }
 

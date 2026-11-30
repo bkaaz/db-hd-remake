@@ -205,7 +205,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -373,7 +376,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -537,7 +543,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -962,7 +971,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -1458,6 +1470,7 @@
         ]
       ],
       "cancelBy": 14,
+      "restsRush": 30,
       "holdStep": 5,
       "holdFrames": 39
     },
@@ -1470,7 +1483,7 @@
       ],
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "type": "heavy",
+      "type": "knockback",
       "damage": 24,
       "transitions": [
         {
@@ -1525,7 +1538,8 @@
           1.25
         ]
       ],
-      "cancelBy": 24
+      "cancelBy": 31,
+      "restsRush": 30
     },
     "rush_2": {
       "anim": "m91",
@@ -1598,7 +1612,8 @@
           1.25
         ]
       ],
-      "cancelBy": 10,
+      "cancelBy": 8,
+      "restsRush": 30,
       "holdStep": 4,
       "holdFrames": 35
     },

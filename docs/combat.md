@@ -40,7 +40,7 @@ its command row's price, and it does not come out without it. The meter holds
 level or one — and every fighter starts a fight with 30 (owner, 2026-11-24).
 **Ki comes three ways** (owner, 2026-11-28; `combat/kiGain.ts`): the charge,
 fast and risky; **1 a second by itself**, a bar in ten seconds; and **3 for
-each rush blow that lands** on an open body (A1–A4), paid to the attacker — a
+each rush blow that lands** on an open body (Attack's line), paid to the attacker — a
 whole rush pays for a Kamehameha, so a special after a rush is earned by
 attacking, against a fight of keeping away. Nothing else that lands pays: a
 chase or a counter that paid would pay for itself, and a chase still ends
@@ -77,11 +77,12 @@ own (`b_bk2s`, its wind-up 2 frames shorter, for A3 into it: owner,
 his S3 the Rushing Uppercut. Gohan's Smash alone is the Zankuu Kyaku, a
 leaping kick he charges crouched as the original starts it (`stopOn` in his
 `rush.json`: a charge may stop on a pose earlier than the last). **Each press is
-one blow**, each seen whole, Attack's stepping forward — A4 too, or it falls
+one blow**, each seen whole, Attack's stepping forward — its last too, or it falls
 short — and every S thrown where he stands: a press made any time
 during a blow is kept until its cancel opens (`StateMachine`, `cancelable`),
 rush_1 and rush_2 are a `flinch`, and `npm run chains -- goku` shows the
-windows. A rush is three picks, one animation a slot, each a whole blow a
+windows. A rush is its picks, one animation a slot (`RUSH` in
+`combat/rushSlots.ts` says how many), each a whole blow a
 fighter can stop on, since he cannot know another press is coming — judged
 by eye, as no field of an animation says it; the step and the windows are
 computed from the picks (`combat/rushSlots.ts`). The cartridge's own whole
@@ -106,8 +107,17 @@ begin again before he acts — the loop back into A1 is gone. Cancel on hit
 skips the hold, so a string that goes on is as fast as it was; stopping, or a
 miss let past its window, pays it. `npm run chains` prints it as "if stopped".
 
+**After a rush, finished or stopped, no new A1 for a while** (owner,
+2026-11-29; `RUSH_REST` in `combat/rushSlots.ts`, `combat/rushRest.ts`):
+leaving any blow of Attack's line starts the rest, and every way into A1 asks
+`!rushRest`; a walk, a guard, a Smash are free. A landing after a blow says it
+again, so it counts from the landing's end — Goku's A6, a knee that hangs in
+the air and lands for 10 frames without buttons. A rush missed or blocked
+cannot go round again at once.
+
 **How each end of the rush is taken is a rule, the same for every fighter**
-(owner, 2026-11-25); only the animations are his. A4 and S1 send him off (`knockback`), S2 floors him (`down`), S3 lifts
+(owner, 2026-11-25); only the animations are his. The line's last blow,
+whichever slot it is (owner, 2026-11-29), and S1 send him off (`knockback`), S2 floors him (`down`), S3 lifts
 him (`launch`) for a ki follow-up — provisional, as `EFFECTS`
 in `combat/rushSlots.ts` says; the panel tries another effect on any slot.
 Goku's S3 cancels into back + Ki, his upward Kamehameha, and every A and S
@@ -122,8 +132,11 @@ the rush, where Smash alone is Smash (`AIMS`, `combat/rushEntries.ts`). The
 direction counts alone, so down-back + S crouching is still the crouching
 Smash. It wins over a command of the cartridge on → + S: Goku's Double Kick
 and Vegetto's Forward Kick have no way in. A depth's window is timed by its
-own ways on, Attack and before A4 every ender; Smash alone, and anything off
-A4, may not be a combo (`npm run chains`). Every fighter has S1–S3; all but Goku's and Gohan's are the
+own ways on, Attack and, off every blow but the line's last, every ender
+(owner, 2026-11-29) — narrowed as far as the frame the blow can first land;
+a miss still goes on, on the one frame its swing ends where the combo's
+window closed before it (`npm run chains`: "a miss goes on at its frame
+only"), so a string thrown at nothing plays to its end, slowly; Smash alone, and anything off the last, may not be a combo (`npm run chains`). Every fighter has S1–S3; all but Goku's and Gohan's are the
 standing Smash, the crouching one and the crouching Attack until picked, and
 their Attack, still one blow, does not lead into them yet.
 

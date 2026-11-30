@@ -5,7 +5,7 @@ import { picksOf } from "./rushAddress";
 import { framesOf, stoppedAdvantage } from "./chains";
 import { withHitTypes } from "./hitTypes";
 import { HIT_TYPES } from "./hitTypes";
-import { DEFAULT_STEP, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
+import { DEFAULT_STEP, RUSH_REST, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
 
 const hit = { type: "hit" };
 /** Wind-up, hit box, recovery, in that pose order: frames 70 → 71 → 70. */
@@ -41,8 +41,13 @@ describe("withRush", () => {
     expect(exits(made, "rush_3")).toEqual(["cancelable+pressed:smash>smash", "animEnd>idle"]);
   });
 
-  it("makes a blow the line goes on from a flinch, and leaves the last its own blow", () => {
-    expect([made.states.rush_1.type, made.states.rush_2.type, made.states.rush_3.type]).toEqual(["flinch", "flinch", "heavy"]);
+  it("makes a blow the line goes on from a flinch, and its last, whichever slot, sends him off", () => {
+    expect([made.states.rush_1.type, made.states.rush_2.type, made.states.rush_3.type]).toEqual(["flinch", "flinch", "knockback"]);
+  });
+
+  it("rests the rush after any blow of Attack's line, finished or stopped, and no other: no A1 straight after", () => {
+    expect([made.states.rush_1.restsRush, made.states.rush_3.restsRush]).toEqual([RUSH_REST, RUSH_REST]);
+    expect(made.states.smash.restsRush).toBeUndefined();
   });
 
   it("stops Attack's line at the first slot not picked", () => {
@@ -77,7 +82,7 @@ describe("withRush", () => {
     const close = withRush(standing, anims, 14, { ...three, rush_1_close: { anim: "quick" } }, step);
 
     it("is asked for by the same press with the opponent close, ahead of A1", () => {
-      expect(exits(close, "idle")).toEqual(["pressed:attack+close:attack>rush_1_close", "pressed:attack>rush_1"]);
+      expect(exits(close, "idle")).toEqual(["pressed:attack+close:attack+!rushRest>rush_1_close", "pressed:attack+!rushRest>rush_1"]);
     });
 
     it("leads on as A1 does, a flinch with its own window", () => {
@@ -88,7 +93,7 @@ describe("withRush", () => {
 
     it("is gone, the way in too, when it is not picked", () => {
       const again = withRush(close, anims, 14, three, step);
-      expect(exits(again, "idle")).toEqual(["pressed:attack>rush_1"]);
+      expect(exits(again, "idle")).toEqual(["pressed:attack+!rushRest>rush_1"]);
     });
   });
 
@@ -152,6 +157,27 @@ describe("withRush", () => {
       const [link] = rushLinks(made, late, 14);
       expect(link.margin).toBeLessThan(0);
       expect(link.opens).toBeLessThanOrEqual(link.closes);
+    });
+  });
+
+  describe("six presses", () => {
+    // an ender slow enough that only a window narrowed for it keeps it a combo
+    const slow = { ...anims, mid: blow(6, 4, 4) };
+    const enders = { smash_1: { anim: "mid" }, smash_2: { anim: "mid" }, smash_3: { anim: "mid" } };
+    const line = { rush_1: { anim: "a" }, rush_2: { anim: "b" }, rush_3: { anim: "a" }, rush_4: { anim: "b" }, rush_5: { anim: "a" }, rush_6: { anim: "b" } };
+    const six: Picks = { ...line, ...enders };
+    const long = withRush(file, slow, 14, six, step);
+
+    it("walks Attack to A6, which sends him off; A4 and A5 go on as flinches", () => {
+      expect(exits(long, "rush_5")[0]).toBe("cancelable+pressed:attack>rush_6");
+      expect(["rush_4", "rush_5", "rush_6"].map((s) => long.states[s].type)).toEqual(["flinch", "flinch", "knockback"]);
+      expect(long.states.rush_6.velAt).toBeDefined();
+    });
+
+    it("keeps every ender a combo off every blow but the last, A4 and A5 too", () => {
+      const links = rushLinks(long, slow, 14).filter((l) => l.from !== "rush_6" && l.to.startsWith("smash_") && l.to !== "smash");
+      expect(new Set(links.map((l) => l.from))).toEqual(new Set(["rush_1", "rush_2", "rush_3", "rush_4", "rush_5"]));
+      expect(links.filter((l) => !(l.margin >= 0))).toEqual([]);
     });
   });
 

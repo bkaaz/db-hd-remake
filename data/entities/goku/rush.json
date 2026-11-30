@@ -19,6 +19,12 @@
     "rush_4": {
       "anim": "b_qk4"
     },
+    "rush_5": {
+      "anim": "b_dp1"
+    },
+    "rush_6": {
+      "anim": "b_9f"
+    },
     "smash_1": {
       "anim": "b_116",
       "type": "stagger"

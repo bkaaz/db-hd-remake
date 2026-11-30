@@ -3,7 +3,7 @@ import { chainLinks, framesOf, type Link } from "./chains";
 import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
 import { withHitTypes } from "./hitTypes";
-import { aimed, aimsIn, closeIn, throwIn, type Aim } from "./rushEntries";
+import { aimed, aimsIn, closeIn, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
 
 /**
@@ -16,7 +16,7 @@ import { activeEndOf, startupOf, type AnimSteps } from "./swing";
  */
 
 /** Attack's line, in the order it walks it. */
-export const RUSH = ["rush_1", "rush_2", "rush_3", "rush_4"] as const;
+export const RUSH = ["rush_1", "rush_2", "rush_3", "rush_4", "rush_5", "rush_6"] as const;
 /** The enders, each asked for by its direction + Smash off any depth of it (`AIMS`). */
 export const ENDERS = ["smash_1", "smash_2", "smash_3"] as const;
 /**
@@ -26,7 +26,7 @@ export const ENDERS = ["smash_1", "smash_2", "smash_3"] as const;
  */
 export const CLOSE = "rush_1_close";
 
-/** Whether `name` is one of Attack's blows of the rush, A1–A4 or the close A1: what pays its attacker ki on landing. */
+/** Whether `name` is one of Attack's blows of the rush, A1–A6 or the close A1: what pays its attacker ki on landing. */
 export const isRushBlow = (name: string): boolean => (RUSH as readonly string[]).includes(name) || name === CLOSE;
 export type Slot = (typeof RUSH)[number] | (typeof ENDERS)[number] | typeof CLOSE;
 export const SLOTS: readonly Slot[] = ["rush_1", CLOSE, ...RUSH.slice(1), ...ENDERS];
@@ -85,13 +85,22 @@ export interface RushFile {
 
 /**
  * How each end of the rush is taken unless a pick says (owner, 2026-11-25):
- * A4 and S1 send him off, S2 floors him, S3 lifts him. A blow the line goes
- * on from is a `flinch`.
+ * the line's last blow, whichever slot it is (owner, 2026-11-29), and S1 send
+ * him off, S2 floors him, S3 lifts him. A blow the line goes on from is a
+ * `flinch`.
  */
-export const EFFECTS: Partial<Record<Slot, string>> = { rush_4: "knockback", smash_1: "knockback", smash_2: "down", smash_3: "launch" };
+export const EFFECTS: Partial<Record<Slot, string>> = { smash_1: "knockback", smash_2: "down", smash_3: "launch" };
+const LINE_END = "knockback";
 
-/** The blows that step forward: Attack's whole line, A4 too, or it falls short. Every S is thrown where he stands (owner, 2026-11-25). */
-const STEPS = new Set<Slot>(["rush_1", CLOSE, "rush_2", "rush_3", "rush_4"]);
+/**
+ * Frames after a blow of Attack's line, the rush finished or stopped, before
+ * a new A1 (owner, 2026-11-29): a rush missed or blocked cannot go round again
+ * at once. A landing that follows a blow says it again, to count from its end.
+ */
+export const RUSH_REST = 30;
+
+/** The blows that step forward: Attack's whole line, its last too, or it falls short. Every S is thrown where he stands (owner, 2026-11-25). */
+const STEPS = new Set<Slot>([...RUSH, CLOSE]);
 
 /** An animation as the rush reads it: its poses too, to tell a whole blow. */
 export interface BlowAnim extends AnimSteps {
@@ -131,10 +140,10 @@ const partEnd = (t: Transition): boolean => t.when === "animEnd" && t.to !== "id
  * `file` with its rush made of `picks`: Attack walks the line, a direction +
  * Smash leaves it for the ender it asks for at any depth, Smash alone for
  * Smash; Attack's blows step forward by `step`; each cancel window is the
- * longest that keeps the depth's own ways on — Attack, and before A4 every
- * ender — a combo, never past its
+ * longest that keeps the depth's own ways on — Attack, and off every blow but
+ * the line's last every ender — a combo, never past its
  * animation, and open at least a frame where none can be. A slot new to the file starts as a copy of its neighbour's
- * state — rush_4 of rush_3, an ender of `smash` — for its damage and sounds.
+ * state — rush_5 of rush_4, an ender of `smash` — for its damage and sounds.
  */
 export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, baseHitstun: number, picks: Picks, step: Step): StatesFile {
   const states: Record<string, StateDef> = { ...file.states };
@@ -144,7 +153,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
     const { anim, type: picked } = picks[slot]!;
     const startup = startupOf(anims[anim]);
-    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, ...rest } = base;
+    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, restsRush: _rest, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
     const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, step.windup], [startup, step.hit]];
     const velAt = goesOn(base, anim) ? own : STEPS.has(slot) ? made : undefined;
@@ -156,11 +165,12 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...((picked ?? type) !== undefined && { type: picked ?? type }),
       ...(velAt && { velAt }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
+      ...(STEPS.has(slot) && { restsRush: RUSH_REST }),
       transitions: exits,
     };
   };
-  // the ways on that time each window: Attack down the line, and before A4
-  // each ender a direction asks for — none of them is the depth's own
+  // the ways on that time each window: Attack down the line, and off every
+  // blow but the last each ender a direction asks for (owner, 2026-11-29)
   const own = new Map<string, Set<string>>();
   line.forEach((slot, i) => {
     const next = line[i + 1];
@@ -171,9 +181,9 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...followUps(states[slot] ?? states[line[i - 1]]),
       endOf(states[slot], picks[slot]!.anim),
     ];
-    const type = next ? "flinch" : (EFFECTS[slot] ?? states[slot]?.type);
+    const type = next ? "flinch" : LINE_END;
     make(slot, states[slot] ?? states[line[i - 1]], type, exits);
-    own.set(slot, new Set([next, ...(i < ENDERS.length ? enders : [])].filter((s) => s !== undefined)));
+    own.set(slot, new Set(next ? [next, ...enders] : []));
     if (i === 0 && picks[CLOSE]) {
       make(CLOSE, states[CLOSE] ?? states[slot], type, exits);
       own.set(CLOSE, own.get(slot)!);
@@ -181,14 +191,16 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   });
   for (const e of enders) make(e, states[e] ?? blowOf(states.smash), EFFECTS[e], [...followUps(states[e]), { when: "animEnd", to: "idle" }]);
   closeIn(states, CLOSE, line.length > 0 && !!picks[CLOSE]);
+  restIn(states, ["rush_1", CLOSE]);
   aimsIn(states, enders.map((e) => [e, AIMS[e]]), ENDERS);
   throwIn(states);
   // each window from the margin of its tightest way on, open to the end; one
-  // no window makes a combo is still open a frame, to be taken all the same
+  // no window makes a combo is still open a frame, to be taken all the same.
+  // Narrowed as far as a hit opens it; a miss keeps the frame its swing ends.
   const open = new Map<string, number>();
   for (const link of rushLinks({ ...file, states }, anims, baseHitstun)) {
     if (!own.get(link.from)?.has(link.to)) continue;
-    const by = Math.max(link.opens, states[link.from].cancelBy! + link.margin);
+    const by = Math.max(link.opensOnHit, states[link.from].cancelBy! + link.margin);
     open.set(link.from, Math.min(open.get(link.from) ?? Infinity, by));
   }
   for (const [slot, by] of open) states[slot] = { ...states[slot], cancelBy: Math.min(states[slot].cancelBy!, by) };

@@ -190,7 +190,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -344,7 +347,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -494,7 +500,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -802,7 +811,10 @@
           "to": "throw"
         },
         {
-          "when": "pressed:attack",
+          "when": [
+            "pressed:attack",
+            "!rushRest"
+          ],
           "to": "rush_1"
         },
         {
@@ -1327,6 +1339,7 @@
         ]
       ],
       "cancelBy": 16,
+      "restsRush": 30,
       "holdStep": 2,
       "holdFrames": 38
     },
@@ -1412,6 +1425,7 @@
         ]
       ],
       "cancelBy": 15,
+      "restsRush": 30,
       "holdStep": 2,
       "holdFrames": 38
     },
@@ -1497,6 +1511,7 @@
         ]
       ],
       "cancelBy": 22,
+      "restsRush": 30,
       "holdStep": 3,
       "holdFrames": 44
     },
@@ -4662,7 +4677,8 @@
           0.625
         ]
       ],
-      "cancelBy": 34
+      "cancelBy": 34,
+      "restsRush": 30
     },
     "smash_1": {
       "anim": "b_a0",

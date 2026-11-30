@@ -2,7 +2,7 @@ import type { StatesFile } from "../entity/states";
 import { CLOSE, ENDERS, RUSH, SLOTS, type Pick, type Picks, type Slot } from "./rushSlots";
 
 /**
- * A rush's picks as people and addresses spell them: `A1`–`A4` for Attack's
+ * A rush's picks as people and addresses spell them: `A1`–`A6` for Attack's
  * line, `A1c` for A1 thrown close, `S1`–`S3` for Smash off each depth —
  * `A1=m90,A1c=b_knee,A2=m92,S1=m93:knockback`
  * in the scene's address, a line of the same words to hand over.
@@ -45,7 +45,7 @@ export function readPicks(text: string, anims: Record<string, unknown>, types: R
     const [label, what = ""] = part.split("=");
     const [anim, type] = what.split(":");
     const slot = SLOT_OF.get(label);
-    if (!slot) return `rush: no slot "${label}" — A1–A4, S1–S3`;
+    if (!slot) return `rush: no slot "${label}" — A1–A6, S1–S3`;
     if (!(anim in anims)) return `rush: no animation ${anim}`;
     if (type !== undefined && !(type in types)) return `rush: no hit type ${type}`;
     picks[slot] = { anim, ...(type !== undefined && { type }) } satisfies Pick;

@@ -17,7 +17,7 @@ describe("the picks in words", () => {
   });
 
   it("says what is wrong with one: the slot, the animation, the effect", () => {
-    expect(readPicks("A5=m90", anims, types)).toMatch(/no slot "A5"/);
+    expect(readPicks("A7=m90", anims, types)).toMatch(/no slot "A7"/);
     expect(readPicks("A1=m99", anims, types)).toMatch(/no animation m99/);
     expect(readPicks("S1=m93:fly", anims, types)).toMatch(/no hit type fly/);
   });
