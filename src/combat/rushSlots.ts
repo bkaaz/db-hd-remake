@@ -92,6 +92,12 @@ export interface RushFile {
 export const EFFECTS: Partial<Record<Slot, string>> = { smash_1: "knockback", smash_2: "down", smash_3: "launch" };
 const LINE_END = "knockback";
 
+/** How `slot` is taken where no pick says: a blow the line goes on from a flinch, its last `LINE_END`, an ender its `EFFECTS`. */
+export function ruleType(slot: Slot, last: boolean): string | undefined {
+  if ((ENDERS as readonly string[]).includes(slot)) return EFFECTS[slot];
+  return last ? LINE_END : "flinch";
+}
+
 /**
  * Frames after a blow of Attack's line, the rush finished or stopped, before
  * a new A1 (owner, 2026-11-29): a rush missed or blocked cannot go round again
@@ -181,7 +187,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...followUps(states[slot] ?? states[line[i - 1]]),
       endOf(states[slot], picks[slot]!.anim),
     ];
-    const type = next ? "flinch" : LINE_END;
+    const type = ruleType(slot, !next);
     make(slot, states[slot] ?? states[line[i - 1]], type, exits);
     own.set(slot, new Set(next ? [next, ...enders] : []));
     if (i === 0 && picks[CLOSE]) {

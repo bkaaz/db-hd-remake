@@ -1,5 +1,5 @@
 import type { StatesFile } from "../entity/states";
-import { CLOSE, ENDERS, RUSH, SLOTS, type Pick, type Picks, type Slot } from "./rushSlots";
+import { CLOSE, ENDERS, RUSH, ruleType, SLOTS, type Pick, type Picks, type Slot } from "./rushSlots";
 
 /**
  * A rush's picks as people and addresses spell them: `A1`–`A6` for Attack's
@@ -17,7 +17,12 @@ export function labelOf(slot: Slot): string {
 
 const SLOT_OF = new Map(SLOTS.map((s) => [labelOf(s), s]));
 
-/** What the rush in `file` plays now — rush_1, A1c if a way leads in, each slot a cancel leads to — and how each is taken there. */
+/**
+ * What the rush in `file` plays now — rush_1, A1c if a way leads in, each slot
+ * a cancel leads to — and how each is taken there, where that is not the
+ * rule's: a type the rule gave is no pick, or the last blow's knockback would
+ * stay with A4 once an A5 is picked.
+ */
 export function picksOf(file: StatesFile): Picks {
   const picks: Picks = {};
   const into = Object.values(file.states).some((d) => (d.transitions ?? []).some((t) => t.to === CLOSE));
@@ -25,7 +30,11 @@ export function picksOf(file: StatesFile): Picks {
   for (const slot of SLOTS) {
     const def = file.states[slot];
     if (!def || !reached.has(slot)) continue;
-    picks[slot] = { anim: def.anim, ...(def.type !== undefined && { type: def.type }) };
+    const at = slot === CLOSE ? 0 : RUSH.indexOf(slot as (typeof RUSH)[number]);
+    const next = RUSH[at + 1];
+    const last = at >= 0 && !(def.transitions ?? []).some((t) => t.to === next && [t.when].flat().includes("cancelable"));
+    const own = def.type !== undefined && def.type !== ruleType(slot, last);
+    picks[slot] = { anim: def.anim, ...(own && { type: def.type }) };
     for (const t of def.transitions ?? []) if ([t.when].flat().includes("cancelable")) reached.add(t.to);
   }
   return picks;

@@ -19,12 +19,6 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-- **A new last blow leaves the old one sending him off** — *breaks play*.
-  The rush panel: Goku's A4 shows `knockback`; pick an A5 and A4 stays
-  `knockback`, so the rush throws him away at A4 and A5 swings at air.
-  `picksOf` (`combat/rushAddress.ts`) reads every slot's state `type` back as
-  a pick, and a pick wins over the rule (`withRush`): the rule's own effect
-  turns into the owner's choice the moment the panel opens. Found 2026-11-29.
 - **Hit in the air, he is on the ground at once** — *breaks play*. Gohan
   (player one) in the air, Goku's punch lands on him: Gohan's reaction plays
   standing on the floor, as if teleported down, instead of reeling in the air.

@@ -36,14 +36,29 @@ describe("picksOf", () => {
         rush_1: { anim: "m90", transitions: [{ when: ["cancelable", "pressed:attack"], to: "rush_2" }, { when: ["cancelable", "pressed:smash"], to: "smash_1" }] },
         rush_2: { anim: "m92", transitions: [{ when: "animEnd", to: "idle" }] },
         rush_3: { anim: "m94", transitions: [] },
-        smash_1: { anim: "m93", type: "knockback", transitions: [] },
+        smash_1: { anim: "m93", type: "down", transitions: [] },
       },
     };
-    expect(picksOf(file)).toEqual({ rush_1: { anim: "m90" }, rush_2: { anim: "m92" }, smash_1: { anim: "m93", type: "knockback" } });
+    expect(picksOf(file)).toEqual({ rush_1: { anim: "m90" }, rush_2: { anim: "m92" }, smash_1: { anim: "m93", type: "down" } });
     const close: StatesFile = {
       ...file,
       states: { ...file.states, idle: { anim: "m00", transitions: [{ when: ["pressed:attack", "close:attack"], to: "rush_1_close" }] }, rush_1_close: { anim: "m93", transitions: [] } },
     };
     expect(picksOf(close).rush_1_close).toEqual({ anim: "m93" });
+  });
+
+  it("takes no type the rule gave for a pick, so a new last blow takes the knockback over from the old one", () => {
+    const file: StatesFile = {
+      initial: "idle",
+      states: {
+        rush_1: { anim: "m90", type: "flinch", transitions: [{ when: ["cancelable", "pressed:attack"], to: "rush_2" }] },
+        rush_2: { anim: "m92", type: "knockback", transitions: [{ when: "animEnd", to: "idle" }] },
+        smash_1: { anim: "m93", type: "knockback", transitions: [] },
+      },
+    };
+    expect(picksOf(file)).toEqual({ rush_1: { anim: "m90" }, rush_2: { anim: "m92" } });
+    // one the rule would not give is the owner's, and kept
+    file.states.rush_1.type = "heavy";
+    expect(picksOf(file).rush_1).toEqual({ anim: "m90", type: "heavy" });
   });
 });
