@@ -371,9 +371,21 @@ lift raising less — is not built yet. **Counted in blows, not hits** (owner,
 scales once, its later hits worth what its first was; the HUD's counter still
 shows hits.
 
-**Off while the port stands** (owner, 2026-10-29): `comboLimits: false` in
-`data/rules.json` switches off this and the relaunch budget (§4) for both
-sides, so the cartridge's numbers can be compared with the original's.
+**The curve** (owner, 2026-11-29; audit §8): each blow takes 6% off the next,
+down to 35% of a blow's damage and half its hitstun — gentle, so a long combo
+still pays. A blow **paid for in ki** (`paid`: a charge's levels that cost ki,
+a chase's blow, the counter's) never falls below 60%, so spending at a combo's
+end is worth it. **The stun takes no step** (`keepsScaling` on `crumple`): the
+combo it opens goes on from where this one stood, neither reset nor scaled
+further. On for both sides (`comboLimits` in `data/rules.json`; off it turns
+this and the relaunch budget, §4, off together).
+
+**What a blow is worth** is a budget, not a number each: the whole rush is
+`RUSH_DAMAGE` split over Attack's line, the same for every fighter however long
+his line; a direction + Smash `ENDER_DAMAGE`, a charge's levels a multiple of
+it (`combat/rushSlots.ts`, `smashCharge.ts`). A fighter's own specials keep the
+cartridge's numbers for now. Measured on Goku (2026-11-29, of 400): five rush
+blows and S1 tapped 47 (12%); three, the stun and six more 73 (18%).
 
 ### 4. Relaunch
 

@@ -18,8 +18,8 @@
 /** The first blow of a combo is always worth all of itself. */
 const FULL = 1;
 
-/** What each blow after the first takes off the next one's worth. */
-const STEP = 0.1;
+/** What each blow after the first takes off the next one's worth: gentle, so a long combo still pays (audit 2026-11-29, §8). */
+const STEP = 0.06;
 
 /**
  * The damage floor, so a long combo still costs the victim something.
@@ -29,7 +29,10 @@ const STEP = 0.1;
  * attacker's patience. Twenty per cent keeps the incentive to end a combo and
  * start a new one, which is where the reset — and the risk — lives.
  */
-const DAMAGE_FLOOR = 0.2;
+const DAMAGE_FLOOR = 0.35;
+
+/** A blow paid for in ki (`paid`) never falls below this: spending at a combo's end is worth it (audit 2026-11-29, §8). */
+const PAID_FLOOR = 0.6;
 
 /**
  * The hitstun floor, and it sits much higher than the damage one because it is
@@ -52,8 +55,8 @@ function curve(hits: number, floor: number): number {
  * What a blow is worth when `hits` have already landed since the victim last had
  * control. `hits` of 0 is the opener, and is worth all of itself.
  */
-export function damageScale(hits: number): number {
-  return curve(hits, DAMAGE_FLOOR);
+export function damageScale(hits: number, paid = false): number {
+  return curve(hits, paid ? PAID_FLOOR : DAMAGE_FLOOR);
 }
 
 /** How long a blow holds, as a fraction, after `hits` have already landed. */
@@ -78,9 +81,9 @@ export function afterDefence(damage: number, defence: number): number {
  * or the last blows of a long combo become free and the counter becomes a lie.
  * A blow that was authored to cost nothing still costs nothing.
  */
-export function scaledDamage(damage: number, hits: number): number {
+export function scaledDamage(damage: number, hits: number, paid = false): number {
   if (damage <= 0) return 0;
-  return Math.max(1, Math.round(damage * damageScale(hits)));
+  return Math.max(1, Math.round(damage * damageScale(hits, paid)));
 }
 
 /**

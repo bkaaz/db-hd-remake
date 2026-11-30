@@ -128,7 +128,7 @@ export function landBlow(
       forces: attacker.attackForces,
       again,
     });
-    if (!away) dealt = defender.hurtBy(attacker.attackDamage, again);
+    if (!away) dealt = defender.hurtBy(attacker.attackDamage, again, attacker.attackPaid);
     // counted at no health too, where the KO switch is off and the fight goes on (owner,
     // 2026-11-28); the original skips it on a KO ($0F:B34E), which ends a round anyway
     defender.tire();

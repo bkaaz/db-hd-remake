@@ -113,8 +113,8 @@ const LEVEL_AT = [10, 25, 45] as const;
 const FULL = 60;
 /** Frames from the first level to the second, begun in a combo. */
 const COMBO_TO_SECOND = 5;
-/** What each level is worth over the plain blow: none, then the three. */
-const DAMAGE = [1, 1.25, 1.5, 1.8];
+/** What each level is worth over the plain blow: none, then the three — the top about 30 on an ender's 14 (audit 2026-11-29, §8). */
+const DAMAGE = [1, 1.4, 1.8, 2.15];
 /** Ki each level past the first costs on reaching it — the first is free (owner, 2026-11-26) — and each blow blocked while he holds. */
 const LEVEL_COST = 5;
 const BRACE_COST = 5;
@@ -318,6 +318,8 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
     states[release(level)] = {
       ...blow,
       ...(s3.damage !== undefined && { damage: Math.round(s3.damage * DAMAGE[level]) }),
+      // a level he paid ki to reach keeps the scaling's floor for paid blows
+      ...(costOf(level) > 0 && { paid: true }),
       ...sent(level),
       ...swingAt(0),
       // let go past the wind-up: the blow's pose comes at once
@@ -453,6 +455,8 @@ function chased(states: Record<string, StateDef>, blow: string, { vanish, chase,
   const { velAt: _slide, holdFrames: _held, holdStep: _out, trail: _dust, launches: _sent, transitions = [], ...where } = struck;
   states[chase] = {
     ...where,
+    // a bar of ki for it: its damage keeps the scaling's floor for paid blows
+    paid: true,
     ...(anim && { anim }),
     ...(type && { type }),
     ...(launches && { launches, quickens: CHASE_QUICKENS, sinksAbove: true }),

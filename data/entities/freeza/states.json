@@ -1398,7 +1398,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 22,
+      "damage": 17,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1484,7 +1484,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "knockback",
-      "damage": 24,
+      "damage": 17,
       "transitions": [
         {
           "when": [
@@ -1549,7 +1549,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 21,
+      "damage": 16,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1612,7 +1612,7 @@
           1.25
         ]
       ],
-      "cancelBy": 8,
+      "cancelBy": 9,
       "restsRush": 30,
       "holdStep": 4,
       "holdFrames": 35
@@ -2685,6 +2685,7 @@
     },
     "crumple": {
       "_comment": "Crumple (owner, 2026-11-26): the light reel's pose, pushed back and held for as long as the blow holds him — no pause on the blow, so he who struck goes on at once to a new combo; then he stands. Once a combo: given again, the knockdown.",
+      "keepsScaling": true,
       "anim": "m15",
       "rank": 1,
       "shove": -2.5,
@@ -4991,7 +4992,7 @@
       ],
       "turn": false,
       "type": "knockback",
-      "damage": 26,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5009,7 +5010,7 @@
       ],
       "turn": false,
       "type": "down",
-      "damage": 26,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5027,7 +5028,7 @@
       ],
       "turn": false,
       "type": "launch",
-      "damage": 26,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5109,7 +5110,7 @@
       ],
       "turn": false,
       "type": "knockback",
-      "damage": 26,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "appears": 40,
@@ -5117,6 +5118,7 @@
       "appearsBehind": true,
       "replays": true,
       "forces": true,
+      "paid": true,
       "stillsFoe": true,
       "transitions": [
         {

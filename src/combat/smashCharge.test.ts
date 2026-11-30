@@ -95,7 +95,7 @@ describe("withCharge", () => {
 
   it("is worth more and lifts higher each level, the top whitening the screen", () => {
     const lv = [1, 2, 3].map((n) => made.states[`smash_3_lv${n}`]);
-    expect(lv.map((s) => s.damage)).toEqual([38, 45, 54]);
+    expect(lv.map((s) => s.damage)).toEqual([42, 54, 65]);
     expect(lv.map((s) => s.launches?.reel_high?.[1])).toEqual([-8.25, -9, -10.12]);
     expect(lv.map((s) => s.hitFlash)).toEqual([undefined, undefined, 8]);
   });

@@ -1197,6 +1197,11 @@ export class Entity {
   }
 
   /** Record that the current attack connected; it cannot land again. */
+  /** This attack was paid for in ki (`paid`): its damage keeps a floor of its own. */
+  get attackPaid(): boolean {
+    return !!this.sm?.def.paid;
+  }
+
   /** This attack has already landed this swing: a hit now is one more of the same blow. */
   get swingLanded(): boolean {
     return this.swing.spent && !this.swing.blocked;
@@ -1577,13 +1582,14 @@ export class Entity {
    *
    * Health floors at zero; what comes of that is the round's (`match/round.ts`).
    */
-  hurtBy(amount: number, again = false): number {
-    const dealt = this.combo.worth(afterDefence(amount, this.defence), again);
+  hurtBy(amount: number, again = false, paid = false): number {
+    const dealt = this.combo.worth(afterDefence(amount, this.defence), again, paid);
     this.hp = Math.max(0, this.hp - dealt);
     // Counted here rather than beside the reaction, because a blow that is
     // refused a reaction — a jab at someone already on the floor — still landed
     // and is still part of the combo.
-    this.combo.hit(dealt, again);
+    // the reaction is entered before this (`landBlow`), so it is the one this blow put him in
+    this.combo.hit(dealt, again, !this.sm?.def.keepsScaling);
     return dealt;
   }
 

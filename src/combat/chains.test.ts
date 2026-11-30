@@ -88,7 +88,7 @@ describe("chainLinks", () => {
   it("scales the hitstun by how deep the link is", () => {
     const links = chainLinks(file(), anims, 12);
     expect(links.map((l) => l.depth)).toEqual([0, 1]);
-    expect(links[1].hitstun).toBe(18); // 20 with one blow already landed
+    expect(links[1].hitstun).toBe(19); // 20 with one blow already landed, 6% off
   });
 
   it("measures depth by the longest way in, not the first one found", () => {

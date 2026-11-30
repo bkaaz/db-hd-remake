@@ -10,6 +10,8 @@
     {"name": "Attack mashed", "does": [10, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, 200]},
     {"name": "six presses at a jump", "does": [25, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 214]},
     {"name": "the whole rush", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
+    {"name": "rush, then S1", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "fwd smash 1", 200]},
+    {"name": "rush, the stun, rush again", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "back smash 8", 16, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
     {"name": "six presses", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
     {"name": "S3 charged, then A in the air", "does": ["down smash 45", 24, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 200]}
   ]

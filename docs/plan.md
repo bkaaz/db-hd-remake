@@ -19,10 +19,9 @@ is beside each.
 
 1. **A5 and A6 for the other fighters** (§2; Goku's are picked): the
    owner's, in the editor from §2's candidates.
-2. **Damage and scaling** (§8, §10.3): scaling per blow of the string, not
-   per hit, with a floor for a move paid in ki; ki and fatigue from damage;
-   defence as a percentage or none; the combo limits on again; starting
-   numbers for the balance tab.
+2. **Ki and fatigue from damage** (§8): what a blow pays its attacker in ki
+   and costs its defender in fatigue counted from the damage it dealt, not
+   per hit; the scaling's numbers on the balance tab.
 3. **The four Smashes** (§3, §4, §9 "where a chase starts"): S tapped floors,
    charged stuns; ↓ S the launcher and anti-air; ← S and ← Ki the fighter's
    own, from the list of roles; the hop of Smash alone goes. Animations the

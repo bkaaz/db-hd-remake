@@ -76,6 +76,8 @@ export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> =
         appearsBehind: true,
         replays: true,
         forces: true,
+        // paid for: its damage keeps the scaling's floor for paid blows
+        paid: true,
         stillsFoe: true,
         transitions: ways,
       },

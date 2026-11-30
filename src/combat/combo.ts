@@ -102,9 +102,9 @@ export class Combo {
     return again ? Math.max(0, this.struck - 1) : this.struck;
   }
 
-  /** What the next hit's damage is worth after the combo so far has scaled it. */
-  worth(damage: number, again = false): number {
-    return this.limited ? scaledDamage(damage, this.before(again)) : damage;
+  /** What the next hit's damage is worth after the combo so far has scaled it; `paid`, a blow paid in ki, has a floor of its own. */
+  worth(damage: number, again = false, paid = false): number {
+    return this.limited ? scaledDamage(damage, this.before(again), paid) : damage;
   }
 
   /** How long the next hit holds its victim after the combo so far has shortened it. */
@@ -112,10 +112,15 @@ export class Combo {
     return this.limited ? scaledHitstun(hitstun, this.before(again)) : hitstun;
   }
 
-  /** A hit landed on this fighter — `again`, one more of a blow already landed. Blocked blows are not combo hits. */
-  hit(damage: number, again = false): void {
+  /**
+   * A hit landed on this fighter — `again`, one more of a blow already landed.
+   * `steps` false, a blow that takes no step of the scaling: the stun, so the
+   * combo it opens starts where this one stood (audit 2026-11-29, §8).
+   * Blocked blows are not combo hits.
+   */
+  hit(damage: number, again = false, steps = true): void {
     this.count++;
-    if (!again) this.struck++;
+    if (!again && steps) this.struck++;
     this.total += damage;
   }
 

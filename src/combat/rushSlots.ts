@@ -106,6 +106,18 @@ export function ruleType(slot: Slot, last: boolean): string | undefined {
  */
 export const RUSH_REST = 30;
 
+/**
+ * What a whole rush is worth, split evenly over Attack's line, the same for
+ * every fighter however many blows his has: character is the rhythm and the
+ * reach, not the damage (owner, 2026-11-29; audit §8). A1c is worth A1.
+ */
+export const RUSH_DAMAGE = 50;
+/** What a direction + Smash's blow is worth uncharged; a charge multiplies it (`smashCharge.ts`). */
+export const ENDER_DAMAGE = 14;
+
+/** Blow `i` of a line of `n`: the rush's damage split so the line sums to it exactly. */
+const shareOf = (i: number, n: number): number => Math.round((RUSH_DAMAGE * (i + 1)) / n) - Math.round((RUSH_DAMAGE * i) / n);
+
 /** The blows that step forward: Attack's whole line, its last too, or it falls short. Every S is thrown where he stands (owner, 2026-11-25). */
 const STEPS = new Set<Slot>([...RUSH, CLOSE]);
 
@@ -190,13 +202,18 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
     ];
     const type = ruleType(slot, !next);
     make(slot, states[slot] ?? states[line[i - 1]], type, exits);
+    states[slot] = { ...states[slot], damage: shareOf(i, line.length) };
     own.set(slot, new Set(next ? [next, ...enders] : []));
     if (i === 0 && picks[CLOSE]) {
       make(CLOSE, states[CLOSE] ?? states[slot], type, exits);
+      states[CLOSE] = { ...states[CLOSE], damage: shareOf(0, line.length) };
       own.set(CLOSE, own.get(slot)!);
     }
   });
-  for (const e of enders) make(e, states[e] ?? blowOf(states.smash), EFFECTS[e], [...followUps(states[e]), { when: "animEnd", to: "idle" }]);
+  for (const e of enders) {
+    make(e, states[e] ?? blowOf(states.smash), EFFECTS[e], [...followUps(states[e]), { when: "animEnd", to: "idle" }]);
+    states[e] = { ...states[e], damage: ENDER_DAMAGE };
+  }
   closeIn(states, CLOSE, line.length > 0 && !!picks[CLOSE]);
   restIn(states, ["rush_1", CLOSE]);
   aimsIn(states, enders.map((e) => [e, AIMS[e]]), ENDERS);

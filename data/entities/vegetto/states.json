@@ -2476,6 +2476,7 @@
     },
     "crumple": {
       "_comment": "Crumple (owner, 2026-11-26): the light reel's pose, pushed back and held for as long as the blow holds him — no pause on the blow, so he who struck goes on at once to a new combo; then he stands. Once a combo: given again, the knockdown.",
+      "keepsScaling": true,
       "anim": "m15",
       "rank": 1,
       "shove": -2.5,
@@ -4987,7 +4988,7 @@
       ],
       "turn": false,
       "type": "knockback",
-      "damage": 30,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5005,7 +5006,7 @@
       ],
       "turn": false,
       "type": "down",
-      "damage": 30,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5023,7 +5024,7 @@
       ],
       "turn": false,
       "type": "launch",
-      "damage": 30,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5105,7 +5106,7 @@
       ],
       "turn": false,
       "type": "knockback",
-      "damage": 30,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "appears": 40,
@@ -5113,6 +5114,7 @@
       "appearsBehind": true,
       "replays": true,
       "forces": true,
+      "paid": true,
       "stillsFoe": true,
       "transitions": [
         {

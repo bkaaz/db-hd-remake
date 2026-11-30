@@ -157,4 +157,20 @@ describe("Combo without our limits", () => {
     expect(c.worth(100)).toBe(three.worth(100));
     expect(c.hold(20)).toBe(three.hold(20));
   });
+
+  it("takes no step for a blow that stuns: the combo it opens starts where this one stood", () => {
+    const c = new Combo();
+    c.hit(10);
+    const before = c.worth(100);
+    c.hit(10, false, false); // the stun
+    expect(c.worth(100)).toBe(before);
+    expect(c.hits).toBe(2);
+  });
+
+  it("keeps a paid blow above its own floor however long the combo", () => {
+    const c = new Combo();
+    for (let i = 0; i < 30; i++) c.hit(1);
+    expect(c.worth(100, false, true)).toBe(60);
+    expect(c.worth(100)).toBe(35);
+  });
 });

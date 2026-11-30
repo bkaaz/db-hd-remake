@@ -1289,7 +1289,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 25,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1383,7 +1383,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 27,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -1456,7 +1456,7 @@
           0.625
         ]
       ],
-      "cancelBy": 24,
+      "cancelBy": 26,
       "restsRush": 30,
       "holdStep": 5,
       "holdFrames": 45
@@ -1469,7 +1469,7 @@
       ],
       "turn": false,
       "type": "flinch",
-      "damage": 27,
+      "damage": 9,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -2746,6 +2746,7 @@
     },
     "crumple": {
       "_comment": "Crumple (owner, 2026-11-26): the light reel's pose, pushed back and held for as long as the blow holds him — no pause on the blow, so he who struck goes on at once to a new combo; then he stands. Once a combo: given again, the knockdown.",
+      "keepsScaling": true,
       "anim": "m15",
       "rank": 1,
       "shove": -2.5,
@@ -3238,7 +3239,7 @@
         0
       ],
       "turn": false,
-      "damage": 27,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "air": [
@@ -4738,7 +4739,7 @@
         0
       ],
       "turn": false,
-      "damage": 27,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -4812,7 +4813,7 @@
           0.625
         ]
       ],
-      "cancelBy": 18,
+      "cancelBy": 21,
       "restsRush": 30,
       "holdStep": 5,
       "holdFrames": 47
@@ -4824,7 +4825,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -4928,7 +4929,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5008,7 +5009,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5111,7 +5112,7 @@
         0
       ],
       "turn": false,
-      "damage": 25,
+      "damage": 8,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5201,7 +5202,7 @@
         0
       ],
       "turn": false,
-      "damage": 27,
+      "damage": 9,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "transitions": [
@@ -5275,7 +5276,7 @@
           0.625
         ]
       ],
-      "cancelBy": 14,
+      "cancelBy": 18,
       "restsRush": 30,
       "holdStep": 2,
       "holdFrames": 42
@@ -5418,7 +5419,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "stagger",
@@ -5490,7 +5491,7 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "sendoff",
@@ -5568,11 +5569,12 @@
         0
       ],
       "turn": false,
-      "damage": 44,
+      "damage": 25,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "sendoff",
       "cancelBy": 19,
+      "paid": true,
       "launches": {
         "sent_off": [
           -6.5,
@@ -5646,11 +5648,12 @@
         0
       ],
       "turn": false,
-      "damage": 52,
+      "damage": 30,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "sendoff",
       "cancelBy": 19,
+      "paid": true,
       "launches": {
         "sent_off": [
           -8.32,
@@ -5795,11 +5798,12 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "spike",
       "cancelBy": 19,
+      "paid": true,
       "appears": 32,
       "rises": 20,
       "replays": true,
@@ -5940,11 +5944,12 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "sendoff",
       "cancelBy": 19,
+      "paid": true,
       "launches": {
         "sent_off": [
           -11.65,
@@ -6157,7 +6162,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "crumple_0",
@@ -6205,7 +6210,7 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "crumple",
@@ -6253,11 +6258,12 @@
         0
       ],
       "turn": false,
-      "damage": 44,
+      "damage": 25,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "crumple_2",
       "cancelBy": 14,
+      "paid": true,
       "holdStep": 1,
       "holdFrames": 9,
       "velAt": [
@@ -6307,11 +6313,12 @@
         0
       ],
       "turn": false,
-      "damage": 52,
+      "damage": 30,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "crumple_3",
       "cancelBy": 14,
+      "paid": true,
       "holdStep": 1,
       "holdFrames": 10,
       "velAt": [
@@ -6493,7 +6500,7 @@
         0
       ],
       "turn": false,
-      "damage": 29,
+      "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
@@ -6564,7 +6571,7 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
@@ -6635,11 +6642,12 @@
         0
       ],
       "turn": false,
-      "damage": 44,
+      "damage": 25,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
       "cancelBy": 20,
+      "paid": true,
       "launches": {
         "reel_high": [
           -1.2,
@@ -6706,11 +6714,12 @@
         0
       ],
       "turn": false,
-      "damage": 52,
+      "damage": 30,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
       "cancelBy": 20,
+      "paid": true,
       "launches": {
         "reel_high": [
           -1.5,
@@ -6977,7 +6986,7 @@
       ],
       "turn": false,
       "type": "lift",
-      "damage": 36,
+      "damage": 41,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "air": [
@@ -7044,7 +7053,7 @@
       ],
       "turn": false,
       "type": "lift",
-      "damage": 44,
+      "damage": 52,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "air": [
@@ -7064,6 +7073,7 @@
         "from": 0,
         "to": 1
       },
+      "paid": true,
       "carries": true,
       "inputsOf": {
         "state": "jump_fall",
@@ -7111,7 +7121,7 @@
       ],
       "turn": false,
       "type": "lift",
-      "damage": 52,
+      "damage": 62,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "air": [
@@ -7131,6 +7141,7 @@
         "from": 0,
         "to": 1
       },
+      "paid": true,
       "carries": true,
       "inputsOf": {
         "state": "jump_fall",
@@ -7242,11 +7253,12 @@
         0
       ],
       "turn": false,
-      "damage": 36,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "sendoff",
       "cancelBy": 19,
+      "paid": true,
       "launches": {
         "sent_off": [
           -11.65,

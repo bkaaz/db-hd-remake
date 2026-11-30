@@ -5,7 +5,7 @@ import { picksOf } from "./rushAddress";
 import { framesOf, stoppedAdvantage } from "./chains";
 import { withHitTypes } from "./hitTypes";
 import { HIT_TYPES } from "./hitTypes";
-import { DEFAULT_STEP, RUSH_REST, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
+import { DEFAULT_STEP, ENDER_DAMAGE, RUSH_DAMAGE, RUSH_REST, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
 
 const hit = { type: "hit" };
 /** Wind-up, hit box, recovery, in that pose order: frames 70 → 71 → 70. */
@@ -101,7 +101,9 @@ describe("withRush", () => {
     const deep = withRush(file, anims, 14, { ...three, rush_4: { anim: "a" }, smash_1: { anim: "s" }, smash_2: { anim: "s" }, smash_3: { anim: "s" } }, step);
 
     it("makes A4 out of rush_3's state, rush_3 then a flinch the line goes on from", () => {
-      expect(deep.states.rush_4).toMatchObject({ anim: "a", damage: 25 });
+      // its own damage the rush's, split over the four: 13, 12, 13, 12
+      expect(deep.states.rush_4).toMatchObject({ anim: "a", damage: 12 });
+      expect(["rush_1", "rush_2", "rush_3", "rush_4"].reduce((n, s) => n + deep.states[s].damage!, 0)).toBe(RUSH_DAMAGE);
       expect(deep.states.rush_3.type).toBe("flinch");
     });
 
@@ -114,7 +116,7 @@ describe("withRush", () => {
         "cancelable+pressed:smash>smash",
         "animEnd>idle",
       ]);
-      expect(deep.states.smash_2).toMatchObject({ anim: "s", damage: 29 });
+      expect(deep.states.smash_2).toMatchObject({ anim: "s", damage: ENDER_DAMAGE });
       expect(exits(deep, "smash_2")).toEqual(["animEnd>idle"]);
     });
 

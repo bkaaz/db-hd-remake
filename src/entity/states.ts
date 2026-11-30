@@ -506,6 +506,10 @@ export interface StateDef {
   keepsStun?: boolean;
   /** Leaving it, no new A1 for this many frames: the rush's last blow (`combat/rushRest.ts`). */
   restsRush?: number;
+  /** A blow paid for in ki: the combo's scaling never takes it below its own floor (`combat/scaling.ts`). */
+  paid?: boolean;
+  /** A reaction a blow that puts him in takes no step of the combo's scaling: the stun (`Combo.hit`). */
+  keepsScaling?: boolean;
   /** Entering it, a stunned opponent is left at least this much stun: the charge's second level, let go at once, still lands. */
   stunsAtLeast?: number;
   /** Its blow's reaction is taken whatever he is in, no `ifHitAgain` of his turning it: a chase's, off S3's high reel too. */

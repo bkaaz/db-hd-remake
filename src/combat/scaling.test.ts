@@ -20,15 +20,21 @@ describe("combo scaling", () => {
   });
 
   it("takes a little more off every blow after it", () => {
-    expect(scaledDamage(10, 1)).toBe(9);
-    expect(scaledDamage(10, 2)).toBe(8);
-    expect(scaledDamage(10, 3)).toBe(7);
+    expect(scaledDamage(100, 1)).toBe(94);
+    expect(scaledDamage(100, 2)).toBe(88);
+    expect(scaledDamage(100, 3)).toBe(82);
   });
 
   it("stops falling at the floor, however long the combo runs", () => {
-    expect(damageScale(8)).toBeCloseTo(0.2);
-    expect(damageScale(15)).toBeCloseTo(0.2);
-    expect(damageScale(100)).toBeCloseTo(0.2);
+    expect(damageScale(11)).toBeCloseTo(0.35);
+    expect(damageScale(15)).toBeCloseTo(0.35);
+    expect(damageScale(100)).toBeCloseTo(0.35);
+  });
+
+  it("keeps a blow paid for in ki at a floor of its own, so spending at a combo's end pays", () => {
+    expect(damageScale(3, true)).toBeCloseTo(damageScale(3));
+    expect(damageScale(100, true)).toBeCloseTo(0.6);
+    expect(scaledDamage(30, 100, true)).toBe(18);
   });
 
   it("never lets a blow that costs something cost nothing", () => {
@@ -48,9 +54,9 @@ describe("combo scaling", () => {
   });
 
   it("holds every blow after it a little less", () => {
-    expect(scaledHitstun(20, 1)).toBe(18);
-    expect(scaledHitstun(20, 2)).toBe(16);
-    expect(scaledHitstun(20, 3)).toBe(14);
+    expect(scaledHitstun(50, 1)).toBe(47);
+    expect(scaledHitstun(50, 2)).toBe(44);
+    expect(scaledHitstun(50, 3)).toBe(41);
   });
 
   it("stops falling far higher than damage does, so a reaction stays visible", () => {
@@ -72,9 +78,10 @@ describe("combo scaling", () => {
     // frame it connects on.
     const advantage = (hits: number) => scaledHitstun(17, hits) - 9;
     expect(advantage(0)).toBeGreaterThanOrEqual(5);
-    expect(advantage(2)).toBeGreaterThanOrEqual(5);
-    // The fourth jab arrives too late: the defender is standing before it lands.
-    expect(advantage(3)).toBeLessThan(5);
+    expect(advantage(3)).toBeGreaterThanOrEqual(5);
+    // The fifth jab arrives too late: the defender is standing before it lands
+    // (the curve is gentler since 2026-11-29, so it takes one more).
+    expect(advantage(4)).toBeLessThan(5);
   });
 
   it("makes a long combo worth visibly less than a short one", () => {
@@ -84,6 +91,7 @@ describe("combo scaling", () => {
     const before = blows.reduce((t, d) => t + d, 0);
     const after = blows.reduce((t, d, i) => t + scaledDamage(d, i), 0);
     expect(before).toBe(78);
-    expect(after).toBeLessThan(before * 0.8);
+    // gentler since 2026-11-29, so a long combo still pays — but visibly less
+    expect(after).toBeLessThan(before * 0.85);
   });
 });
