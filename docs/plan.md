@@ -91,8 +91,16 @@ is beside each.
   pushes the attacker off with a wave around him — no timing, no damage, back
   to neutral, dear (ki or fatigue); the sure way out beside the counter's
   timed and cheaper one (`combat.md` §5).
-- **Shots meet** (owner, 2026-11-29): two shots that touch collide and burst,
-  rather than flying through each other (`match/projectiles.ts`).
+- **Shots meet, by strength** (owner, 2026-11-29/30): every shot has a
+  strength in hits — a small ball 1, a Kamehameha 3, say — and two that touch
+  take it off each other, rather than flying through (`match/projectiles.ts`):
+  1 against 1 both burst; a Kamehameha of 3 against a ball of 1 flies on at 2.
+  Small shots can wear a beam down, as Burst Limit's do. **To weigh when it is
+  taken up** (owner, 2026-11-30): is the strength left also how many times it
+  hits him — a Kamehameha worn to 2 hitting twice, not three times? The
+  simplest reading, and the clearest.
+- **A beam struggle** (owner, 2026-11-30): two beams that meet, pushed against
+  each other — far off, after shots meeting.
 - **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
   vanish and its blow, guard the vanish alone, coming out beside him without
   striking — though the fight should not rest on vanishing and striking all
