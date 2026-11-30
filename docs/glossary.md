@@ -22,7 +22,7 @@ change.
 - **Hitstun bar** — the hitstun a reeling fighter has left, drawn over him by the debug scene's `hitstun` switch. → `debug/hitstunBar.ts`
 - **Command** — a special's input as the cartridge's table has it. → `input/command.ts`, ADR 0050
 - **Common states** — the states every fighter shares, by hand; his `states.json` is them on his numbers with his specials. → `data/template/states.json`, ADR 0038
-- **Defence** — an attribute taken off every blow a fighter takes, before scaling. → ADR 0019
+- **Defence** — a fighter's per cent taken off every blow he takes, before scaling. → ADR 0019
 - **Depth** — how many blows landed before a link, by the longest route into it. → `combat.md` §3
 - **Double tap** — forward or back tapped twice and held: the dash without its button. → `input/doubleTap.ts`
 - **Fatigue** — a gauge of 100: a hit taken counts 2, a blocked one 1, a counter its own, and it wears off in a quiet moment; full, it stays full, and the next hit spends him: tired (`onTired`) once on his feet. → `combat.md` §8

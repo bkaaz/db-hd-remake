@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { afterDefence, damageScale, hitstunScale, scaledDamage, scaledHitstun } from "./scaling";
 
 describe("defence", () => {
-  it("takes the defender's defence off the blow", () => {
-    // Goku's far Y on Goku: 27 in the cartridge's table, 8 his defence.
-    expect(afterDefence(27, 8)).toBe(19);
+  it("takes its per cent off the blow, so a light blow loses as much of itself as a heavy one", () => {
+    expect(afterDefence(10, 10)).toBe(9);
+    expect(afterDefence(50, 10)).toBe(45);
   });
 
-  it("leaves a blow weaker than the defence worth nothing, not less", () => {
-    expect(afterDefence(5, 8)).toBe(0);
+  it("takes nothing at none, and never more than the whole", () => {
+    expect(afterDefence(27, 0)).toBe(27);
+    expect(afterDefence(27, 150)).toBe(0);
   });
 });
 

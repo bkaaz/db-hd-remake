@@ -62,13 +62,13 @@ export function hitstunScale(hits: number): number {
 }
 
 /**
- * What a blow is worth against a body before any combo touches it: its damage
- * less the defender's defence, never below nothing. The cartridge's rule
- * (docs/rom.md, Hit data); it runs first because the original has no scaling,
- * so its numbers only hold for an opener.
+ * What a blow is worth against a body before any combo touches it: `defence`
+ * per cent off its damage (owner, 2026-11-29). Not the cartridge's rule, which
+ * subtracts a number and so eats a light blow whole while a heavy one barely
+ * notices — the faster rush is made of light blows.
  */
 export function afterDefence(damage: number, defence: number): number {
-  return Math.max(0, damage - defence);
+  return Math.max(0, damage * (1 - defence / 100));
 }
 
 /**

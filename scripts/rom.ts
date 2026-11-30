@@ -137,9 +137,9 @@ function reportStates(name: string, t: FighterTables): void {
   }
   const his = readAttributes(rom, t.character);
   const attributes = JSON.parse(readFileSync(`data/entities/${name}/attributes.json`, "utf8"));
-  // his defence, gravity, grab range and close lines; his lightings, colour sets and the fire as palettes — but Goku's, listed by hand
+  // his gravity, grab range and close lines; his lightings, colour sets and the fire as palettes — but Goku's, listed by hand.
+  // Not his defence: the cartridge's is subtracted, ours a per cent (`afterDefence`)
   const read_ = {
-    defence: his.defence,
     gravity: his.gravity,
     grabRange: commandContext(rom, t.character).grab,
     closeRange: { attack: closeLines(rom, t.character).y, smash: closeLines(rom, t.character).b },

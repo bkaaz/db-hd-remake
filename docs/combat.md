@@ -524,7 +524,9 @@ in `adr/` (0003, 0013, 0014, 0019, 0035).
   in its data (ADR 0013). A blow is a state with a hit type and its own damage
   (ADR 0019); a move the cartridge cuts into parts is a state per part.
 - **Contact.** A hit box overlapping a hurt box lands once per swing. The
-  defender's `defence` comes off the blow's damage, then the combo scales it
+  defender's `defence`, a per cent, comes off the blow's damage — not the
+  cartridge's subtraction, which ate light blows whole; zero for everyone to
+  start with (owner, 2026-11-29) — then the combo scales it
   (§3). The type names the reaction; the defender's state may redirect it by
   `ifAirborne` / `ifCrouching`, and a stance blocks into its own `guard`, the
   file's `onGuard` otherwise. A body hit again in a reaction that says

@@ -102,9 +102,9 @@ export interface Attributes {
    */
   health: number;
   /**
-   * Taken off every blow this fighter takes, before the combo scales it — the
-   * cartridge's rule (docs/rom.md, Hit data), which is why a fighter read from
-   * it carries the original's raw damage. Zero for one built by hand.
+   * Per cent off every blow this fighter takes, before the combo scales it
+   * (`afterDefence`). Not the cartridge's number, which it subtracted. Zero
+   * for every fighter to start with (owner, 2026-11-29).
    */
   defence: number;
   /**
