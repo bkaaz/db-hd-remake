@@ -1,4 +1,4 @@
-import { scaledDamage, scaledHitstun } from "./scaling";
+import { SCALING_TUNING, scaledDamage, scaledHitstun, type ScalingTuning } from "./scaling";
 
 /**
  * The combo being done **to** one fighter: how many blows have landed since
@@ -39,6 +39,9 @@ export class Combo {
    * cartridge, which has none of them, until the fight is reworked (plan.md).
    */
   constructor(private readonly limited = true) {}
+
+  /** The curve's numbers: the code's, or the balance tab's. */
+  tuning: ScalingTuning = { ...SCALING_TUNING };
 
   private count = 0;
   /** Blows, where `count` is hits: a blow of several hits (`rehit`) is one, and scales once. */
@@ -104,12 +107,12 @@ export class Combo {
 
   /** What the next hit's damage is worth after the combo so far has scaled it; `paid`, a blow paid in ki, has a floor of its own. */
   worth(damage: number, again = false, paid = false): number {
-    return this.limited ? scaledDamage(damage, this.before(again), paid) : damage;
+    return this.limited ? scaledDamage(damage, this.before(again), paid, this.tuning) : damage;
   }
 
   /** How long the next hit holds its victim after the combo so far has shortened it. */
   hold(hitstun: number, again = false): number {
-    return this.limited ? scaledHitstun(hitstun, this.before(again)) : hitstun;
+    return this.limited ? scaledHitstun(hitstun, this.before(again), this.tuning) : hitstun;
   }
 
   /**

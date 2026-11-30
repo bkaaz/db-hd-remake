@@ -2,6 +2,7 @@ import type { DebugRequest } from "../scene";
 import { COUNTER_TUNING } from "../combat/counterWindow";
 import { KI_PER_RUSH, KI_REGEN } from "../combat/kiGain";
 import { FATIGUE_TUNING } from "../combat/fatigue";
+import { SCALING_TUNING } from "../combat/scaling";
 import type { Range } from "./controls";
 
 /**
@@ -14,7 +15,7 @@ import type { Range } from "./controls";
  */
 
 /** The request's numbers this panel tunes. */
-export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "cslow" | "fhit" | "fblock" | "fdrain" | "fquiet" | "ftire" | "ftirereact";
+export type Tuned = "hitstop" | "kiregen" | "kirush" | "cwin" | "ctimed" | "creact" | "cpause" | "cslow" | "fhit" | "fblock" | "fdrain" | "fquiet" | "ftire" | "ftirereact" | "sstep" | "sfloor" | "spaid" | "sstun";
 
 /** One number: the part of the rules it is in, what it is called, what it is unless asked. */
 export interface Tunable {
@@ -26,7 +27,7 @@ export interface Tunable {
 }
 
 /** The parts of the rules, in the order the tab shows them. */
-export const SECTIONS = ["tempo", "ki", "counter", "fatigue"] as const;
+export const SECTIONS = ["tempo", "ki", "counter", "fatigue", "scaling"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export const TUNABLES: readonly Tunable[] = [
@@ -44,6 +45,10 @@ export const TUNABLES: readonly Tunable[] = [
   { key: "fquiet", section: "fatigue", label: "after quiet, s", standing: FATIGUE_TUNING.quiet, range: { min: 0, max: 60, step: 1 } },
   { key: "ftire", section: "fatigue", label: "per counter", standing: COUNTER_TUNING.tireNeutral, range: { min: 0, max: 60, step: 1 } },
   { key: "ftirereact", section: "fatigue", label: "per counter, reeling", standing: COUNTER_TUNING.tireReaction, range: { min: 0, max: 60, step: 1 } },
+  { key: "sstep", section: "scaling", label: "% off a blow", standing: SCALING_TUNING.step, range: { min: 0, max: 30, step: 1 } },
+  { key: "sfloor", section: "scaling", label: "damage floor %", standing: SCALING_TUNING.floor, range: { min: 0, max: 100, step: 1 } },
+  { key: "spaid", section: "scaling", label: "paid blow's floor %", standing: SCALING_TUNING.paidFloor, range: { min: 0, max: 100, step: 1 } },
+  { key: "sstun", section: "scaling", label: "hitstun floor %", standing: SCALING_TUNING.hitstunFloor, range: { min: 0, max: 100, step: 1 } },
 ];
 
 /** What the fight plays for `t`: the request's, or the code's. */

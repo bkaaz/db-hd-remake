@@ -173,4 +173,13 @@ describe("Combo without our limits", () => {
     expect(c.worth(100, false, true)).toBe(60);
     expect(c.worth(100)).toBe(35);
   });
+
+  it("scales by the numbers it is given, the balance tab's: none off at a step of 0", () => {
+    const c = new Combo();
+    c.tuning = { step: 0, floor: 35, paidFloor: 60, hitstunFloor: 50 };
+    for (let i = 0; i < 10; i++) c.hit(1);
+    expect(c.worth(100)).toBe(100);
+    c.tuning = { step: 50, floor: 20, paidFloor: 60, hitstunFloor: 50 };
+    expect(c.worth(100)).toBe(20);
+  });
 });

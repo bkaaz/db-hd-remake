@@ -43,7 +43,7 @@ import type { ScreenCue } from "../screen";
 import type { FinaleDef } from "../match/finale";
 import { moveOf, type Shoved } from "../combat/corner";
 import { approachSpeed, rushing, rushStep } from "./approach";
-import { afterDefence } from "../combat/scaling";
+import { afterDefence, type ScalingTuning } from "../combat/scaling";
 import { RushRest } from "../combat/rushRest";
 import { InputBuffer } from "../input/buffer";
 import { commandsMet, padFrame, PadHistory, tablesFor } from "../input/command";
@@ -1460,6 +1460,11 @@ export class Entity {
   /** What fills his fatigue and what wears it off — the balance tab's. */
   set fatigueTuning(tuning: FatigueTuning) {
     this.fatigue.tuning = tuning;
+  }
+
+  /** How a combo done to him scales — the balance tab's. */
+  set scalingTuning(tuning: ScalingTuning) {
+    this.combo.tuning = tuning;
   }
 
   /** A blow he blocked: half a hit's fatigue, so a guard that only guards wears out — never while he is spent. */

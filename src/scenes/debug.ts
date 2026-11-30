@@ -37,6 +37,7 @@ import { GridBackdrop } from "../arena/grid";
 import { GameView, VIEW } from "../view";
 import { describes, logEvent, tickLog } from "../log";
 import { Readouts } from "../ui/debug";
+import { SCALING_TUNING, type ScalingTuning } from "../combat/scaling";
 import { HitstunBar } from "../debug/hitstunBar";
 import { Hud } from "../hud/hud";
 import { showMessage, showPrompt, type Notice } from "../ui/notices";
@@ -126,6 +127,7 @@ export class DebugScene implements Scene {
       body.kiPerRush = request.kirush ?? KI_PER_RUSH;
       body.counterTuning = counterTuning(request);
       body.fatigueTuning = fatigueTuning(request);
+      body.scalingTuning = scalingTuning(request);
     }
     this.req = request;
     describes(this.situation(request));
@@ -204,6 +206,7 @@ export class DebugScene implements Scene {
       body.kiPerRush = req.kirush ?? KI_PER_RUSH;
       body.counterTuning = counterTuning(req);
       body.fatigueTuning = fatigueTuning(req);
+      body.scalingTuning = scalingTuning(req);
     }
     if (req.hp2 !== undefined) fighters.opponent?.setHealth(req.hp2);
     if (req.ki2 !== undefined) fighters.opponent?.setKi(req.ki2);
@@ -431,6 +434,16 @@ function counterTuning(r: DebugRequest): CounterTuning {
     slow: r.cslow ?? COUNTER_TUNING.slow,
     tireNeutral: r.ftire ?? COUNTER_TUNING.tireNeutral,
     tireReaction: r.ftirereact ?? COUNTER_TUNING.tireReaction,
+  };
+}
+
+/** The scaling's numbers as asked, the code's where not. */
+function scalingTuning(r: DebugRequest): ScalingTuning {
+  return {
+    step: r.sstep ?? SCALING_TUNING.step,
+    floor: r.sfloor ?? SCALING_TUNING.floor,
+    paidFloor: r.spaid ?? SCALING_TUNING.paidFloor,
+    hitstunFloor: r.sstun ?? SCALING_TUNING.hitstunFloor,
   };
 }
 

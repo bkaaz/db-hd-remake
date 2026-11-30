@@ -381,7 +381,9 @@ a chase's blow, the counter's) never falls below 60%, so spending at a combo's
 end is worth it. **The stun takes no step** (`keepsScaling` on `crumple`): the
 combo it opens goes on from where this one stood, neither reset nor scaled
 further. On for both sides (`comboLimits` in `data/rules.json`; off it turns
-this and the relaunch budget, §4, off together).
+this and the relaunch budget, §4, off together). The settings' balance tab
+tries its step and floors in the game (`ScalingTuning`), before the code's
+numbers change.
 
 **What a blow is worth** is a budget, not a number each: the whole rush is
 `RUSH_DAMAGE` split over Attack's line, the same for every fighter however long

@@ -18,50 +18,42 @@
 /** The first blow of a combo is always worth all of itself. */
 const FULL = 1;
 
-/** What each blow after the first takes off the next one's worth: gentle, so a long combo still pays (audit 2026-11-29, §8). */
-const STEP = 0.06;
+/** The curve's numbers, in per cent — what the balance tab tunes (`ui/tuning.ts`). */
+export interface ScalingTuning {
+  /** What each blow after the first takes off the next one's worth: gentle, so a long combo still pays (audit 2026-11-29, §8). */
+  step: number;
+  /**
+   * The damage floor, so a long combo still costs the victim something: a blow
+   * worth nothing still stops and holds him, and would extend a combo for free.
+   */
+  floor: number;
+  /** A blow paid for in ki (`paid`) never falls below this: spending at a combo's end is worth it. */
+  paidFloor: number;
+  /**
+   * The hitstun floor, far higher than the damage one because a person has to
+   * *see* it: much less and the victim snaps back before the hurt pose reads.
+   */
+  hitstunFloor: number;
+}
 
-/**
- * The damage floor, so a long combo still costs the victim something.
- *
- * A blow worth nothing is worse than it sounds: it still stops them, still holds
- * them, and would let a combo be extended indefinitely at no cost to the
- * attacker's patience. Twenty per cent keeps the incentive to end a combo and
- * start a new one, which is where the reset — and the risk — lives.
- */
-const DAMAGE_FLOOR = 0.35;
-
-/** A blow paid for in ki (`paid`) never falls below this: spending at a combo's end is worth it (audit 2026-11-29, §8). */
-const PAID_FLOOR = 0.6;
-
-/**
- * The hitstun floor, and it sits much higher than the damage one because it is
- * measured in something a person has to *see*.
- *
- * Twenty per cent of a reaction is three or four frames: the victim would snap
- * back to standing before the hurt pose had been on screen long enough to read,
- * and a combo would end in a flicker rather than in a recovery. Half is still
- * short enough that the defender wins the race — which is the whole job of this
- * curve — while leaving a reaction that looks like one.
- */
-const HITSTUN_FLOOR = 0.5;
+export const SCALING_TUNING: Readonly<ScalingTuning> = { step: 6, floor: 35, paidFloor: 60, hitstunFloor: 50 };
 
 /** The one curve both scalings ride, differing only in how far they may fall. */
-function curve(hits: number, floor: number): number {
-  return Math.max(floor, FULL - STEP * Math.max(0, hits));
+function curve(hits: number, floor: number, t: ScalingTuning): number {
+  return Math.max(floor / 100, FULL - (t.step / 100) * Math.max(0, hits));
 }
 
 /**
  * What a blow is worth when `hits` have already landed since the victim last had
  * control. `hits` of 0 is the opener, and is worth all of itself.
  */
-export function damageScale(hits: number, paid = false): number {
-  return curve(hits, paid ? PAID_FLOOR : DAMAGE_FLOOR);
+export function damageScale(hits: number, paid = false, t: ScalingTuning = SCALING_TUNING): number {
+  return curve(hits, paid ? t.paidFloor : t.floor, t);
 }
 
 /** How long a blow holds, as a fraction, after `hits` have already landed. */
-export function hitstunScale(hits: number): number {
-  return curve(hits, HITSTUN_FLOOR);
+export function hitstunScale(hits: number, t: ScalingTuning = SCALING_TUNING): number {
+  return curve(hits, t.hitstunFloor, t);
 }
 
 /**
@@ -81,9 +73,9 @@ export function afterDefence(damage: number, defence: number): number {
  * or the last blows of a long combo become free and the counter becomes a lie.
  * A blow that was authored to cost nothing still costs nothing.
  */
-export function scaledDamage(damage: number, hits: number, paid = false): number {
+export function scaledDamage(damage: number, hits: number, paid = false, t: ScalingTuning = SCALING_TUNING): number {
   if (damage <= 0) return 0;
-  return Math.max(1, Math.round(damage * damageScale(hits, paid)));
+  return Math.max(1, Math.round(damage * damageScale(hits, paid, t)));
 }
 
 /**
@@ -100,7 +92,7 @@ export function scaledDamage(damage: number, hits: number, paid = false): number
  * first. One number, one consequence — separating the two would mean a second
  * clock on the defender to say the same thing twice.
  */
-export function scaledHitstun(frames: number, hits: number): number {
+export function scaledHitstun(frames: number, hits: number, t: ScalingTuning = SCALING_TUNING): number {
   if (frames <= 0) return 0;
-  return Math.max(1, Math.round(frames * hitstunScale(hits)));
+  return Math.max(1, Math.round(frames * hitstunScale(hits, t)));
 }

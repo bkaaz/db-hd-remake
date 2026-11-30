@@ -117,6 +117,11 @@ export interface DebugRequest {
   fblock?: number;
   fdrain?: number;
   fquiet?: number;
+  /** The combo's scaling (`ScalingTuning`), in per cent, the code's unless asked — the balance tab's: its step, its floor, a paid blow's floor, the hitstun's. */
+  sstep?: number;
+  sfloor?: number;
+  spaid?: number;
+  sstun?: number;
   /**
    * The AI's setup (`ai/address.ts`), the standing one unless asked — the AI
    * tab's: its seed (one seed against the same hands, the same fight), its
@@ -132,8 +137,8 @@ export interface DebugRequest {
   aicombo?: number;
 }
 
-/** The counter's and the fatigue's numbers in the address, as `DebugRequest` names them: the balance tab's. */
-export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit", "fblock", "fdrain", "fquiet"] as const;
+/** The counter's, the fatigue's and the scaling's numbers in the address, as `DebugRequest` names them: the balance tab's. */
+export const BALANCE_KEYS = ["cwin", "ctimed", "creact", "cpause", "cslow", "ftire", "ftirereact", "fhit", "fblock", "fdrain", "fquiet", "sstep", "sfloor", "spaid", "sstun"] as const;
 
 /** Whether a colours pick names a set of ours rather than "1" or "2". */
 export const isColourSet = (pal: string | undefined): pal is string => pal !== undefined && pal !== "1" && pal !== "2";
@@ -262,7 +267,7 @@ export function requestFromUrl(url: URL): SceneRequest | string {
     for (const key of BALANCE_KEYS) {
       const n = q.get(key);
       if (n === null) continue;
-      if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 60)) return `${key} "${n}" is not a whole number, 0 to 60`;
+      if (!(Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 100)) return `${key} "${n}" is not a whole number, 0 to 100`;
       counter[key] = Number(n);
     }
     const ai: Partial<Record<AiKey, number>> = {};
