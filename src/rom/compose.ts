@@ -39,7 +39,7 @@ export function composeStates(name: string): StatesFile {
   const rush = optional<RushFile>(`${dir}/rush.json`);
   const { hitstun } = readJson<{ hitstun: number }>(`${dir}/attributes.json`);
   const blows = animations as unknown as Record<string, BlowAnim>;
-  const withPicks = rush ? withRush(merged, blows, hitstun, rush.picks, rush.step ?? DEFAULT_STEP) : merged;
+  const withPicks = rush ? withRush(merged, blows, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back) : merged;
   // the enders he holds to charge, from each as the rush made it
   // his counter, its blow his chase's where he has one (combat/counter.ts)
   const rushed = withCounter(withCharges(withPicks, blows, rush?.charge), blows, rush?.counterAnim);

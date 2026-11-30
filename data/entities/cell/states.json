@@ -219,7 +219,7 @@
         {
           "when": [
             "pressed:attack",
-            "!rushRest"
+            "!resting:rush"
           ],
           "to": "rush_1"
         },
@@ -228,7 +228,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -237,7 +238,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -246,12 +248,16 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
         {
-          "when": "pressed:smash",
+          "when": [
+            "pressed:smash",
+            "!resting:smash"
+          ],
           "to": "smash"
         },
         {
@@ -402,7 +408,7 @@
         {
           "when": [
             "pressed:attack",
-            "!rushRest"
+            "!resting:rush"
           ],
           "to": "rush_1"
         },
@@ -411,7 +417,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -420,7 +427,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -429,12 +437,16 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
         {
-          "when": "pressed:smash",
+          "when": [
+            "pressed:smash",
+            "!resting:smash"
+          ],
           "to": "smash"
         },
         {
@@ -581,7 +593,7 @@
         {
           "when": [
             "pressed:attack",
-            "!rushRest"
+            "!resting:rush"
           ],
           "to": "rush_1"
         },
@@ -590,7 +602,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -599,7 +612,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -608,12 +622,16 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
         {
-          "when": "pressed:smash",
+          "when": [
+            "pressed:smash",
+            "!resting:smash"
+          ],
           "to": "smash"
         },
         {
@@ -761,7 +779,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -770,7 +789,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -779,7 +799,8 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
@@ -911,7 +932,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -920,7 +942,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -929,7 +952,8 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
@@ -1044,7 +1068,7 @@
         {
           "when": [
             "pressed:attack",
-            "!rushRest"
+            "!resting:rush"
           ],
           "to": "rush_1"
         },
@@ -1053,7 +1077,8 @@
             "held:fwd",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_1"
           ],
           "to": "smash_1"
         },
@@ -1062,7 +1087,8 @@
             "held:back",
             "!held:down",
             "!held:up",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_2"
           ],
           "to": "smash_2"
         },
@@ -1071,12 +1097,16 @@
             "held:down",
             "!held:fwd",
             "!held:back",
-            "pressed:smash"
+            "pressed:smash",
+            "!resting:smash_3"
           ],
           "to": "smash_3"
         },
         {
-          "when": "pressed:smash",
+          "when": [
+            "pressed:smash",
+            "!resting:smash"
+          ],
           "to": "smash"
         },
         {
@@ -1528,7 +1558,9 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "smash"
     },
     "attack_x": {
       "anim": "m9a",
@@ -5548,7 +5580,9 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "smash_1"
     },
     "smash_2": {
       "anim": "m95",
@@ -5566,7 +5600,9 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "smash_2"
     },
     "smash_3": {
       "anim": "m94",
@@ -5584,7 +5620,9 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "smash_3"
     },
     "counter": {
       "anim": "m93",
@@ -5661,6 +5699,8 @@
       "damage": 14,
       "hitSound": "hit_09",
       "blockSound": "block_17",
+      "rests": 30,
+      "restsAs": "smash_1",
       "appears": 40,
       "appearsNear": 40,
       "appearsBehind": true,

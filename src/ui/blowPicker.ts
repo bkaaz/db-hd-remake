@@ -17,19 +17,26 @@ export interface BlowList {
 
 /** No blow: the slot is not in the rush. */
 const NONE = "";
+/** His own move in the slot's place, no blow picked (`own`). */
+const OWN = "\u0000own";
 
-/** The blow `value` (none when the slot may stay empty), its neighbours a click away. */
-export function blowPicker(value: string | undefined, blows: BlowList, mayBeEmpty: boolean, pick: (anim: string | undefined) => void): HTMLElement {
-  const all = [...(mayBeEmpty ? [NONE] : []), ...blows.basics, ...blows.normals, ...blows.others];
-  const at = all.indexOf(value ?? NONE);
-  const choose = (v: string) => pick(v === NONE ? undefined : v);
+/**
+ * The blow `value` (none when the slot may stay empty), its neighbours a click
+ * away. `own`, a move of his own the slot stands for unless a blow is picked —
+ * back + Smash's (`rush.json`'s `back`) — listed first, and what no pick means.
+ */
+export function blowPicker(value: string | undefined, blows: BlowList, mayBeEmpty: boolean, pick: (anim: string | undefined) => void, own?: string): HTMLElement {
+  const empty = own ? OWN : NONE;
+  const all = [...(mayBeEmpty || own ? [empty] : []), ...blows.basics, ...blows.normals, ...blows.others];
+  const at = all.indexOf(value ?? empty);
+  const choose = (v: string) => pick(v === NONE || v === OWN ? undefined : v);
   const step = (label: string, by: number) => {
     const to = all[at + by];
     return button(label, at < 0 || to === undefined, () => to !== undefined && choose(to));
   };
   const row = document.createElement("span");
   row.className = "stepper";
-  row.append(list(value ?? NONE, blows, mayBeEmpty, choose), step("▲", -1), step("▼", 1));
+  row.append(list(value ?? empty, blows, mayBeEmpty, choose, own), step("▲", -1), step("▼", 1));
   return row;
 }
 
@@ -48,16 +55,17 @@ export function effectPicker(value: string | undefined, rule: string | undefined
   return element;
 }
 
-function list(value: string, blows: BlowList, mayBeEmpty: boolean, pick: (value: string) => void): HTMLSelectElement {
+function list(value: string, blows: BlowList, mayBeEmpty: boolean, pick: (value: string) => void, own?: string): HTMLSelectElement {
   const element = document.createElement("select");
-  if (mayBeEmpty) element.append(new Option("—", NONE, false, value === NONE));
+  if (own) element.append(new Option(`own: ${own}`, OWN, false, value === OWN));
+  else if (mayBeEmpty) element.append(new Option("—", NONE, false, value === NONE));
   for (const [label, names] of [["basics", blows.basics], ["normals", blows.normals], ["others", blows.others]] as const) {
     const group = document.createElement("optgroup");
     group.label = label;
     for (const name of names) group.append(new Option(`${name}  ${poses(blows.anims[name])}`, name, false, name === value));
     element.append(group);
   }
-  if (value !== NONE && ![...blows.basics, ...blows.normals, ...blows.others].includes(value)) {
+  if (value !== NONE && value !== OWN && ![...blows.basics, ...blows.normals, ...blows.others].includes(value)) {
     element.append(new Option(`${value} (not a blow)`, value, false, true));
   }
   element.addEventListener("change", () => {

@@ -9,6 +9,12 @@ import type { StateDef, Transition } from "../entity/states";
  * Pure: plain data in and out.
  */
 
+/** The ki charge's states: a direction + Smash out of them is an ender's, never back + Smash's own move (Charge + back is the dash away). */
+export const KI_CHARGE = ["charge_start", "charge"];
+
+/** A way in as it reads without its rest (`restIn`), so one already resting is still known for what it is. */
+export const bare = (t: Transition): string => [t.when].flat().filter((w) => !w.startsWith("!resting")).join();
+
 /** A direction held alone, as the specials ask for one (`combat.md`, The buttons). */
 export type Aim = "back" | "fwd" | "down";
 
@@ -19,15 +25,18 @@ export function aimed(aim: Aim): string[] {
 }
 
 /**
- * Every way into the rush's first blow waits out its rest (`combat/rushRest.ts`;
- * owner, 2026-11-29): no new rush straight after one, finished or not.
+ * Every way into a new attack waits out the rest (`combat/attackRest.ts`;
+ * owner, 2026-11-29/30), as `asks` says by its target: each attack only the
+ * rest after itself (`!resting:<name>` — A1 the rush's, a Smash its own), so
+ * any other follows at once. A cancel inside the rush is no new attack.
  */
-export function restIn(states: Record<string, StateDef>, firsts: readonly string[]): void {
+export function restIn(states: Record<string, StateDef>, asks: Readonly<Record<string, string>>): void {
   for (const [name, def] of Object.entries(states)) {
     const was = def.transitions ?? [];
     const transitions = was.map((t) => {
       const when = [t.when].flat();
-      return firsts.includes(t.to) && !when.includes("cancelable") && !when.includes("!rushRest") ? { ...t, when: [...when, "!rushRest"] } : t;
+      const ask = asks[t.to];
+      return ask && !when.includes("cancelable") && !when.includes(ask) ? { ...t, when: [...when, ask] } : t;
     });
     if (transitions.some((t, i) => t !== was[i])) states[name] = { ...def, transitions };
   }
@@ -39,7 +48,7 @@ export function restIn(states: Record<string, StateDef>, firsts: readonly string
  */
 export function closeIn(states: Record<string, StateDef>, close: string, picked: boolean): void {
   // its rest (`restIn`) is put back after, so a way in already resting is still A1's
-  const asksA1 = (t: Transition) => t.to === "rush_1" && [t.when].flat().filter((w) => w !== "!rushRest").join() === "pressed:attack";
+  const asksA1 = (t: Transition) => t.to === "rush_1" && bare(t) === "pressed:attack";
   rewrite(states, (t) => t.to === close, (t) => (picked && asksA1(t) ? [{ when: ["pressed:attack", "close:attack"], to: close }] : []));
 }
 
@@ -49,12 +58,12 @@ export function closeIn(states: Record<string, StateDef>, close: string, picked:
  * (owner, 2026-11-25). `enders` are every ender's name, picked or not.
  */
 export function aimsIn(states: Record<string, StateDef>, aims: [to: string, aim: Aim][], enders: readonly string[]): void {
-  const plain = (t: Transition) => [t.when].flat().join() === "pressed:smash" && (t.to === "smash" || t.to === "crouch_b");
+  const plain = (t: Transition) => bare(t) === "pressed:smash" && (t.to === "smash" || t.to === "crouch_b");
   const shapes = (["back", "fwd", "down"] as const).map((a) => aimed(a).join());
   // only where Smash alone starts a blow, and only into an ender: back + Smash
   // in the air is a special of his own, the ki charge's are `withCharge`'s
   const owns = (def: StateDef) => (def.transitions ?? []).some(plain);
-  rewrite(states, (t) => enders.includes(t.to) && shapes.includes([t.when].flat().join()), (t) => (plain(t) ? aims.map(([to, aim]) => ({ when: aimed(aim), to })) : []), owns);
+  rewrite(states, (t) => enders.includes(t.to) && shapes.includes(bare(t)), (t) => (plain(t) ? aims.map(([to, aim]) => ({ when: aimed(aim), to })) : []), owns);
 }
 
 /** Frames after Attack or Smash alone starts its blow that the other button still makes the pair a throw. */

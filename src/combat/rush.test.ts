@@ -45,12 +45,16 @@ const ACCEPTED: Record<string, (from: string, to: string, goesOn: boolean) => bo
 
 describe.each(generatedFighters())("%s's rush", (name) => {
   const { states, links, rush } = fighter(name);
+  /** Where a direction + Smash goes: back + Smash his own move where he has one (`back`), S2 where not. */
+  const target = (e: (typeof ENDERS)[number]): string => (e === "smash_2" && rush.back ? rush.back : e);
 
   it("opens from standing: Attack into rush_1, Smash into smash, a direction + Smash into its ender", () => {
-    const smash = ENDERS.map((e) => `${aimed(AIMS[e]).join("+")}>${e}`);
-    expect(exits(states, "idle")).toEqual(expect.arrayContaining(["pressed:attack+!rushRest>rush_1", ...smash, "pressed:smash>smash"]));
+    // A1 waits out any rest (`!resting`), a Smash only its own (`!resting:<name>`)
+    const smash = ENDERS.map((e) => `${aimed(AIMS[e]).join("+")}+!resting:${target(e)}>${target(e)}`);
+    const alone = "pressed:smash+!resting:smash>smash";
+    expect(exits(states, "idle")).toEqual(expect.arrayContaining(["pressed:attack+!resting:rush>rush_1", ...smash, alone]));
     const idle = exits(states, "idle");
-    for (const s of smash) expect(idle.indexOf(s)).toBeLessThan(idle.indexOf("pressed:smash>smash"));
+    for (const s of smash) expect(idle.indexOf(s)).toBeLessThan(idle.indexOf(alone));
   });
 
   it("takes down + Smash crouching into S3, ahead of the crouching blow", () => {
@@ -65,14 +69,17 @@ describe.each(generatedFighters())("%s's rush", (name) => {
 
   it("leaves every depth on Smash for the ender a direction asks for, any of them", () => {
     const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
-    for (const slot of line) expect(new Set(links.filter((l) => l.from === slot && l.on === "smash").map((l) => l.to))).toEqual(new Set(ENDERS));
+    const enders = ENDERS.filter((e) => target(e) === e);
+    for (const slot of line) expect(new Set(links.filter((l) => l.from === slot && l.on === "smash").map((l) => l.to))).toEqual(new Set(enders));
+    // his own back + Smash off every blow too, a way out of the rush rather than a link of it
+    if (rush.back) for (const slot of line) expect(exits(states, slot)).toContain(`cancelable+${aimed("back").join("+")}>${rush.back}`);
   });
 
   it("is what withRush and withCharge make of his rush.json, made again: nothing of it by hand", () => {
     const anims = read<Record<string, BlowAnim>>(name, "animations.json");
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
     const disk = read<StatesFile>(name, "states.json");
-    const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP);
+    const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back);
     const charged = (rush.charge ?? []).reduce((f, c) => (typeof c === "string" ? withCharge(f, anims, c) : withCharge(f, anims, c.ender, c)), rushed);
     expect(charged).toEqual(disk);
   });

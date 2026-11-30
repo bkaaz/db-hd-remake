@@ -675,6 +675,19 @@ describe("a `when` of several triggers needs all of them", () => {
   });
 });
 
+describe("resting:<name>", () => {
+  it("holds back only the attack rested after: the same again waits, any other goes at once", () => {
+    const at = (restingFrom: string | undefined) => {
+      const sm = new StateMachine(withAttack(["pressed:attack", "!resting:rush"]));
+      sm.update(ATTACK, { ...QUIET, restingFrom });
+      return sm.current;
+    };
+    expect(at("rush")).toBe("idle");
+    expect(at("smash")).toBe("punch");
+    expect(at(undefined)).toBe("punch");
+  });
+});
+
 describe("health:N", () => {
   it("fires at N health or less, never above — an ultimate's red bar", () => {
     const at = (health: number) => {

@@ -12,6 +12,7 @@ change.
 - **CPU** (`autoplay` in the code) — the switch (`T`, the pad's Start) that lets the dummy and the AI play their sides; off, player one is the keyboard's and player two stands. → `debug/control.ts`, ADR 0093
 - **Alt** — player two's colours when both sides are the same fighter: the next palette record. → `rom.md`
 - **Arena** — the original's stage art behind a fight, layers scrolling at their own speeds, in a lighting; not the `Stage`, the playfield's numbers. → `data/arenas/`, ADR 0081
+- **Attack rest** (`rests`, `!resting`) — the frames after a blow of the rush or a Smash in which that same attack does not start again (`resting:<name>`); any other does. → `combat.md` (The buttons), `combat/attackRest.ts`
 - **Basic blow** — a short blow cut from one of a fighter's longer animations and closed by his stance, for a rush slot: `b_<name>`. → `entity/basics.ts`
 - **Cancel** — cutting your own attack short with the next, up to its `cancelBy`: as soon as it lands or is blocked, only once its swing is over if it missed. → `combat.md` (Chaining)
 - **`cancelBy`** — the last frame of an attack a cancel may fire on, counted from entering it. → `states.ts`
@@ -61,7 +62,6 @@ change.
 - **Relaunch** — a blow allowed to lift or floor a body already juggled, from a budget per combo. → `combat.md` §4
 - **Rules** — what holds for both sides of a fight alike, never a fighter's attribute. → `data/rules.json`, `match/rules.ts`
 - **Rush** — the string the Attack button walks; a direction + Smash ends it in the ender it names. → `combat.md` (The buttons)
-- **Rush rest** (`restsRush`, `!rushRest`) — the frames after a blow of Attack's line in which no new A1 starts. → `combat.md` (The buttons), `combat/rushRest.ts`
 - **SA-1** — the cartridge's second CPU, which runs the fight. → `rom.md`
 - **Scaling** — each blow of a combo worth less, in damage and hitstun. → `combat.md` §3, `combat/scaling.ts`
 - **Seize** — a scene on the opponent: set down, flown and let go hurt. → `match/seize.ts`, ADR 0035

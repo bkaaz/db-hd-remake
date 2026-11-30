@@ -115,13 +115,19 @@ in faster through its own wind-up, just enough — the wind-up plays however
 the press was timed — computed by `npm run states`, never picked. The line's last blow throws him past A1's
 reach, so a finished rush ends in neutral. `npm run chains` prints both.
 
-**After a rush, finished or stopped, no new A1 for a while** (owner,
-2026-11-29; `RUSH_REST` in `combat/rushSlots.ts`, `combat/rushRest.ts`):
-leaving any blow of Attack's line starts the rest, and every way into A1 asks
-`!rushRest`; a walk, a guard, a Smash are free. A landing after a blow says it
-again, so it counts from the landing's end — Goku's A6, a knee that hangs in
-the air and lands for 10 frames without buttons. A rush missed or blocked
-cannot go round again at once.
+**After an attack, not the same one again for a while** (owner, 2026-11-29/30;
+`ATTACK_REST` in `combat/rushSlots.ts`, `combat/attackRest.ts`): leaving any
+blow of Attack's line or any Smash — alone, with a direction, charged, a
+fighter's own back + Smash to its end — starts the rest, landed or not, of
+that attack only (`restsAs`): after the rush no new A1, after a Smash not that
+Smash again, each way in asking `!resting:<name>` (`rush`, or the Smash's).
+Any other attack follows at once — a rush after a Smash, another Smash after
+one (owner, 2026-11-30). A walk, a guard, a chase are free, and a cancel
+inside the rush is no new attack. A landing after a blow
+says it again, so it counts from the landing's end — Goku's A6, a knee that
+hangs in the air and lands for 10 frames without buttons. Neither a rush nor
+a Smash can be thrown again and again; the stun outlasts the rest, so a
+second rush after one still comes.
 
 **How each end of the rush is taken is a rule, the same for every fighter**
 (owner, 2026-11-25); only the animations are his. The line's last blow,
@@ -136,7 +142,19 @@ of his into forward + Ki, from the frame its hit box is gone (owner,
 **A direction + Smash asks for an ender wherever Smash is pressed** (owner,
 2026-11-25), for every fighter: forward + S is S1, back + S is S2 (swapped
 2026-11-26), down + S is S3 — standing, crouching (over the crouching Smash) and at any depth of
-the rush, where Smash alone is Smash (`AIMS`, `combat/rushEntries.ts`). The
+the rush, where Smash alone is Smash (`AIMS`, `combat/rushEntries.ts`).
+**Back + S is the fighter's own move where he has one** (owner, 2026-11-29;
+`back` in his `rush.json`, audit §4): one role of a short list — an overhead,
+a dash-in, a blow of several hits, a push away — Goku's Spin Kick, an
+overhead that beats a crouch, slow enough to see, 10 + 6; Gohan's Knee
+Slasher, a dash-in. Off any blow of the rush too, never out of the ki charge (Charge +
+back is the dash away). Goku's Spin Kick that **landed** takes Smash into his
+Knee Slash **once he touches the floor** (`spin_kick_land`, his
+`specials.json`; owner, 2026-11-30: from high up it looked wrong): the
+original's knee, slash and rise up and across, 10 + 8 + 6 — the whole of it
+about 9% of a bar, below a rush and its Smash (owner, 2026-11-30). A press made on the way down
+waits for it; without a hit, or without Smash, the landing's frames are the
+price of the miss. The
 direction counts alone, so down-back + S crouching is still the crouching
 Smash. It wins over a command of the cartridge on → + S: Goku's Double Kick
 and Vegetto's Forward Kick have no way in. A depth's window is timed by its

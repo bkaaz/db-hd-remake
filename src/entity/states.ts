@@ -504,8 +504,10 @@ export interface StateDef {
   holdsStun?: boolean;
   /** Arriving here goes on with the stun he came in with, where any other state starts free: a reaction's second pose (the crumple's panting). */
   keepsStun?: boolean;
-  /** Leaving it, no new A1 for this many frames: the rush's last blow (`combat/rushRest.ts`). */
-  restsRush?: number;
+  /** Leaving it, not this attack again (`restsAs`) for this many frames: a blow of the rush, a Smash (`combat/attackRest.ts`). */
+  rests?: number;
+  /** The attack its rest keeps from being thrown again at once, asked by `resting:<name>`: `rush`, or a Smash's name, its levels and parts alike. */
+  restsAs?: string;
   /** A blow paid for in ki: the combo's scaling never takes it below its own floor (`combat/scaling.ts`). */
   paid?: boolean;
   /** A reaction a blow that puts him in takes no step of the combo's scaling: the stun (`Combo.hit`). */
@@ -1012,8 +1014,8 @@ export interface Signals {
   arrived?: boolean;
   /** The opponent's state `frees` this one, since it entered its state. */
   freed?: boolean;
-  /** The rush rests after its last blow: no way into A1 (`combat/rushRest.ts`). */
-  rushRest?: boolean;
+  /** The attack it is resting after (`restsAs`), what `resting:<name>` asks. */
+  restingFrom?: string;
   /** The ball of this entity's `finale` has reached the floor, this state. */
   ballLanded?: boolean;
   /** This entity's `finale` is over — the white gone — this state. */
@@ -1065,7 +1067,7 @@ export const CLOSE_BUTTONS = ["attack", "smash", "blast", "strike"] as const;
 export type CloseButton = (typeof CLOSE_BUTTONS)[number];
 
 /** Triggers carrying a number or a button: `frames:20`, `released:blast`. */
-const COUNTED = /^(frames:\d+|health:\d+|ki:\d+|chased:\d+|flown:\d+|stun:\d+|grab:\d+|within:\d+|released:(attack|guard|smash|blast|strike|dash))$/;
+const COUNTED = /^(frames:\d+|health:\d+|ki:\d+|chased:\d+|flown:\d+|stun:\d+|grab:\d+|within:\d+|resting:[a-z_0-9]+|released:(attack|guard|smash|blast|strike|dash))$/;
 /** `command:a4` — the move whose command is met, two hex digits (ADR 0050). */
 const COMMAND = /^command:[0-9a-f]{2}$/;
 
@@ -1108,7 +1110,6 @@ export const TRIGGERS = [
   "blocked",
   "arrived",
   "freed",
-  "rushRest",
   "ballLanded",
   "finaleDone",
 ] as const;
@@ -1141,6 +1142,8 @@ function counted(key: string, signals: Signals): boolean | undefined {
   if (kind === "grab") return signals.grabbable !== undefined && signals.grabbable < Number(arg);
   // a run that ends by the opponent, in the air or reeling too (Gotenks's a8, $20:BCC4)
   if (kind === "within") return signals.distance !== undefined && signals.distance < Number(arg);
+  // resting after that very attack: another Smash may follow at once, the same one not (owner, 2026-11-30)
+  if (kind === "resting") return signals.restingFrom === arg;
   return undefined;
 }
 
@@ -1267,9 +1270,6 @@ function evaluate(trigger: string, input: InputSnapshot, signals: Signals): bool
       break;
     case "freed":
       value = signals.freed === true;
-      break;
-    case "rushRest":
-      value = signals.rushRest === true;
       break;
     case "ballLanded":
       value = signals.ballLanded === true;

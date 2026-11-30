@@ -3,7 +3,7 @@ import { chainLinks, framesOf, type Link } from "./chains";
 import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
 import { withHitTypes } from "./hitTypes";
-import { aimed, aimsIn, closeIn, restIn, throwIn, type Aim } from "./rushEntries";
+import { aimed, aimsIn, bare, closeIn, KI_CHARGE, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
 import { withReach } from "./rushReach";
 
@@ -82,6 +82,12 @@ export interface RushFile {
    * a body in flight and drawn low against one standing (owner, 2026-11-28).
    */
   counterAnim?: string;
+  /**
+   * The state back + Smash starts, standing and off any blow of the rush: the
+   * fighter's own move, from a list of roles — Goku's Spin Kick, an overhead;
+   * Gohan's Knee Slasher, a dash-in (owner, 2026-11-29; audit §4).
+   */
+  back?: string;
 }
 
 /**
@@ -100,11 +106,12 @@ export function ruleType(slot: Slot, last: boolean): string | undefined {
 }
 
 /**
- * Frames after a blow of Attack's line, the rush finished or stopped, before
- * a new A1 (owner, 2026-11-29): a rush missed or blocked cannot go round again
- * at once. A landing that follows a blow says it again, to count from its end.
+ * Frames after a blow of the rush or a Smash, landed or not, before that same
+ * attack again — a new rush, the same Smash (owner, 2026-11-29/30): neither is
+ * thrown again and again, and any other follows at once.
+ * A landing that follows a blow says it again, to count from its end.
  */
-export const RUSH_REST = 30;
+export const ATTACK_REST = 30;
 
 /**
  * What a whole rush is worth, split evenly over Attack's line, the same for
@@ -164,7 +171,9 @@ const partEnd = (t: Transition): boolean => t.when === "animEnd" && t.to !== "id
  * animation, and open at least a frame where none can be. A slot new to the file starts as a copy of its neighbour's
  * state — rush_5 of rush_4, an ender of `smash` — for its damage and sounds.
  */
-export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, baseHitstun: number, picks: Picks, step: Step): StatesFile {
+export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, baseHitstun: number, picks: Picks, step: Step, ownBack?: string): StatesFile {
+  // his own back + Smash, unless a blow is picked for S2 over it (the panel's)
+  const back = picks.smash_2 ? undefined : ownBack;
   const states: Record<string, StateDef> = { ...file.states };
   const gap = RUSH.findIndex((s) => !picks[s]);
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
@@ -172,7 +181,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
     const { anim, type: picked } = picks[slot]!;
     const startup = startupOf(anims[anim]);
-    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, restsRush: _rest, ...rest } = base;
+    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
     const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, step.windup], [startup, step.hit]];
     const velAt = goesOn(base, anim) ? own : STEPS.has(slot) ? made : undefined;
@@ -184,7 +193,8 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...((picked ?? type) !== undefined && { type: picked ?? type }),
       ...(velAt && { velAt }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
-      ...(STEPS.has(slot) && { restsRush: RUSH_REST }),
+      rests: ATTACK_REST,
+      restsAs: "rush",
       transitions: exits,
     };
   };
@@ -196,8 +206,9 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
     const exits: Transition[] = [
       ...(next ? [{ when: ["cancelable", "pressed:attack"], to: next }] : []),
       ...enders.map((e) => ({ when: ["cancelable", ...aimed(AIMS[e])], to: e })),
+      ...(back ? [{ when: ["cancelable", ...aimed("back")], to: back }] : []),
       ...(states.smash ? [PLAIN_SMASH] : []),
-      ...followUps(states[slot] ?? states[line[i - 1]]),
+      ...followUps(states[slot] ?? states[line[i - 1]], back),
       endOf(states[slot], picks[slot]!.anim),
     ];
     const type = ruleType(slot, !next);
@@ -211,12 +222,19 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
     }
   });
   for (const e of enders) {
-    make(e, states[e] ?? blowOf(states.smash), EFFECTS[e], [...followUps(states[e]), { when: "animEnd", to: "idle" }]);
-    states[e] = { ...states[e], damage: ENDER_DAMAGE };
+    make(e, states[e] ?? blowOf(states.smash), EFFECTS[e], [...followUps(states[e], back), { when: "animEnd", to: "idle" }]);
+    states[e] = { ...states[e], damage: ENDER_DAMAGE, restsAs: e };
   }
   closeIn(states, CLOSE, line.length > 0 && !!picks[CLOSE]);
-  restIn(states, ["rush_1", CLOSE]);
-  aimsIn(states, enders.map((e) => [e, AIMS[e]]), ENDERS);
+  // Smash alone rests too, its charge's levels taking it over (`smashCharge.ts`); his own back + Smash all through
+  if (states.smash) states.smash = { ...states.smash, rests: ATTACK_REST, restsAs: "smash" };
+  if (back) restsAlong(states, back);
+  aimsIn(states, [...enders.map((e): [string, Aim] => [e, AIMS[e]]), ...(back ? [[back, "back"] as [string, Aim]] : [])], [...ENDERS, ...(back ? [back] : [])]);
+  // not out of the ki charge: Charge + back is the dash away there (audit 2026-11-29, §5)
+  for (const name of KI_CHARGE) if (back && states[name]) states[name] = { ...states[name], transitions: (states[name].transitions ?? []).filter((t) => t.to !== back) };
+  // last, so the ways in made above wait out the rest too
+  const smashes = ["smash", ...ENDERS, ...(back ? [back] : [])];
+  restIn(states, { rush_1: "!resting:rush", [CLOSE]: "!resting:rush", ...Object.fromEntries(smashes.map((s) => [s, `!resting:${s}`])) });
   throwIn(states);
   // each window from the margin of its tightest way on, open to the end; one
   // no window makes a combo is still open a frame, to be taken all the same.
@@ -250,6 +268,26 @@ function safeStopped(def: StateDef, anim: BlowAnim | undefined, baseHitstun: num
   return until > framesOf(anim) ? { ...def, holdStep: anim.steps.length - 1, holdFrames: until } : def;
 }
 
+/** The states a fighter stands, walks, crouches, jumps or lands in: where a move he started ends. */
+const NEUTRAL = new Set(["idle", "walk_fwd", "walk_back", "crouch_down", "crouch", "stand_up", "land", "jump_up", "jump_fwd", "jump_back", "jump_fall"]);
+
+/**
+ * Every state of a move from `start` to where it hands him back — Goku's Spin
+ * Kick, its landing, the Knee Slash it may go on into — rests on leaving, so
+ * the rest counts from the end of the whole move.
+ */
+function restsAlong(states: Record<string, StateDef>, start: string): void {
+  const seen = new Set<string>();
+  const next = [start];
+  while (next.length > 0) {
+    const name = next.pop()!;
+    if (seen.has(name) || NEUTRAL.has(name) || !states[name] || states[name].rank) continue;
+    seen.add(name);
+    states[name] = { ...states[name], rests: ATTACK_REST, restsAs: start };
+    for (const t of states[name].transitions ?? []) next.push(t.to);
+  }
+}
+
 /**
  * What a new ender takes of `smash`: its blow — what it costs, sounds like
  * and is taken as — and nothing of how Smash alone moves, Goku's a hop
@@ -267,8 +305,8 @@ function blowOf(smash: StateDef | undefined): StateDef {
  * ender and to idle are the rush's. A special does not narrow the window,
  * which stays the combo's: it need not be one itself.
  */
-function followUps(def: StateDef | undefined): Transition[] {
-  return (def?.transitions ?? []).filter(isFollowUp);
+function followUps(def: StateDef | undefined, back?: string): Transition[] {
+  return (def?.transitions ?? []).filter((t) => isFollowUp(t) && t.to !== back);
 }
 
 function isFollowUp(t: Transition): boolean {
@@ -280,7 +318,7 @@ function isFollowUp(t: Transition): boolean {
  * with its direction, at any depth (owner, 2026-11-26).
  */
 const PLAIN_SMASH: Transition = { when: ["cancelable", "pressed:smash"], to: "smash" };
-const isPlainSmash = (t: Transition) => t.to === PLAIN_SMASH.to && [t.when].flat().join() === [PLAIN_SMASH.when].flat().join();
+const isPlainSmash = (t: Transition) => t.to === PLAIN_SMASH.to && bare(t) === [PLAIN_SMASH.when].flat().join();
 
 /** The rush's links, slot to slot, with the sum each lives or dies by (`chainLinks`). */
 export function rushLinks(file: StatesFile, anims: Record<string, AnimSteps>, baseHitstun: number): Link[] {

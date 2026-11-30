@@ -104,7 +104,7 @@
       ]
     },
     "rush_6_land": {
-      "_comment": "A6's landing: no buttons for its frames (owner, 2026-11-29), and the rush's rest (RUSH_REST) counted again from its end, so a knee missed or blocked can be punished.",
+      "_comment": "A6's landing: no buttons for its frames (owner, 2026-11-29), and the rush's rest (ATTACK_REST) counted again from its end, so a knee missed or blocked can be punished.",
       "anim": "m3b",
       "vel": [
         0,
@@ -120,7 +120,7 @@
           "to": "idle"
         }
       ],
-      "restsRush": 30
+      "rests": 30
     },
     "throw": {
       "anim": "m9d",
@@ -485,7 +485,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "light",
-      "damage": 42,
+      "damage": 10,
       "transitions": [
         {
           "when": "animEnd",
@@ -504,7 +504,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 24,
+      "damage": 8,
       "transitions": [
         {
           "when": "animEnd",
@@ -547,7 +547,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "down",
-      "damage": 19,
+      "damage": 6,
       "transitions": [
         {
           "when": "landed",
@@ -580,11 +580,11 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "light",
-      "damage": 24,
+      "damage": 10,
       "transitions": [
         {
           "when": "landed",
-          "to": "land"
+          "to": "spin_kick_land"
         },
         {
           "when": "animEnd",
@@ -607,11 +607,34 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 26,
+      "damage": 6,
       "transitions": [
         {
           "when": "landed",
-          "to": "land"
+          "to": "spin_kick_land"
+        }
+      ]
+    },
+    "spin_kick_land": {
+      "_comment": "The Spin Kick's landing (owner, 2026-11-30): a Spin Kick that landed takes Smash here into the Knee Slash, from the floor as the original's rises; one that did not, or no Smash, stands up — its frames the price of a miss.",
+      "anim": "m3b",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": true,
+      "sound": "land_0c",
+      "transitions": [
+        {
+          "when": [
+            "combo",
+            "pressed:smash"
+          ],
+          "to": "knee_slash"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
         }
       ]
     },

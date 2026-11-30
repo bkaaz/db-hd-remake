@@ -5,7 +5,7 @@ import { picksOf } from "./rushAddress";
 import { framesOf, stoppedAdvantage } from "./chains";
 import { withHitTypes } from "./hitTypes";
 import { HIT_TYPES } from "./hitTypes";
-import { DEFAULT_STEP, ENDER_DAMAGE, RUSH_DAMAGE, RUSH_REST, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
+import { DEFAULT_STEP, ENDER_DAMAGE, RUSH_DAMAGE, ATTACK_REST, rushLinks, stepOf, withRush, type BlowAnim, type Picks } from "./rushSlots";
 
 const hit = { type: "hit" };
 /** Wind-up, hit box, recovery, in that pose order: frames 70 → 71 → 70. */
@@ -45,9 +45,14 @@ describe("withRush", () => {
     expect([made.states.rush_1.type, made.states.rush_2.type, made.states.rush_3.type]).toEqual(["flinch", "flinch", "knockback"]);
   });
 
-  it("rests the rush after any blow of Attack's line, finished or stopped, and no other: no A1 straight after", () => {
-    expect([made.states.rush_1.restsRush, made.states.rush_3.restsRush]).toEqual([RUSH_REST, RUSH_REST]);
-    expect(made.states.smash.restsRush).toBeUndefined();
+  it("rests after any blow of the line and any Smash, finished or stopped: not that attack again straight after, any other at once", () => {
+    expect([made.states.rush_1.rests, made.states.rush_3.rests, made.states.smash.rests]).toEqual([ATTACK_REST, ATTACK_REST, ATTACK_REST]);
+    // a new A1 and Smash alone wait it out; a cancel inside the rush is no new attack
+    const idle = { anim: "a", transitions: [{ when: "pressed:attack", to: "rush_1" }, { when: "pressed:smash", to: "smash" }] };
+    const standing = withRush({ ...file, states: { ...file.states, idle } }, anims, 14, three, step);
+    expect(exits(standing, "idle")).toEqual(["pressed:attack+!resting:rush>rush_1", "pressed:smash+!resting:smash>smash"]);
+    expect(standing.states.smash.restsAs).toBe("smash");
+    expect(exits(standing, "rush_1").some((e) => e.includes("!resting"))).toBe(false);
   });
 
   it("stops Attack's line at the first slot not picked", () => {
@@ -82,7 +87,7 @@ describe("withRush", () => {
     const close = withRush(standing, anims, 14, { ...three, rush_1_close: { anim: "quick" } }, step);
 
     it("is asked for by the same press with the opponent close, ahead of A1", () => {
-      expect(exits(close, "idle")).toEqual(["pressed:attack+close:attack+!rushRest>rush_1_close", "pressed:attack+!rushRest>rush_1"]);
+      expect(exits(close, "idle")).toEqual(["pressed:attack+close:attack+!resting:rush>rush_1_close", "pressed:attack+!resting:rush>rush_1"]);
     });
 
     it("leads on as A1 does, a flinch with its own window", () => {
@@ -93,7 +98,7 @@ describe("withRush", () => {
 
     it("is gone, the way in too, when it is not picked", () => {
       const again = withRush(close, anims, 14, three, step);
-      expect(exits(again, "idle")).toEqual(["pressed:attack+!rushRest>rush_1"]);
+      expect(exits(again, "idle")).toEqual(["pressed:attack+!resting:rush>rush_1"]);
     });
   });
 

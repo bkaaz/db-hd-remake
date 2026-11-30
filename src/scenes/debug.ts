@@ -106,8 +106,8 @@ export class DebugScene implements Scene {
     private readonly music: Music,
     /** Player one as his data has him, before any rush tried from the panel. */
     private readonly own: EntityDef,
-    /** His enders charged (`rush.json`'s `charge`), to charge again a rush tried. */
-    private readonly ownCharge: Charges,
+    /** His enders charged and his back + Smash (`rush.json`'s `charge`, `back`), to make again a rush tried. */
+    private readonly ownRush: OwnRush,
     /** What a recording says this scene is, for a request (`describes`). */
     private readonly situation: (req: DebugRequest) => string[],
   ) {}
@@ -118,7 +118,7 @@ export class DebugScene implements Scene {
     // own request — this one, unchanged — has to build the scene again
     if (this.again) return false;
     if (request.scene !== "debug" || !sameBut(request, this.req, "rush1", "tempo1", "hitstop", "kiregen", "kirush", ...BALANCE_KEYS)) return false;
-    const def = tryRush(this.own, request, this.ownCharge);
+    const def = tryRush(this.own, request, this.ownRush);
     if (typeof def === "string" || !def.states) return false;
     if (request.rush1 !== this.req.rush1 || request.tempo1 !== this.req.tempo1) this.fighters.player.playStates(def.states, def.animations);
     for (const body of this.fighters.bodies) {
@@ -166,8 +166,8 @@ export class DebugScene implements Scene {
     if (typeof rules === "string") return rules;
     const own = await loadFighter(req.p1);
     if (typeof own === "string") return own;
-    const ownCharge = (await readData<RushFile>(`entities/${req.p1}/rush.json`))?.charge;
-    const p1 = tryRush(own, req, ownCharge);
+    const ownRush = (await readData<RushFile>(`entities/${req.p1}/rush.json`)) ?? {};
+    const p1 = tryRush(own, req, ownRush);
     if (typeof p1 === "string") return p1;
     const p2 = req.p2 === req.p1 ? own : await loadFighter(req.p2);
     if (typeof p2 === "string") return p2;
@@ -267,7 +267,7 @@ export class DebugScene implements Scene {
       travel,
       ctx.music,
       own,
-      ownCharge,
+      ownRush,
       situation,
     );
   }
@@ -485,18 +485,18 @@ function situationOf(r: DebugRequest): string[] {
  * rush when it picks none (`combat/rushSlots.ts`, `rushTempo.ts`) — or why it
  * cannot. Untouched when the panel asks for nothing.
  */
-/** The enders a fighter charges, as his `rush.json` has them; none without one. */
-type Charges = RushFile["charge"];
+/** What of a fighter's `rush.json` a rush tried is made again with: the enders he charges, his back + Smash. */
+type OwnRush = Pick<RushFile, "charge" | "back">;
 
-function tryRush(def: EntityDef, req: DebugRequest, charge: Charges): EntityDef | string {
+function tryRush(def: EntityDef, req: DebugRequest, own: OwnRush): EntityDef | string {
   if (req.rush1 === undefined && req.tempo1 === undefined) return def;
   if (!def.states) return `${def.name}: no states.json to try a rush on`;
   const picks = req.rush1 === undefined ? picksOf(def.states) : readPicks(req.rush1, def.animations, HIT_TYPES);
   if (typeof picks === "string") return `${def.name}: ${picks}`;
   const animations = withTempo(def.animations, picks, req.tempo1 ?? 1);
   // his enders charged again from the new picks, or a charge holds the pose the old one had
-  const rushed = withRush(def.states, animations, def.attributes.hitstun, picks, stepOf(def.states));
-  return { ...def, animations, states: withCharges(rushed, animations, charge) };
+  const rushed = withRush(def.states, animations, def.attributes.hitstun, picks, stepOf(def.states), own.back);
+  return { ...def, animations, states: withCharges(rushed, animations, own.charge) };
 }
 
 /** A fighter's definition, or why it cannot fight. */

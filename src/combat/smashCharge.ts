@@ -1,6 +1,6 @@
 import type { StateDef, StatesFile, Transition } from "../entity/states";
 import { HIT_TYPES } from "./hitTypes";
-import { aimed, type Aim } from "./rushEntries";
+import { aimed, type Aim, KI_CHARGE } from "./rushEntries";
 import { AIMS, type Charged } from "./rushSlots";
 import type { ShakeDef } from "../camera/shake";
 import { startupOf, type AnimSteps } from "./swing";
@@ -159,7 +159,6 @@ const CHASE_HOLD = 12;
 /** Where he may be when the opponent flies off: off the blow, about on his feet, or falling off the last chase. */
 const CHASE_FROM = ["idle", "walk_fwd", "walk_back", "land", "jump_fall"];
 /** The ki charge (LB), which a direction + Smash breaks off into the blow at once. */
-const KI_CHARGE = ["charge_start", "charge"];
 /** Frames between puffs of a lunge's dust. */
 const DUST_EVERY = 4;
 /** The top level whitens the screen when it lands, as a beam does. */

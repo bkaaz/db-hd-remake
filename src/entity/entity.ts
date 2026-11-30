@@ -44,7 +44,7 @@ import type { FinaleDef } from "../match/finale";
 import { moveOf, type Shoved } from "../combat/corner";
 import { approachSpeed, rushing, rushStep } from "./approach";
 import { afterDefence, type ScalingTuning } from "../combat/scaling";
-import { RushRest } from "../combat/rushRest";
+import { AttackRest } from "../combat/attackRest";
 import { InputBuffer } from "../input/buffer";
 import { commandsMet, padFrame, PadHistory, tablesFor } from "../input/command";
 import { DoubleTap } from "../input/doubleTap";
@@ -319,7 +319,7 @@ export class Entity {
   private arrived = false;
   /** The opponent's state let this one's held script go on (`freed`), this state. */
   private freed = false;
-  private readonly rushRest = new RushRest();
+  private readonly attackRest = new AttackRest();
   /** What this entity's `finale` has done, this state: its ball landed, it ended. */
   private finaleSaid = { ballLanded: false, finaleDone: false };
   /** Its state's clock and animation stand still — while Saiyan Meteor's ball flies. */
@@ -1729,7 +1729,7 @@ export class Entity {
   /** `restart` plays its animation from the top even when the state names the one already playing. */
   private enterState(restart = false): void {
     if (!this.sm) return;
-    this.rushRest.enter(this.sm.def);
+    this.attackRest.enter(this.sm.def);
     this.opened = false;
     const least = this.sm.def.stunsAtLeast;
     if (least) this.foeStun = { ...this.foeStun, atLeast: Math.max(this.foeStun.atLeast, least) };
@@ -2051,7 +2051,7 @@ export class Entity {
       }
       return;
     }
-    this.rushRest.tick();
+    this.attackRest.tick();
     if (this.burning) this.burnFrame++;
     // an object's palette run, every 4 frames of its life ($01:84EF)
     if (this.def.attributes.shimmer) {
@@ -2149,7 +2149,7 @@ export class Entity {
         blocked: this.swing.blocked,
         arrived: this.arrived,
         freed: this.freed,
-        rushRest: this.rushRest.resting,
+        restingFrom: this.attackRest.from,
         ...this.finaleSaid,
         health: this.hp,
         ki: this.ki,

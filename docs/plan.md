@@ -19,10 +19,8 @@ is beside each.
 
 1. **A5 and A6 for the other fighters** (§2; Goku's are picked): the
    owner's, in the editor from §2's candidates.
-2. **The four Smashes** (§3, §4, §9 "where a chase starts"): S tapped floors,
-   charged stuns; ↓ S the launcher and anti-air; ← S and ← Ki the fighter's
-   own, from the list of roles; the hop of Smash alone goes. Animations the
-   owner's.
+2. **← Ki the fighter's own** (§4): Goku's Large Ki Blast, Gohan's Renzoku, in
+   place of the upward Kamehameha and Masenko; where a chase starts (§9).
 3. **The homing dash** (§5): Charge + → for ki, stopping at his R1's reach;
    Charge + ← away; a hurt box in flight; two dashes clash.
 4. **One budget of two extensions a combo** (§9): a chase, the stun, a dash
