@@ -114,16 +114,16 @@
     "anim": "m25"
   },
   "hurt_heavy_air": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "juggle": {
     "anim": "m25"
   },
   "launched": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "blown": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "wall_bounce": {
     "anim": "m25"

@@ -1,12 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
+import { inTableOrder } from "../rom/entries";
 import { generatedFighters } from "../rom/fighterStates";
 import { chainLinks, stoppedAdvantage, type AnimSteps } from "./chains";
 import { rushReach, thrownPast, type ReachAnim } from "./rushReach";
 import { withHitTypes } from "./hitTypes";
 import { aimed } from "./rushEntries";
-import { AIMS, CLOSE, DEFAULT_STEP, ENDERS, RUSH, SLOTS, withRush, type BlowAnim, type RushFile } from "./rushSlots";
+import { AIMS, CLOSE, DEFAULT_STEP, ENDERS, PLAIN, RUSH, SLOTS, withRush, type BlowAnim, type RushFile } from "./rushSlots";
 import { withCharge } from "./smashCharge";
 
 /**
@@ -16,13 +17,18 @@ import { withCharge } from "./smashCharge";
  */
 
 const read = <T>(name: string, file: string): T => JSON.parse(readFileSync(`data/entities/${name}/${file}`, "utf8")) as T;
+/** His command table's moves, none where he has no commands.json. */
+const commandsOf = (name: string) =>
+  existsSync(`data/entities/${name}/commands.json`) ? read<{ commands: { move: string }[] }>(name, "commands.json").commands.map((c) => ({ move: parseInt(c.move, 16) })) : [];
 
 function fighter(name: string) {
   const states = withHitTypes(read<StatesFile>(name, "states.json"));
   const anims = read<Record<string, AnimSteps>>(name, "animations.json");
   const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
   // the rush's own links, slot to slot: a special off one of them is out of it
-  const links = chainLinks(states, anims, hitstun).filter((l) => (SLOTS as readonly string[]).includes(l.from) && (SLOTS as readonly string[]).includes(l.to));
+  // Smash alone is no link of the rush: its way in is its own
+  const linked: readonly string[] = SLOTS.filter((s) => s !== PLAIN);
+  const links = chainLinks(states, anims, hitstun).filter((l) => linked.includes(l.from) && linked.includes(l.to));
   return { states, links, rush: read<RushFile>(name, "rush.json") };
 }
 
@@ -81,7 +87,8 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     const disk = read<StatesFile>(name, "states.json");
     const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back);
     const charged = (rush.charge ?? []).reduce((f, c) => (typeof c === "string" ? withCharge(f, anims, c) : withCharge(f, anims, c.ender, c)), rushed);
-    expect(charged).toEqual(disk);
+    // his commands' entries put back in the table's order, as `npm run states` does last (`rom/compose.ts`)
+    expect(inTableOrder(charged, commandsOf(name))).toEqual(disk);
   });
 
   it("leaves no advantage if it stops before its last blow: no loop back into A1 (audit 2026-11-29, §10)", () => {

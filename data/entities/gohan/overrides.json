@@ -125,10 +125,6 @@
   "ko_down": {
     "holdStep": 2
   },
-  "smash": {
-    "anim": "b_bk2s",
-    "damage": 14
-  },
   "rush_1": {
     "transitions": [
       {

@@ -23,6 +23,9 @@
     "rush_6": {
       "anim": "b_flip"
     },
+    "smash": {
+      "anim": "b_dash"
+    },
     "smash_1": {
       "anim": "m93",
       "type": "stagger"
@@ -50,7 +53,8 @@
       "chargeShake": {
         "pattern": 3,
         "frames": 24
-      }
+      },
+      "fullCry": "line_12"
     }
   ],
   "back": "aerial_kick"

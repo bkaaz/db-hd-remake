@@ -169,22 +169,6 @@ describe("withCharge", () => {
   it("will not charge a wind-up too short to stop on", () => {
     expect(() => withCharge(file, { s3: { steps: [{ dur: 2 }, { dur: 6, boxes: [hit] }] } }, "smash_3")).toThrow(/too short to stop on/);
   });
-
-  it("holds and lets go of another animation where one is named, the tap deciding on its own wind-up", () => {
-    // the charged one: a stance 6, a step 4, its blow 8 — stopped on the stance, the blow 4 frames after he lets go
-    const dash = { ...anims, dash: { steps: [{ dur: 6 }, { dur: 4 }, { dur: 8, boxes: [hit] }, { dur: 6 }] } };
-    const two = withCharge(file, dash, "smash_3", { chargedAnim: "dash", stopOn: 0 });
-    expect(two.states.smash_3.anim).toBe("s3");
-    expect(two.states.smash_3.transitions?.[2]).toEqual({ when: ["frames:3", "!frames:5", "held:smash"], to: "smash_3_charge_0" });
-    expect([0, 1, 2, 3].map((n) => [two.states[`smash_3_charge_${n}`].anim, two.states[`smash_3_charge_${n}`].holdStep])).toEqual([
-      ["dash", 0],
-      ["dash", 0],
-      ["dash", 0],
-      ["dash", 0],
-    ]);
-    expect([0, 1, 2, 3].map((n) => two.states[`smash_3_lv${n}`].anim)).toEqual(["dash", "dash", "dash", "dash"]);
-    expect(two.states.smash_3_charge_2.stunsAtLeast).toBe(made.states.smash_3_charge_2.stunsAtLeast! + 4);
-  });
 });
 
 describe("withCharge on S1", () => {

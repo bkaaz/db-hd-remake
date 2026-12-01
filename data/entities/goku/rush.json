@@ -25,6 +25,9 @@
     "rush_6": {
       "anim": "b_9f"
     },
+    "smash": {
+      "anim": "b_74w"
+    },
     "smash_1": {
       "anim": "b_116",
       "type": "stagger"

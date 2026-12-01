@@ -221,7 +221,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -409,7 +408,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -593,7 +591,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -769,7 +766,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -907,7 +903,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -1037,7 +1032,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"

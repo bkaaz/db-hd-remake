@@ -136,7 +136,8 @@ him (`launch`) for a ki follow-up — provisional, as `EFFECTS`
 in `combat/rushSlots.ts` says; the panel tries another effect on any slot.
 Goku's S3 cancels into back + Ki, and every A and S of his into forward + Ki,
 from the frame its hit box is gone (owner, 2026-11-25); Gohan's the same
-(2026-11-26). Back + Ki is his own there as everywhere: Goku's Large Ki
+(2026-11-26); Vegeta's and Vegetto's A into X1, their Final Flash and Final
+Kamehameha (2026-12-01). Back + Ki is his own there as everywhere: Goku's Large Ki
 Blast, Gohan's Renzoku (owner, 2026-11-30). A slot's own ways out stay through a new pick.
 
 **A direction + Smash asks for an ender wherever Smash is pressed** (owner,
@@ -149,16 +150,16 @@ a dash-in, a blow of several hits, a push away — Goku's Spin Kick, an
 overhead that beats a crouch, slow enough to see, 10 + 6; Gohan's Knee
 Slasher, a dash-in; Vegeta's Energy Field, a push away, 20, in the air as on
 the ground (owner, 2026-11-30); Vegetto's Aerial Kick, kicks rising up and
-across, 6 + 6 + 6 + 8 (owner, 2026-12-01). Off any blow of the rush too, never out of the ki charge, whose ways
+across, 6 + 6 + 6 + 8, in the air from its second (owner, 2026-12-01). Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
 `specials.json`; owner, 2026-11-30: from high up it looked wrong): the
 original's knee, slash and rise up and across, 10 + 8 + 6 — the whole of it
 about 9% of a bar, below a rush and its Smash (owner, 2026-11-30). A press made on the way down
 waits for it; without a hit, or without Smash, the landing's frames are the
-price of the miss. The
-direction counts alone, so down-back + S crouching is still the crouching
-Smash. It wins over a command of the cartridge on → + S: Goku's Double Kick
+price of the miss. Down-back
+counts as back (owner, 2026-12-01), crouching too; down-forward is neither,
+and plays Smash alone. It wins over a command of the cartridge on → + S: Goku's Double Kick
 and Vegetto's Forward Kick have no way in. A depth's window is timed by its
 own ways on, Attack and, off every blow but the line's last, every ender
 (owner, 2026-11-29) — narrowed as far as the frame the blow can first land;
@@ -227,8 +228,8 @@ or breaking off the ki charge.
 audit §3): the tap a knockdown (`down`), the attacker's momentum, an ending;
 held, every level a stun (`crumple`), a new combo's opening, its top breaking
 a guard — the easiest input the strongest tool, its price the time held. Its
-blow is the punch that was S2's: Goku's `b_74w`, Gohan's `b_bk2s` (their
-`overrides.json`), 14 like an ender. The hop that was Goku's Smash alone
+blow is the punch that was S2's: Goku's `b_74w`, Gohan's `b_bk2s` — S0, a
+pick of his `rush.json` and the panel (owner, 2026-12-01) — 14 like an ender. The hop that was Goku's Smash alone
 (`m9f`) is his A6's knee now, Gohan's Zankuu Kyaku a blow for his rush to
 pick. An ender new to a rush takes only Smash's
 blow — its cost, sounds and type — never how it moves (`rushSlots.ts`).

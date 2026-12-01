@@ -274,7 +274,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -505,7 +504,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -732,7 +730,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -913,7 +910,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -1055,7 +1051,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -1194,7 +1189,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -1261,7 +1255,6 @@
           "when": [
             "frames:2",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1340,7 +1333,6 @@
           "when": [
             "frames:2",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1415,7 +1407,6 @@
           "when": [
             "frames:2",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1505,7 +1496,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1790,7 +1780,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1802,6 +1791,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",
@@ -1867,7 +1866,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1879,6 +1877,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",
@@ -1944,7 +1952,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1956,6 +1963,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",
@@ -3931,43 +3948,6 @@
           "to": "idle"
         }
       ]
-    },
-    "big_bang": {
-      "anim": "mad",
-      "vel": [
-        0,
-        0
-      ],
-      "turn": false,
-      "cost": 10,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "big_bang_2"
-        }
-      ]
-    },
-    "big_bang_2": {
-      "anim": "mad_2",
-      "vel": [
-        0,
-        0
-      ],
-      "turn": false,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ],
-      "fires": {
-        "spawn": "vegeta_big_bang",
-        "at": [
-          40,
-          -104
-        ],
-        "state": "fly"
-      }
     },
     "final_flash": {
       "anim": "mac",
@@ -6697,7 +6677,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
@@ -7358,7 +7337,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -7370,6 +7348,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",
@@ -7435,7 +7423,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -7447,6 +7434,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",
@@ -7505,7 +7502,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -7517,6 +7513,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_flash"
         },
         {
           "when": "animEnd",

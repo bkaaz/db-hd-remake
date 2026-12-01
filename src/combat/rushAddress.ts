@@ -1,16 +1,18 @@
 import type { StatesFile } from "../entity/states";
-import { CLOSE, ENDERS, RUSH, ruleType, SLOTS, type Pick, type Picks, type Slot } from "./rushSlots";
+import { CLOSE, ENDERS, PLAIN, RUSH, ruleType, SLOTS, type Pick, type Picks, type Slot } from "./rushSlots";
 
 /**
  * A rush's picks as people and addresses spell them: `A1`–`A6` for Attack's
- * line, `A1c` for A1 thrown close, `S1`–`S3` for Smash off each depth —
+ * line, `A1c` for A1 thrown close, `S0` for Smash alone, `S1`–`S3` for Smash
+ * with a direction off each depth —
  * `A1=m90,A1c=b_knee,A2=m92,S1=m93:knockback`
  * in the scene's address, a line of the same words to hand over.
  */
 
-/** `A1` for rush_1, `A1c` for its close one, `S2` for smash_2. */
+/** `A1` for rush_1, `A1c` for its close one, `S0` for Smash alone, `S2` for smash_2. */
 export function labelOf(slot: Slot): string {
   if (slot === CLOSE) return "A1c";
+  if (slot === PLAIN) return "S0";
   const at = RUSH.indexOf(slot as (typeof RUSH)[number]);
   return at >= 0 ? `A${at + 1}` : `S${ENDERS.indexOf(slot as (typeof ENDERS)[number]) + 1}`;
 }
@@ -27,9 +29,11 @@ export function picksOf(file: StatesFile): Picks {
   const picks: Picks = {};
   const into = Object.values(file.states).some((d) => (d.transitions ?? []).some((t) => t.to === CLOSE));
   const reached = new Set<string>(["rush_1", ...(into ? [CLOSE] : [])]);
+  // Smash alone is his wherever he has one: no cancel needs to lead to it
+  if (file.states[PLAIN]) picks[PLAIN] = { anim: file.states[PLAIN].anim };
   for (const slot of SLOTS) {
     const def = file.states[slot];
-    if (!def || !reached.has(slot)) continue;
+    if (slot === PLAIN || !def || !reached.has(slot)) continue;
     const at = slot === CLOSE ? 0 : RUSH.indexOf(slot as (typeof RUSH)[number]);
     const next = RUSH[at + 1];
     const last = at >= 0 && !(def.transitions ?? []).some((t) => t.to === next && [t.when].flat().includes("cancelable"));
@@ -54,7 +58,7 @@ export function readPicks(text: string, anims: Record<string, unknown>, types: R
     const [label, what = ""] = part.split("=");
     const [anim, type] = what.split(":");
     const slot = SLOT_OF.get(label);
-    if (!slot) return `rush: no slot "${label}" — A1–A6, S1–S3`;
+    if (!slot) return `rush: no slot "${label}" — A1–A6, S0–S3`;
     if (!(anim in anims)) return `rush: no animation ${anim}`;
     if (type !== undefined && !(type in types)) return `rush: no hit type ${type}`;
     picks[slot] = { anim, ...(type !== undefined && { type }) } satisfies Pick;

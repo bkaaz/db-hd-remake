@@ -1,5 +1,5 @@
 import { labelOf } from "../combat/rushAddress";
-import { ENDERS, SLOTS, type BlowAnim, type Picks, type Slot } from "../combat/rushSlots";
+import { ENDERS, PLAIN, SLOTS, type BlowAnim, type Picks, type Slot } from "../combat/rushSlots";
 import type { Box, FrameDef } from "../entity/entityFile";
 
 /**
@@ -22,7 +22,8 @@ function landing(anim: BlowAnim): BlowAnim["steps"][number] | undefined {
 export function blowThumbs(picks: Picks, anims: Record<string, BlowAnim>, sheet: HTMLCanvasElement | null, frames: Record<string, FrameDef>): HTMLElement {
   const rows = document.createElement("span");
   rows.className = "thumbs";
-  for (const row of [SLOTS.filter((s) => !(ENDERS as readonly Slot[]).includes(s)), ENDERS]) {
+  const smashes: readonly Slot[] = [PLAIN, ...ENDERS];
+  for (const row of [SLOTS.filter((s) => !smashes.includes(s)), smashes]) {
     const line = document.createElement("span");
     if (sheet) line.append(...row.filter((s) => picks[s]).map((s) => blowThumb(labelOf(s), anims[picks[s]!.anim], sheet, frames)));
     rows.append(line);

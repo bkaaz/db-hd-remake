@@ -55,6 +55,13 @@ describe("withRush", () => {
     expect(exits(standing, "rush_1").some((e) => e.includes("!resting"))).toBe(false);
   });
 
+  it("gives Smash alone the blow picked for S0 at an ender's damage, its ways in left as they are", () => {
+    const plain = withRush(file, anims, 14, { ...three, smash: { anim: "s" } }, step);
+    expect([plain.states.smash.anim, plain.states.smash.damage, plain.states.smash.type]).toEqual(["s", 14, "heavy"]);
+    expect(exits(plain, "smash")).toEqual(exits(made, "smash"));
+    expect(made.states.smash.anim).toBe("x");
+  });
+
   it("stops Attack's line at the first slot not picked", () => {
     const gap = withRush(file, anims, 14, { rush_1: { anim: "a" }, rush_3: { anim: "c" } }, step);
     expect(exits(gap, "rush_1")).toEqual(["cancelable+pressed:smash>smash", "animEnd>idle"]);
@@ -116,7 +123,7 @@ describe("withRush", () => {
       expect(exits(deep, "rush_2")).toEqual([
         "cancelable+pressed:attack>rush_3",
         "cancelable+held:fwd+!held:down+!held:up+pressed:smash>smash_1",
-        "cancelable+held:back+!held:down+!held:up+pressed:smash>smash_2",
+        "cancelable+held:back+!held:up+pressed:smash>smash_2",
         "cancelable+held:down+!held:fwd+!held:back+pressed:smash>smash_3",
         "cancelable+pressed:smash>smash",
         "animEnd>idle",

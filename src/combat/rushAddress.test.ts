@@ -6,8 +6,9 @@ const anims = { m90: 1, m92: 1, m93: 1 };
 const types = { knockback: 1, down: 1 };
 
 describe("the picks in words", () => {
-  it("names Attack's slots A1–A4 and Smash's S1–S3", () => {
-    expect([labelOf("rush_1"), labelOf("rush_1_close"), labelOf("rush_4"), labelOf("smash_1"), labelOf("smash_3")]).toEqual(["A1", "A1c", "A4", "S1", "S3"]);
+  it("names Attack's slots A1–A4, Smash alone S0 and Smash's enders S1–S3", () => {
+    expect([labelOf("rush_1"), labelOf("rush_1_close"), labelOf("rush_4"), labelOf("smash"), labelOf("smash_1"), labelOf("smash_3")]).toEqual(["A1", "A1c", "A4", "S0", "S1", "S3"]);
+    expect(readPicks("S0=m93", anims, types)).toEqual({ smash: { anim: "m93" } });
   });
 
   it("writes them for the address and reads them back", () => {

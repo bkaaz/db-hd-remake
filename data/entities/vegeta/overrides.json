@@ -124,8 +124,58 @@
       0
     ]
   },
-  "smash": {
-    "anim": "b_9a",
-    "damage": 14
+  "rush_1": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_flash"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
+  },
+  "rush_2": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_flash"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
+  },
+  "rush_3": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_flash"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
   }
 }

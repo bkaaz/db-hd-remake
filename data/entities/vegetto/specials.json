@@ -115,6 +115,29 @@
       ],
       "when": [
         "frames:2",
+        "held:back",
+        "!held:up",
+        "pressed:smash"
+      ],
+      "to": "aerial_kick_2"
+    },
+    {
+      "from": [
+        "@fall"
+      ],
+      "when": [
+        "held:back",
+        "!held:up",
+        "pressed:smash"
+      ],
+      "to": "aerial_kick_2"
+    },
+    {
+      "from": [
+        "@jump"
+      ],
+      "when": [
+        "frames:2",
         "held:fwd",
         "!held:down",
         "!held:up",
@@ -660,65 +683,6 @@
         "from": 14
       }
     },
-    "big_bang": {
-      "anim": "maf",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "cost": 10,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "big_bang_2"
-        }
-      ]
-    },
-    "big_bang_2": {
-      "anim": "maf_2",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "fires": {
-        "spawn": "vegetto_4_02",
-        "at": [
-          16,
-          -72
-        ],
-        "state": "fly"
-      },
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "big_bang_3"
-        }
-      ]
-    },
-    "big_bang_3": {
-      "anim": "maf_3",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "fires": {
-        "spawn": "vegetto_4_04",
-        "at": [
-          40,
-          -96
-        ],
-        "state": "fly"
-      },
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ]
-    },
     "geri_combo": {
       "anim": "ma5",
       "turn": false,
@@ -1148,7 +1112,14 @@
           "when": "frames:20",
           "to": "final_kame_2"
         }
-      ]
+      ],
+      "boosts": {
+        "hold": "blast",
+        "frames": 36,
+        "bar": 10,
+        "needs": 10
+      },
+      "charging": true
     },
     "final_kame_2": {
       "anim": "mae",
@@ -1176,7 +1147,8 @@
           "when": "frames:12",
           "to": "final_kame_3"
         }
-      ]
+      ],
+      "charging": true
     },
     "final_kame_3": {
       "anim": "mae",
@@ -1201,7 +1173,8 @@
           "when": "frames:4",
           "to": "final_kame_4"
         }
-      ]
+      ],
+      "charging": true
     },
     "final_kame_4": {
       "anim": "mae",

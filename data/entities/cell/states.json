@@ -236,7 +236,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -439,7 +438,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -638,7 +636,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -829,7 +826,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -982,7 +978,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -1127,7 +1122,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -2790,7 +2784,7 @@
       ]
     },
     "hurt_heavy_air": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -3.5,
@@ -2822,7 +2816,7 @@
       ]
     },
     "launched": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -0.67,
@@ -2838,7 +2832,7 @@
       ]
     },
     "blown": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -5,

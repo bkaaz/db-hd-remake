@@ -1,7 +1,7 @@
 import { HIT_TYPES } from "../combat/hitTypes";
 import { labelOf, picksLine, picksOf, readPicks, writePicks } from "../combat/rushAddress";
 import { candidates } from "../combat/blowCandidates";
-import { CLOSE, ENDERS, RUSH, SLOTS, stepOf, withRush, type BlowAnim, type Picks, type RushFile, type Slot } from "../combat/rushSlots";
+import { CLOSE, ENDERS, PLAIN, RUSH, SLOTS, stepOf, withRush, type BlowAnim, type Picks, type RushFile, type Slot } from "../combat/rushSlots";
 import { readData } from "../data/files";
 import { BASIC } from "../entity/basics";
 import type { StatesFile } from "../entity/states";
@@ -61,7 +61,7 @@ export class RushPicks {
     // a blow moves a place at a time, by trading with the slot under it in its own row of the tree
     const below = (slot: Slot): Slot | undefined => {
       if (slot === CLOSE) return undefined;
-      const row: readonly Slot[] = (RUSH as readonly Slot[]).includes(slot) ? RUSH : ENDERS;
+      const row: readonly Slot[] = (RUSH as readonly Slot[]).includes(slot) ? RUSH : [PLAIN, ...ENDERS];
       const under = row[row.indexOf(slot) + 1];
       // his own back + Smash in S2's place: nothing to trade with
       return under === "smash_2" && ownS2 ? undefined : under;

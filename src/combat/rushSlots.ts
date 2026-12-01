@@ -29,15 +29,21 @@ export const CLOSE = "rush_1_close";
 
 /** Whether `name` is one of Attack's blows of the rush, A1–A6 or the close A1: what pays its attacker ki on landing. */
 export const isRushBlow = (name: string): boolean => (RUSH as readonly string[]).includes(name) || name === CLOSE;
-export type Slot = (typeof RUSH)[number] | (typeof ENDERS)[number] | typeof CLOSE;
-export const SLOTS: readonly Slot[] = ["rush_1", CLOSE, ...RUSH.slice(1), ...ENDERS];
+/**
+ * Smash alone, S0 (owner, 2026-12-01): picked as a slot, but no ender — no
+ * direction asks for it and its ways in are the common states', so picking
+ * it gives the state only its blow.
+ */
+export const PLAIN = "smash";
+export type Slot = (typeof RUSH)[number] | (typeof ENDERS)[number] | typeof CLOSE | typeof PLAIN;
+export const SLOTS: readonly Slot[] = ["rush_1", CLOSE, ...RUSH.slice(1), PLAIN, ...ENDERS];
+/** The slots the rush links to and times its windows by: Smash alone has its own way in (`PLAIN_SMASH`). */
+const LINKED: readonly string[] = SLOTS.filter((s) => s !== PLAIN);
 
 /** What a slot plays, and how its blow is taken; no `type`, the slot's own. */
 export interface Pick {
   anim: string;
   type?: string;
-  /** What the blow puts out as it starts, for the look: Vegeta's A5, his Energy Dash's spray without its blow. */
-  fires?: StateDef["fires"];
 }
 /** A slot not picked is not in the rush: Attack's line stops at its first gap. */
 export type Picks = Partial<Record<Slot, Pick>>;
@@ -51,12 +57,6 @@ export interface Charged {
    * Zankuu Kyaku's leap (owner, 2026-11-26). Past it the wind-up plays on.
    */
   stopOn?: number;
-  /**
-   * What the charge holds and lets go of, where it is not the tap's blow: the
-   * tap decides on its own wind-up, then the charge stands in this one's —
-   * Vegetto's Smash alone, a punch tapped and a dash punch charged (owner, 2026-12-01).
-   */
-  chargedAnim?: string;
   /** Heard as the charge reaches its top level: Gohan's cry, his Rushing Suki Combo's (owner, 2026-11-27). */
   fullCry?: string;
   /** The backdrop's shake as its top level's blow lands, weaker and shorter at the second; none below (`camera/shake.ts`; owner, 2026-11-27). */
@@ -187,7 +187,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
   const enders = ENDERS.filter((e) => picks[e]);
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
-    const { anim, type: picked, fires } = picks[slot]!;
+    const { anim, type: picked } = picks[slot]!;
     const startup = startupOf(anims[anim]);
     const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
@@ -200,7 +200,6 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       anim,
       ...((picked ?? type) !== undefined && { type: picked ?? type }),
       ...(velAt && { velAt }),
-      ...(fires && { fires }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
       rests: ATTACK_REST,
       restsAs: "rush",
@@ -236,7 +235,8 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   }
   closeIn(states, CLOSE, line.length > 0 && !!picks[CLOSE]);
   // Smash alone rests too, its charge's levels taking it over (`smashCharge.ts`); his own back + Smash all through
-  if (states.smash) states.smash = { ...states.smash, rests: ATTACK_REST, restsAs: "smash" };
+  const plain = picks[PLAIN];
+  if (states.smash) states.smash = { ...states.smash, ...(plain && { anim: plain.anim, damage: ENDER_DAMAGE, ...(plain.type && { type: plain.type }) }), rests: ATTACK_REST, restsAs: "smash" };
   if (back) restsAlong(states, back);
   aimsIn(states, [...enders.map((e): [string, Aim] => [e, AIMS[e]]), ...(back ? [[back, "back"] as [string, Aim]] : [])], [...ENDERS, ...(back ? [back] : [])]);
   // not out of the ki charge, whose ways into an ender withCharge makes, and only those
@@ -342,7 +342,7 @@ function followUps(def: StateDef | undefined, back?: string): Transition[] {
 }
 
 function isFollowUp(t: Transition): boolean {
-  return t.when !== "animEnd" && !(SLOTS as readonly string[]).includes(t.to) && !isPlainSmash(t);
+  return t.when !== "animEnd" && !LINKED.includes(t.to) && !isPlainSmash(t);
 }
 
 /**
@@ -355,7 +355,7 @@ const isPlainSmash = (t: Transition) => t.to === PLAIN_SMASH.to && bare(t) === [
 /** The rush's links, slot to slot, with the sum each lives or dies by (`chainLinks`). */
 export function rushLinks(file: StatesFile, anims: Record<string, AnimSteps>, baseHitstun: number): Link[] {
   const from = new Set<string>([...RUSH, CLOSE]);
-  return chainLinks(withHitTypes(file), anims, baseHitstun).filter((l) => from.has(l.from) && (SLOTS as readonly string[]).includes(l.to));
+  return chainLinks(withHitTypes(file), anims, baseHitstun).filter((l) => from.has(l.from) && LINKED.includes(l.to));
 }
 
 /**

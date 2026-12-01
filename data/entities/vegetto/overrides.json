@@ -104,16 +104,16 @@
     "anim": "m25"
   },
   "hurt_heavy_air": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "juggle": {
     "anim": "m25"
   },
   "launched": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "blown": {
-    "anim": "m25"
+    "anim": "m25_hit"
   },
   "wall_bounce": {
     "anim": "m25"
@@ -130,8 +130,58 @@
   "slam_air": {
     "anim": "m25"
   },
-  "smash": {
-    "anim": "b_dash",
-    "damage": 14
+  "rush_1": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_kame"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
+  },
+  "rush_2": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_kame"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
+  },
+  "rush_3": {
+    "transitions": [
+      {
+        "when": [
+          "cancelable",
+          "held:fwd",
+          "!held:down",
+          "!held:up",
+          "pressed:blast"
+        ],
+        "to": "final_kame"
+      },
+      {
+        "when": "animEnd",
+        "to": "idle"
+      }
+    ]
   }
 }

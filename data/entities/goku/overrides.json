@@ -52,9 +52,5 @@
         "to": "idle"
       }
     ]
-  },
-  "smash": {
-    "anim": "b_74w",
-    "damage": 14
   }
 }

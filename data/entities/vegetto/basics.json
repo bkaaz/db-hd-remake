@@ -5,6 +5,5 @@
   "116": {"parts": [{"from": "m9e", "steps": [1, 1], "hits": [], "durs": {"1": 6}}, {"from": "m9e", "steps": [4, 4], "durs": {"4": 8}}]},
   "85": {"from": "ma5", "steps": [1, 2], "durs": {"1": 6, "2": 8}},
   "flip": {"parts": [{"from": "ma6", "steps": [4, 7], "hits": [7, 7], "durs": {"4": 4, "7": 4, "5": 2}}, {"from": "ma2", "steps": [0, 3], "hits": []}]},
-  "145": {"parts": [{"from": "ma1", "steps": [0, 0], "durs": {"0": 9}}, {"from": "ma1", "steps": [3, 6], "durs": {"3": 6, "6": 6}, "sfx": {"3": [7]}}]},
   "dash": {"from": "ma7", "steps": [0, 3], "durs": {"0": 6, "2": 10, "3": 6}}
 }

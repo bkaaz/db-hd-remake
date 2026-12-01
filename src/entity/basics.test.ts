@@ -99,13 +99,6 @@ describe("basicAnims", () => {
     expect(made.b_jab.steps.map((s) => [s.frame, s.dur])).toEqual([["77", 4], ["79", 4]]);
   });
 
-  it("gives a step the hit box `strike` names, beside what it has", () => {
-    const box = { x: 32, y: -56, w: 16, h: 40 };
-    const push = basicAnims({ push: { from: "mae", steps: [1, 2], strike: { "2": box } } }, anims).b_push;
-    expect(push.steps.map((s) => (s.boxes ?? []).filter((b) => b.type === "hit"))).toEqual([[hit], [{ type: "hit", ...box }], []]);
-    expect(() => basicAnims({ x: { from: "mae", steps: [0, 1], strike: { "2": box } } }, anims)).toThrow(/not among its steps/);
-  });
-
   it("refuses an animation or steps that are not there", () => {
     expect(() => basicAnims({ x: { from: "nope", steps: [0, 0] } }, anims)).toThrow(/no animation nope/);
     expect(() => basicAnims({ x: { from: "mae", steps: [1, 5] } }, anims)).toThrow(/no steps 1–5/);

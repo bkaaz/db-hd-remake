@@ -18,9 +18,9 @@ export const bare = (t: Transition): string => [t.when].flat().filter((w) => !w.
 /** A direction held alone, as the specials ask for one (`combat.md`, The buttons). */
 export type Aim = "back" | "fwd" | "down";
 
-/** Smash with `aim` held alone: down-back is neither back nor down. */
+/** Smash with `aim` held: down-back is back, never down (owner, 2026-12-01); down-forward neither. */
 export function aimed(aim: Aim): string[] {
-  const others = aim === "down" ? ["!held:fwd", "!held:back"] : ["!held:down", "!held:up"];
+  const others = aim === "down" ? ["!held:fwd", "!held:back"] : aim === "back" ? ["!held:up"] : ["!held:down", "!held:up"];
   return [`held:${aim}`, ...others, "pressed:smash"];
 }
 

@@ -224,7 +224,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -415,7 +414,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -602,7 +600,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -781,7 +778,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -922,7 +918,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -1056,7 +1051,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
@@ -1503,7 +1497,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1573,7 +1566,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1648,7 +1640,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],

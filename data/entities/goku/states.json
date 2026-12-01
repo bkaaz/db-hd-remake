@@ -241,7 +241,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -439,7 +438,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -633,7 +631,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -773,7 +770,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -875,7 +871,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -977,7 +972,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:spin_kick"
@@ -1469,7 +1463,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1556,7 +1549,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1643,7 +1635,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -3705,7 +3696,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -5238,7 +5228,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -5597,7 +5586,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -5680,7 +5668,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],

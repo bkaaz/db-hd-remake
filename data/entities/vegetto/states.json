@@ -268,7 +268,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -493,7 +492,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -714,7 +712,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -889,7 +886,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -1026,7 +1022,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -1155,7 +1150,6 @@
         {
           "when": [
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
@@ -1209,6 +1203,15 @@
         {
           "when": [
             "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "aerial_kick_2"
+        },
+        {
+          "when": [
+            "frames:2",
             "pressed:attack"
           ],
           "to": "jump_y"
@@ -1256,6 +1259,15 @@
         {
           "when": [
             "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "aerial_kick_2"
+        },
+        {
+          "when": [
+            "frames:2",
             "pressed:attack"
           ],
           "to": "jump_fwd_y"
@@ -1295,6 +1307,15 @@
             "pressed:smash"
           ],
           "to": "slashdown_kick"
+        },
+        {
+          "when": [
+            "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "aerial_kick_2"
         },
         {
           "when": [
@@ -1367,6 +1388,14 @@
             "pressed:smash"
           ],
           "to": "slashdown_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "aerial_kick_2"
         },
         {
           "when": "pressed:attack",
@@ -1647,7 +1676,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1659,6 +1687,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -1724,7 +1762,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1736,6 +1773,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -1801,7 +1848,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -1813,6 +1859,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -3194,7 +3250,7 @@
       ]
     },
     "hurt_heavy_air": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -3.5,
@@ -3226,7 +3282,7 @@
       ]
     },
     "launched": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -0.67,
@@ -3242,7 +3298,7 @@
       ]
     },
     "blown": {
-      "anim": "m25",
+      "anim": "m25_hit",
       "rank": 3,
       "launch": [
         -5,
@@ -4369,65 +4425,6 @@
         "from": 14
       }
     },
-    "big_bang": {
-      "anim": "maf",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "cost": 10,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "big_bang_2"
-        }
-      ]
-    },
-    "big_bang_2": {
-      "anim": "maf_2",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "fires": {
-        "spawn": "vegetto_4_02",
-        "at": [
-          16,
-          -72
-        ],
-        "state": "fly"
-      },
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "big_bang_3"
-        }
-      ]
-    },
-    "big_bang_3": {
-      "anim": "maf_3",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "fires": {
-        "spawn": "vegetto_4_04",
-        "at": [
-          40,
-          -96
-        ],
-        "state": "fly"
-      },
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ]
-    },
     "geri_combo": {
       "anim": "ma5",
       "turn": false,
@@ -4765,7 +4762,14 @@
           "when": "frames:20",
           "to": "final_kame_2"
         }
-      ]
+      ],
+      "boosts": {
+        "hold": "blast",
+        "frames": 36,
+        "bar": 10,
+        "needs": 10
+      },
+      "charging": true
     },
     "final_kame_2": {
       "anim": "mae",
@@ -4793,7 +4797,8 @@
           "when": "frames:12",
           "to": "final_kame_3"
         }
-      ]
+      ],
+      "charging": true
     },
     "final_kame_3": {
       "anim": "mae",
@@ -4818,7 +4823,8 @@
           "when": "frames:4",
           "to": "final_kame_4"
         }
-      ]
+      ],
+      "charging": true
     },
     "final_kame_4": {
       "anim": "mae",
@@ -5914,7 +5920,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -5926,6 +5931,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -5991,7 +6006,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -6003,6 +6017,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -6061,7 +6085,6 @@
           "when": [
             "cancelable",
             "held:back",
-            "!held:down",
             "!held:up",
             "pressed:smash"
           ],
@@ -6073,6 +6096,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "final_kame"
         },
         {
           "when": "animEnd",
@@ -7589,7 +7622,8 @@
           "when": "frames:15",
           "to": "smash_lv3"
         }
-      ]
+      ],
+      "sound": "line_12"
     },
     "smash_lv0": {
       "anim": "b_dash",

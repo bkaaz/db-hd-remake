@@ -12,8 +12,9 @@ const ground = (): Record<string, StateDef> => ({
 });
 
 describe("aimed", () => {
-  it("asks for the direction alone: down-back is neither back nor down", () => {
-    expect(aimed("back")).toEqual(["held:back", "!held:down", "!held:up", "pressed:smash"]);
+  it("takes down-back as back, never as down; down-forward as neither (owner, 2026-12-01)", () => {
+    expect(aimed("back")).toEqual(["held:back", "!held:up", "pressed:smash"]);
+    expect(aimed("fwd")).toEqual(["held:fwd", "!held:down", "!held:up", "pressed:smash"]);
     expect(aimed("down")).toEqual(["held:down", "!held:fwd", "!held:back", "pressed:smash"]);
   });
 });

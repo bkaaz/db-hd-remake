@@ -19,18 +19,11 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-- **Vegeta's and Vegetto's states.json are not what their rush.json makes**
-  — *annoying*. Found 2026-11-30: `npm run states` writes the vanish and
-  dash entries of `idle`, `walk_fwd`, `walk_back` and `jump_fall` (Vegetto:
-  his commands' entries, and back + S's) in another order than `withRush` +
-  `withCharge` do, so `rush.test.ts`'s "made again" fails for them whatever
-  their picks; the same entries, only reordered.
 - **Back + S sometimes plays plain S** — *annoying*. Seen by the owner
   2026-11-30. Read from the states, not yet recorded: a directed Smash
-  resting (`!resting:knee_slasher` for its 30 frames) or back with down held
-  (neither back's nor down's way takes a diagonal) falls through to
-  `pressed:smash`, which asks no direction. The same for forward + S. To
-  settle with the owner: a diagonal doing nothing, or counting as back.
+  resting (`!resting:knee_slasher` for its 30 frames) falls through to
+  `pressed:smash`, which asks no direction. The same for forward + S.
+  Down-back counts as back since 2026-12-01; the rest is left.
 - **Hit in the air, he is on the ground at once** — *breaks play*. Gohan
   (player one) in the air, Goku's punch lands on him: Gohan's reaction plays
   standing on the floor, as if teleported down, instead of reeling in the air.

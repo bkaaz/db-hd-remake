@@ -182,7 +182,7 @@ export function withCharges(file: StatesFile, anims: Record<string, AnimSteps>, 
 }
 
 /** `file` with `ender` charged: its holds, its releases, and its way into them. */
-export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, chargedAnim, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises }: ChargeOptions = {}): StatesFile {
+export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises }: ChargeOptions = {}): StatesFile {
   const sending = SENDING[ender];
   if (!sending) throw new Error(`${ender} does not charge: ${CHARGEABLE.join(", ")} do`);
   const s3 = file.states[ender];
@@ -195,14 +195,11 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
   // what this puts on the ender, to take out before putting it back
   const ours = (t: Transition) =>
     t.to.startsWith(`${ender}_charge_`) || t.to === vanish || (t.to === release(0) && [t.when].flat()[0] === "held:boost");
-  // the tap decides on its own wind-up; the charge holds and lets go of its own look, the tap's where none is named
-  const look = chargedAnim ?? s3.anim;
-  const tap = shapeOf(s3.anim, anims, chargedAnim ? undefined : stopOn);
-  const charged = chargedAnim ? shapeOf(chargedAnim, anims, stopOn) : tap;
+  const shape = shapeOf(s3.anim, anims, stopOn);
   const others = (s3.transitions ?? []).filter((t) => !ours(t));
   // asked only while he is still winding up: a press held after the blow is
   // out starts nothing, or it strikes twice (owner's recording, 2026-11-26)
-  const held = (to: string, extra: string[] = []): Transition => ({ when: [`frames:${tap.decide}`, `!frames:${tap.poseEnd}`, "held:smash", ...extra], to });
+  const held = (to: string, extra: string[] = []): Transition => ({ when: [`frames:${shape.decide}`, `!frames:${shape.poseEnd}`, "held:smash", ...extra], to });
   // the reaction each level sends him into, and how far: its own launch scaled
   const scaled = (v: number | null, by: number) => (v === null ? null : Math.round(v * by * 100) / 100);
   const sent = (level: number): Partial<StateDef> => {
@@ -255,11 +252,11 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       replays: true,
       // the tap is the level-0 blow too, not only what the charge lets go of
       ...(sending.push?.[0] !== undefined && { pushes: sending.push[0] }),
-      ...swingAt(tap, tap.poseEnd),
+      ...swingAt(shape, shape.poseEnd),
       boosts: { hold: "smash", frames: FULL, bar: AT_ONCE_COST, needs: boostCost },
-      ...lunge(0, tap.startup, tap),
+      ...lunge(0, shape.startup, shape),
       // a frame before the blow is out: in the air when it lands, or there is no flight to take him along on
-      ...hop(0, tap.startup - 1, tap.startup, tap),
+      ...hop(0, shape.startup - 1, shape.startup, shape),
       transitions: [
         // the boost is asked as the blow begins, never once it is under way
         { when: ["held:boost", "!frames:1", `!ki:${boostCost}`], to: release(0) },
@@ -279,11 +276,11 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
     states[name] = { ...states[name], transitions: [...rest.slice(0, after), aim, ...rest.slice(after)] };
   }
   const holdState = (level: number, to: string, after: number): StateDef => ({
-    anim: look,
+    anim: s3.anim,
     vel: [0, 0],
     turn: false,
-    holdStep: charged.pose,
-    ...swingAt(charged),
+    holdStep: shape.pose,
+    ...swingAt(shape),
     // no blow: the animation's hit box is past the step it holds
     damage: 0,
     braces: BRACE_COST,
@@ -298,12 +295,12 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       { when: `frames:${after}`, to },
     ],
   });
-  states[hold(0)] = holdState(0, hold(1), LEVEL_AT[0] - tap.decide);
+  states[hold(0)] = holdState(0, hold(1), LEVEL_AT[0] - shape.decide);
   states[hold(1)] = holdState(1, hold(2), LEVEL_AT[1] - LEVEL_AT[0]);
   // begun in a combo: his stun stands still to the second level, which leaves him
   // enough of it to be hit by that level let go at once (`combat/stunHold.ts`)
   states[COMBO_HOLD] = { ...holdState(1, hold(2), COMBO_TO_SECOND), holdsStun: true };
-  states[hold(2)] = { ...holdState(2, hold(3), LEVEL_AT[2] - LEVEL_AT[1]), stunsAtLeast: charged.afterPose + STUN_MARGIN };
+  states[hold(2)] = { ...holdState(2, hold(3), LEVEL_AT[2] - LEVEL_AT[1]), stunsAtLeast: shape.afterPose + STUN_MARGIN };
   states[hold(3)] = { ...holdState(3, release(3), FULL - LEVEL_AT[2]), ...(fullCry && { sound: fullCry }) };
   for (let level = 0; level < 4; level++) {
     // the level's own launch, none of the plain blow's, and no boost of its own: it is let go of, not begun
@@ -311,15 +308,15 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
     const { transitions: _, launches: __, boosts: ___, replays: ____, ...blow } = s3;
     states[release(level)] = {
       ...blow,
-      anim: look,
+      anim: s3.anim,
       ...(s3.damage !== undefined && { damage: Math.round(s3.damage * DAMAGE[level]) }),
       // a level he paid ki to reach keeps the scaling's floor for paid blows
       ...(costOf(level) > 0 && { paid: true }),
       ...sent(level),
-      ...swingAt(charged, 0),
+      ...swingAt(shape, 0),
       // let go past the wind-up: the blow's pose comes at once
-      ...lunge(level, charged.afterPose, charged),
-      ...hop(level, Math.max(0, charged.afterPose - 1), charged.afterPose, charged),
+      ...lunge(level, shape.afterPose, shape),
+      ...hop(level, Math.max(0, shape.afterPose - 1), shape.afterPose, shape),
       ...(level === 3 && { hitFlash: TOP_FLASH }),
       ...(level >= EFFECTS_FROM && chargeLight && { hitLight: chargeLight, ...(level < 3 && { hitLightSize: LIGHT_SIZE[level] }) }),
       ...(level >= EFFECTS_FROM && chargeShake && { hitShake: shakeAt(chargeShake, level) }),
@@ -333,7 +330,7 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
   if (sending.chases) {
     const own = [ender, ...[0, 1, 2, 3].map(release)];
     const blowIn = (anim: string | undefined) => {
-      const its = anim ? anims[anim]?.steps : charged.steps;
+      const its = anim ? anims[anim]?.steps : shape.steps;
       if (!its) throw new Error(`${ender}'s chase names ${anim}, no animation of his`);
       const hits = (st: (typeof its)[number]) => (st.boxes ?? []).some((b) => b.type === "hit");
       const out = its.reduce((last, st, i) => (hits(st) ? i : last), -1);
