@@ -65,12 +65,6 @@
       0
     ]
   },
-  "rush_1": {
-    "damage": 24
-  },
-  "rush_3": {
-    "damage": 26
-  },
   "ki_fire": {
     "fires": {
       "at": [
@@ -135,5 +129,9 @@
   },
   "slam_air": {
     "anim": "m25"
+  },
+  "smash": {
+    "anim": "b_dash",
+    "damage": 14
   }
 }

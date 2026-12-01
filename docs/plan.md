@@ -17,7 +17,7 @@ Items 1–4 are `audit-2026-11-29-rush-smash.md` in slices, in this order (owner
 `glossary.md` as it lands, and the last one deletes the audit. The audit's §
 is beside each.
 
-1. **A5 and A6 for the other fighters** (§2; Goku's, Gohan's and Vegeta's are picked): the
+1. **A5 and A6 for the other fighters** (§2; Goku's, Gohan's, Vegeta's and Vegetto's are picked): the
    owner's, in the editor from §2's candidates.
 2. **One budget of two extensions a combo** (§9): a chase, the stun, a dash
    after a body in flight; the spike ends it; in the air after a dash

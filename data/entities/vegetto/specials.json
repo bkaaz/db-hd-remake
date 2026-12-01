@@ -1,6 +1,5 @@
 {
   "replaces": {
-    "smash": "0749fefe",
     "crouch_y": "73346a15",
     "crouch_b": "71759fae",
     "attack_x": "4ead24b4",
@@ -77,7 +76,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "big_bang"
+      "to": "kakusan"
     },
     {
       "from": [
@@ -396,7 +395,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 20,
+      "damage": 6,
       "transitions": [
         {
           "when": "landed",
@@ -412,7 +411,9 @@
           -0.75,
           -6
         ]
-      }
+      },
+      "rests": 30,
+      "restsAs": "aerial_kick"
     },
     "aerial_kick_2": {
       "anim": "ma4_2",
@@ -421,7 +422,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 20,
+      "damage": 6,
       "transitions": [
         {
           "when": "landed",
@@ -456,7 +457,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 20,
+      "damage": 6,
       "transitions": [
         {
           "when": "landed",
@@ -508,7 +509,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "down",
-      "damage": 26,
+      "damage": 8,
       "holdStep": 3,
       "transitions": [
         {
@@ -806,34 +807,6 @@
         }
       ],
       "catches": true
-    },
-    "smash": {
-      "anim": "m93",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "velAt": [
-        [
-          12,
-          2
-        ],
-        [
-          22,
-          0
-        ]
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "heavy",
-      "damage": 30,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ]
     },
     "crouch_y": {
       "anim": "m94",

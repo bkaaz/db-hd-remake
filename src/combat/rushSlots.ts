@@ -51,6 +51,12 @@ export interface Charged {
    * Zankuu Kyaku's leap (owner, 2026-11-26). Past it the wind-up plays on.
    */
   stopOn?: number;
+  /**
+   * What the charge holds and lets go of, where it is not the tap's blow: the
+   * tap decides on its own wind-up, then the charge stands in this one's —
+   * Vegetto's Smash alone, a punch tapped and a dash punch charged (owner, 2026-12-01).
+   */
+  chargedAnim?: string;
   /** Heard as the charge reaches its top level: Gohan's cry, his Rushing Suki Combo's (owner, 2026-11-27). */
   fullCry?: string;
   /** The backdrop's shake as its top level's blow lands, weaker and shorter at the second; none below (`camera/shake.ts`; owner, 2026-11-27). */

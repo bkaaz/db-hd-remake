@@ -1,13 +1,57 @@
 {
   "picks": {
-    "smash_1": {
-      "anim": "m93"
+    "rush_1": {
+      "anim": "b_90",
+      "type": "flinch"
     },
-    "smash_2": {
-      "anim": "m95"
+    "rush_2": {
+      "anim": "b_77",
+      "type": "flinch"
+    },
+    "rush_3": {
+      "anim": "b_74",
+      "type": "flinch"
+    },
+    "rush_4": {
+      "anim": "b_116",
+      "type": "flinch"
+    },
+    "rush_5": {
+      "anim": "b_85",
+      "type": "flinch"
+    },
+    "rush_6": {
+      "anim": "b_flip"
+    },
+    "smash_1": {
+      "anim": "m93",
+      "type": "stagger"
     },
     "smash_3": {
-      "anim": "m94"
+      "anim": "b_flip",
+      "type": "high"
     }
-  }
+  },
+  "charge": [
+    {
+      "ender": "smash_1",
+      "chaseAnim": "m97",
+      "chaseFalls": true,
+      "chaseDownAnim": "m96"
+    },
+    {
+      "ender": "smash_3",
+      "stopOn": 0
+    },
+    {
+      "ender": "smash",
+      "stopOn": 0,
+      "chargeLight": "ball",
+      "chargeShake": {
+        "pattern": 3,
+        "frames": 24
+      }
+    }
+  ],
+  "back": "aerial_kick"
 }
