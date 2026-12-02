@@ -10,7 +10,8 @@
     },
     "rush_3": {
       "anim": "b_slide",
-      "type": "flinch"
+      "type": "flinch",
+      "lunge": 4.4
     },
     "rush_4": {
       "anim": "b_knee",

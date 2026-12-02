@@ -29,12 +29,4 @@ because a number would only need translating back.
   standing on the floor, as if teleported down, instead of reeling in the air.
   Seen by the owner 2026-11-28; which punch (a standing one or a jump's?) and
   whether only Gohan does it, not yet known — a recording would say. Maybe
-  the same cause as the warnings below (`?`): a reaction with no air version
-  plays its ground one.
-- **The key sheet shows `?` for the dash** — *cosmetic*. Settings → keys: the
-  dash has no key by design (forward or back tapped twice, `doubleTap.ts`), but
-  `keySheet` prints its missing key and pad button as `?`.
-- **Console warnings for Gohan's smash** — *cosmetic, maybe more*. Debug scene
-  with Gohan: `[states] state "smash": "relaunch" but its reaction "lifted"
-  neither launches nor has an air version`, the same for `smash_lv0`–`smash_lv3`,
-  on every build of the scene.
+  a reaction with no air version plays its ground one (`?`).

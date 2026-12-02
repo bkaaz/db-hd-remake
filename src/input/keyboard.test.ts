@@ -75,6 +75,11 @@ describe("the settings panel", () => {
 });
 
 describe("keySheet", () => {
+  it("names every action by a key, the dash by its taps: never a ?", () => {
+    expect(keySheet().filter(([key, does]) => key.includes("?") || does.includes("?"))).toEqual([]);
+    expect(keySheet().find(([, does]) => does.startsWith("dash"))?.[0]).toBe("→→ ←←");
+  });
+
   it("names the key a fighter's states charge on", () => {
     // the sheet once said A+Z while every fighter charged on A+S
     const { states } = JSON.parse(readFileSync("data/entities/goku/states.json", "utf8")) as StatesFile;

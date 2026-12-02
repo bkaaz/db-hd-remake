@@ -4347,6 +4347,13 @@
       "transitions": [
         {
           "when": [
+            "held:boost",
+            "!ki:10"
+          ],
+          "to": "beam_go_s"
+        },
+        {
+          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -4356,7 +4363,14 @@
           "when": "frames:20",
           "to": "beam_cannon_2"
         }
-      ]
+      ],
+      "charging": true,
+      "boosts": {
+        "hold": "blast",
+        "frames": 51,
+        "bar": 10,
+        "needs": 10
+      }
     },
     "beam_cannon_2": {
       "anim": "mbc",
@@ -4434,7 +4448,8 @@
           "when": "frames:31",
           "to": "beam_cannon_3"
         }
-      ]
+      ],
+      "charging": true
     },
     "beam_cannon_3": {
       "anim": "mbc",

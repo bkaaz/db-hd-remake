@@ -3,6 +3,7 @@ import type { AnimInfo, StatesFile } from "../entity/states";
 import { DEFAULT_STEP, withRush, type BlowAnim, type RushFile } from "../combat/rushSlots";
 import { withCharges } from "../combat/smashCharge";
 import { withCounter } from "../combat/counter";
+import { withBeam } from "../combat/beam";
 import type { CommandsFile } from "../input/command";
 import { inTableOrder } from "./entries";
 import { withOverrides, type Overrides } from "./overrides";
@@ -34,7 +35,8 @@ export function composeStates(name: string): StatesFile {
     blowOf: () => null,
   });
   const overridden = withOverrides(made.file, optional<Overrides>(`${dir}/overrides.json`) ?? {}, own);
-  const merged = own ? withSpecials(overridden, own, readJson<Groups>(GROUPS)) : overridden;
+  // his beam's charge and RB's boost of it, computed (combat/beam.ts)
+  const merged = withBeam(own ? withSpecials(overridden, own, readJson<Groups>(GROUPS)) : overridden);
   // his rush made of his picks: its steps, windows and ways in computed (combat/rushSlots.ts)
   const rush = optional<RushFile>(`${dir}/rush.json`);
   const { hitstun } = readJson<{ hitstun: number }>(`${dir}/attributes.json`);

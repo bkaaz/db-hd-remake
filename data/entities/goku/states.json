@@ -3709,6 +3709,16 @@
           "to": "smash"
         },
         {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "kame_charge"
+        },
+        {
           "when": "landed",
           "to": "rush_6_land"
         },
@@ -4810,13 +4820,13 @@
           "to": "kame_charge_2"
         }
       ],
+      "charging": true,
       "boosts": {
         "hold": "blast",
         "frames": 32,
         "bar": 10,
         "needs": 10
-      },
-      "charging": true
+      }
     },
     "kame_charge_2": {
       "anim": "maa",

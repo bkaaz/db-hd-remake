@@ -17,10 +17,12 @@
     },
     "rush_5": {
       "anim": "b_95",
-      "type": "flinch"
+      "type": "flinch",
+      "pushes": -3
     },
     "rush_6": {
-      "anim": "b_zk"
+      "anim": "b_zk",
+      "lunge": 3.5
     },
     "smash": {
       "anim": "b_bk2s"

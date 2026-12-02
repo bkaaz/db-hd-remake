@@ -4373,13 +4373,13 @@
           "to": "kame_charge_2"
         }
       ],
+      "charging": true,
       "boosts": {
         "hold": "blast",
         "frames": 44,
         "bar": 10,
         "needs": 10
-      },
-      "charging": true
+      }
     },
     "kame_charge_2": {
       "anim": "mac",
@@ -5462,6 +5462,7 @@
           0.625
         ]
       ],
+      "pushes": -3,
       "cancelBy": 14,
       "rests": 30
     },
@@ -5532,7 +5533,7 @@
       "velAt": [
         [
           0,
-          1.1875
+          3.5
         ],
         [
           10,

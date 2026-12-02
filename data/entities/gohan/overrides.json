@@ -62,24 +62,6 @@
       0
     ]
   },
-  "rush_3": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "kame_charge"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
-  },
   "crouch_y": {
     "damage": 27
   },
@@ -124,41 +106,5 @@
   },
   "ko_down": {
     "holdStep": 2
-  },
-  "rush_1": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "kame_charge"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
-  },
-  "rush_2": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "kame_charge"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
   }
 }

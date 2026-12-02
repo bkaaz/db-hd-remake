@@ -5602,6 +5602,13 @@
       "transitions": [
         {
           "when": [
+            "held:boost",
+            "!ki:10"
+          ],
+          "to": "chou_kamehameha_go_s"
+        },
+        {
+          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -5611,7 +5618,14 @@
           "when": "frames:20",
           "to": "chou_kamehameha_2"
         }
-      ]
+      ],
+      "charging": true,
+      "boosts": {
+        "hold": "blast",
+        "frames": 36,
+        "bar": 10,
+        "needs": 10
+      }
     },
     "chou_kamehameha_2": {
       "anim": "maa",
@@ -5639,7 +5653,8 @@
           "when": "frames:12",
           "to": "chou_kamehameha_3"
         }
-      ]
+      ],
+      "charging": true
     },
     "chou_kamehameha_3": {
       "anim": "maa",
@@ -5664,7 +5679,8 @@
           "when": "frames:4",
           "to": "chou_kamehameha_4"
         }
-      ]
+      ],
+      "charging": true
     },
     "chou_kamehameha_4": {
       "anim": "maa",

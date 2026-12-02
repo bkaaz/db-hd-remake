@@ -1152,13 +1152,6 @@
       "transitions": [
         {
           "when": [
-            "held:boost",
-            "!ki:10"
-          ],
-          "to": "kame_go_s"
-        },
-        {
-          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -1168,14 +1161,7 @@
           "when": "frames:20",
           "to": "kame_charge_2"
         }
-      ],
-      "boosts": {
-        "hold": "blast",
-        "frames": 32,
-        "bar": 10,
-        "needs": 10
-      },
-      "charging": true
+      ]
     },
     "kame_charge_2": {
       "anim": "maa",
@@ -1203,8 +1189,7 @@
           "when": "frames:12",
           "to": "kame_go_l"
         }
-      ],
-      "charging": true
+      ]
     },
     "kame_fire_s": {
       "anim": "maa_2",

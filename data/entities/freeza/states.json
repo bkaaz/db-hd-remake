@@ -1520,6 +1520,16 @@
           "to": "smash"
         },
         {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "jubaku_ha"
+        },
+        {
           "when": "animEnd",
           "to": "idle"
         }
@@ -1587,6 +1597,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "jubaku_ha"
         },
         {
           "when": "animEnd",
@@ -1661,6 +1681,16 @@
             "pressed:smash"
           ],
           "to": "smash"
+        },
+        {
+          "when": [
+            "cancelable",
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:blast"
+          ],
+          "to": "jubaku_ha"
         },
         {
           "when": "animEnd",

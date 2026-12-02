@@ -86,7 +86,11 @@ windows. A rush is its picks, one animation a slot (`RUSH` in
 `combat/rushSlots.ts` says how many), each a whole blow a
 fighter can stop on, since he cannot know another press is coming — judged
 by eye, as no field of an animation says it; the step and the windows are
-computed from the picks (`combat/rushSlots.ts`). The cartridge's own whole
+computed from the picks (`combat/rushSlots.ts`). **One dash in mid-string**
+is what makes a rush feel aggressive (owner, 2026-12-01): a pick's `lunge`,
+px a frame through its wind-up, about 30–35 px — Goku's A2, Vegeta's slide
+(A3), Vegetto's A2, Gohan's A6 after an A5 whose `pushes` shoves him away.
+The cartridge's own whole
 blows are few — a special's parts end mid-motion — so a fighter has **basic
 blows** cut from his longer animations, an ultimate's quick run first, each
 closed by his stance (`basics.json`); the panel lists them first. The debug panel tries
@@ -136,8 +140,7 @@ him (`launch`) for a ki follow-up — provisional, as `EFFECTS`
 in `combat/rushSlots.ts` says; the panel tries another effect on any slot.
 Goku's S3 cancels into back + Ki, and every A and S of his into forward + Ki,
 from the frame its hit box is gone (owner, 2026-11-25); Gohan's the same
-(2026-11-26); Vegeta's and Vegetto's A into X1, their Final Flash and Final
-Kamehameha (2026-12-01). Back + Ki is his own there as everywhere: Goku's Large Ki
+(2026-11-26); every fighter's A into X1, his beam, computed (ADR 0097). Back + Ki is his own there as everywhere: Goku's Large Ki
 Blast, Gohan's Renzoku (owner, 2026-11-30). A slot's own ways out stay through a new pick.
 
 **A direction + Smash asks for an ender wherever Smash is pressed** (owner,

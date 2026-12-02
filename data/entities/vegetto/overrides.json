@@ -129,59 +129,5 @@
   },
   "slam_air": {
     "anim": "m25"
-  },
-  "rush_1": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "final_kame"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
-  },
-  "rush_2": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "final_kame"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
-  },
-  "rush_3": {
-    "transitions": [
-      {
-        "when": [
-          "cancelable",
-          "held:fwd",
-          "!held:down",
-          "!held:up",
-          "pressed:blast"
-        ],
-        "to": "final_kame"
-      },
-      {
-        "when": "animEnd",
-        "to": "idle"
-      }
-    ]
   }
 }

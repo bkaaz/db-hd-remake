@@ -17,6 +17,13 @@ describe("the picks in words", () => {
     expect(readPicks(writePicks(picks), anims, types)).toEqual(picks);
   });
 
+  it("carries a pick's lunge and push in the address and the line, with or without its type", () => {
+    const picks = { rush_2: { anim: "m92", lunge: 5 }, rush_5: { anim: "m90", type: "down", pushes: -3 } };
+    expect(writePicks(picks)).toBe("A2=m92:lunge5,A5=m90:down:pushes-3");
+    expect(readPicks(writePicks(picks), anims, types)).toEqual(picks);
+    expect(picksLine("gohan", picks)).toBe("gohan: A2 m92 lunge5, A5 m90 down pushes-3");
+  });
+
   it("says what is wrong with one: the slot, the animation, the effect", () => {
     expect(readPicks("A7=m90", anims, types)).toMatch(/no slot "A7"/);
     expect(readPicks("A1=m99", anims, types)).toMatch(/no animation m99/);
@@ -58,6 +65,12 @@ describe("picksOf", () => {
       },
     };
     expect(picksOf(file)).toEqual({ rush_1: { anim: "m90" }, rush_2: { anim: "m92" } });
+    // a wind-up faster than the rush's step, and a push, are the pick's own
+    file.states.rush_1.velAt = [[0, 1.1875], [6, 0.625]];
+    file.states.rush_2.velAt = [[0, 5], [6, 0.625]];
+    file.states.rush_2.pushes = -3;
+    expect(picksOf(file).rush_2).toEqual({ anim: "m92", lunge: 5, pushes: -3 });
+    expect(picksOf(file).rush_1).toEqual({ anim: "m90" });
     // one the rule would not give is the owner's, and kept
     file.states.rush_1.type = "heavy";
     expect(picksOf(file).rush_1).toEqual({ anim: "m90", type: "heavy" });

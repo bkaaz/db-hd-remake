@@ -55,6 +55,24 @@ describe("withRush", () => {
     expect(exits(standing, "rush_1").some((e) => e.includes("!resting"))).toBe(false);
   });
 
+  it("leads every blow of the line into his beam, X1, where forward + Ki starts one standing, and only once", () => {
+    const fwdKi = ["held:fwd", "!held:down", "!held:up", "pressed:blast"];
+    const idle = { anim: "a", transitions: [{ when: fwdKi, to: "kame" }] };
+    const beamy = withRush({ ...file, states: { ...file.states, idle, kame: { anim: "x", transitions: [] } } }, anims, 14, three, step);
+    for (const slot of ["rush_1", "rush_2", "rush_3"]) expect(exits(beamy, slot).filter((e) => e.endsWith(">kame"))).toEqual([`cancelable+${fwdKi.join("+")}>kame`]);
+    const again = withRush(beamy, anims, 14, three, step);
+    expect(exits(again, "rush_2").filter((e) => e.endsWith(">kame"))).toHaveLength(1);
+    expect(exits(made, "rush_1").some((e) => e.endsWith(">kame"))).toBe(false);
+  });
+
+  it("dashes in through a pick's wind-up where it lunges, and pushes its reaction away where it pushes, that slot alone", () => {
+    const picked = withRush(file, anims, 14, { rush_1: { anim: "a" }, rush_2: { anim: "b", lunge: 4, pushes: -3 }, rush_3: { anim: "c" } }, step);
+    expect(picked.states.rush_2.velAt).toEqual([[0, 4], [4, 1]]);
+    expect(picked.states.rush_2.pushes).toBe(-3);
+    expect([picked.states.rush_1.velAt?.[0], picked.states.rush_3.velAt?.[0]]).toEqual([[0, 2], [0, 2]]);
+    expect([picked.states.rush_1.pushes, picked.states.rush_3.pushes]).toEqual([undefined, undefined]);
+  });
+
   it("gives Smash alone the blow picked for S0 at an ender's damage, its ways in left as they are", () => {
     const plain = withRush(file, anims, 14, { ...three, smash: { anim: "s" } }, step);
     expect([plain.states.smash.anim, plain.states.smash.damage, plain.states.smash.type]).toEqual(["s", 14, "heavy"]);

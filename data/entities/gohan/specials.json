@@ -822,13 +822,6 @@
       "transitions": [
         {
           "when": [
-            "held:boost",
-            "!ki:10"
-          ],
-          "to": "kame_go_s"
-        },
-        {
-          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -838,14 +831,7 @@
           "when": "frames:20",
           "to": "kame_charge_2"
         }
-      ],
-      "boosts": {
-        "hold": "blast",
-        "frames": 44,
-        "bar": 10,
-        "needs": 10
-      },
-      "charging": true
+      ]
     },
     "kame_charge_2": {
       "anim": "mac",
@@ -873,8 +859,7 @@
           "when": "frames:12",
           "to": "kame_charge_3"
         }
-      ],
-      "charging": true
+      ]
     },
     "kame_charge_3": {
       "anim": "mac",
@@ -899,8 +884,7 @@
           "when": "frames:4",
           "to": "kame_charge_4"
         }
-      ],
-      "charging": true
+      ]
     },
     "kame_charge_4": {
       "anim": "mac",

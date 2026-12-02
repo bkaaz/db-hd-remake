@@ -6,7 +6,8 @@
     },
     "rush_2": {
       "anim": "b_77",
-      "type": "flinch"
+      "type": "flinch",
+      "lunge": 5
     },
     "rush_3": {
       "anim": "b_74",

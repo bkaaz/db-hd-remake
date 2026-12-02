@@ -231,14 +231,7 @@
           "when": "frames:20",
           "to": "final_flash_2"
         }
-      ],
-      "boosts": {
-        "hold": "blast",
-        "frames": 32,
-        "bar": 10,
-        "needs": 10
-      },
-      "charging": true
+      ]
     },
     "final_flash_2": {
       "anim": "mac",
@@ -266,8 +259,7 @@
           "when": "frames:12",
           "to": "final_flash_go_l"
         }
-      ],
-      "charging": true
+      ]
     },
     "final_flash_fire_s": {
       "anim": "mac_2",

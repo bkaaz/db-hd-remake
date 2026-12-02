@@ -1713,11 +1713,11 @@
           0.625
         ]
       ],
-      "cancelBy": 15,
+      "cancelBy": 18,
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 2,
-      "holdFrames": 37
+      "holdFrames": 40
     },
     "rush_3": {
       "anim": "b_74",
@@ -1803,7 +1803,7 @@
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 3,
-      "holdFrames": 37
+      "holdFrames": 40
     },
     "rush_2": {
       "anim": "b_77",
@@ -1878,18 +1878,18 @@
       "velAt": [
         [
           0,
-          1.1875
+          5
         ],
         [
           6,
           0.625
         ]
       ],
-      "cancelBy": 16,
+      "cancelBy": 19,
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 2,
-      "holdFrames": 38
+      "holdFrames": 41
     },
     "smash": {
       "anim": "b_dash",
@@ -4753,6 +4753,13 @@
       "transitions": [
         {
           "when": [
+            "held:boost",
+            "!ki:10"
+          ],
+          "to": "final_kame_go_s"
+        },
+        {
+          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -4763,13 +4770,13 @@
           "to": "final_kame_2"
         }
       ],
+      "charging": true,
       "boosts": {
         "hold": "blast",
         "frames": 36,
         "bar": 10,
         "needs": 10
-      },
-      "charging": true
+      }
     },
     "final_kame_2": {
       "anim": "mae",
@@ -5961,7 +5968,7 @@
       "cancelBy": 17,
       "rests": 30,
       "holdStep": 2,
-      "holdFrames": 40
+      "holdFrames": 43
     },
     "rush_5": {
       "anim": "b_85",
@@ -6047,7 +6054,7 @@
       "cancelBy": 16,
       "rests": 30,
       "holdStep": 2,
-      "holdFrames": 40
+      "holdFrames": 43
     },
     "rush_6": {
       "anim": "b_flip",

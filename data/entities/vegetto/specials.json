@@ -1112,14 +1112,7 @@
           "when": "frames:20",
           "to": "final_kame_2"
         }
-      ],
-      "boosts": {
-        "hold": "blast",
-        "frames": 36,
-        "bar": 10,
-        "needs": 10
-      },
-      "charging": true
+      ]
     },
     "final_kame_2": {
       "anim": "mae",
@@ -1147,8 +1140,7 @@
           "when": "frames:12",
           "to": "final_kame_3"
         }
-      ],
-      "charging": true
+      ]
     },
     "final_kame_3": {
       "anim": "mae",
@@ -1173,8 +1165,7 @@
           "when": "frames:4",
           "to": "final_kame_4"
         }
-      ],
-      "charging": true
+      ]
     },
     "final_kame_4": {
       "anim": "mae",

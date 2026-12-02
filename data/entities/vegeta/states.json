@@ -1817,11 +1817,11 @@
           1
         ]
       ],
-      "cancelBy": 19,
+      "cancelBy": 22,
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 3,
-      "holdFrames": 41
+      "holdFrames": 44
     },
     "rush_3": {
       "anim": "b_slide",
@@ -1896,7 +1896,7 @@
       "velAt": [
         [
           0,
-          1.5
+          4.4
         ],
         [
           8,
@@ -1993,7 +1993,7 @@
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 4,
-      "holdFrames": 41
+      "holdFrames": 44
     },
     "smash": {
       "anim": "b_9a",
@@ -3968,6 +3968,13 @@
       "transitions": [
         {
           "when": [
+            "held:boost",
+            "!ki:10"
+          ],
+          "to": "final_flash_go_s"
+        },
+        {
+          "when": [
             "frames:20",
             "released:blast"
           ],
@@ -3978,13 +3985,13 @@
           "to": "final_flash_2"
         }
       ],
+      "charging": true,
       "boosts": {
         "hold": "blast",
         "frames": 32,
         "bar": 10,
         "needs": 10
-      },
-      "charging": true
+      }
     },
     "final_flash_2": {
       "anim": "mac",
@@ -7378,7 +7385,7 @@
       "cancelBy": 15,
       "rests": 30,
       "holdStep": 2,
-      "holdFrames": 38
+      "holdFrames": 41
     },
     "rush_5": {
       "anim": "b_90",
@@ -7464,7 +7471,7 @@
       "cancelBy": 15,
       "rests": 30,
       "holdStep": 3,
-      "holdFrames": 39
+      "holdFrames": 42
     },
     "rush_6": {
       "anim": "b_93",

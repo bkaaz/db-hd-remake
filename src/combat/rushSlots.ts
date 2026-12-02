@@ -1,4 +1,5 @@
 import type { StateDef, StatesFile, Transition } from "../entity/states";
+import { beamFrom, beamOf } from "./beam";
 import { chainLinks, framesOf, type Link } from "./chains";
 import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
@@ -44,6 +45,10 @@ const LINKED: readonly string[] = SLOTS.filter((s) => s !== PLAIN);
 export interface Pick {
   anim: string;
   type?: string;
+  /** Px a frame forward through its wind-up, over the rush's step: a dash in mid-string, Goku's A2's (owner, 2026-12-01). */
+  lunge?: number;
+  /** The shove its reaction takes, px a frame, − back: Gohan's A5 sending him off for A6 to dash after (owner, 2026-12-01). */
+  pushes?: number;
 }
 /** A slot not picked is not in the rush: Attack's line stops at its first gap. */
 export type Picks = Partial<Record<Slot, Pick>>;
@@ -187,11 +192,12 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
   const enders = ENDERS.filter((e) => picks[e]);
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
-    const { anim, type: picked } = picks[slot]!;
+    const { anim, type: picked, lunge, pushes } = picks[slot]!;
     const startup = startupOf(anims[anim]);
-    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, ...rest } = base;
+    // the pick's push is its slot's alone: not handed to the slot after, made from this one
+    const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, pushes: _push, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
-    const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, step.windup], [startup, step.hit]];
+    const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, lunge ?? step.windup], [startup, step.hit]];
     const velAt = goesOn(base, anim) ? own : STEPS.has(slot) ? made : undefined;
     // a window only where a way out asks for one: a charge's own ways are not cancels
     const cancels = exits.some((t) => [t.when].flat().includes("cancelable"));
@@ -200,6 +206,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       anim,
       ...((picked ?? type) !== undefined && { type: picked ?? type }),
       ...(velAt && { velAt }),
+      ...(pushes !== undefined && { pushes }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
       rests: ATTACK_REST,
       restsAs: "rush",
@@ -209,6 +216,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   // the ways on that time each window: Attack down the line, and off every
   // blow but the last each ender a direction asks for (owner, 2026-11-29)
   const own = new Map<string, Set<string>>();
+  const beam = beamOf(states);
   line.forEach((slot, i) => {
     const next = line[i + 1];
     const exits: Transition[] = [
@@ -216,7 +224,9 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...enders.map((e) => ({ when: ["cancelable", ...aimed(AIMS[e])], to: e })),
       ...(back ? [{ when: ["cancelable", ...aimed("back")], to: back }] : []),
       ...(states.smash ? [PLAIN_SMASH] : []),
-      ...followUps(states[slot] ?? states[line[i - 1]], back),
+      // his beam, X1, off every blow of the line (`combat/beam.ts`)
+      ...(beam ? [beamFrom(beam)] : []),
+      ...followUps(states[slot] ?? states[line[i - 1]], back).filter((t) => t.to !== beam),
       endOf(states[slot], picks[slot]!.anim),
     ];
     const type = ruleType(slot, !next);

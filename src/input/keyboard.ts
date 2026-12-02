@@ -132,6 +132,8 @@ export function keySheet(): [key: string, does: string][] {
     ["↑", "jump"],
     ["↓", "crouch"],
     ...ACTIONS.map((a): [string, string] => {
+      // the dash has no button of its own: a direction tapped twice, or the boost with one (`doubleTap.ts`)
+      if (a === "dash") return ["→→ ←←", `dash (or ${bindingOf("boost").key} + ← →)`];
       const { key, pad } = bindingOf(a);
       return [key, `${a} (${pad})`];
     }),
