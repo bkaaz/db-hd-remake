@@ -7,15 +7,25 @@ describe("the hit counter", () => {
     c.tick(FROM_HITS - 1, 20);
     expect(c.shown).toBeNull();
     c.tick(FROM_HITS, 45);
-    expect(c.shown).toEqual({ hits: FROM_HITS, damage: 45 });
+    expect(c.shown).toEqual({ hits: FROM_HITS, damage: 45, since: 0 });
   });
 
   it("keeps the last combo a while after it ends, then lets it go", () => {
     const c = new HitCounter();
     c.tick(5, 120);
     for (let i = 0; i < HOLD; i++) c.tick(0, 0);
-    expect(c.shown).toEqual({ hits: 5, damage: 120 });
+    expect(c.shown).toEqual({ hits: 5, damage: 120, since: HOLD });
     c.tick(0, 0);
     expect(c.shown).toBeNull();
+  });
+
+  it("counts the frames since its last hit, from naught again on the next", () => {
+    const c = new HitCounter();
+    c.tick(2, 30);
+    c.tick(2, 30);
+    c.tick(2, 30);
+    expect(c.shown?.since).toBe(2);
+    c.tick(3, 44);
+    expect(c.shown?.since).toBe(0);
   });
 });

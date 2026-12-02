@@ -8,6 +8,8 @@
 export interface Shown {
   hits: number;
   damage: number;
+  /** Game frames since its last hit landed: the drawing pops and bumps on a fresh one. */
+  since: number;
 }
 
 /** A combo is shown from this many hits. */
@@ -22,9 +24,13 @@ export class HitCounter {
   /** One game frame, with the combo as it stands: the hits landed and what they cost. */
   tick(hits: number, damage: number): void {
     if (hits >= FROM_HITS) {
-      this.last = { hits, damage };
+      const since = hits === this.last?.hits ? this.last.since + 1 : 0;
+      this.last = { hits, damage, since };
       this.left = HOLD;
-    } else if (this.left > 0) this.left--;
+    } else if (this.left > 0) {
+      this.left--;
+      if (this.last) this.last = { ...this.last, since: this.last.since + 1 };
+    }
     else this.last = null;
   }
 
