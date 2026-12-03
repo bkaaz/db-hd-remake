@@ -25,7 +25,9 @@ export class Apu {
   private timers = [0, 1, 2].map(() => ({ on: false, target: 0, count: 0, out: 0, stage: 0 }));
   private cycles = 0;
   private made = 0;
-  private readonly pending: number[] = [];
+  /** Samples made and not yet taken, interleaved: the first `pendingLength` of it. */
+  private pending = new Int16Array(4096);
+  private pendingLength = 0;
 
   constructor() {
     this.cpu = new Spc700({ read: (a) => this.read(a), write: (a, v) => this.write(a, v) });
@@ -39,13 +41,19 @@ export class Apu {
 
   /** `count` stereo samples at 32 kHz, interleaved left, right. */
   render(count: number): Int16Array {
-    while (this.pending.length < 2 * count) this.step();
-    return Int16Array.from(this.pending.splice(0, 2 * count));
+    const n = 2 * count;
+    while (this.pendingLength < n) this.step();
+    const out = this.pending.slice(0, n);
+    this.pending.copyWithin(0, n, this.pendingLength);
+    this.pendingLength -= n;
+    return out;
   }
 
   /** Every sample made so far and not yet taken, interleaved. */
   take(): Int16Array {
-    return Int16Array.from(this.pending.splice(0));
+    const out = this.pending.slice(0, this.pendingLength);
+    this.pendingLength = 0;
+    return out;
   }
 
   /** Samples made so far, taken or not: the chip's clock, in samples. */
@@ -72,16 +80,28 @@ export class Apu {
     this.cycles += c;
     while (this.cycles >= CYCLES_PER_SAMPLE) {
       this.cycles -= CYCLES_PER_SAMPLE;
-      const [l, r] = this.dsp.sample();
-      this.pending.push(l, r);
+      this.dsp.sample();
+      this.keep(this.dsp.left, this.dsp.right);
       this.made++;
     }
     return c;
   }
 
+  private keep(l: number, r: number): void {
+    if (this.pendingLength + 2 > this.pending.length) {
+      const grown = new Int16Array(this.pending.length * 2);
+      grown.set(this.pending);
+      this.pending = grown;
+    }
+    this.pending[this.pendingLength++] = l;
+    this.pending[this.pendingLength++] = r;
+  }
+
+  /** A loop rather than `forEach`: this runs once an instruction, a million times a second. */
   private tick(cycles: number): void {
-    this.timers.forEach((t, i) => {
-      if (!t.on) return;
+    for (let i = 0; i < 3; i++) {
+      const t = this.timers[i];
+      if (!t.on) continue;
       t.stage += cycles;
       const period = i === 2 ? 16 : 128;
       while (t.stage >= period) {
@@ -92,7 +112,7 @@ export class Apu {
           t.out = (t.out + 1) & 15;
         }
       }
-    });
+    }
   }
 
   private read(a: number): number {
