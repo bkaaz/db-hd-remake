@@ -26,14 +26,14 @@
       "lunge": 4
     },
     "smash": {
-      "anim": "b_92"
+      "anim": "b_hammer"
     },
     "smash_1": {
       "anim": "m93",
       "type": "stagger"
     },
     "smash_3": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "type": "high"
     }
   },

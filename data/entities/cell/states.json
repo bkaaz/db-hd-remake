@@ -2149,7 +2149,7 @@
       "holdFrames": 34
     },
     "smash": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -2213,23 +2213,23 @@
         "bar": 10,
         "needs": 20
       },
-      "holdStep": 1,
-      "holdFrames": 16,
+      "holdStep": 2,
+      "holdFrames": 23,
       "velAt": [
         [
-          6,
+          11,
           0.6
         ],
         [
-          16,
+          23,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 6,
-        "to": 16
+        "from": 11,
+        "to": 23
       }
     },
     "attack_x": {
@@ -6986,7 +6986,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7851,7 +7851,7 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7873,7 +7873,7 @@
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7900,7 +7900,7 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7928,7 +7928,7 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7958,7 +7958,7 @@
       "stunsAtLeast": 6
     },
     "smash_3_charge_3": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -7982,7 +7982,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -8047,7 +8047,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -8112,7 +8112,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -8178,7 +8178,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_up",
+      "anim": "b_kick_up",
       "vel": [
         0,
         0
@@ -8245,7 +8245,7 @@
       "opensChase": true
     },
     "smash_charge_0": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8267,7 +8267,7 @@
       ]
     },
     "smash_charge_1": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8294,7 +8294,7 @@
       ]
     },
     "smash_charge_1_combo": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8322,7 +8322,7 @@
       "holdsStun": true
     },
     "smash_charge_2": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8349,10 +8349,10 @@
           "to": "smash_charge_3"
         }
       ],
-      "stunsAtLeast": 6
+      "stunsAtLeast": 11
     },
     "smash_charge_3": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8377,7 +8377,7 @@
       "sound": "line_16"
     },
     "smash_lv0": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8395,23 +8395,23 @@
           -4
         ]
       },
-      "holdStep": 1,
-      "holdFrames": 10,
+      "holdStep": 2,
+      "holdFrames": 17,
       "velAt": [
         [
-          0,
+          5,
           0.6
         ],
         [
-          10,
+          17,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 10
+        "from": 5,
+        "to": 17
       },
       "transitions": [
         {
@@ -8421,7 +8421,7 @@
       ]
     },
     "smash_lv1": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8433,23 +8433,23 @@
       "blockSound": "block_17",
       "rests": 30,
       "restsAs": "smash",
-      "holdStep": 1,
-      "holdFrames": 11,
+      "holdStep": 2,
+      "holdFrames": 18,
       "velAt": [
         [
-          0,
+          5,
           1
         ],
         [
-          11,
+          18,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 11
+        "from": 5,
+        "to": 18
       },
       "pushes": 0,
       "transitions": [
@@ -8460,7 +8460,7 @@
       ]
     },
     "smash_lv2": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8473,23 +8473,23 @@
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
-      "holdStep": 1,
-      "holdFrames": 12,
+      "holdStep": 2,
+      "holdFrames": 19,
       "velAt": [
         [
-          0,
+          5,
           1.4
         ],
         [
-          12,
+          19,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 12
+        "from": 5,
+        "to": 19
       },
       "hitLight": "ball",
       "hitLightSize": 0.75,
@@ -8506,7 +8506,7 @@
       ]
     },
     "smash_lv3": {
-      "anim": "b_92",
+      "anim": "b_hammer",
       "vel": [
         0,
         0
@@ -8519,23 +8519,23 @@
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
-      "holdStep": 1,
-      "holdFrames": 13,
+      "holdStep": 2,
+      "holdFrames": 20,
       "velAt": [
         [
-          0,
+          5,
           1.8
         ],
         [
-          13,
+          20,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 13
+        "from": 5,
+        "to": 20
       },
       "hitFlash": 8,
       "hitLight": "ball",
