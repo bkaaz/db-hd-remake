@@ -26,7 +26,7 @@
       "lunge": 4
     },
     "smash": {
-      "anim": "b_95"
+      "anim": "b_slash"
     },
     "smash_1": {
       "anim": "m93",

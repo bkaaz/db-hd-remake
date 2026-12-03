@@ -2087,7 +2087,7 @@
       "holdFrames": 36
     },
     "smash": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "turn": false,
       "vel": [
         0,
@@ -2108,8 +2108,8 @@
         },
         {
           "when": [
-            "frames:2",
-            "!frames:4",
+            "frames:3",
+            "!frames:5",
             "held:smash",
             "combo"
           ],
@@ -2117,8 +2117,8 @@
         },
         {
           "when": [
-            "frames:2",
-            "!frames:4",
+            "frames:3",
+            "!frames:5",
             "held:smash"
           ],
           "to": "smash_charge_0"
@@ -2138,11 +2138,11 @@
       ],
       "velAt": [
         [
-          8,
+          5,
           0.6
         ],
         [
-          18,
+          17,
           0
         ]
       ],
@@ -2155,6 +2155,10 @@
         ]
       },
       "replays": true,
+      "delaysStep": {
+        "step": 0,
+        "at": 5
+      },
       "boosts": {
         "hold": "smash",
         "frames": 60,
@@ -2162,12 +2166,12 @@
         "needs": 20
       },
       "holdStep": 2,
-      "holdFrames": 18,
+      "holdFrames": 17,
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 8,
-        "to": 18
+        "from": 5,
+        "to": 17
       }
     },
     "attack_x": {
@@ -7559,13 +7563,16 @@
       "opensChase": true
     },
     "smash_charge_0": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "vel": [
         0,
         0
       ],
       "turn": false,
       "holdStep": 0,
+      "delaysStep": {
+        "step": 0
+      },
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7575,19 +7582,22 @@
           "to": "smash_lv0"
         },
         {
-          "when": "frames:8",
+          "when": "frames:7",
           "to": "smash_charge_1"
         }
       ]
     },
     "smash_charge_1": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "vel": [
         0,
         0
       ],
       "turn": false,
       "holdStep": 0,
+      "delaysStep": {
+        "step": 0
+      },
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7608,13 +7618,16 @@
       ]
     },
     "smash_charge_1_combo": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "vel": [
         0,
         0
       ],
       "turn": false,
       "holdStep": 0,
+      "delaysStep": {
+        "step": 0
+      },
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7636,13 +7649,16 @@
       "holdsStun": true
     },
     "smash_charge_2": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "vel": [
         0,
         0
       ],
       "turn": false,
       "holdStep": 0,
+      "delaysStep": {
+        "step": 0
+      },
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7663,16 +7679,19 @@
           "to": "smash_charge_3"
         }
       ],
-      "stunsAtLeast": 10
+      "stunsAtLeast": 6
     },
     "smash_charge_3": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "vel": [
         0,
         0
       ],
       "turn": false,
       "holdStep": 0,
+      "delaysStep": {
+        "step": 0
+      },
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7691,7 +7710,7 @@
       "sound": "line_29"
     },
     "smash_lv0": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "turn": false,
       "vel": [
         0,
@@ -7703,11 +7722,11 @@
       "damage": 14,
       "velAt": [
         [
-          4,
+          0,
           0.6
         ],
         [
-          14,
+          12,
           0
         ]
       ],
@@ -7719,13 +7738,17 @@
           -4
         ]
       },
+      "delaysStep": {
+        "step": 0,
+        "at": 0
+      },
       "holdStep": 2,
-      "holdFrames": 14,
+      "holdFrames": 12,
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 4,
-        "to": 14
+        "from": 0,
+        "to": 12
       },
       "transitions": [
         {
@@ -7735,7 +7758,7 @@
       ]
     },
     "smash_lv1": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "turn": false,
       "vel": [
         0,
@@ -7747,23 +7770,27 @@
       "damage": 20,
       "velAt": [
         [
-          4,
+          0,
           1
         ],
         [
-          15,
+          13,
           0
         ]
       ],
       "rests": 30,
       "restsAs": "smash",
+      "delaysStep": {
+        "step": 0,
+        "at": 0
+      },
       "holdStep": 2,
-      "holdFrames": 15,
+      "holdFrames": 13,
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 4,
-        "to": 15
+        "from": 0,
+        "to": 13
       },
       "pushes": 0,
       "transitions": [
@@ -7774,7 +7801,7 @@
       ]
     },
     "smash_lv2": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "turn": false,
       "vel": [
         0,
@@ -7786,24 +7813,28 @@
       "damage": 25,
       "velAt": [
         [
-          4,
+          0,
           1.4
         ],
         [
-          16,
+          14,
           0
         ]
       ],
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
+      "delaysStep": {
+        "step": 0,
+        "at": 0
+      },
       "holdStep": 2,
-      "holdFrames": 16,
+      "holdFrames": 14,
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 4,
-        "to": 16
+        "from": 0,
+        "to": 14
       },
       "hitLight": "ball",
       "hitLightSize": 0.75,
@@ -7820,7 +7851,7 @@
       ]
     },
     "smash_lv3": {
-      "anim": "b_95",
+      "anim": "b_slash",
       "turn": false,
       "vel": [
         0,
@@ -7832,24 +7863,28 @@
       "damage": 30,
       "velAt": [
         [
-          4,
+          0,
           1.8
         ],
         [
-          17,
+          15,
           0
         ]
       ],
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
+      "delaysStep": {
+        "step": 0,
+        "at": 0
+      },
       "holdStep": 2,
-      "holdFrames": 17,
+      "holdFrames": 15,
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 4,
-        "to": 17
+        "from": 0,
+        "to": 15
       },
       "hitFlash": 8,
       "hitLight": "ball",
