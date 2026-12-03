@@ -2210,6 +2210,26 @@
           "to": "idle"
         }
       ]
+    },
+    "tail_flip": {
+      "anim": "b_flip",
+      "turn": false,
+      "vel": [
+        1,
+        0
+      ],
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "type": "high",
+      "damage": 24,
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "rests": 30,
+      "restsAs": "tail_flip"
     }
   }
 }

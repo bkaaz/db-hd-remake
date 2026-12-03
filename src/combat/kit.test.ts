@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { StatesFile, Transition } from "../entity/states";
-import { beamFrom, beamOf } from "./beam";
+import { beamFrom, beamOf, chargeOf } from "./beam";
 import { RUSH, type RushFile } from "./rushSlots";
 
 /**
@@ -58,9 +58,10 @@ describe.each(finished)("%s's kit", (name) => {
     expect(states.states[ultimate!]?.cost).toBe(ULTIMATE);
   });
 
-  it("goes into X1 off every blow of the rush, and RB boosts it", () => {
+  it("goes into X1 off every blow of the rush, and RB boosts it where it charges", () => {
     const beam = beamOf(states.states)!;
     for (const blow of RUSH) expect(states.states[blow]?.transitions, blow).toContainEqual(beamFrom(beam));
-    expect(states.states[beam]?.boosts, `${beam}'s RB`).toBeDefined();
+    // one let go of at once, Freeza's Jubaku Ha, has nothing to boost (ADR 0097)
+    if (chargeOf(states.states, beam).frames > 0) expect(states.states[beam]?.boosts, `${beam}'s RB`).toBeDefined();
   });
 });
