@@ -1636,7 +1636,7 @@ export class Entity {
     if (blow.relaunch && !this.combo.mayLift(blow.move)) return false;
     this.wallSide = 0;
     const again = blow.forces ? undefined : this.sm?.def.ifHitAgain;
-    const chosen = reactionFor(again ? hitAgain(again, ++this.hitsAgain) : blow.reaction, this.def.states, this.sm?.def);
+    const chosen = reactionFor(again ? hitAgain(again, ++this.hitsAgain) : blow.reaction, this.def.states, this.sm?.def, this.airborne);
     if (chosen === undefined) return false;
     // a reaction given once a combo, given again: its stand-in
     const instead = this.def.states.states[chosen]?.oncePerCombo;

@@ -1358,6 +1358,7 @@ export function reactionFor(
   onHit: string | undefined,
   defender: StatesFile,
   current: StateDef | undefined,
+  aloft = !!current?.airborne,
 ): string | undefined {
   const chosen = onHit ?? defender.onGotHit;
   if (chosen === undefined) return undefined;
@@ -1366,7 +1367,9 @@ export function reactionFor(
   // air reactions have always got. Nothing here can invent one.
   // The defender's situation picks the version; the blow already picked which
   // reaction it is. Nothing here can invent a version that was not authored.
-  const redirect = current?.airborne
+  // `aloft`, the body's: a jump's take-off is no airborne state, and a ground
+  // reaction there put him on the floor at once (Gohan, 2026-11-28)
+  const redirect = aloft
     ? defender.states[chosen]?.ifAirborne
     : current?.crouching
       ? defender.states[chosen]?.ifCrouching

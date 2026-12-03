@@ -19,9 +19,3 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-- **Hit in the air, he is on the ground at once** — *breaks play*. Gohan
-  (player one) in the air, Goku's punch lands on him: Gohan's reaction plays
-  standing on the floor, as if teleported down, instead of reeling in the air.
-  Seen by the owner 2026-11-28; which punch (a standing one or a jump's?) and
-  whether only Gohan does it, not yet known — a recording would say. Maybe
-  a reaction with no air version plays its ground one (`?`).

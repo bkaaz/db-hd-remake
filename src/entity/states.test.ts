@@ -1005,6 +1005,10 @@ describe("reactionFor", () => {
     expect(reactionFor(undefined, defender(), IN_AIR)).toBe("hurt_air");
   });
 
+  it("redirects a body in the air whose state is no airborne one: a jump's take-off", () => {
+    expect(reactionFor(undefined, defender(), STANDING, true)).toBe("hurt_air");
+  });
+
   it("leaves a grounded defender on the ground reaction", () => {
     expect(reactionFor(undefined, defender(), STANDING)).toBe("hurt");
   });
