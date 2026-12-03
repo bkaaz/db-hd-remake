@@ -35,7 +35,8 @@ export const isCounter = (name: string): boolean => name === "counter" || name =
  */
 export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> = {}, anim?: string): StatesFile {
   const states = file.states;
-  const chase = Object.keys(states).find((n) => n.endsWith("_chase"));
+  // the chase's blow, not the dash after a body in flight (`dash_chase`), which strikes nothing
+  const chase = Object.keys(states).find((n) => n.endsWith("_chase") && states[n].type !== undefined);
   const blow = states[chase ?? "smash_1"];
   if (!blow) return file;
   const gone = (cost: number): StateDef => ({

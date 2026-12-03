@@ -23,6 +23,13 @@ describe("withCounter", () => {
     expect(states.counter_strike.transitions).toEqual([{ when: "animEnd", to: "jump_fall" }]);
   });
 
+  it("strikes with the chase's blow, never the dash after a body in flight, whatever their order", () => {
+    // the dash's name ends as the chase's does, and a counter out of it came out on the floor striking nothing
+    const dash = { anim: "m0a", appears: 40, transitions: [{ when: "frames:4", to: "idle" }] };
+    const { states } = withCounter({ ...base, states: { dash_chase: dash, ...base.states } });
+    expect(states.counter_strike).toMatchObject({ anim: "k", damage: 36, type: "sendoff", airborne: true });
+  });
+
   it("comes in the timed way for a bar too, to the same strike", () => {
     const { states } = withCounter(base);
     expect(states.counter_timed).toMatchObject({ hidden: true, cost: 10, stillsFoe: true, transitions: [{ when: "frames:6", to: "counter_strike" }] });
