@@ -421,6 +421,17 @@ describe("StateMachine.pressSpent", () => {
   });
 });
 
+describe("a transition into the state it leaves, not at its animation's end", () => {
+  it("stays, spends its press and lets nothing after it fire: a press asking what rests", () => {
+    const f = withAttack();
+    f.states.idle.transitions!.unshift({ when: "pressed:attack", to: "idle" });
+    const sm = new StateMachine(f);
+    expect(sm.update(ATTACK, QUIET)).toBeNull();
+    expect(sm.current).toBe("idle");
+    expect(sm.pressSpent).toBe("attack");
+  });
+});
+
 describe("StateMachine.move", () => {
   /** A punch whose second hit it goes on to by itself, and a third asked for. */
   function twoHits(): StatesFile {

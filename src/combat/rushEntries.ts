@@ -56,6 +56,10 @@ export function closeIn(states: Record<string, StateDef>, close: string, picked:
  * A direction + Smash into its ender wherever Smash alone starts a blow on
  * the ground — the standing `smash` and the crouching one alike, ahead of it
  * (owner, 2026-11-25). `enders` are every ender's name, picked or not.
+ *
+ * While its ender rests, the same press stays where he is and is spent
+ * (owner, 2026-12-03): it would fall through to Smash alone, which asks no
+ * direction, and back + S played plain S.
  */
 export function aimsIn(states: Record<string, StateDef>, aims: [to: string, aim: Aim][], enders: readonly string[]): void {
   const plain = (t: Transition) => bare(t) === "pressed:smash" && (t.to === "smash" || t.to === "crouch_b");
@@ -63,7 +67,14 @@ export function aimsIn(states: Record<string, StateDef>, aims: [to: string, aim:
   // only where Smash alone starts a blow, and only into an ender: back + Smash
   // in the air is a special of his own, the ki charge's are `withCharge`'s
   const owns = (def: StateDef) => (def.transitions ?? []).some(plain);
-  rewrite(states, (t) => enders.includes(t.to) && shapes.includes(bare(t)), (t) => (plain(t) ? aims.map(([to, aim]) => ({ when: aimed(aim), to })) : []), owns);
+  const resting = (t: Transition) => [t.when].flat().some((w) => w.startsWith("resting:"));
+  rewrite(
+    states,
+    (t, name) => (enders.includes(t.to) && shapes.includes(bare(t))) || (t.to === name && resting(t)),
+    // the ki charge's directions are `withCharge`'s, its own enders' to rest
+    (t, name) => (plain(t) ? aims.flatMap(([to, aim]) => [{ when: aimed(aim), to }, ...(KI_CHARGE.includes(name) ? [] : [{ when: [...aimed(aim), `resting:${to}`], to: name }])]) : []),
+    owns,
+  );
 }
 
 /** Frames after Attack or Smash alone starts its blow that the other button still makes the pair a throw. */
@@ -86,17 +97,17 @@ export function throwIn(states: Record<string, StateDef>): void {
   }
 }
 
-/** Every state `within` takes, with the transitions `gone` says taken out and those `ahead` makes put before each that is left. */
+/** Every state `within` takes, with the transitions `gone` says taken out and those `ahead` makes put before each that is left; both told the state's name. */
 function rewrite(
   states: Record<string, StateDef>,
-  gone: (t: Transition) => boolean,
-  ahead: (t: Transition) => Transition[],
+  gone: (t: Transition, name: string) => boolean,
+  ahead: (t: Transition, name: string) => Transition[],
   within: (def: StateDef) => boolean = () => true,
 ): void {
   for (const [name, def] of Object.entries(states)) {
     if (!within(def)) continue;
     const was = def.transitions ?? [];
-    const transitions = was.filter((t) => !gone(t)).flatMap((t) => [...ahead(t), t]);
+    const transitions = was.filter((t) => !gone(t, name)).flatMap((t) => [...ahead(t, name), t]);
     if (JSON.stringify(transitions) !== JSON.stringify(was)) states[name] = { ...def, transitions };
   }
 }

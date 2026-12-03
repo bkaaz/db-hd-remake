@@ -235,12 +235,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "idle"
         },
         {
           "when": [
@@ -251,6 +270,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "idle"
         },
         {
           "when": [
@@ -437,12 +466,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_fwd"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "walk_fwd"
         },
         {
           "when": [
@@ -453,6 +501,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_fwd"
         },
         {
           "when": [
@@ -635,12 +693,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_back"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "walk_back"
         },
         {
           "when": [
@@ -651,6 +728,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_back"
         },
         {
           "when": [
@@ -825,12 +912,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch_down"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "crouch_down"
         },
         {
           "when": [
@@ -841,6 +947,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch_down"
         },
         {
           "when": "pressed:smash",
@@ -977,12 +1093,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "crouch"
         },
         {
           "when": [
@@ -993,6 +1128,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch"
         },
         {
           "when": "pressed:smash",
@@ -1121,12 +1266,31 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "stand_up"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:smash_2"
           ],
           "to": "smash_2"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_2"
+          ],
+          "to": "stand_up"
         },
         {
           "when": [
@@ -1137,6 +1301,16 @@
             "!resting:smash_3"
           ],
           "to": "smash_3"
+        },
+        {
+          "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "stand_up"
         },
         {
           "when": [

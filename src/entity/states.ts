@@ -1595,7 +1595,12 @@ export class StateMachine {
         this.pressSpent = pressIn(t.when, input);
         continue;
       }
-      if (t.to === this.current && !triggersOf(t.when).includes("animEnd")) return null;
+      // Into itself otherwise, it stays and spends the press: one asking for
+      // what still rests asks nothing (`aimsIn`), and comes to nothing after.
+      if (t.to === this.current && !triggersOf(t.when).includes("animEnd")) {
+        this.pressSpent = pressIn(t.when, input);
+        return null;
+      }
       return this.take(t, pressIn(t.when, cancel ? withKept : input));
     }
     return null;

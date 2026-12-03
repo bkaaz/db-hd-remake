@@ -5,6 +5,8 @@ import { aimed, aimsIn, closeIn, throwIn } from "./rushEntries";
 const ENDERS = ["smash_1", "smash_2", "smash_3"];
 
 const exits = (states: Record<string, StateDef>, s: string) => (states[s].transitions ?? []).map((t) => `${[t.when].flat().join("+")}>${t.to}`);
+/** A direction + Smash into its ender, and the same while it rests staying in `self`. */
+const aim = (to: string, a: "back" | "fwd" | "down", self: string) => [`${aimed(a).join("+")}>${to}`, `${aimed(a).join("+")}+resting:${to}>${self}`];
 const ground = (): Record<string, StateDef> => ({
   idle: { anim: "a", transitions: [{ when: "pressed:attack", to: "rush_1" }, { when: "pressed:smash", to: "smash" }] },
   crouch: { anim: "a", transitions: [{ when: "pressed:smash", to: "crouch_b" }] },
@@ -23,8 +25,8 @@ describe("aimsIn", () => {
   it("puts a direction + Smash ahead of Smash alone, standing and crouching, never in the air", () => {
     const states = ground();
     aimsIn(states, [["smash_1", "back"], ["smash_3", "down"]], ENDERS);
-    expect(exits(states, "idle")).toEqual(["pressed:attack>rush_1", `${aimed("back").join("+")}>smash_1`, `${aimed("down").join("+")}>smash_3`, "pressed:smash>smash"]);
-    expect(exits(states, "crouch")[0]).toBe(`${aimed("back").join("+")}>smash_1`);
+    expect(exits(states, "idle")).toEqual(["pressed:attack>rush_1", ...aim("smash_1", "back", "idle"), ...aim("smash_3", "down", "idle"), "pressed:smash>smash"]);
+    expect(exits(states, "crouch").slice(0, 2)).toEqual(aim("smash_1", "back", "crouch"));
     expect(exits(states, "jump_fall")).toEqual(["pressed:smash>jump_b"]);
   });
 
@@ -32,7 +34,7 @@ describe("aimsIn", () => {
     const states = ground();
     aimsIn(states, [["smash_1", "back"], ["smash_3", "down"]], ENDERS);
     aimsIn(states, [["smash_3", "down"]], ENDERS);
-    expect(exits(states, "idle")).toEqual(["pressed:attack>rush_1", `${aimed("down").join("+")}>smash_3`, "pressed:smash>smash"]);
+    expect(exits(states, "idle")).toEqual(["pressed:attack>rush_1", ...aim("smash_3", "down", "idle"), "pressed:smash>smash"]);
   });
 
   it("leaves back + Smash into a special of his own, the air's", () => {

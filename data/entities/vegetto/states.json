@@ -257,6 +257,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -267,12 +277,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "idle"
         },
         {
           "when": [
@@ -481,6 +510,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_fwd"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -491,12 +530,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_fwd"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "walk_fwd"
         },
         {
           "when": [
@@ -701,6 +759,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_back"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -711,12 +779,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_back"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "walk_back"
         },
         {
           "when": [
@@ -875,6 +962,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch_down"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -885,12 +982,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch_down"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "crouch_down"
         },
         {
           "when": "pressed:smash",
@@ -1011,6 +1127,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -1021,12 +1147,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "crouch"
         },
         {
           "when": "pressed:smash",
@@ -1139,6 +1284,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "stand_up"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -1149,12 +1304,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "stand_up"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:aerial_kick"
           ],
           "to": "aerial_kick"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:aerial_kick"
+          ],
+          "to": "stand_up"
         },
         {
           "when": [

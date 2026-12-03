@@ -263,6 +263,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -273,12 +283,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "idle"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "idle"
         },
         {
           "when": [
@@ -493,6 +522,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_fwd"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -503,12 +542,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_fwd"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "walk_fwd"
         },
         {
           "when": [
@@ -719,6 +777,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "walk_back"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -729,12 +797,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "walk_back"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "walk_back"
         },
         {
           "when": [
@@ -899,6 +986,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch_down"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -909,12 +1006,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch_down"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "crouch_down"
         },
         {
           "when": "pressed:smash",
@@ -1040,6 +1156,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -1050,12 +1176,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "crouch"
         },
         {
           "when": "pressed:smash",
@@ -1178,6 +1323,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "stand_up"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -1188,12 +1343,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "stand_up"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "stand_up"
         },
         {
           "when": [
@@ -6673,6 +6847,16 @@
         },
         {
           "when": [
+            "held:fwd",
+            "!held:down",
+            "!held:up",
+            "pressed:smash",
+            "resting:smash_1"
+          ],
+          "to": "crouch_loop"
+        },
+        {
+          "when": [
             "held:down",
             "!held:fwd",
             "!held:back",
@@ -6683,12 +6867,31 @@
         },
         {
           "when": [
+            "held:down",
+            "!held:fwd",
+            "!held:back",
+            "pressed:smash",
+            "resting:smash_3"
+          ],
+          "to": "crouch_loop"
+        },
+        {
+          "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
             "!resting:energy_field_stand"
           ],
           "to": "energy_field_stand"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash",
+            "resting:energy_field_stand"
+          ],
+          "to": "crouch_loop"
         },
         {
           "when": "pressed:smash",

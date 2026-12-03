@@ -19,11 +19,6 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-- **Back + S sometimes plays plain S** — *annoying*. Seen by the owner
-  2026-11-30. Read from the states, not yet recorded: a directed Smash
-  resting (`!resting:knee_slasher` for its 30 frames) falls through to
-  `pressed:smash`, which asks no direction. The same for forward + S.
-  Down-back counts as back since 2026-12-01; the rest is left.
 - **Hit in the air, he is on the ground at once** — *breaks play*. Gohan
   (player one) in the air, Goku's punch lands on him: Gohan's reaction plays
   standing on the floor, as if teleported down, instead of reeling in the air.

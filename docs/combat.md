@@ -125,6 +125,8 @@ blow of Attack's line or any Smash — alone, with a direction, charged, a
 fighter's own back + Smash to its end — starts the rest, landed or not, of
 that attack only (`restsAs`): after the rush no new A1, after a Smash not that
 Smash again, each way in asking `!resting:<name>` (`rush`, or the Smash's).
+A direction + Smash pressed while its Smash rests does nothing, and is spent
+— never Smash alone (owner, 2026-12-03; `aimsIn`, `combat/rushEntries.ts`).
 Any other attack follows at once — a rush after a Smash, another Smash after
 one (owner, 2026-11-30). A walk, a guard, a chase are free, and a cancel
 inside the rush is no new attack. A landing after a blow
