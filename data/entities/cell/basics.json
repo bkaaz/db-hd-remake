@@ -8,6 +8,5 @@
   "104": {"from": "m91", "steps": [0, 2], "durs": {"0": 5, "1": 8, "2": 6}},
   "kick": {"from": "m97", "steps": [0, 4], "sfx": {"1": [6]}, "quiet": [2]},
   "burst": {"from": "ma5", "steps": [0, 2], "durs": {"0": 2, "1": 2, "2": 2}},
-  "hammer": {"from": "ma0", "steps": [0, 3], "durs": {"0": 6, "1": 5, "2": 10, "3": 6}},
   "kick_up": {"parts": [{"from": "m93", "steps": [0, 0], "hits": [], "durs": {"0": 6}}, {"from": "mc8", "steps": [1, 4], "durs": {"4": 10}}]}
 }
