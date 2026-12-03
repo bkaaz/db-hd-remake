@@ -28,9 +28,7 @@ import { SwitchBar } from "./ui/switches";
 
 async function boot(): Promise<void> {
   const app = new Application();
-  // Left to itself, a laptop's browser may pick the weaker GPU on battery;
-  // the stronger one costs some battery.
-  await app.init({ background: "#101018", antialias: false, powerPreference: "high-performance" });
+  await app.init({ background: "#101018", antialias: false });
   // The canvas is the game's screen and nothing else; the page sizes it (ADR 0041).
   const page = new Page(localStorage);
   page.mount(app.canvas, (width, height) => app.renderer.resize(width, height));
