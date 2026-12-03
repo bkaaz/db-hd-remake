@@ -156,8 +156,8 @@ overhead that beats a crouch, slow enough to see, 10 + 6; Gohan's Knee
 Slasher, a dash-in; Vegeta's Energy Field, a push away, 20, in the air as on
 the ground (owner, 2026-11-30); Vegetto's Aerial Kick, kicks rising up and
 across, 6 + 6 + 6 + 8, in the air from its second (owner, 2026-12-01);
-Freeza's Tail Flip, a flip kick up off the floor, 24 (a first proposal,
-2026-12-03). Off any blow of the rush too, never out of the ki charge, whose ways
+Freeza's Energy Wave on the ground, 20, and his Death Ball from the air, 26,
+thrown hanging there (owner, 2026-12-03). Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
 `specials.json`; owner, 2026-11-30: from high up it looked wrong): the
@@ -276,7 +276,10 @@ ours are asked for comes with the rework, one move at a time (owner,
   Masenko. Those two have no way in now. Vegeta's Energy Dash in place of
   his Big Bang, 5 ki: unhittable through its wind-up, then a run at 6 px a
   frame, and his spray, 32, where he stops (owner, 2026-11-30). Vegetto's
-  Kakusan for now, three shots at once, 5 ki (owner, 2026-12-01).
+  Kakusan for now, three shots at once, 5 ki (owner, 2026-12-01). Freeza's
+  Kienzan in place of his Death Ball, 5 ki, 32: a disc that closes on his
+  height every frame — only his height: a shot never turns back
+  (`entity/aim.ts`; owner, 2026-12-03).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its

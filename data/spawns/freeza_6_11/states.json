@@ -10,7 +10,7 @@
         -4
       ],
       "type": "down",
-      "damage": 50,
+      "damage": 26,
       "burstsInto": "burst_s",
       "hitSound": "burst_0a",
       "blockSound": "burst_0a"

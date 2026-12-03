@@ -6,7 +6,7 @@
       "turn": false,
       "lasts": 80,
       "type": "heavy",
-      "damage": 38,
+      "damage": 32,
       "burstsInto": "burst_s",
       "hitSound": "burst_0a",
       "blockSound": "burst_0a",
@@ -19,9 +19,8 @@
       "aim": {
         "from": 4,
         "above": 32,
-        "within": 16,
-        "speed": 2.12109375,
-        "every": 8
+        "within": 8,
+        "speed": 3
       }
     }
   }

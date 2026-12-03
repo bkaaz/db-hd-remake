@@ -148,7 +148,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -223,7 +226,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -294,16 +297,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "idle"
         },
@@ -405,7 +408,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -480,7 +486,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -551,16 +557,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "walk_fwd"
         },
@@ -658,7 +664,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -733,7 +742,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -804,16 +813,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "walk_back"
         },
@@ -916,7 +925,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -939,7 +951,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -1011,16 +1023,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "crouch_down"
         },
@@ -1085,7 +1097,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -1108,7 +1123,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -1180,16 +1195,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "crouch"
         },
@@ -1248,7 +1263,10 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a7",
+          "when": [
+            "command:a7",
+            "!resting:ground_wave"
+          ],
           "to": "ground_wave"
         },
         {
@@ -1271,7 +1289,7 @@
             "!held:up",
             "pressed:blast"
           ],
-          "to": "death_ball"
+          "to": "kienzan"
         },
         {
           "when": [
@@ -1342,16 +1360,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:tail_flip"
+            "!resting:ground_wave"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:tail_flip"
+            "resting:ground_wave"
           ],
           "to": "stand_up"
         },
@@ -1395,6 +1413,15 @@
             "command:a6"
           ],
           "to": "evil_energy"
+        },
+        {
+          "when": [
+            "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "death_ball"
         },
         {
           "when": [
@@ -1453,6 +1480,15 @@
         {
           "when": [
             "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "death_ball"
+        },
+        {
+          "when": [
+            "frames:2",
             "held:fwd",
             "!held:down",
             "!held:up",
@@ -1500,6 +1536,15 @@
             "command:a6"
           ],
           "to": "evil_energy"
+        },
+        {
+          "when": [
+            "frames:2",
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "death_ball"
         },
         {
           "when": [
@@ -1581,6 +1626,14 @@
         },
         {
           "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "death_ball"
+        },
+        {
+          "when": [
             "held:fwd",
             "!held:down",
             "!held:up",
@@ -1610,6 +1663,14 @@
         {
           "when": "command:a6",
           "to": "evil_energy"
+        },
+        {
+          "when": [
+            "held:back",
+            "!held:up",
+            "pressed:smash"
+          ],
+          "to": "death_ball"
         },
         {
           "when": [
@@ -1874,7 +1935,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
@@ -1960,7 +2021,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
@@ -2046,7 +2107,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
@@ -4071,7 +4132,6 @@
         0,
         0
       ],
-      "cost": 5,
       "fires": {
         "spawn": "freeza_6_07",
         "at": [
@@ -4085,7 +4145,9 @@
           "when": "animEnd",
           "to": "ground_wave_2"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "ground_wave"
     },
     "ground_wave_2": {
       "anim": "ma7_2",
@@ -4107,7 +4169,9 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "ground_wave"
     },
     "sender_a0": {
       "sends": "side",
@@ -4600,25 +4664,31 @@
     "death_ball": {
       "anim": "mab",
       "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "cost": 10,
       "transitions": [
+        {
+          "when": "landed",
+          "to": "land"
+        },
         {
           "when": "animEnd",
           "to": "death_ball_2"
         }
+      ],
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
       ]
     },
     "death_ball_2": {
       "anim": "mab_2",
       "turn": false,
-      "vel": [
-        0,
-        0
-      ],
       "fires": {
         "spawn": "freeza_6_05",
         "at": [
@@ -4629,18 +4699,27 @@
       },
       "transitions": [
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
           "to": "death_ball_3"
         }
+      ],
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "gravity": 0
+          }
+        ]
       ]
     },
     "death_ball_3": {
       "anim": "mab_3",
       "turn": false,
-      "vel": [
-        0,
-        0
-      ],
       "fires": {
         "spawn": "freeza_6_0a",
         "at": [
@@ -4651,18 +4730,27 @@
       },
       "transitions": [
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
           "to": "death_ball_4"
         }
+      ],
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "gravity": 0
+          }
+        ]
       ]
     },
     "death_ball_4": {
       "anim": "mab_4",
       "turn": false,
-      "vel": [
-        0,
-        0
-      ],
       "fires": {
         "spawn": "freeza_6_11",
         "at": [
@@ -4673,8 +4761,12 @@
       },
       "transitions": [
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "velAt": [
@@ -4689,6 +4781,22 @@
         [
           17,
           0
+        ]
+      ],
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "gravity": 0
+          }
+        ],
+        [
+          16,
+          {
+            "vy": 2,
+            "gravity": "own"
+          }
         ]
       ]
     },
@@ -5878,26 +5986,6 @@
         }
       ]
     },
-    "tail_flip": {
-      "anim": "b_flip",
-      "turn": false,
-      "vel": [
-        1,
-        0
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "high",
-      "damage": 24,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ],
-      "rests": 30,
-      "restsAs": "tail_flip"
-    },
     "rush_4": {
       "anim": "b_94",
       "turn": false,
@@ -5944,7 +6032,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
@@ -6030,7 +6118,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
@@ -6110,7 +6198,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "tail_flip"
+          "to": "ground_wave"
         },
         {
           "when": [
