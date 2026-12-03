@@ -171,6 +171,8 @@ export interface Blow {
   reaction?: string;
   /** Whether it may lift or floor a body that is already helpless. */
   relaunch: boolean;
+  /** The attacker's move (`StateMachine.move`): its later hits spend no more of the relaunch budget. */
+  move?: object;
   /** Game frames the defender is held helpless for. */
   hitstun: number;
   /** Whether it sets the defender burning (`burns`). */
@@ -1287,6 +1289,11 @@ export class Entity {
     return !!this.sm?.def.relaunch;
   }
 
+  /** The move the current attack is part of, one to the relaunch budget however many hits it lands. */
+  get attackMove(): object | undefined {
+    return this.sm?.move;
+  }
+
   /** The shove the current attack's reaction takes in place of its own (`pushes`). */
   get attackPushes(): number | undefined {
     return this.sm?.def.pushes;
@@ -1626,7 +1633,7 @@ export class Entity {
     // A relaunch spends from a budget the combo owns, and the budget is checked
     // before the reaction is chosen: a blow past the limit is refused for the
     // same reason a jab at a floored fighter is, and looks the same from here.
-    if (blow.relaunch && !this.combo.canRelaunch) return false;
+    if (blow.relaunch && !this.combo.mayLift(blow.move)) return false;
     this.wallSide = 0;
     const again = blow.forces ? undefined : this.sm?.def.ifHitAgain;
     const chosen = reactionFor(again ? hitAgain(again, ++this.hitsAgain) : blow.reaction, this.def.states, this.sm?.def);
@@ -1639,7 +1646,7 @@ export class Entity {
     // and the hold this blow earns is decided by the beating up to it.
     const stun = this.combo.hold(blow.hitstun, blow.again);
     // Counted only now, because a reaction rank refused changed nothing.
-    if (blow.relaunch) this.combo.relaunch();
+    if (blow.relaunch) this.combo.relaunch(blow.move);
     if (!this.forceState(state)) return false;
     const launch = blow.launches?.[state];
     if (launch?.[0] != null) this.vx = launch[0];

@@ -82,6 +82,24 @@ describe("Combo", () => {
       expect(c.canRelaunch).toBe(true);
     });
 
+    it("spends once on a move, however many of its hits lift", () => {
+      // Vegetto's back + S after his rush: A6 and the kick's first hit spend it
+      // all, and its later hits must still lift him or he falls out of the kick
+      const c = new Combo();
+      const a6 = {}, kick = {};
+      c.enter(1);
+      c.relaunch(a6);
+      c.relaunch(kick);
+      expect(c.canRelaunch).toBe(false);
+      for (let i = 0; i < 3; i++) {
+        expect(c.mayLift(kick)).toBe(true);
+        c.relaunch(kick);
+      }
+      expect(c.lifts).toBe(RELAUNCH_LIMIT);
+      expect(c.mayLift({})).toBe(false);
+      expect(c.mayLift()).toBe(false);
+    });
+
     it("keeps the budget spent while the fighter stays helpless", () => {
       const c = new Combo();
       c.enter(1); // flinching

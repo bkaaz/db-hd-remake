@@ -48,6 +48,8 @@ export class Combo {
   private struck = 0;
   private total = 0;
   private relaunches = 0;
+  /** The move whose lift was counted last: its later hits lift without spending (`relaunch`). */
+  private liftedBy: object | null = null;
   /** Severity of the state the fighter is in — 0 while they have control. */
   private rank = 0;
   /** The reactions taken once a combo (`oncePerCombo`) this combo has given him. */
@@ -96,6 +98,11 @@ export class Combo {
     return !this.limited || this.rank === 0 || this.relaunches < RELAUNCH_LIMIT;
   }
 
+  /** `canRelaunch`, or a later hit of the `move` already counted: a move lifts to its end (owner, 2026-12-03). */
+  mayLift(move?: object): boolean {
+    return this.canRelaunch || (move !== undefined && move === this.liftedBy);
+  }
+
   /**
    * Blows before this one, which is what scaling counts: hits would scale a
    * blow of three hits three times (owner, 2026-11-29). `again` is a later hit
@@ -129,15 +136,19 @@ export class Combo {
 
   /**
    * A blow lifted or floored this fighter. Spends from the budget only when it
-   * was a *re*-launch — one landing on a fighter who was already helpless.
+   * was a *re*-launch — one landing on a fighter who was already helpless —
+   * and once a `move`: the hits a move goes on to by itself count as its
+   * first, as scaling counts blows, not hits (Vegetto's back + S, four hits
+   * up, lost the third to the budget).
    *
    * Called before the reaction is entered, so the rank it reads is the state
    * the blow arrived in. Counted only when the reaction was actually entered
    * either: one that rank refused changed nothing, so it has no business
    * spending anything.
    */
-  relaunch(): void {
-    if (this.rank > 0) this.relaunches++;
+  relaunch(move?: object): void {
+    if (this.rank > 0 && (move === undefined || move !== this.liftedBy)) this.relaunches++;
+    this.liftedBy = move ?? null;
   }
 
   /**
@@ -152,6 +163,7 @@ export class Combo {
       this.struck = 0;
       this.total = 0;
       this.relaunches = 0;
+      this.liftedBy = null;
       this.given.clear();
     }
   }

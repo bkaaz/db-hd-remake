@@ -119,6 +119,7 @@ export function landBlow(
     defender.gotHit({
       reaction: attacker.attackReaction,
       relaunch: attacker.attackRelaunch,
+      move: attacker.attackMove,
       hitstun: attacker.attackHitstun,
       burns: attacker.attackBurns,
       launches: attacker.attackLaunches,

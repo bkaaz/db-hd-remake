@@ -421,6 +421,39 @@ describe("StateMachine.pressSpent", () => {
   });
 });
 
+describe("StateMachine.move", () => {
+  /** A punch whose second hit it goes on to by itself, and a third asked for. */
+  function twoHits(): StatesFile {
+    const f = withAttack();
+    f.states.punch = { anim: "punch", transitions: [{ when: "animEnd", to: "punch_2" }] };
+    f.states.punch_2 = { anim: "punch", transitions: [{ when: "pressed:attack", to: "punch_3" }] };
+    f.states.punch_3 = { anim: "punch", transitions: [] };
+    return f;
+  }
+
+  it("is kept through the states a move goes on to by itself", () => {
+    const sm = new StateMachine(twoHits());
+    sm.update(ATTACK, QUIET);
+    const punch = sm.move;
+    sm.update(NONE, { ...QUIET, animEnded: true });
+    expect(sm.current).toBe("punch_2");
+    expect(sm.move).toBe(punch);
+  });
+
+  it("is new where a player asked for the state, or something forced it", () => {
+    const sm = new StateMachine(twoHits());
+    sm.update(ATTACK, QUIET);
+    sm.update(NONE, { ...QUIET, animEnded: true });
+    const punch = sm.move;
+    sm.update(ATTACK, QUIET);
+    expect(sm.current).toBe("punch_3");
+    expect(sm.move).not.toBe(punch);
+    const third = sm.move;
+    sm.force("idle");
+    expect(sm.move).not.toBe(third);
+  });
+});
+
 describe("cancelBy closes the window a chain fires in", () => {
   /** An attack that may only be cancelled in its first three frames. */
   function windowed(): StatesFile {

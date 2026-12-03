@@ -381,10 +381,9 @@ export interface StateDef {
    *
    * It is on the blow rather than in the animation because how often a move hits
    * and how it is drawn are different questions: a beam is one sprite held for
-   * half a second, and ten hits should not mean ten authored steps. Three things
+   * half a second, and ten hits should not mean ten authored steps. Two things
    * come with it and are the caller's problem, not this field's — every hit
-   * scales the next (`combat/scaling.ts`), every hit freezes for `hitstop`, and
-   * a multi-hit blow marked `relaunch` burns the relaunch budget in two.
+   * scales the next (`combat/scaling.ts`) and every hit freezes for `hitstop`.
    */
   rehit?: number;
 
@@ -1437,6 +1436,14 @@ export class StateMachine {
   commandPress: string | null = null;
 
   /**
+   * The move he is in, one token per move: new where a player asked for the
+   * state (a button, a direction, a command) or something forced it, kept
+   * through the states the move goes on to by itself — its later hits are
+   * the same blow to the relaunch budget (`Combo.relaunch`).
+   */
+  move: object = {};
+
+  /**
    * Frames this state has run. Only used by the cancel windows, and counted
    * here rather than in the entity so the rule can be tested without a renderer.
    */
@@ -1494,6 +1501,7 @@ export class StateMachine {
   force(name: string): boolean {
     if (!this.file.states[name]) return false;
     this.enter(name);
+    this.move = {};
     return true;
   }
 
@@ -1637,6 +1645,7 @@ export class StateMachine {
     this.kept = new Set(unused);
     this.handedOn = new Set(unused);
     const triggers = triggersOf(t.when);
+    if (asked(t.when)) this.move = {};
     this.startedByCommand = triggers.some((k) => k.startsWith("command:"));
     this.startsStopped = this.startedByCommand || (triggers.includes("pressed:blast") && triggers.some((k) => DIRECTED.has(k)));
     this.startedBySideKi = triggers.includes("pressed:blast") && (triggers.includes("held:fwd") || triggers.includes("held:back"));
@@ -1909,11 +1918,6 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
     }
     if (def.rehit !== undefined && (typeof def.rehit !== "number" || def.rehit < 0)) {
       errors.push(`${where}: "rehit" must be a number of game frames, 0 or more`);
-    }
-    // A blow that may land twice and lifts twice spends the whole relaunch
-    // budget on itself, and every hit after the second is refused outright.
-    if (def.rehit !== undefined && def.relaunch) {
-      warnings.push(`${where}: "rehit" with "relaunch" — the relaunch budget is gone after two hits`);
     }
     if (def.hitstun !== undefined && (typeof def.hitstun !== "number" || def.hitstun < 0)) {
       errors.push(`${where}: "hitstun" must be a number of game frames, 0 or more`);

@@ -436,7 +436,10 @@ blows and S1 tapped 47 (12%); three, the stun and six more 73 (18%).
 A blow whose type may lift or floor a body that is already helpless spends from
 a budget (`RELAUNCH_LIMIT`, `combat/combo.ts`). Past it the blow still hits and
 hurts, but the victim keeps falling on the arc they were on. Only a *re*-launch
-counts: the opener lands on someone in control of themselves.
+counts: the opener lands on someone in control of themselves. **A move spends
+once** (owner, 2026-12-03): the hits it goes on to by itself, with no button
+asked (Vegetto's back + S, four kicks up), lift to its end on its first hit's
+spending (`StateMachine.move`).
 
 ### 5. Vanish — a counter, not an escape; and a chase
 
