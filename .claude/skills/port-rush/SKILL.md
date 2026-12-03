@@ -65,5 +65,5 @@ The in-game rush panel shows the picks as a line to paste
 - **A multi-hit move spends the relaunch budget once** (`StateMachine.move`) —
   its states must chain by themselves (`animEnd`, `frames:`), not by a button.
 - **Every Smash's full charge cries** (`fullCry`, his `line_xx`) — ask which.
-- A directed Smash pressed again while it rests plays plain S (`bugs.md`,
-  still open).
+- A directed Smash pressed again while it rests does nothing (`aimsIn`) —
+  not plain S; nothing to do per fighter.
