@@ -14,9 +14,8 @@
 import { withVoices } from "./bank";
 import { rateFor, sampleKey, soundForLine, soundForRom, type Sounds } from "./sounds";
 import { cartridge } from "../cartridge/romFile";
-import { renderEffect } from "../apu/effect";
-import { renderLine } from "../apu/line";
-import { ROSTER, type FighterName } from "../rom/roster";
+import SamplesWorker from "./samples.worker.ts?worker";
+import type { SampleReply, SampleRequest } from "./samples.worker";
 
 /** What a fighter, or anything it throws, plays its sounds through. */
 export interface SoundPlayer {
@@ -40,6 +39,8 @@ export class Audio implements SoundPlayer {
   private readonly requested = new Set<string>();
   /** The copy of each sound still playing, by side and id, for the next to stop. */
   private readonly playing = new Map<string, AudioScheduledSourceNode>();
+  /** Where the samples are rendered, made with the first; it is given the cartridge once. */
+  private worker: Promise<Worker> | null = null;
 
   constructor(private readonly sounds: Sounds) {
     this.want(sounds);
@@ -173,23 +174,35 @@ export class Audio implements SoundPlayer {
     console.info(`[sounds] ${this.samples.size}/${this.requested.size} sample(s) loaded`);
   }
 
-  /**
-   * The cartridge's driver playing each effect, voice and line, one at a time
-   * and letting the page breathe between them: tens of milliseconds each, on
-   * the main thread.
-   */
+  /** The cartridge's driver playing each effect, voice and line, on the worker: settled once all are in. */
   private async render(ctx: AudioContext, keys: string[]): Promise<void> {
     if (keys.length === 0) return;
-    const rom = await cartridge();
-    for (const key of keys) {
-      const [kind, id, fighter] = key.split(":");
-      const { rate, left, right } =
-        kind === "line" ? renderLine(rom, Number(id)) : renderEffect(rom, Number(id), fighter === undefined ? undefined : ROSTER.indexOf(fighter as FighterName));
-      const buffer = ctx.createBuffer(2, Math.max(1, left.length), rate);
-      buffer.copyToChannel(left as Float32Array<ArrayBuffer>, 0);
-      buffer.copyToChannel(right as Float32Array<ArrayBuffer>, 1);
-      this.samples.set(key, buffer);
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    }
+    const worker = await this.startWorker();
+    await new Promise<void>((resolve) => {
+      let left = keys.length;
+      const take = (e: MessageEvent<SampleReply>) => {
+        if (!keys.includes(e.data.key)) return;
+        const { key, rate, left: l, right: r } = e.data;
+        const buffer = ctx.createBuffer(2, Math.max(1, l.length), rate);
+        buffer.copyToChannel(l, 0);
+        buffer.copyToChannel(r, 1);
+        this.samples.set(key, buffer);
+        if (--left > 0) return;
+        worker.removeEventListener("message", take);
+        resolve();
+      };
+      worker.addEventListener("message", take);
+      for (const key of keys) worker.postMessage({ key } satisfies SampleRequest);
+    });
+  }
+
+  private startWorker(): Promise<Worker> {
+    this.worker ??= cartridge().then((rom) => {
+      const worker = new SamplesWorker();
+      worker.addEventListener("error", (e) => console.error(`[sounds] the samples' worker failed: ${e.message}`));
+      worker.postMessage({ rom } satisfies SampleRequest);
+      return worker;
+    });
+    return this.worker;
   }
 }
