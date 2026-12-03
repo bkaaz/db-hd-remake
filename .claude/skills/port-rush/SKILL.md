@@ -1,0 +1,69 @@
+---
+name: port-rush
+description: Tune a fighter's rush (A1–A6) and Smashes (S0–S3) under the new rules — pick and cut his blows, time the string, charge the Smashes, give him back + S and back + Ki — as Goku, Gohan, Vegeta and Vegetto were. Use when the owner asks to do the rush or the S attacks of another fighter, or to change one blow of a finished one.
+---
+
+# A fighter's rush and Smashes
+
+The rules are `combat.md` (The buttons); the names are the glossary's: A1–A6
+the rush, S0 Smash alone, S1 forward, S2 back, S3 down; X0 Ki alone, X1
+forward + Ki (his beam), X2 back + Ki. The owner picks the blows by eye, from
+sprite numbers — **ask, never guess which pose is which** (`npm run sheet --
+<name> --frames a-b`, then look).
+
+## The files, and what writes what
+
+- `data/entities/<name>/basics.json` — his cut blows, `b_<key>`: a range of
+  steps of a move (`from`, `steps`), their `durs`, `hits`, `sfx`, `parts`
+  joined, and `stance`, the pose every blow closes on. `npm run basics`
+  writes them into his `animations.json`.
+- `rush.json` — `picks` (A1–A6 as `rush_1`…`rush_6`, `smash` = S0, `smash_1`,
+  `smash_3`; each `anim`, `type`, and `lunge` / `pushes`), `charge` (one per
+  Smash: `ender`, `stopOn`, `fullCry`, `chargeLight`, `chargeShake`, the
+  `chase*` of S1), `back` (S2: his own state), `step`.
+- His own back + S, back + Ki, air moves: `specials.json`.
+- `npm run states` composes `states.json` from all of it
+  (`src/rom/compose.ts`). **X1's charge, its RB and the rush's way into it
+  are computed** (`combat/beam.ts`, ADR 0097) — never write them by hand.
+
+The in-game rush panel shows the picks as a line to paste
+(`A6=b_zk:lunge3.5`, `A5=b_95:pushes-3`); the owner may hand one over.
+
+## The order of work
+
+1. **Ask the owner which blows**: A1–A6, S0, S1, S3, S2 (back + S), X2. Offer
+   a first proposal from his moves when asked ("zrób swoje propozycje").
+2. Cut each into `basics.json`, `npm run basics`, pick them in `rush.json`,
+   `npm run states`.
+3. `npm run chains -- <name>` — every link of the string must hold with a
+   margin (a combo, not a guess); `npm run sheet` to look at the cuts.
+4. typecheck, build, `npm test` — `kit.test.ts` fails until he has his whole
+   kit; `rush.test.ts` checks the links.
+5. The owner plays it; adjust timing on his word, one blow at a time.
+
+## Pitfalls already paid for
+
+- **A stance of his own.** Blows close on `stance` — a neutral standing pose
+  — or A, A freezes him on a frame that belongs to one blow (Vegeta's 13).
+- **A pose of 2 frames where a charge is decided flickers** — the charge
+  reads the pose under it. Cut it out of the tap (Vegetto's 143).
+- **Tap and charge of a Smash are one blow**, charged on its first pose
+  (`stopOn: 0` where the wind-up is the first sprite). A wind-up's last pose
+  too short to stop on is an error from `npm run states`.
+- **A slide opens badly**: A1 a slide cannot catch a falling body — keep it
+  later in the string (Vegeta's A1/A2 moved behind A4); a whiffed slide may
+  last (`durs` of its held pose).
+- **One lunge mid-string** (`lunge`: px a frame for the wind-up) is what makes
+  Goku's rush aggressive; a blow that `pushes` the opponent away wants the
+  next to lunge (Gohan's A5 / A6). `pushes` is not inherited by A6.
+- **Wider windows come from the pose after the hit** (a few frames on its
+  `durs`), not from the window's numbers.
+- **The reaction poses**: a blow that launches from the ground shows the
+  defender's `blown` / `launched` first pose during the hit pause — if that
+  pose lies on the floor he looks floored. A standing hit pose first
+  (`m25_hit`, his `overrides.json`); look at it, the boxes do not tell.
+- **A multi-hit move spends the relaunch budget once** (`StateMachine.move`) —
+  its states must chain by themselves (`animEnd`, `frames:`), not by a button.
+- **Every Smash's full charge cries** (`fullCry`, his `line_xx`) — ask which.
+- A directed Smash pressed again while it rests plays plain S (`bugs.md`,
+  still open).

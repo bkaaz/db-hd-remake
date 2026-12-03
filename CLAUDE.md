@@ -186,7 +186,8 @@ collision resolution) is written free of PixiJS so it can be tested in Node.
 - **Do not block on approval** for this kind of work — the owner verifies on
   their own schedule.
 
-A move of the cartridge's fighters is ported with the **`port-move` skill**.
+A move of the cartridge's fighters is ported with the **`port-move` skill**;
+a fighter's rush and Smashes are tuned with the **`port-rush` skill**.
 
 **Effects are the cartridge's** like every other picture — a spark, a burst, a
 beam's head are its objects, drawn from the ROM (ADR 0090).
@@ -355,7 +356,7 @@ npm run dis -- 0f:ebfc --x16
 ├── tools/re/           # Mesen 2 Lua scripts that record the original into
 │                       #   logs/ (docs/rom.md); runs/ the scenarios
 │                       #   npm run original plays
-├── .claude/skills/     # procedures loaded on demand (port-move)
+├── .claude/skills/     # procedures loaded on demand (port-move, port-rush)
 ├── data/               # OUR data, committed: entities/, spawns/, arenas/,
 │                       #   hud/, audio/ (docs/data-format.md)
 ├── docs/               # design notes and decisions (docs/README.md)
