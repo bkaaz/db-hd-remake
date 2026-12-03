@@ -1,0 +1,66 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { StatesFile, Transition } from "../entity/states";
+import { beamFrom, beamOf } from "./beam";
+import { RUSH, type RushFile } from "./rushSlots";
+
+/**
+ * A finished fighter's kit, whole: what every fighter tuned under the new
+ * rules has (`combat.md`, The buttons), so the next one ported cannot ship
+ * without it — Vegeta's and Vegetto's beams lacked RB and the rush's way in
+ * until noticed in play. A finished fighter is one with a `basics.json`.
+ */
+
+const dir = "data/entities";
+const read = <T>(name: string, file: string): T => JSON.parse(readFileSync(`${dir}/${name}/${file}`, "utf8")) as T;
+const finished = readdirSync(dir).filter((n) => existsSync(`${dir}/${n}/basics.json`));
+
+/** The blows his rush.json must pick: A1–A6, S0, S1, S3 (S2 is his own, `back`). */
+const PICKED = [...RUSH, "smash", "smash_1", "smash_3"];
+/** The Smashes that charge. */
+const CHARGED = ["smash", "smash_1", "smash_3"];
+/** What the ultimate, down + Ki, costs. */
+const ULTIMATE = 30;
+
+const words = (t: Transition): string[] => [t.when].flat().filter((w) => !w.startsWith("!resting"));
+/** Where standing he goes on exactly these words, none where he does not. */
+function standing(states: StatesFile, ...asked: string[]): string | undefined {
+  return (states.states.idle?.transitions ?? []).find((t) => words(t).join() === asked.join())?.to;
+}
+
+it("finds the finished fighters", () => {
+  expect(finished).toEqual(expect.arrayContaining(["goku", "gohan", "vegeta", "vegetto"]));
+});
+
+describe.each(finished)("%s's kit", (name) => {
+  const rush = read<RushFile>(name, "rush.json");
+  const states = read<StatesFile>(name, "states.json");
+
+  it("picks every blow of the rush and the Smashes, and a back + S of his own", () => {
+    expect(Object.keys(rush.picks).sort()).toEqual(expect.arrayContaining(PICKED.sort()));
+    expect(rush.back, "back + S").toBeTruthy();
+    expect(states.states[rush.back!], rush.back).toBeDefined();
+  });
+
+  it("charges S0, S1 and S3, and S0's full charge cries out", () => {
+    // a charge is its ender's name alone where it keeps every default
+    const charges = (rush.charge ?? []).map((c) => (typeof c === "string" ? { ender: c } : c));
+    expect(charges.map((c) => c.ender)).toEqual(expect.arrayContaining(CHARGED));
+    expect(charges.find((c) => c.ender === "smash")?.fullCry, "S0's fullCry").toBeTruthy();
+  });
+
+  it("has X0, X1, X2 and the ultimate standing", () => {
+    expect(standing(states, "pressed:blast"), "X0").toBeDefined();
+    expect(beamOf(states.states), "X1").toBeDefined();
+    expect(standing(states, "held:back", "!held:down", "!held:up", "pressed:blast"), "X2").toBeDefined();
+    const ultimate = (states.states.idle?.transitions ?? []).find((t) => words(t).slice(-4).join() === "held:down,!held:fwd,!held:back,pressed:blast")?.to;
+    expect(ultimate, "down + Ki").toBeDefined();
+    expect(states.states[ultimate!]?.cost).toBe(ULTIMATE);
+  });
+
+  it("goes into X1 off every blow of the rush, and RB boosts it", () => {
+    const beam = beamOf(states.states)!;
+    for (const blow of RUSH) expect(states.states[blow]?.transitions, blow).toContainEqual(beamFrom(beam));
+    expect(states.states[beam]?.boosts, `${beam}'s RB`).toBeDefined();
+  });
+});
