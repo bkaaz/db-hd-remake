@@ -68,7 +68,9 @@ describe.each(finished)("%s's kit", (name) => {
     expect(standing(states, "pressed:blast"), "X0").toBeDefined();
     expect(beamOf(states.states), "X1").toBeDefined();
     expect(standing(states, "held:back", "!held:down", "!held:up", "pressed:blast"), "X2").toBeDefined();
-    const ultimate = (states.states.idle?.transitions ?? []).find((t) => words(t).slice(-4).join() === "held:down,!held:fwd,!held:back,pressed:blast")?.to;
+    // every word of it, in any order, among others of his own (Cell's held:charge)
+    const down = ["held:down", "!held:fwd", "!held:back", "pressed:blast"];
+    const ultimate = (states.states.idle?.transitions ?? []).find((t) => down.every((w) => words(t).includes(w)))?.to;
     expect(ultimate, "down + Ki").toBeDefined();
     expect(states.states[ultimate!]?.cost).toBe(ULTIMATE);
   });

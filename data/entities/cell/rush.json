@@ -1,13 +1,67 @@
 {
   "picks": {
-    "smash_1": {
-      "anim": "m93"
+    "rush_1": {
+      "anim": "b_86",
+      "type": "flinch"
     },
-    "smash_2": {
-      "anim": "m95"
+    "rush_2": {
+      "anim": "b_90",
+      "type": "flinch"
+    },
+    "rush_3": {
+      "anim": "b_87",
+      "type": "flinch"
+    },
+    "rush_4": {
+      "anim": "b_96",
+      "type": "flinch"
+    },
+    "rush_5": {
+      "anim": "b_101",
+      "type": "flinch",
+      "pushes": -3
+    },
+    "rush_6": {
+      "anim": "b_104",
+      "lunge": 4
+    },
+    "smash": {
+      "anim": "b_92"
+    },
+    "smash_1": {
+      "anim": "m93",
+      "type": "stagger"
     },
     "smash_3": {
-      "anim": "m94"
+      "anim": "b_up",
+      "type": "high"
     }
+  },
+  "charge": [
+    {
+      "ender": "smash_1",
+      "chaseAnim": "b_kick",
+      "chaseFalls": true,
+      "chaseDownAnim": "m96"
+    },
+    {
+      "ender": "smash_3",
+      "stopOn": 0
+    },
+    {
+      "ender": "smash",
+      "stopOn": 0,
+      "chargeLight": "ball",
+      "chargeShake": {
+        "pattern": 3,
+        "frames": 24
+      },
+      "fullCry": "line_16"
+    }
+  ],
+  "back": "energy_burst",
+  "step": {
+    "windup": 3,
+    "hit": 1.75
   }
 }

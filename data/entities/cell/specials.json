@@ -76,7 +76,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "kamehameha"
+      "to": "kantsu"
     },
     {
       "from": [
@@ -710,7 +710,7 @@
       ]
     },
     "energy_burst": {
-      "anim": "ma5",
+      "anim": "b_burst",
       "turn": false,
       "vel": [
         0,
@@ -721,7 +721,9 @@
           "when": "animEnd",
           "to": "energy_burst_2"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "energy_burst"
     },
     "energy_burst_2": {
       "anim": "ma5_2",
@@ -733,7 +735,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 42,
+      "damage": 20,
       "fires": {
         "spawn": "cell_7_07",
         "at": [
