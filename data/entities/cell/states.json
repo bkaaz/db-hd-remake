@@ -6937,8 +6937,8 @@
         },
         {
           "when": [
-            "frames:10",
-            "!frames:12",
+            "frames:6",
+            "!frames:8",
             "held:smash",
             "combo"
           ],
@@ -6946,8 +6946,8 @@
         },
         {
           "when": [
-            "frames:10",
-            "!frames:12",
+            "frames:6",
+            "!frames:8",
             "held:smash"
           ],
           "to": "smash_1_charge_0"
@@ -7089,7 +7089,7 @@
         0
       ],
       "turn": false,
-      "holdStep": 1,
+      "holdStep": 0,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7099,7 +7099,7 @@
           "to": "smash_1_lv0"
         },
         {
-          "when": "frames:0",
+          "when": "frames:4",
           "to": "smash_1_charge_1"
         }
       ]
@@ -7111,7 +7111,7 @@
         0
       ],
       "turn": false,
-      "holdStep": 1,
+      "holdStep": 0,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7138,7 +7138,7 @@
         0
       ],
       "turn": false,
-      "holdStep": 1,
+      "holdStep": 0,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7166,7 +7166,7 @@
         0
       ],
       "turn": false,
-      "holdStep": 1,
+      "holdStep": 0,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7187,7 +7187,7 @@
           "to": "smash_1_charge_3"
         }
       ],
-      "stunsAtLeast": 6
+      "stunsAtLeast": 10
     },
     "smash_1_charge_3": {
       "anim": "m93",
@@ -7196,7 +7196,7 @@
         0
       ],
       "turn": false,
-      "holdStep": 1,
+      "holdStep": 0,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7227,22 +7227,22 @@
       "rests": 30,
       "restsAs": "smash_1",
       "holdStep": 2,
-      "holdFrames": 20,
+      "holdFrames": 24,
       "velAt": [
         [
-          0,
+          4,
           1.5
         ],
         [
-          20,
+          24,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 20
+        "from": 4,
+        "to": 24
       },
       "transitions": [
         {
@@ -7309,22 +7309,22 @@
         ]
       },
       "holdStep": 2,
-      "holdFrames": 22,
+      "holdFrames": 26,
       "velAt": [
         [
-          0,
+          4,
           2.5
         ],
         [
-          22,
+          26,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 22
+        "from": 4,
+        "to": 26
       },
       "transitions": [
         {
@@ -7392,22 +7392,22 @@
         ]
       },
       "holdStep": 2,
-      "holdFrames": 24,
+      "holdFrames": 28,
       "velAt": [
         [
-          0,
+          4,
           3.5
         ],
         [
-          24,
+          28,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 24
+        "from": 4,
+        "to": 28
       },
       "transitions": [
         {
@@ -7475,22 +7475,22 @@
         ]
       },
       "holdStep": 2,
-      "holdFrames": 26,
+      "holdFrames": 30,
       "velAt": [
         [
-          0,
+          4,
           4.5
         ],
         [
-          26,
+          30,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 26
+        "from": 4,
+        "to": 30
       },
       "hitFlash": 8,
       "transitions": [
