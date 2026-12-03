@@ -6261,7 +6261,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7165,7 +7165,7 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7187,7 +7187,7 @@
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7214,7 +7214,7 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7242,7 +7242,7 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7272,7 +7272,7 @@
       "stunsAtLeast": 6
     },
     "smash_3_charge_3": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7296,7 +7296,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7361,7 +7361,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7426,7 +7426,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
@@ -7492,7 +7492,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_up",
+      "anim": "b_9f",
       "vel": [
         0,
         0
