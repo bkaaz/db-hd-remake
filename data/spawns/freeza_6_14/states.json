@@ -9,7 +9,7 @@
         0
       ],
       "type": "heavy",
-      "damage": 32,
+      "damage": 20,
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "endsWithMove": [

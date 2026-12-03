@@ -175,7 +175,7 @@
         "!held:up",
         "pressed:smash"
       ],
-      "to": "death_ball"
+      "to": "evil_energy"
     },
     {
       "from": [
@@ -187,7 +187,7 @@
         "!held:up",
         "pressed:smash"
       ],
-      "to": "death_ball"
+      "to": "evil_energy"
     }
   ],
   "states": {
@@ -259,6 +259,7 @@
         0,
         0
       ],
+      "cost": 5,
       "fires": {
         "spawn": "freeza_6_07",
         "at": [
@@ -272,9 +273,7 @@
           "when": "animEnd",
           "to": "ground_wave_2"
         }
-      ],
-      "rests": 30,
-      "restsAs": "ground_wave"
+      ]
     },
     "ground_wave_2": {
       "anim": "ma7_2",
@@ -752,7 +751,9 @@
           "when": "animEnd",
           "to": "kishin_ha_2"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "kishin_ha"
     },
     "kishin_ha_2": {
       "anim": "ma5_2",
@@ -789,31 +790,25 @@
     "death_ball": {
       "anim": "mab",
       "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "cost": 10,
       "transitions": [
-        {
-          "when": "landed",
-          "to": "land"
-        },
         {
           "when": "animEnd",
           "to": "death_ball_2"
         }
-      ],
-      "airborne": true,
-      "air": [
-        [
-          0,
-          {
-            "vx": 0,
-            "vy": 0,
-            "gravity": 0
-          }
-        ]
       ]
     },
     "death_ball_2": {
       "anim": "mab_2",
       "turn": false,
+      "vel": [
+        0,
+        0
+      ],
       "fires": {
         "spawn": "freeza_6_05",
         "at": [
@@ -824,27 +819,18 @@
       },
       "transitions": [
         {
-          "when": "landed",
-          "to": "land"
-        },
-        {
           "when": "animEnd",
           "to": "death_ball_3"
         }
-      ],
-      "airborne": true,
-      "air": [
-        [
-          0,
-          {
-            "gravity": 0
-          }
-        ]
       ]
     },
     "death_ball_3": {
       "anim": "mab_3",
       "turn": false,
+      "vel": [
+        0,
+        0
+      ],
       "fires": {
         "spawn": "freeza_6_0a",
         "at": [
@@ -855,27 +841,18 @@
       },
       "transitions": [
         {
-          "when": "landed",
-          "to": "land"
-        },
-        {
           "when": "animEnd",
           "to": "death_ball_4"
         }
-      ],
-      "airborne": true,
-      "air": [
-        [
-          0,
-          {
-            "gravity": 0
-          }
-        ]
       ]
     },
     "death_ball_4": {
       "anim": "mab_4",
       "turn": false,
+      "vel": [
+        0,
+        0
+      ],
       "fires": {
         "spawn": "freeza_6_11",
         "at": [
@@ -886,12 +863,8 @@
       },
       "transitions": [
         {
-          "when": "landed",
-          "to": "land"
-        },
-        {
           "when": "animEnd",
-          "to": "jump_fall"
+          "to": "idle"
         }
       ],
       "velAt": [
@@ -906,22 +879,6 @@
         [
           17,
           0
-        ]
-      ],
-      "airborne": true,
-      "air": [
-        [
-          0,
-          {
-            "gravity": 0
-          }
-        ],
-        [
-          16,
-          {
-            "vy": 2,
-            "gravity": "own"
-          }
         ]
       ]
     },
