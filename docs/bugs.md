@@ -43,8 +43,3 @@ because a number would only need translating back.
   (`apu.render`), and the worklet (`audio/chip.worklet.ts`) does that on the
   audio thread for as long as the fight lasts. Hottest: `sample` in
   `apu/dsp.ts`, `exec` in `apu/spc700.ts`.
-- **The HUD is drawn again on every frame** — *cosmetic, costs a little*.
-  `Hud.draw` (`hud/hud.ts`) clears its canvas, repaints both panels pixel by
-  pixel with `fillRect` (`hud/panel.ts`) and uploads the texture, sixty times
-  a second, whether or not anything on it changed — ~13% of the main
-  thread's work once the sounds are done.
