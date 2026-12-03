@@ -41,7 +41,7 @@
     {
       "ender": "smash_1",
       "chaseAnim": "m97",
-      "chaseDownAnim": "m96",
+      "chaseDownAnim": "b_spike",
       "chaseFalls": true
     },
     "smash_3",

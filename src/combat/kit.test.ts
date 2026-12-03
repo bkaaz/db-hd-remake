@@ -22,6 +22,20 @@ const CHARGED = ["smash", "smash_1", "smash_3"];
 /** What the ultimate, down + Ki, costs. */
 const ULTIMATE = 30;
 
+/** A blow's steps as his animations.json has them: how long, whether they strike, what they sound. */
+type Steps = { steps: { dur: number; sfx?: number[]; boxes?: { type: string }[] }[] };
+
+/**
+ * The step its first strike is on, and the step its first sound is on, from
+ * where the state starts its animation (`startsAt`): a swing heard after the
+ * blow lands is a swing out of time (Freeza's and Goku's spike, 2026-12-03).
+ */
+function swingAndStrike(anim: Steps, startsAt = 0): { strike: number; swing: number } {
+  let t = 0;
+  const played = anim.steps.filter((st) => (t += st.dur) > startsAt);
+  return { strike: played.findIndex((st) => st.boxes?.some((b) => b.type === "hit")), swing: played.findIndex((st) => (st.sfx ?? []).length > 0) };
+}
+
 const words = (t: Transition): string[] => [t.when].flat().filter((w) => !w.startsWith("!resting"));
 /** Where standing he goes on exactly these words, none where he does not. */
 function standing(states: StatesFile, ...asked: string[]): string | undefined {
@@ -35,6 +49,7 @@ it("finds the finished fighters", () => {
 describe.each(finished)("%s's kit", (name) => {
   const rush = read<RushFile>(name, "rush.json");
   const states = read<StatesFile>(name, "states.json");
+  const anims = read<Record<string, Steps>>(name, "animations.json");
 
   it("picks every blow of the rush and the Smashes, and a back + S of his own", () => {
     expect(Object.keys(rush.picks).sort()).toEqual(expect.arrayContaining(PICKED.sort()));
@@ -63,5 +78,14 @@ describe.each(finished)("%s's kit", (name) => {
     for (const blow of RUSH) expect(states.states[blow]?.transitions, blow).toContainEqual(beamFrom(beam));
     // one let go of at once, Freeza's Jubaku Ha, has nothing to boost (ADR 0097)
     if (chargeOf(states.states, beam).frames > 0) expect(states.states[beam]?.boosts, `${beam}'s RB`).toBeDefined();
+  });
+
+  it("swings his chases' blows and his counter before they strike", () => {
+    for (const blow of ["smash_1_chase", "smash_1_chase_down", "counter_strike"]) {
+      const def = states.states[blow];
+      if (!def) continue;
+      const { strike, swing } = swingAndStrike(anims[def.anim]!, def.startsAt);
+      if (swing >= 0) expect(swing, `${blow} (${def.anim}): its swing's step`).toBeLessThanOrEqual(strike);
+    }
   });
 });

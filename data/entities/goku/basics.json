@@ -17,5 +17,6 @@
   "qk3": { "parts": [{ "from": "ma5_2", "steps": [2, 3], "durs": { "3": 5 } }, { "from": "ma5_3", "steps": [0, 2], "durs": { "2": 6 } }] },
   "qk4": { "parts": [{ "from": "ma5_4", "steps": [0, 0], "hits": [], "sfx": { "0": [7] } }, { "from": "ma5_5", "steps": [0, 3] }], "slow": 1.5 },
   "dp1": { "from": "ma7", "steps": [0, 1] },
-  "9f": { "parts": [{ "from": "m9f", "steps": [0, 1] }, { "from": "m9f", "steps": [1, 1], "hits": [], "durs": { "1": 12 } }] }
+  "9f": { "parts": [{ "from": "m9f", "steps": [0, 1] }, { "from": "m9f", "steps": [1, 1], "hits": [], "durs": { "1": 12 } }] },
+  "spike": { "from": "m96", "steps": [0, 2], "sfx": { "0": [7] }, "quiet": [2] }
 }

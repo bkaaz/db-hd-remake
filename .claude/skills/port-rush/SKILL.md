@@ -65,5 +65,14 @@ The in-game rush panel shows the picks as a line to paste
 - **A multi-hit move spends the relaunch budget once** (`StateMachine.move`) —
   its states must chain by themselves (`animEnd`, `frames:`), not by a button.
 - **Every Smash's full charge cries** (`fullCry`, his `line_xx`) — ask which.
+- **A chase's blow swings before it strikes**: a move whose swing sound sits
+  after its first hit box plays the hit, then the swing (Freeza's and Goku's
+  m96). Cut it (`b_spike`: `sfx` onto the wind-up, `quiet` where it was) and
+  name the cut in `chaseDownAnim`; `kit.test.ts` checks it.
+- **Back + S of his own is free and rests** (`rests: 30`, `restsAs`; no
+  `cost`) even where it is a special of the cartridge; one by its command too
+  is the same move. The damage beside the others': a back + S 16–26, a back
+  + Ki 32 for 5 ki (`combat.md`, back + S and back + Ki).
+- **X1 let go of at once has no RB** (Freeza's Jubaku Ha): nothing to boost.
 - A directed Smash pressed again while it rests does nothing (`aimsIn`) —
   not plain S; nothing to do per fighter.

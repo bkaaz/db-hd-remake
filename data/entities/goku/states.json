@@ -6397,7 +6397,7 @@
       ]
     },
     "smash_1_vanish_down": {
-      "anim": "m96",
+      "anim": "b_spike",
       "vel": [
         0,
         0
@@ -6437,7 +6437,7 @@
       ]
     },
     "smash_1_vanish_down_out": {
-      "anim": "m96",
+      "anim": "b_spike",
       "vel": [
         0,
         0
@@ -6467,7 +6467,7 @@
       ]
     },
     "smash_1_chase_down": {
-      "anim": "m96",
+      "anim": "b_spike",
       "vel": [
         0,
         0
