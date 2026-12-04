@@ -76,7 +76,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "kantsu"
+      "to": "ki_field"
     },
     {
       "from": [
@@ -2785,6 +2785,276 @@
         {
           "when": "animEnd",
           "to": "idle"
+        }
+      ]
+    },
+    "ki_push": {
+      "anim": "m0c",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "rests": 30,
+      "restsAs": "ki_push",
+      "transitions": [
+        {
+          "when": "frames:3",
+          "to": "ki_push_2"
+        }
+      ]
+    },
+    "ki_push_2": {
+      "anim": "ma5",
+      "startsAt": 8,
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "ki_push_3"
+        }
+      ]
+    },
+    "ki_push_3": {
+      "anim": "b_burst",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "type": "knockback",
+      "damage": 20,
+      "fires": {
+        "spawn": "cell_7_07",
+        "at": [
+          0,
+          0
+        ],
+        "state": "fly",
+        "also": [
+          {
+            "spawn": "cell_7_08",
+            "at": [
+              0,
+              0
+            ],
+            "state": "fly"
+          }
+        ]
+      },
+      "paletteAt": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          "flash"
+        ],
+        [
+          8,
+          null
+        ],
+        [
+          12,
+          "flash"
+        ],
+        [
+          14,
+          null
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ]
+    },
+    "ki_field": {
+      "anim": "m0c",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "cost": 5,
+      "loopSound": "charge_19",
+      "loopEvery": 3,
+      "loopUntil": 12,
+      "paletteAt": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          "flash"
+        ],
+        [
+          8,
+          null
+        ],
+        [
+          12,
+          null
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "frames:12",
+          "to": "ki_field_2"
+        }
+      ]
+    },
+    "ki_field_2": {
+      "anim": "ma5",
+      "startsAt": 8,
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "paletteAt": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          "flash"
+        ],
+        [
+          8,
+          null
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "ki_field_3"
+        }
+      ]
+    },
+    "ki_field_3": {
+      "anim": "b_field",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "type": "knockback",
+      "damage": 32,
+      "fires": {
+        "spawn": "cell_7_07",
+        "at": [
+          0,
+          0
+        ],
+        "state": "fly",
+        "also": [
+          {
+            "spawn": "cell_7_08",
+            "at": [
+              0,
+              0
+            ],
+            "state": "fly"
+          }
+        ]
+      },
+      "paletteAt": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          "flash"
+        ],
+        [
+          8,
+          null
+        ],
+        [
+          12,
+          "flash"
+        ],
+        [
+          16,
+          null
+        ],
+        [
+          20,
+          "flash"
+        ],
+        [
+          24,
+          null
+        ],
+        [
+          28,
+          "flash"
+        ],
+        [
+          32,
+          null
+        ],
+        [
+          36,
+          "flash"
+        ],
+        [
+          40,
+          null
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "ball": [
+        {
+          "at": [
+            0,
+            -56
+          ],
+          "from": 0,
+          "until": 16,
+          "grow": 4
+        },
+        {
+          "at": [
+            0,
+            -56
+          ],
+          "from": 16,
+          "until": 32,
+          "grow": 0,
+          "pulse": [
+            63,
+            64,
+            64,
+            63
+          ]
+        },
+        {
+          "at": [
+            0,
+            -56
+          ],
+          "from": 32,
+          "grow": -8
         }
       ]
     }

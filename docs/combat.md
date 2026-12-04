@@ -157,11 +157,10 @@ Slasher, a dash-in; Vegeta's Energy Field, a push away, 20, in the air as on
 the ground (owner, 2026-11-30); Vegetto's Aerial Kick, kicks rising up and
 across, 6 + 6 + 6 + 8, in the air from its second (owner, 2026-12-01);
 Freeza's Kishin Ha on the ground, a wave from the palm, 20, and his Evil
-Energy from the air, 24 (owner, 2026-12-03); Cell's Psychic Wave, his hand
-out and a wave of dust along the floor, some half a screen: on one not
-guarding it opens his Psychic Lift — raised, thrown into a flight a vanish
-may chase, 24 — blocked or past him it is nothing (owner, 2026-12-04; a
-grab from afar is a hit first, as other games have it). Off any blow of the rush too, never out of the ki charge, whose ways
+Energy from the air, 24 (owner, 2026-12-03); Cell's ki push, a push away:
+his ki charge's start (18, 19), then arms up (21) and his Energy Burst's
+blast, 20 (owner, 2026-12-04). His Psychic Wave, a grab from afar that is
+a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
 `specials.json`; owner, 2026-11-30: from high up it looked wrong): the
@@ -283,8 +282,10 @@ ours are asked for comes with the rework, one move at a time (owner,
   Kakusan for now, three shots at once, 5 ki (owner, 2026-12-01). Freeza's
   Kienzan in place of his Death Ball, 5 ki, 32: a disc that closes on his
   height every frame — only his height: a shot never turns back
-  (`entity/aim.ts`; owner, 2026-12-03). Cell's Kantsu in place of his
-  Kamehameha, 5 ki, 32 (a first proposal, 2026-12-03).
+  (`entity/aim.ts`; owner, 2026-12-03). Cell's ki field in place of his
+  Kamehameha: his back + S begun as a special, its charge sounded and
+  flashing, its blast in a ring of ki round him as Mr. Buu's Energy
+  Field's, 5 ki, 32 (owner, 2026-12-04).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its
