@@ -5,11 +5,11 @@
       "type": "flinch"
     },
     "rush_2": {
-      "anim": "b_90",
+      "anim": "b_96",
       "type": "flinch"
     },
     "rush_3": {
-      "anim": "b_87",
+      "anim": "b_90",
       "type": "flinch"
     },
     "rush_4": {
@@ -17,7 +17,7 @@
       "type": "flinch"
     },
     "rush_5": {
-      "anim": "b_101",
+      "anim": "b_81",
       "type": "flinch",
       "pushes": -3
     },
@@ -71,7 +71,7 @@
   ],
   "back": "ki_push",
   "step": {
-    "windup": 3,
-    "hit": 1.75
+    "windup": 1.5,
+    "hit": 2
   }
 }

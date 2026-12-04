@@ -1953,21 +1953,21 @@
       "velAt": [
         [
           0,
-          3
+          1.5
         ],
         [
-          4,
-          1.75
+          6,
+          2
         ]
       ],
-      "cancelBy": 17,
+      "cancelBy": 20,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 2,
-      "holdFrames": 39
+      "holdStep": 3,
+      "holdFrames": 38
     },
     "rush_3": {
-      "anim": "b_87",
+      "anim": "b_90",
       "vel": [
         0,
         0
@@ -2039,17 +2039,21 @@
       "velAt": [
         [
           0,
-          1.75
+          1.5
+        ],
+        [
+          6,
+          2
         ]
       ],
-      "cancelBy": 11,
+      "cancelBy": 17,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 2,
-      "holdFrames": 34
+      "holdStep": 3,
+      "holdFrames": 38
     },
     "rush_2": {
-      "anim": "b_90",
+      "anim": "b_96",
       "vel": [
         0,
         0
@@ -2121,14 +2125,18 @@
       "velAt": [
         [
           0,
-          1.75
+          1.5
+        ],
+        [
+          6,
+          2
         ]
       ],
-      "cancelBy": 12,
+      "cancelBy": 18,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 2,
-      "holdFrames": 34
+      "holdStep": 4,
+      "holdFrames": 38
     },
     "smash": {
       "anim": "b_104",
@@ -7145,16 +7153,20 @@
       "velAt": [
         [
           0,
-          1.75
+          1.5
+        ],
+        [
+          6,
+          2
         ]
       ],
-      "cancelBy": 9,
+      "cancelBy": 15,
       "rests": 30,
-      "holdStep": 2,
-      "holdFrames": 33
+      "holdStep": 4,
+      "holdFrames": 38
     },
     "rush_5": {
-      "anim": "b_101",
+      "anim": "b_81",
       "vel": [
         0,
         0
@@ -7227,18 +7239,18 @@
       "velAt": [
         [
           0,
-          3
+          1.5
         ],
         [
-          4,
-          1.75
+          6,
+          2
         ]
       ],
       "pushes": -3,
-      "cancelBy": 12,
+      "cancelBy": 14,
       "rests": 30,
-      "holdStep": 3,
-      "holdFrames": 38
+      "holdStep": 4,
+      "holdFrames": 41
     },
     "rush_6": {
       "anim": "b_104",
@@ -7311,7 +7323,7 @@
         ],
         [
           5,
-          1.75
+          2
         ]
       ],
       "cancelBy": 23,
