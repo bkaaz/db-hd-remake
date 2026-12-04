@@ -5501,10 +5501,10 @@
         "launch": {
           "frame": 172,
           "damage": 24,
-          "reaction": "reel_down",
+          "reaction": "sent_off",
           "vel": [
-            -2.5,
-            -8
+            -4,
+            -2
           ],
           "ahead": true
         },
