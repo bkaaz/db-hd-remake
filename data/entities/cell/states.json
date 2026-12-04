@@ -2139,7 +2139,7 @@
       "holdFrames": 38
     },
     "smash": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -2160,8 +2160,8 @@
         },
         {
           "when": [
-            "frames:3",
-            "!frames:5",
+            "frames:4",
+            "!frames:6",
             "held:smash",
             "combo"
           ],
@@ -2169,8 +2169,8 @@
         },
         {
           "when": [
-            "frames:3",
-            "!frames:5",
+            "frames:4",
+            "!frames:6",
             "held:smash"
           ],
           "to": "smash_charge_0"
@@ -2204,22 +2204,22 @@
         "needs": 20
       },
       "holdStep": 1,
-      "holdFrames": 15,
+      "holdFrames": 16,
       "velAt": [
         [
-          5,
+          6,
           0.6
         ],
         [
-          15,
+          16,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 5,
-        "to": 15
+        "from": 6,
+        "to": 16
       }
     },
     "attack_x": {
@@ -8797,7 +8797,7 @@
       "opensChase": true
     },
     "smash_charge_0": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8813,13 +8813,13 @@
           "to": "smash_lv0"
         },
         {
-          "when": "frames:7",
+          "when": "frames:6",
           "to": "smash_charge_1"
         }
       ]
     },
     "smash_charge_1": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8846,7 +8846,7 @@
       ]
     },
     "smash_charge_1_combo": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8874,7 +8874,7 @@
       "holdsStun": true
     },
     "smash_charge_2": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8904,7 +8904,7 @@
       "stunsAtLeast": 6
     },
     "smash_charge_3": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8929,7 +8929,7 @@
       "sound": "line_16"
     },
     "smash_lv0": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -8973,7 +8973,7 @@
       ]
     },
     "smash_lv1": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -9012,7 +9012,7 @@
       ]
     },
     "smash_lv2": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0
@@ -9058,7 +9058,7 @@
       ]
     },
     "smash_lv3": {
-      "anim": "b_104",
+      "anim": "b_swing",
       "vel": [
         0,
         0

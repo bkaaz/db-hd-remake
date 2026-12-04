@@ -53,6 +53,11 @@ describe("basicAnims", () => {
     expect(none.steps.some((s) => (s.boxes ?? []).some((b) => b.type === "hit"))).toBe(false);
   });
 
+  it("puts out an effect on a step it names, where the script's own are dropped", () => {
+    const swing = basicAnims({ swing: { from: "mae", steps: [0, 1], spawns: { "1": [{ name: "arc", at: [0, 0] }] } } }, anims);
+    expect(swing.b_swing.steps.map((s) => s.spawns)).toEqual([undefined, [{ name: "arc", at: [0, 0] }], undefined]);
+  });
+
   it("plays several cuts in turn, each from its own animation: a wind-up that ends the part before", () => {
     const twoPart = basicAnims({ kick: { parts: [{ from: "mae", steps: [2, 2] }, { from: "m90", steps: [1, 1] }] } }, anims).b_kick;
     expect(twoPart.steps.map((s) => s.frame)).toEqual(["79", "71", "70"]);
