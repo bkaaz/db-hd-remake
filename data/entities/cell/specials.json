@@ -2855,7 +2855,7 @@
       "transitions": [
         {
           "when": "frames:16",
-          "to": "idle"
+          "to": "ki_push_4"
         }
       ],
       "launches": {
@@ -2863,7 +2863,13 @@
           -5,
           -3
         ]
-      }
+      },
+      "dips": [
+        [
+          0,
+          -8
+        ]
+      ]
     },
     "ki_field": {
       "anim": "b_ki_start",
@@ -2873,9 +2879,6 @@
         0
       ],
       "cost": 5,
-      "loopSound": "charge_19",
-      "loopEvery": 3,
-      "loopUntil": 12,
       "paletteAt": [
         [
           0,
@@ -2899,6 +2902,24 @@
           "when": "frames:12",
           "to": "ki_field_2"
         }
+      ],
+      "dips": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          -1
+        ],
+        [
+          8,
+          -2
+        ],
+        [
+          11,
+          -3
+        ]
       ]
     },
     "ki_field_2": {
@@ -2931,34 +2952,12 @@
       ]
     },
     "ki_field_3": {
-      "anim": "ma5_2",
+      "anim": "b_field_hold",
       "turn": false,
       "vel": [
         0,
         0
       ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "knockback",
-      "damage": 32,
-      "fires": {
-        "spawn": "cell_7_07",
-        "at": [
-          0,
-          0
-        ],
-        "state": "fly",
-        "also": [
-          {
-            "spawn": "cell_7_08",
-            "at": [
-              0,
-              0
-            ],
-            "state": "fly"
-          }
-        ]
-      },
       "paletteAt": [
         [
           0,
@@ -3003,12 +3002,74 @@
         [
           40,
           null
+        ],
+        [
+          44,
+          "flash"
+        ],
+        [
+          48,
+          null
+        ],
+        [
+          52,
+          "flash"
+        ],
+        [
+          56,
+          null
+        ],
+        [
+          60,
+          "flash"
+        ],
+        [
+          64,
+          null
+        ],
+        [
+          68,
+          "flash"
+        ],
+        [
+          72,
+          null
+        ],
+        [
+          74,
+          null
         ]
       ],
       "transitions": [
         {
-          "when": "frames:36",
-          "to": "idle"
+          "when": [
+            "chase",
+            "pressed:boost",
+            "held:down",
+            "!chased:3",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "smash_1_vanish_down"
+        },
+        {
+          "when": [
+            "chase",
+            "pressed:boost",
+            "!held:fwd",
+            "!chased:3",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "smash_1_vanish"
+        },
+        {
+          "when": "frames:74",
+          "to": "ki_field_4"
         }
       ],
       "ball": [
@@ -3027,7 +3088,7 @@
             -56
           ],
           "from": 16,
-          "until": 28,
+          "until": 66,
           "grow": 0,
           "pulse": [
             63,
@@ -3041,8 +3102,77 @@
             0,
             -56
           ],
-          "from": 28,
+          "from": 66,
           "grow": -8
+        }
+      ],
+      "sound": "sfx_4d",
+      "fires": {
+        "spawn": "cell_ki_field",
+        "at": [
+          0,
+          -56
+        ],
+        "state": "fly"
+      },
+      "dips": [
+        [
+          0,
+          -8
+        ]
+      ]
+    },
+    "ki_push_4": {
+      "anim": "b_ki_land",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "frames:12",
+          "to": "idle"
+        }
+      ]
+    },
+    "ki_field_4": {
+      "anim": "b_ki_land",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": [
+            "chase",
+            "pressed:boost",
+            "held:down",
+            "!chased:3",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "smash_1_vanish_down"
+        },
+        {
+          "when": [
+            "chase",
+            "pressed:boost",
+            "!held:fwd",
+            "!chased:3",
+            "!pressed:attack",
+            "!pressed:smash",
+            "!pressed:blast",
+            "!pressed:strike"
+          ],
+          "to": "smash_1_vanish"
+        },
+        {
+          "when": "frames:12",
+          "to": "idle"
         }
       ]
     }

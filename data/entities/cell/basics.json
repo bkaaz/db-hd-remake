@@ -9,5 +9,7 @@
   "kick": {"from": "m97", "steps": [0, 4], "sfx": {"1": [6]}, "quiet": [2]},
   "leap_kick": {"from": "m9f", "steps": [0, 6], "durs": {"0": 3, "1": 2, "2": 3, "3": 2, "4": 5, "5": 5, "6": 16}},
   "reach_hold": {"from": "ma6", "steps": [2, 2], "durs": {"2": 20}},
-  "ki_start": {"from": "m0c", "steps": [0, 0], "quiet": [0], "durs": {"0": 16}}
+  "ki_start": {"from": "m0c", "steps": [0, 0], "quiet": [0], "durs": {"0": 16}},
+  "field_hold": {"from": "ma5_2", "steps": [0, 0], "hits": [], "durs": {"0": 80}},
+  "ki_land": {"parts": [{"from": "ma5", "steps": [2, 2], "durs": {"2": 4}}, {"from": "ma5", "steps": [1, 1], "durs": {"1": 4}}, {"from": "m0c", "steps": [0, 0], "quiet": [0], "durs": {"0": 8}}]}
 }

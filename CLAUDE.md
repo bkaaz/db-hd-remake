@@ -21,9 +21,11 @@ The project owner wants to go **slowly and deliberately**:
   mechanics, roster, or feel.
 - Prefer small, reviewable steps over large jumps. A phase may be split into
   smaller slices (e.g. D1 = engine, D2 = editor) — propose the split and wait.
-- **Commit and push once a change is done and verified** — typecheck, build and
-  `npm test` pass — without waiting to be told (owner, 2026-12-03). Only your
-  own work: another session's uncommitted files stay out of the commit.
+- **Never commit on your own.** The owner reviews changes first. Make and verify
+  the changes, then stop — commit and push only when the owner explicitly says
+  to (owner, 2026-12-04: committing every change unasked was tried from
+  2026-12-03 and dropped — decisions that changed by the minute left a trail of
+  commits).
 - The primary conversation language with the owner is **Polish**. Code,
   comments, commits, and docs are in **English**.
 - **Record a settled piece of architecture as an ADR** — `docs/adr/NNNN-title.md`,

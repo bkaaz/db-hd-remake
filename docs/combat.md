@@ -283,9 +283,11 @@ ours are asked for comes with the rework, one move at a time (owner,
   Kienzan in place of his Death Ball, 5 ki, 32: a disc that closes on his
   height every frame — only his height: a shot never turns back
   (`entity/aim.ts`; owner, 2026-12-03). Cell's ki field in place of his
-  Kamehameha: his back + S begun as a special, its charge sounded and
-  flashing, its blast in a ring of ki round him as Mr. Buu's Energy
-  Field's, 5 ki, 32 (owner, 2026-12-04).
+  Kamehameha: his back + S begun as a special, flashing, its blast in a
+  ring of ki round him that sounds and grows as Mr. Buu's Energy Field's
+  and strikes whoever it touches (`cell_ki_field`, a hit as wide as the
+  ring), held full some 50 frames, sending him off — a vanish may leave
+  the ring to chase him — 5 ki, 32 (owner, 2026-12-04).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its
