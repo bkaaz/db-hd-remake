@@ -13,6 +13,8 @@
 - [`audit-2026-11-29-rush-smash.md`](./audit-2026-11-29-rush-smash.md) —
   temporary: the rush's tempo, the four Smashes and the dash, proposals to be
   taken into the files above and deleted.
+- [`open-assets.md`](./open-assets.md) — where we look for an effect or a
+  sound the cartridge lacks, and what a pack must be to be taken.
 - [`data-format.md`](./data-format.md) — where an entity's files live and who
   writes them.
 - [`entity-editor.md`](./entity-editor.md) — the editor and its tabs.

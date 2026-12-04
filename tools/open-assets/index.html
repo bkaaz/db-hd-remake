@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Assets — DBZ:HD Remake</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <button data-kind="sound">Sounds</button>
+      <button data-kind="image">Images</button>
+      <input id="filter" placeholder="filter: teleport whoosh…" />
+      <label><input id="shortlist-only" type="checkbox" /> shortlist only</label>
+      <button id="copy">copy shortlist</button>
+      <label>volume <input id="volume" type="range" min="0" max="100" value="60" /></label>
+      <span id="summary" class="muted"></span>
+    </header>
+
+    <main>
+      <section id="list"></section>
+
+      <aside>
+        <div id="current" class="muted">↑/↓ play · Space again · S mark</div>
+        <dl>
+          <dt>licence</dt><dd id="source-licence">—</dd>
+          <dt>author</dt><dd id="source-author">—</dd>
+          <dt>source</dt><dd><a id="source-link" target="_blank" rel="noreferrer"></a></dd>
+        </dl>
+
+        <div id="sheet-panel" hidden>
+          <div class="controls">
+            <label title="0 fits the window">zoom <input id="zoom" type="number" min="0" max="8" value="0" /></label>
+            <label>frame <input id="frame-w" type="number" min="0" value="0" /></label>
+            <label>× <input id="frame-h" type="number" min="0" value="0" /></label>
+            <button id="frame-square" title="Frames as wide as the sheet is tall">square</button>
+            <label>fps <input id="fps" type="number" min="0" max="60" value="12" /></label>
+            <label>bg <input id="bg" type="color" value="#203040" /></label>
+          </div>
+          <div id="sheet-info" class="muted"></div>
+          <div id="stage"><canvas id="sheet"></canvas></div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

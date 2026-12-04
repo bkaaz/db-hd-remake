@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FX Lab — DBZ:HD Remake</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <button data-kind="wave">Wave</button>
+      <button data-kind="shot">Shot with a tail</button>
+      <button id="play">pause</button>
+      <button id="fire" title="Grow it out from the hands, as when thrown">fire</button>
+      <label>zoom <input id="zoom" type="number" min="1" max="8" value="3" /></label>
+      <label>bg <input id="bg" type="color" value="#0c0e1e" /></label>
+      <label><input id="figure" type="checkbox" checked /> fighter's size</label>
+      <label><input id="flare" type="checkbox" checked /> flare at the hands</label>
+    </header>
+    <section id="sliders"></section>
+    <section id="motion"></section>
+    <section id="flare-sliders"></section>
+    <div id="stage"><canvas id="screen"></canvas></div>
+    <p class="muted">Drawn at the game's own resolution (256 px wide screen) and enlarged; the grey box is a fighter's height, about 64 px.</p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,12 +1,13 @@
 # 0090 — The cartridge is the game's one dependency, read from its code
 
 **Status:** accepted 2026-11-17 · consolidates 0016, 0022, 0074, 0075, 0090, 0093
-and 0095 (2026-10-28 – 2026-11-17), which it replaces
+and 0095 (2026-10-28 – 2026-11-17), which it replaces; narrowed by 0096
+(2026-11-29)
 
 **The player brings his own ROM.** The page checks its SHA-1 against the dumps we
 know (`src/cartridge/romFile.ts`) and draws every picture and plays every sound
-from it, with the same `src/rom/` code the export runs. Nothing copyrighted is
-built, hosted or committed; in development `ROM_PATH` stands in for the file.
+from it, with the same `src/rom/` code the export runs. Nothing of the original is
+built, hosted or committed (what it lacks may come from an open pack, ADR 0096); in development `ROM_PATH` stands in for the file.
 `data/` is ours and read through Vite's glob, so `dist/web` plays from any static
 host.
 

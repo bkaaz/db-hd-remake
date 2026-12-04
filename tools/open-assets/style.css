@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #16161c;
+  --panel: #1e1e26;
+  --line: #33333f;
+  --text: #e6e6ec;
+  --muted: #9a9aac;
+  --accent: #00e0ff;
+  --mark: #ffc94d;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+button, input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; }
+button.active { border-color: var(--accent); color: var(--accent); }
+#filter { width: 220px; }
+input[type="number"] { width: 56px; }
+
+main { display: grid; grid-template-columns: minmax(280px, 1fr) 1.4fr; min-height: 0; }
+
+#list { overflow-y: auto; border-right: 1px solid var(--line); padding: 4px 0; }
+
+.pack { position: sticky; top: 0; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.pack .lic { color: var(--accent); font-weight: 600; }
+.pack.unknown .lic { color: #ff6b6b; }
+
+.row { padding: 2px 12px 2px 20px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row:hover { background: #22222c; }
+.row.current { background: #10343c; }
+.row.marked::before { content: "★ "; color: var(--mark); }
+
+aside { padding: 12px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+#sheet-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#sheet-panel[hidden] { display: none; }
+#current { font-family: ui-monospace, monospace; margin-bottom: 8px; word-break: break-all; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; word-break: break-all; }
+a { color: var(--accent); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+#sheet-info { min-height: 1.4em; } /* its text arrives after the fit is measured */
+#stage { margin-top: 8px; flex: 1; min-height: 0; overflow: auto; }
+canvas { image-rendering: pixelated; display: block; }
+
+.muted { color: var(--muted); }
+

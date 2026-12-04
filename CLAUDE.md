@@ -104,6 +104,8 @@ browser through a published port. The game and the editor share one server:
 |---|---|
 | Game | http://localhost:5173 |
 | Entity editor | http://localhost:5173/tools/entity-editor/ |
+| Open assets (candidates, `docs/open-assets.md`) | http://localhost:5173/tools/open-assets/ |
+| FX lab (energy shapes drawn by code, `src/fx/`) | http://localhost:5173/tools/fx-lab/ |
 
 - **Look for a running server first**: `localhost:5173` in the sandbox, then
   the owner's at `host.docker.internal:5173`. Use whichever answers.
@@ -227,8 +229,9 @@ when it works.
 - **Rendering:** PixiJS v8 (WebGL 2D) — game runtime only
 - **Editor:** plain Canvas 2D + TS (no PixiJS)
 - **Build/dev server:** Vite · **Package manager:** npm
-- **Assets:** none in the repo or the build — every picture and sound is read
-  from the player's own ROM in the browser (ADR 0090)
+- **Assets:** every picture and sound of the original is read from the
+  player's own ROM in the browser (ADR 0090); only what the cartridge lacks
+  comes from an open pack, committed with its licence (ADR 0096)
 
 ## Commands
 
@@ -338,6 +341,9 @@ npm run moves -- vegetto
                   # --held a blast command with its button held, for its levels;
                   # --objects records his objects; --against gotenks another
                   # opponent than Goku. Needs Playwright (PLAYWRIGHT=dir)
+npm run open-assets -- sounds --like ref.wav --max 0.8 --sheet
+                  # the candidate sounds of raw/open-assets/ measured and
+                  # ranked, spectrograms into preview/ (docs/open-assets.md)
 npm run dis -- 0f:ebfc --x16
                   # the cartridge's 65816 code from that address; find <bytes>
                   # searches — docs/rom.md
@@ -397,7 +403,8 @@ Two properties the tree no longer shows, and both still hold:
 - **The player's ROM is the one dependency** (ADR 0090): the browser draws
   every picture and will play every sound from it; `ROM_PATH` in `.env.local`
   stands in for the player's file in development. Copyrighted images and audio
-  must **never** enter git history — only code and `data/` are committed.
+  must **never** enter git history — only code, `data/` and open packs whose
+  licence allows it (ADR 0096, `docs/open-assets.md`) are committed.
 - **The cartridge is described, never copied.** `rom.md` and comments name
   addresses, layouts, ids and what a field means, quoting an instruction or two
   where a sentence needs it. `data/` holds the numbers the engine plays —
