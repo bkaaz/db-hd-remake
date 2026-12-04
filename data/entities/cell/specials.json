@@ -90,7 +90,7 @@
         "@ground"
       ],
       "when": "command:a6",
-      "to": "psychic_lift"
+      "to": "psychic_wave"
     },
     {
       "from": [
@@ -977,9 +977,7 @@
         }
       ],
       "holdStep": 1,
-      "holdFrames": 88,
-      "rests": 30,
-      "restsAs": "psychic_lift"
+      "holdFrames": 88
     },
     "ki_flame": {
       "anim": "ma7",
@@ -2750,6 +2748,44 @@
           332,
           -17
         ]
+      ]
+    },
+    "psychic_wave": {
+      "anim": "ma6",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "rests": 30,
+      "restsAs": "psychic_wave",
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "psychic_wave_2"
+        }
+      ]
+    },
+    "psychic_wave_2": {
+      "anim": "b_reach_hold",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "fires": {
+        "spawn": "cell_psychic_wave",
+        "at": [
+          24,
+          0
+        ],
+        "state": "fly"
+      },
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
       ]
     }
   }

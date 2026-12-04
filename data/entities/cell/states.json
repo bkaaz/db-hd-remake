@@ -123,9 +123,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -309,16 +309,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "idle"
         },
@@ -395,9 +395,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -581,16 +581,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "walk_fwd"
         },
@@ -663,9 +663,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -849,16 +849,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "walk_back"
         },
@@ -936,9 +936,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -1071,16 +1071,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "crouch_down"
         },
@@ -1120,9 +1120,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -1255,16 +1255,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "crouch"
         },
@@ -1297,9 +1297,9 @@
         {
           "when": [
             "command:a6",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": "command:a5",
@@ -1431,16 +1431,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:psychic_lift"
+            "!resting:psychic_wave"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:psychic_lift"
+            "resting:psychic_wave"
           ],
           "to": "stand_up"
         },
@@ -1944,7 +1944,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
@@ -2030,7 +2030,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
@@ -2112,7 +2112,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
@@ -5614,9 +5614,7 @@
         }
       ],
       "holdStep": 1,
-      "holdFrames": 88,
-      "rests": 30,
-      "restsAs": "psychic_lift"
+      "holdFrames": 88
     },
     "ki_flame": {
       "anim": "ma7",
@@ -6629,6 +6627,46 @@
       ],
       "holdStep": 0
     },
+    "psychic_wave": {
+      "anim": "ma6",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "rests": 30,
+      "restsAs": "psychic_wave",
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "psychic_wave_2"
+        }
+      ]
+    },
+    "psychic_wave_2": {
+      "anim": "b_reach_hold",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "fires": {
+        "spawn": "cell_psychic_wave",
+        "at": [
+          24,
+          0
+        ],
+        "state": "fly"
+      },
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "rests": 30,
+      "restsAs": "psychic_wave"
+    },
     "rush_4": {
       "anim": "b_96",
       "vel": [
@@ -6675,7 +6713,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
@@ -6757,7 +6795,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [
@@ -6837,7 +6875,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "psychic_lift"
+          "to": "psychic_wave"
         },
         {
           "when": [

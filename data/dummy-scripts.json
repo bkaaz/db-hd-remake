@@ -7,6 +7,7 @@
     {"name": "A1, then stop", "does": ["attack 1", 150]},
     {"name": "A1 A2, then stop", "does": ["attack 1", 12, "attack 1", 150]},
     {"name": "stands", "does": [600]},
+    {"name": "guards", "guard": "always", "does": [600]},
     {"name": "Ki, again and again", "does": [10, "blast 1", 30]},
     {"name": "dash into shots", "does": [40, "fwd boost 3", 300]},
     {"name": "dash at once", "does": [40, "fwd boost 3", 300]},

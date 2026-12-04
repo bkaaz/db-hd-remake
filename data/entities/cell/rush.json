@@ -69,7 +69,7 @@
       "fullCry": "line_16"
     }
   ],
-  "back": "psychic_lift",
+  "back": "psychic_wave",
   "step": {
     "windup": 3,
     "hit": 1.75

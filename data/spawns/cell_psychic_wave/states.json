@@ -1,0 +1,17 @@
+{
+  "initial": "fly",
+  "states": {
+    "fly": {
+      "anim": "play",
+      "turn": false,
+      "vel": [
+        3,
+        0
+      ],
+      "lasts": 24,
+      "type": "down",
+      "damage": 0,
+      "opens": "psychic_lift"
+    }
+  }
+}
