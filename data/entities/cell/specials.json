@@ -2828,26 +2828,8 @@
       ],
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "type": "knockback",
+      "type": "sendoff",
       "damage": 20,
-      "fires": {
-        "spawn": "cell_7_07",
-        "at": [
-          0,
-          0
-        ],
-        "state": "fly",
-        "also": [
-          {
-            "spawn": "cell_7_08",
-            "at": [
-              0,
-              0
-            ],
-            "state": "fly"
-          }
-        ]
-      },
       "paletteAt": [
         [
           0,
@@ -2875,7 +2857,13 @@
           "when": "frames:16",
           "to": "idle"
         }
-      ]
+      ],
+      "launches": {
+        "sent_off": [
+          -5,
+          -3
+        ]
+      }
     },
     "ki_field": {
       "anim": "b_ki_start",

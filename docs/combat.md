@@ -158,8 +158,8 @@ the ground (owner, 2026-11-30); Vegetto's Aerial Kick, kicks rising up and
 across, 6 + 6 + 6 + 8, in the air from its second (owner, 2026-12-01);
 Freeza's Kishin Ha on the ground, a wave from the palm, 20, and his Evil
 Energy from the air, 24 (owner, 2026-12-03); Cell's ki push, a push away:
-his ki charge's start (18, 19), then arms up (21) and his Energy Burst's
-blast, 20 (owner, 2026-12-04). His Psychic Wave, a grab from afar that is
+his ki charge's start (18, 19), then arms up (21), no effects spreading,
+sending him off as S1 does so a vanish may chase, 20 (owner, 2026-12-04). His Psychic Wave, a grab from afar that is
 a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
