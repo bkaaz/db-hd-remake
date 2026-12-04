@@ -6648,7 +6648,7 @@
       ]
     },
     "ki_push": {
-      "anim": "m0c",
+      "anim": "b_ki_start",
       "turn": false,
       "vel": [
         0,
@@ -6681,7 +6681,7 @@
       "restsAs": "ki_push"
     },
     "ki_push_3": {
-      "anim": "b_burst",
+      "anim": "ma5_2",
       "turn": false,
       "vel": [
         0,
@@ -6733,7 +6733,7 @@
       ],
       "transitions": [
         {
-          "when": "animEnd",
+          "when": "frames:16",
           "to": "idle"
         }
       ],
@@ -6741,7 +6741,7 @@
       "restsAs": "ki_push"
     },
     "ki_field": {
-      "anim": "m0c",
+      "anim": "b_ki_start",
       "turn": false,
       "vel": [
         0,
@@ -6806,7 +6806,7 @@
       ]
     },
     "ki_field_3": {
-      "anim": "b_field",
+      "anim": "ma5_2",
       "turn": false,
       "vel": [
         0,
@@ -6882,7 +6882,7 @@
       ],
       "transitions": [
         {
-          "when": "animEnd",
+          "when": "frames:36",
           "to": "idle"
         }
       ],
@@ -6902,7 +6902,7 @@
             -56
           ],
           "from": 16,
-          "until": 32,
+          "until": 28,
           "grow": 0,
           "pulse": [
             63,
@@ -6916,7 +6916,7 @@
             0,
             -56
           ],
-          "from": 32,
+          "from": 28,
           "grow": -8
         }
       ]
