@@ -7036,6 +7036,10 @@
           "to": "dash_chase"
         },
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": [
             "held:boost",
             "!frames:1",
@@ -7062,7 +7066,7 @@
         },
         {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "rests": 30,
@@ -7084,8 +7088,8 @@
         [
           7,
           {
-            "vx": 1,
-            "vy": -3.5,
+            "vx": 1.5,
+            "vy": -5,
             "gravity": "own"
           }
         ]
@@ -8020,8 +8024,8 @@
         [
           4,
           {
-            "vx": 1,
-            "vy": -3.5,
+            "vx": 1.5,
+            "vy": -5,
             "gravity": "own"
           }
         ]
@@ -8072,8 +8076,12 @@
           "to": "dash_chase"
         },
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "opensChase": true
@@ -8101,8 +8109,8 @@
         [
           4,
           {
-            "vx": 1,
-            "vy": -3.5,
+            "vx": 1.5,
+            "vy": -5,
             "gravity": "own"
           }
         ]
@@ -8153,8 +8161,12 @@
           "to": "dash_chase"
         },
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "opensChase": true
@@ -8183,8 +8195,8 @@
         [
           4,
           {
-            "vx": 1,
-            "vy": -4,
+            "vx": 1.5,
+            "vy": -5.5,
             "gravity": "own"
           }
         ]
@@ -8235,8 +8247,12 @@
           "to": "dash_chase"
         },
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "opensChase": true
@@ -8265,8 +8281,8 @@
         [
           4,
           {
-            "vx": 1,
-            "vy": -4.5,
+            "vx": 1.5,
+            "vy": -6,
             "gravity": "own"
           }
         ]
@@ -8318,8 +8334,12 @@
           "to": "dash_chase"
         },
         {
+          "when": "landed",
+          "to": "land"
+        },
+        {
           "when": "animEnd",
-          "to": "idle"
+          "to": "jump_fall"
         }
       ],
       "opensChase": true

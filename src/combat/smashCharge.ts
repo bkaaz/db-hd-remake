@@ -239,6 +239,11 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       }),
     };
   };
+  // off the floor, he comes down as from a jump: his landing where he touches it, the fall where the blow ends above it (Cell's S3, owner 2026-12-04)
+  const landing = (ways: Transition[]): Transition[] =>
+    sending.hop
+      ? [{ when: "landed", to: "land" }, ...ways.filter((t) => !(t.when === "landed" && t.to === "land")).map((t) => (t.when === "animEnd" && t.to === "idle" ? { ...t, to: "jump_fall" } : t))]
+      : ways;
   // the wind-up's last pose may carry the swing: heard as the blow goes, never while he charges
   const swingAt = ({ pose, swings }: Shape, at?: number): Partial<StateDef> => (swings ? { delaysStep: { step: pose, ...(at !== undefined && { at }) } } : {});
   const states: Record<string, StateDef> = {
@@ -257,13 +262,13 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       ...lunge(0, shape.startup, shape),
       // a frame before the blow is out: in the air when it lands, or there is no flight to take him along on
       ...hop(0, shape.startup - 1, shape.startup, shape),
-      transitions: [
+      transitions: landing([
         // the boost is asked as the blow begins, never once it is under way
         { when: ["held:boost", "!frames:1", `!ki:${boostCost}`], to: release(0) },
         held(COMBO_HOLD, ["combo"]),
         held(hold(0)),
         ...others,
-      ],
+      ]),
     },
   };
   // charging ki: a direction + Smash breaks it off into the blow, at once
@@ -323,7 +328,7 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       ...(sending.breaksFrom !== undefined && level >= sending.breaksFrom && { breaksGuard: true }),
       ...(sending.push?.[level] !== undefined && { pushes: sending.push[level] }),
       // a level is let go of, not begun: no throw for the other button
-      transitions: others.filter((t) => t.to !== "throw"),
+      transitions: landing(others.filter((t) => t.to !== "throw")),
     };
   }
   if (sending.opensChase) opening(states, [ender, ...[0, 1, 2, 3].map(release)]);
