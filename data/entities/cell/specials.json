@@ -710,7 +710,7 @@
       ]
     },
     "energy_burst": {
-      "anim": "b_burst",
+      "anim": "ma5",
       "turn": false,
       "vel": [
         0,
@@ -721,9 +721,7 @@
           "when": "animEnd",
           "to": "energy_burst_2"
         }
-      ],
-      "rests": 30,
-      "restsAs": "energy_burst"
+      ]
     },
     "energy_burst_2": {
       "anim": "ma5_2",
@@ -735,7 +733,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 20,
+      "damage": 42,
       "fires": {
         "spawn": "cell_7_07",
         "at": [
@@ -865,7 +863,7 @@
         "at": {},
         "launch": {
           "frame": 172,
-          "damage": 43,
+          "damage": 24,
           "reaction": "reel_down",
           "vel": [
             -2.5,
@@ -979,7 +977,9 @@
         }
       ],
       "holdStep": 1,
-      "holdFrames": 88
+      "holdFrames": 88,
+      "rests": 30,
+      "restsAs": "psychic_lift"
     },
     "ki_flame": {
       "anim": "ma7",
