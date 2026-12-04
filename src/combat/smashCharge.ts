@@ -182,9 +182,9 @@ export function withCharges(file: StatesFile, anims: Record<string, AnimSteps>, 
 }
 
 /** `file` with `ender` charged: its holds, its releases, and its way into them. */
-export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises }: ChargeOptions = {}): StatesFile {
-  const sending = SENDING[ender];
-  if (!sending) throw new Error(`${ender} does not charge: ${CHARGEABLE.join(", ")} do`);
+export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises, hop: own }: ChargeOptions = {}): StatesFile {
+  if (!SENDING[ender]) throw new Error(`${ender} does not charge: ${CHARGEABLE.join(", ")} do`);
+  const sending: Sending = { ...SENDING[ender]!, ...(own && { hop: own }) };
   const s3 = file.states[ender];
   if (!s3) throw new Error(`${ender} is not picked: nothing to charge`);
   const hold = (n: number) => `${ender}_charge_${n}`;

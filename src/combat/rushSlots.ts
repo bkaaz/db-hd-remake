@@ -3,6 +3,7 @@ import { beamFrom, beamOf } from "./beam";
 import { chainLinks, framesOf, type Link } from "./chains";
 import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
+import type { Hop } from "./smashCharge";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, bare, closeIn, KI_CHARGE, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
@@ -78,6 +79,8 @@ export interface Charged {
   chaseDownAnim?: string;
   /** S1's: sprite px over the opponent's feet for it, VANISH_ABOVE where none is named. */
   chaseDownRises?: number;
+  /** A hop on its blow, his own where the ender has none: Cell's S3, his up sender's kick from a small leap (owner, 2026-12-04). */
+  hop?: Hop;
 }
 
 /** Section file `rush.json`: the rush the owner accepted, all `npm run states` needs to make it. No `step`, `DEFAULT_STEP`. */

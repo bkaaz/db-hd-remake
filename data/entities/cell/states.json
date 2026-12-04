@@ -6986,7 +6986,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7045,8 +7045,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:1",
+            "!frames:3",
             "held:smash",
             "combo"
           ],
@@ -7054,8 +7054,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:1",
+            "!frames:3",
             "held:smash"
           ],
           "to": "smash_3_charge_0"
@@ -7079,6 +7079,22 @@
         "frames": 60,
         "bar": 10,
         "needs": 20
+      },
+      "air": [
+        [
+          7,
+          {
+            "vx": 1,
+            "vy": -3.5,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 7,
+        "to": 8
       },
       "opensChase": true
     },
@@ -7851,7 +7867,7 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7867,13 +7883,13 @@
           "to": "smash_3_lv0"
         },
         {
-          "when": "frames:6",
+          "when": "frames:9",
           "to": "smash_3_charge_1"
         }
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7900,7 +7916,7 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7928,7 +7944,7 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7955,10 +7971,10 @@
           "to": "smash_3_charge_3"
         }
       ],
-      "stunsAtLeast": 6
+      "stunsAtLeast": 11
     },
     "smash_3_charge_3": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7982,7 +7998,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -7999,6 +8015,22 @@
           -0.75,
           -3.75
         ]
+      },
+      "air": [
+        [
+          4,
+          {
+            "vx": 1,
+            "vy": -3.5,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 4,
+        "to": 5
       },
       "transitions": [
         {
@@ -8047,7 +8079,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -8064,6 +8096,22 @@
           -0.98,
           -8.25
         ]
+      },
+      "air": [
+        [
+          4,
+          {
+            "vx": 1,
+            "vy": -3.5,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 4,
+        "to": 5
       },
       "transitions": [
         {
@@ -8112,7 +8160,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -8130,6 +8178,22 @@
           -1.2,
           -9
         ]
+      },
+      "air": [
+        [
+          4,
+          {
+            "vx": 1,
+            "vy": -4,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 4,
+        "to": 5
       },
       "transitions": [
         {
@@ -8178,7 +8242,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "vel": [
         0,
         0
@@ -8196,6 +8260,22 @@
           -1.5,
           -10.12
         ]
+      },
+      "air": [
+        [
+          4,
+          {
+            "vx": 1,
+            "vy": -4.5,
+            "gravity": "own"
+          }
+        ]
+      ],
+      "trail": {
+        "fx": "dust",
+        "every": 4,
+        "from": 4,
+        "to": 5
       },
       "hitFlash": 8,
       "transitions": [

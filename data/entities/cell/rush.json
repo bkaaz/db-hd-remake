@@ -33,7 +33,7 @@
       "type": "stagger"
     },
     "smash_3": {
-      "anim": "b_up",
+      "anim": "b_leap_kick",
       "type": "high"
     }
   },
@@ -47,7 +47,16 @@
     },
     {
       "ender": "smash_3",
-      "stopOn": 0
+      "stopOn": 0,
+      "hop": {
+        "rise": [
+          3.5,
+          3.5,
+          4,
+          4.5
+        ],
+        "ahead": 1
+      }
     },
     {
       "ender": "smash",
