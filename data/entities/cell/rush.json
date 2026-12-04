@@ -33,7 +33,7 @@
       "type": "stagger"
     },
     "smash_3": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "type": "high"
     }
   },

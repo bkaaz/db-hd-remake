@@ -6986,7 +6986,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7045,8 +7045,8 @@
         },
         {
           "when": [
-            "frames:3",
-            "!frames:5",
+            "frames:4",
+            "!frames:6",
             "held:smash",
             "combo"
           ],
@@ -7054,8 +7054,8 @@
         },
         {
           "when": [
-            "frames:3",
-            "!frames:5",
+            "frames:4",
+            "!frames:6",
             "held:smash"
           ],
           "to": "smash_3_charge_0"
@@ -7851,7 +7851,7 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7867,13 +7867,13 @@
           "to": "smash_3_lv0"
         },
         {
-          "when": "frames:7",
+          "when": "frames:6",
           "to": "smash_3_charge_1"
         }
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7900,7 +7900,7 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7928,7 +7928,7 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7958,7 +7958,7 @@
       "stunsAtLeast": 6
     },
     "smash_3_charge_3": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -7982,7 +7982,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -8047,7 +8047,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -8112,7 +8112,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
@@ -8178,7 +8178,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_upper",
+      "anim": "b_up",
       "vel": [
         0,
         0
