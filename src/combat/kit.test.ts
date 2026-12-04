@@ -19,6 +19,8 @@ const finished = readdirSync(dir).filter((n) => existsSync(`${dir}/${n}/basics.j
 const PICKED = [...RUSH, "smash", "smash_1", "smash_3"];
 /** The Smashes that charge. */
 const CHARGED = ["smash", "smash_1", "smash_3"];
+/** Sprite px ahead of him a beam's head may come out at most: Goku's 36. */
+const BEAM_HEAD = 40;
 /** What the ultimate, down + Ki, costs. */
 const ULTIMATE = 30;
 
@@ -88,6 +90,13 @@ describe.each(finished)("%s's kit", (name) => {
       if (!def) continue;
       const { strike, swing } = swingAndStrike(anims[def.anim]!, def.startsAt);
       if (swing >= 0) expect(swing, `${blow} (${def.anim}): its swing's step`).toBeLessThanOrEqual(strike);
+    }
+  });
+
+  it("puts a beam's head out at his hands, where a body touching him is struck", () => {
+    // only the head strikes: Cell's came out 72 px ahead, past a body that close (2026-12-04)
+    for (const [name, def] of Object.entries(states.states)) {
+      if (def.fires?.with?.[0]?.at) expect(def.fires.at[0], `${name}'s head`).toBeLessThanOrEqual(BEAM_HEAD);
     }
   });
 });

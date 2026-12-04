@@ -74,5 +74,22 @@ The in-game rush panel shows the picks as a line to paste
   is the same move. The damage beside the others': a back + S 16–26, a back
   + Ki 32 for 5 ki (`combat.md`, back + S and back + Ki).
 - **X1 let go of at once has no RB** (Freeza's Jubaku Ha): nothing to boost.
+- **A string of his own is the rush, as it plays**: Cell's Suki Combo cut to
+  its blows, each with its wind-up, read worse than the string whole — every
+  blow a wind-up ~6, the blow 6, its return 4, as Gohan's; hands in turn.
+  His stance is the pose his string returns to (Cell's 84), or the stance
+  that closes every cut shows as a blow of its own.
+- **A cut ends on his stance**: a state that must not show it leaves first
+  (`frames:N`), or plays the cartridge's animation, not a cut (Cell's blast).
+- **What a move's script or state put out, a cut drops**: put it back on its
+  step (`spawns` in `basics.json`), a copy of the object where the original
+  lived until its move ended (`endsWithMove`) — Cell's swing's arc.
+- **A Smash off the floor lands as a jump does** (a charge's `hop`): high
+  enough to read, its last pose held until he lands.
+- **A beam's head comes out at his hands** (36 px, Goku's): only the head
+  strikes, and one further out passes a body touching him; `kit.test.ts`
+  checks it.
+- **A grab from afar is a hit first** (Cell's Psychic Wave opens his lift,
+  a shot's `opens`): nothing that holds from anywhere, through a guard.
 - A directed Smash pressed again while it rests does nothing (`aimsIn`) —
   not plain S; nothing to do per fighter.
