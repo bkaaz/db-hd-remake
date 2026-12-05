@@ -10,7 +10,7 @@
       ],
       "lasts": 80,
       "type": "heavy",
-      "damage": 30,
+      "damage": 32,
       "burstsInto": "burst_s",
       "hitSound": "burst_0a",
       "blockSound": "burst_0a"

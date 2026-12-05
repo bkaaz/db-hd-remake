@@ -1,8 +1,5 @@
 {
   "replaces": {
-    "rush_1": "f5b2223c",
-    "rush_3": "06b40d78",
-    "smash": "0749fefe",
     "crouch_y": "73346a15",
     "jump_b": "ae636e8d",
     "jump_fwd_y": "075524d7",
@@ -99,7 +96,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "buu_burn"
+      "to": "kantsu"
     },
     {
       "from": [
@@ -457,13 +454,14 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 30,
+      "damage": 20,
       "transitions": [
         {
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "rests": 30
     },
     "putty_uppercut": {
       "anim": "mb7",
@@ -989,161 +987,6 @@
         {
           "when": "animEnd",
           "to": "floater_still"
-        }
-      ]
-    },
-    "rush_1": {
-      "anim": "m90",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "light",
-      "damage": 20,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "rush_1_2"
-        }
-      ],
-      "rehit": 5
-    },
-    "rush_1_2": {
-      "anim": "m90_2",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "rush_1_3"
-        }
-      ]
-    },
-    "rush_1_3": {
-      "anim": "m90_3",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ]
-    },
-    "rush_3": {
-      "anim": "m92",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "velAt": [
-        [
-          18,
-          4
-        ]
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "heavy",
-      "damage": 18,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "rush_3_2"
-        }
-      ]
-    },
-    "rush_3_2": {
-      "anim": "m92_2",
-      "turn": false,
-      "vel": [
-        4,
-        0
-      ],
-      "velAt": [
-        [
-          0,
-          0
-        ],
-        [
-          8,
-          4
-        ]
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "heavy",
-      "damage": 24,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "rush_3_3"
-        }
-      ]
-    },
-    "rush_3_3": {
-      "anim": "m92_3",
-      "turn": false,
-      "vel": [
-        4,
-        0
-      ],
-      "velAt": [
-        [
-          0,
-          0
-        ]
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "heavy",
-      "damage": 24,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ]
-    },
-    "smash": {
-      "anim": "m93",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "velAt": [
-        [
-          2,
-          1.33203125
-        ],
-        [
-          14,
-          1.59765625
-        ],
-        [
-          20,
-          0
-        ]
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "heavy",
-      "damage": 28,
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
         }
       ]
     },

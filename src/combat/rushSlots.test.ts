@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
 import { picksOf } from "./rushAddress";
@@ -269,11 +268,19 @@ describe("stepOf", () => {
 });
 
 describe("his own blow of several parts, picked again", () => {
-  it("goes on into its next part and steps as it did: Buu's A1, as the panel tries it", () => {
-    const read = (f: string) => JSON.parse(readFileSync(`data/entities/buu/${f}`, "utf8"));
-    const states = read("states.json") as StatesFile;
-    const made = withRush(states, read("animations.json"), read("attributes.json").hitstun, picksOf(states), stepOf(states));
+  it("goes on into its next part and steps as it did, as the panel tries it", () => {
+    const anims: Record<string, BlowAnim> = { a: blow(6, 6, 6), b: blow(4, 8, 10) };
+    const velAt: [number, number][] = [[0, 3], [6, 1]];
+    const file: StatesFile = {
+      initial: "idle",
+      states: {
+        idle: { anim: "a", transitions: [] },
+        rush_1: { anim: "a", velAt, type: "light", damage: 20, transitions: [{ when: "animEnd", to: "rush_1_2" }] },
+        rush_1_2: { anim: "b", type: "light", damage: 20, transitions: [{ when: "animEnd", to: "idle" }] },
+      },
+    };
+    const made = withRush(file, anims, 14, picksOf(file), stepOf(file));
     expect(made.states.rush_1.transitions?.find((t) => t.when === "animEnd")?.to).toBe("rush_1_2");
-    expect(made.states.rush_1.velAt).toEqual(states.states.rush_1.velAt);
+    expect(made.states.rush_1.velAt).toEqual(velAt);
   });
 });

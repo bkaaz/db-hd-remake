@@ -74,7 +74,8 @@ describe("Buu's charge", () => {
       expect(states[name].fromTop).toBe(true);
     }
     for (const name of ["charge_first", "charge"]) {
-      expect(states[name].transitions?.map((t) => [t.when, t.to])).toEqual([[["animEnd", "held:charge"], "charge"], ["animEnd", "idle"]]);
+      const passes = states[name].transitions?.filter((t) => [t.when].flat().includes("animEnd"));
+      expect(passes?.map((t) => [t.when, t.to])).toEqual([[["animEnd", "held:charge"], "charge"], ["animEnd", "idle"]]);
     }
   });
 });
