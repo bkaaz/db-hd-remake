@@ -31,3 +31,8 @@ export function framesPlayed(paused: boolean, throughPause: boolean, heldUp: boo
   if (!paused || throughPause) return 1;
   return heldUp ? ownerBoosted : 0;
 }
+
+/** Whether a shot is the ball held at his hands that a bolt of the same name he now puts out throws (`Projectiles.throwHeld`). */
+export function thrownOver<T>(shot: { name: string; owner: T; thrownIn: readonly string[] | null }, name: string, owner: T): boolean {
+  return shot.name === name && shot.owner === owner && shot.thrownIn !== null;
+}

@@ -85,6 +85,12 @@ The in-game rush panel shows the picks as a line to paste
   step (`spawns` in `basics.json`), a copy of the object where the original
   lived until its move ended (`endsWithMove`) — Cell's swing's arc,
   Mr. Buu's Powersault's.
+- **A blow drawn standing still slides** when the rush steps him in: give
+  it a pick that stands (`still`) or moves only while it strikes (`slides`,
+  the original's own speed) — Mr. Buu's A1 and A3.
+- **A ball forming at his hands** (`endsWithMove`) is his move's: it plays
+  through RB, a landing of it ends his move (`shotLanded`), the shot of its
+  name throws it — Mr. Buu's Mightiness Bomber.
 - **A Smash off the floor lands as a jump does** (a charge's `hop`): high
   enough to read, its last pose held until he lands.
 - **A beam's head comes out at his hands** (36 px, Goku's): only the head

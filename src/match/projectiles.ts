@@ -8,7 +8,7 @@ import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
 import { keepAround } from "./around";
-import { framesPlayed, leftMove, movesHeld } from "./thrownIn";
+import { framesPlayed, leftMove, movesHeld, thrownOver } from "./thrownIn";
 
 /** No edge holds a bolt back: it is gone once it strays too far (`objectGone`). */
 const ANYWHERE: Bounds = { min: -Infinity, max: Infinity };
@@ -140,6 +140,7 @@ export class Projectiles {
       owner.spawnEnded();
       return;
     }
+    this.throwHeld(from.spawn, owner);
     // it sounds on its thrower's side, as the original plays it by the thrower
     const bolt = new Entity(def, this.scale, owner.sounds);
     bolt.dressAs(owner);
@@ -285,6 +286,22 @@ export class Projectiles {
       }
     }
     return hits;
+  }
+
+  /**
+   * The same bolt held at his hands, living through his move, is the one he
+   * now throws: gone as it goes — Mr. Buu's ball, not left a moment beside
+   * the one flying (owner, 2026-12-05).
+   */
+  private throwHeld(name: string, owner: Entity): void {
+    for (const shot of this.live.filter((s) => thrownOver(s, name, owner))) {
+      logEvent(`bolt ${name} gone (thrown)`);
+      shot.bolt.view.destroy({ children: true });
+      for (const c of shot.companions) this.release(c);
+      this.live.splice(this.live.indexOf(shot), 1);
+      if (shot.beam) owner.beamReaches(null);
+      owner.spawnEnded();
+    }
   }
 
   /** One step of each ball a hit let go: where it was, through the hit's pause too (Mightiness Bomber, `$2A:A597`). */

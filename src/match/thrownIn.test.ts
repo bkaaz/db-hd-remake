@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { framesPlayed, leftMove, moveOfAnim, movesHeld } from "./thrownIn";
+import { framesPlayed, leftMove, moveOfAnim, movesHeld, thrownOver } from "./thrownIn";
 
 describe("thrownIn", () => {
   it("reads the move from an exported animation and its parts", () => {
@@ -22,5 +22,13 @@ describe("thrownIn", () => {
     expect(framesPlayed(true, false, false, 4)).toBe(0);
     expect(framesPlayed(true, false, true, 4)).toBe(4);
     expect(framesPlayed(true, false, true, 0)).toBe(0);
+  });
+
+  it("throws the ball held at his hands with one of its name he puts out, and nothing else", () => {
+    const held = { name: "ball", owner: "buu", thrownIn: ["ae"] };
+    expect(thrownOver(held, "ball", "buu")).toBe(true);
+    expect(thrownOver({ ...held, thrownIn: null }, "ball", "buu")).toBe(false);
+    expect(thrownOver(held, "other", "buu")).toBe(false);
+    expect(thrownOver(held, "ball", "goku")).toBe(false);
   });
 });
