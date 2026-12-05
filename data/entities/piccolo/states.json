@@ -7517,7 +7517,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -7576,8 +7576,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:2",
+            "!frames:4",
             "held:smash",
             "combo"
           ],
@@ -7585,8 +7585,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:2",
+            "!frames:4",
             "held:smash"
           ],
           "to": "smash_3_charge_0"
@@ -8381,7 +8381,7 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8397,13 +8397,13 @@
           "to": "smash_3_lv0"
         },
         {
-          "when": "frames:6",
+          "when": "frames:8",
           "to": "smash_3_charge_1"
         }
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8430,7 +8430,7 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8458,7 +8458,7 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8485,10 +8485,10 @@
           "to": "smash_3_charge_3"
         }
       ],
-      "stunsAtLeast": 9
+      "stunsAtLeast": 8
     },
     "smash_3_charge_3": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8512,7 +8512,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8577,7 +8577,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8642,7 +8642,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0
@@ -8708,7 +8708,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "vel": [
         0,
         0

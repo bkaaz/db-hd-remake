@@ -44,7 +44,7 @@
       "type": "stagger"
     },
     "smash_3": {
-      "anim": "b_rising_kick",
+      "anim": "b_upper",
       "type": "high"
     }
   },
