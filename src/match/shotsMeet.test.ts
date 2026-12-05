@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GRIND_EVERY, Grinding, strengthOf, wornDamage } from "./shotsMeet";
+import { afterStep, GRIND_EVERY, Grinding, pusher, strengthOf, wornDamage } from "./shotsMeet";
 
 describe("strengthOf", () => {
   it("is the damage in points of 16, at least 1: a ki blast 1, the large one 2, a Kamehameha's levels 3, 4, 5", () => {
@@ -22,6 +22,22 @@ describe("wornDamage", () => {
   });
 });
 
+describe("afterStep", () => {
+  it("takes a point off each of two unequal", () => {
+    expect(afterStep(5, 3)).toEqual([4, 2]);
+  });
+
+  it("leaves nothing of two as strong: they burst at once", () => {
+    expect(afterStep(4, 4)).toEqual([0, 0]);
+  });
+});
+
+describe("pusher (which goes on)", () => {
+  it("is the one with more strength left; two as strong stand", () => {
+    expect([pusher(4, 2), pusher(1, 3), pusher(2, 2)]).toEqual([1, -1, 0]);
+  });
+});
+
 describe("Grinding", () => {
   const a = { n: "a" };
   const b = { n: "b" };
@@ -38,10 +54,40 @@ describe("Grinding", () => {
     expect(g.step([[b, a]])).toEqual([]);
   });
 
-  it("starts afresh for a pair that came apart: its next touch takes a point at once", () => {
+  it("goes on where it was for a pair apart a frame: a ball's pulsing box takes no point early", () => {
     const g = new Grinding<object>();
     g.step([[a, b]]);
     g.step([]);
+    expect(g.step([[a, b]])).toEqual([]);
+    for (let f = 3; f < GRIND_EVERY; f++) g.step([[a, b]]);
     expect(g.step([[a, b]])).toEqual([[a, b]]);
+  });
+
+  it("holds a pair apart less than a step as grinding, a whole step apart no longer: a beam's head between its strikes", () => {
+    const g = new Grinding<object>();
+    g.step([[a, b]]);
+    g.step([]);
+    expect(g.grindingNow()).toEqual([[a, b]]);
+    for (let f = 1; f < GRIND_EVERY; f++) g.step([]);
+    expect(g.grindingNow()).toEqual([]);
+  });
+
+  it("starts afresh for a pair apart a whole step: its next touch takes a point at once", () => {
+    const g = new Grinding<object>();
+    g.step([[a, b]]);
+    for (let f = 0; f < GRIND_EVERY; f++) g.step([]);
+    expect(g.step([[a, b]])).toEqual([[a, b]]);
+  });
+
+  it("grinds a ball thrown on where the one held left off: no point taken twice", () => {
+    const thrown = { n: "thrown" };
+    const g = new Grinding<object>();
+    g.step([[a, b]]);
+    g.handOver(b, thrown);
+    expect(g.step([[a, thrown]])).toEqual([]);
+    const again = new Grinding<object>();
+    again.step([[b, a]]);
+    again.handOver(b, thrown);
+    expect(again.step([[thrown, a]])).toEqual([]);
   });
 });

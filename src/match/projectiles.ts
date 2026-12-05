@@ -5,7 +5,7 @@ import { effectsNamed, spawnsNamed } from "../entity/states";
 import { loadEntityDef, type EntityDef } from "../entity/entityDef";
 import { landBlow, type BlowContext, type BlowResult } from "./blow";
 import { contact } from "../combat/hit";
-import { Grinding, strengthOf } from "./shotsMeet";
+import { afterStep, Grinding, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
 import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
@@ -144,7 +144,7 @@ export class Projectiles {
       owner.spawnEnded();
       return;
     }
-    this.throwHeld(from.spawn, owner);
+    const held = this.throwHeld(from.spawn, owner);
     // it sounds on its thrower's side, as the original plays it by the thrower
     const bolt = new Entity(def, this.scale, owner.sounds);
     bolt.dressAs(owner);
@@ -161,7 +161,8 @@ export class Projectiles {
     // `Entity.travels`.
     bolt.travels = true;
     const full = strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
-    bolt.strength = { full, left: full };
+    // the ball thrown is the one held: what it lost in his hands stays lost
+    bolt.strength = { full, left: Math.min(full, held?.bolt.strength.left ?? full) };
     // one that falls has the floor under it, not the height it left from (Vertical Ki)
     const above = bolt.burstsAbove;
     bolt.groundY = above === undefined ? (bolt.fallsToFloor ? owner.groundY : from.y) : owner.groundY - above * this.scale;
@@ -197,6 +198,7 @@ export class Projectiles {
       ride,
       thrownIn: bolt.endsWithMove ? movesHeld(bolt.endsWithMove, owner.animation) : null,
     });
+    if (held) this.grinding.handOver(held, this.live[this.live.length - 1]);
     logEvent(`bolt ${from.spawn} out at x ${Math.round(bolt.x)}`);
   }
 
@@ -212,17 +214,21 @@ export class Projectiles {
     const hits: ProjectileHit[] = [];
     // the first to land stops the rest where they are: Kakusan's three take their turns ($30B2)
     let halted = paused;
-    const held = paused ? new Set<Live>() : this.grind(impact);
+    const grinding = paused ? new Map<Live, Live>() : this.grind(impact);
     // oldest first, as the original's slots: of Kakusan's three, the first to be put out strikes first
     for (const shot of [...this.live]) {
       const { name, bolt, foe, owner, companions, kept, onHands, firedIn, beam, ride, thrownIn } = shot;
       // a boost stills every bolt but what lives through his move alone: it grows and goes as fast as his charge (Mr. Buu's Mightiness Bomber, owner 2026-12-05)
-      // two that met stand where they met while they grind
-      const steps = held.has(shot) ? 0 : framesPlayed(paused, bolt.throughPause, !!thrownIn, owner.boosted);
+      // of two grinding the stronger goes slowed and the weaker stands, two as strong stand
+      const against = grinding.get(shot);
+      const leads = against ? pusher(bolt.strength.left, against.bolt.strength.left) === 1 : true;
+      const steps = leads ? framesPlayed(paused, bolt.throughPause, !!thrownIn, owner.boosted) : 0;
+      const from = bolt.x;
       for (let i = 0; i < steps; i++) {
         bolt.aimAt(foe.y);
         bolt.update(NO_INPUT, null, ANYWHERE);
       }
+      if (against && leads) bolt.x = from + (bolt.x - from) * SLOWED_TO;
       if (bolt.keptOnScreen) bolt.x = Math.max(view.x + SCREEN_EDGE.left, Math.min(view.x + SCREEN_EDGE.right, bolt.x));
       // the original's object takes its thrower's place every frame (Energy Field, $0F:BBB3)
       if (ride) {
@@ -297,17 +303,19 @@ export class Projectiles {
    * now throws: gone as it goes — Mr. Buu's ball, not left a moment beside
    * the one flying (owner, 2026-12-05).
    */
-  private throwHeld(name: string, owner: Entity): void {
-    for (const shot of this.live.filter((s) => thrownOver(s, name, owner))) this.remove(shot, "thrown)");
+  private throwHeld(name: string, owner: Entity): Live | undefined {
+    const held = this.live.filter((s) => thrownOver(s, name, owner));
+    for (const shot of held) this.remove(shot, "thrown)");
+    return held[0];
   }
 
   /**
    * Shots of the two fighters whose hit boxes touch (`shotsMeet.ts`): a point
    * off both as each step falls due, the hit's sound and spark between them,
-   * and one worn to nothing bursts and is gone. The ones still touching are
-   * held where they are.
+   * and one worn to nothing bursts and is gone. Each still grinding, with the
+   * one it grinds against.
    */
-  private grind(impact: BlowContext): Set<Live> {
+  private grind(impact: BlowContext): Map<Live, Live> {
     const touching: [Live, Live][] = [];
     const where = new Map<Live, { x: number; y: number }>();
     for (const [i, a] of this.live.entries()) {
@@ -321,8 +329,7 @@ export class Projectiles {
     }
     for (const [a, b] of this.grinding.step(touching)) {
       const at = where.get(a)!;
-      a.bolt.strength.left--;
-      b.bolt.strength.left--;
+      [a.bolt.strength.left, b.bolt.strength.left] = afterStep(a.bolt.strength.left, b.bolt.strength.left);
       a.foe.sound(a.bolt.attackSounds.hit);
       impact.effects.spawn(a.bolt.attackFx, at.x, at.y);
       logEvent(`bolts ${a.name} and ${b.name} grind: ${a.bolt.strength.left} and ${b.bolt.strength.left} left`);
@@ -333,7 +340,13 @@ export class Projectiles {
       if (burst) impact.effects.spawn(burst, shot.bolt.x, shot.bolt.y);
       this.remove(shot, `met) at x ${Math.round(shot.bolt.x)}`);
     }
-    return new Set(touching.flat().filter((s) => this.live.includes(s)));
+    const against = new Map<Live, Live>();
+    for (const [a, b] of this.grinding.grindingNow()) {
+      if (!this.live.includes(a) || !this.live.includes(b)) continue;
+      if (!against.has(a)) against.set(a, b);
+      if (!against.has(b)) against.set(b, a);
+    }
+    return against;
   }
 
   /** A bolt out of the world, its companions let go; `why` closes the log's bracket. */

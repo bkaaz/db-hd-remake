@@ -328,13 +328,17 @@ ours are asked for comes with the rework, one move at a time (owner,
 
 **Shots that meet grind** (owner, 2026-12-05; Burst Limit's, `inspiration.md`;
 `match/shotsMeet.ts`): two shots of the two fighters whose hit boxes touch
-stop dead where they met. Each has a **strength**, its damage in points of 16
+grind, the stronger slowed to a quarter of its speed into the weaker, which
+stands; two as strong burst at once where they met (rejected, owner 2026-12-05:
+both stopping dead, as Burst Limit's do; the weaker pushed back, which
+reached a fighter behind it). Each has a **strength**, its damage in points of 16
 (at least 1): a ki blast 1, the large one 2, a Kamehameha's levels 3, 4 and 5.
-A point comes off both on the frame they touch and every 6 frames after, each
+A point comes off both on the frame they touch and every 10 frames after
+(Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,
 the other flies on at once, as fast and as big, and **lands for what it has
-left** — a Kamehameha of 5 worn to 4 deals 64 of its 80. Two as strong are
-gone together. One's own shots never meet. Rejected (owner, 2026-12-05): a
+left** — a Kamehameha of 5 worn to 4 deals 64 of its 80. Two as strong do
+not grind: both burst at their first touch. One's own shots never meet. Rejected (owner, 2026-12-05): a
 shot meeting a melee blow, which it lands on as ever; a guard timed to send a
 shot back; a shot landing as many hits as its strength, as Burst Limit's do —
 a full one lands its one blow.

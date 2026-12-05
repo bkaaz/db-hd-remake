@@ -1,19 +1,23 @@
 /**
  * Shots that meet (owner, 2026-12-05, after Burst Limit's): two shots of
- * different fighters whose hit boxes touch stop dead and grind, a point of
- * strength off both at every step, until the weaker is gone; the stronger
- * flies on weaker, and lands for what it has left. Apart from `projectiles.ts`,
+ * different fighters whose hit boxes touch grind, a point of strength off
+ * both at every step, the stronger slowed into the weaker, which stands,
+ * until the weaker is gone; the stronger flies on weaker, and lands for what it has
+ * left. Apart from `projectiles.ts`,
  * which moves and removes the bolts, because the rule is plain numbers.
  *
  * Rejected (owner, 2026-12-05): a shot meeting a melee blow — the shot lands
  * as ever; a guard's timing deflecting it; every shot landing as many hits as
- * its strength — a full one lands its one blow, a worn one less of it.
+ * its strength — a full one lands its one blow, a worn one less of it; both
+ * stopping dead while they grind, as Burst Limit's do — slowed reads better;
+ * the weaker pushed back before the stronger, as it reached a fighter behind
+ * it; two as strong grinding each other down.
  */
 
 /** Damage a point of strength is worth: a ki blast 1, a Kamehameha's levels 3, 4 and 5. */
 const DAMAGE_PER_POINT = 16;
-/** Frames between two points coming off, the first on the frame they touch (Burst Limit's 0.1 s). */
-export const GRIND_EVERY = 6;
+/** Frames between two points coming off, the first on the frame they touch: 5 against 5 grind 0.67 s, as long as Burst Limit's (owner, 2026-12-05: its 6 was too quick on our fewer points). */
+export const GRIND_EVERY = 10;
 
 /** A shot's strength from the damage it deals; none for one that deals none. */
 export function strengthOf(damage: number): number {
@@ -25,22 +29,78 @@ export function wornDamage(damage: number, left: number, full: number): number {
   return full > 0 && left < full ? Math.round((damage * left) / full) : damage;
 }
 
-/** The pairs grinding, each with the frames it has touched: one that stops touching starts afresh. */
+/** Two shots' strengths after a step: a point off each, or nothing left of either when they are as strong — two equals burst at once (owner, 2026-12-05). */
+export function afterStep(first: number, second: number): [number, number] {
+  return first === second ? [0, 0] : [first - 1, second - 1];
+}
+
+/** How fast the stronger of two grinding goes, of its own speed, into the other. */
+export const SLOWED_TO = 0.25;
+
+/** Which of two grinding goes on: 1 the first, -1 the second, 0 as strong, both standing. */
+export function pusher(first: number, second: number): 1 | -1 | 0 {
+  return first > second ? 1 : first < second ? -1 : 0;
+}
+
+/** A pair's grinding: frames since it began, the frame its next point falls due, frames it has not touched. */
+interface Pair {
+  frames: number;
+  due: number;
+  apart: number;
+}
+
+/**
+ * The pairs grinding. A pair that stops touching for less than a step goes on
+ * grinding where it was — a ball's box pulses, a beam's head strikes on some
+ * frames only; longer apart, it is let go and starts afresh.
+ */
 export class Grinding<T> {
-  private pairs = new Map<T, Map<T, number>>();
+  private pairs = new Map<T, Map<T, Pair>>();
+
+  /** `to` grinds on where `from` left off: a ball held, then thrown, is one ball. */
+  handOver(from: T, to: T): void {
+    const own = this.pairs.get(from);
+    this.pairs.delete(from);
+    if (own) this.pairs.set(to, own);
+    for (const pairs of this.pairs.values()) {
+      const pair = pairs.get(from);
+      if (pair === undefined) continue;
+      pairs.delete(from);
+      pairs.set(to, pair);
+    }
+  }
+
+  /** Every pair grinding, touching this frame or apart less than a step: a beam's head strikes only on some frames, and between them it would fly through. */
+  grindingNow(): (readonly [T, T])[] {
+    return [...this.pairs].flatMap(([a, pairs]) => [...pairs.keys()].map((b) => [a, b] as const));
+  }
 
   /** One frame of `touching` pairs: the ones a point comes off this frame. */
   step(touching: readonly (readonly [T, T])[]): (readonly [T, T])[] {
-    const next = new Map<T, Map<T, number>>();
     const due: (readonly [T, T])[] = [];
+    const met = new Set<Pair>();
     for (const [a, b] of touching) {
-      const was = this.pairs.get(a)?.get(b) ?? this.pairs.get(b)?.get(a);
-      const frames = was === undefined ? 0 : was + 1;
-      if (frames % GRIND_EVERY === 0) due.push([a, b]);
-      if (!next.has(a)) next.set(a, new Map());
-      next.get(a)!.set(b, frames);
+      let pair = this.pairs.get(a)?.get(b) ?? this.pairs.get(b)?.get(a);
+      if (!pair) {
+        pair = { frames: -1, due: 0, apart: 0 };
+        if (!this.pairs.has(a)) this.pairs.set(a, new Map());
+        this.pairs.get(a)!.set(b, pair);
+      }
+      met.add(pair);
+      pair.frames++;
+      pair.apart = 0;
+      if (pair.frames < pair.due) continue;
+      due.push([a, b]);
+      pair.due = pair.frames + GRIND_EVERY;
     }
-    this.pairs = next;
+    for (const [a, pairs] of this.pairs) {
+      for (const [b, pair] of pairs) {
+        if (met.has(pair)) continue;
+        pair.frames++;
+        if (++pair.apart >= GRIND_EVERY) pairs.delete(b);
+      }
+      if (pairs.size === 0) this.pairs.delete(a);
+    }
     return due;
   }
 }
