@@ -73,6 +73,7 @@ change.
 - **Slam** — a blow that drives the body down rather than lifting it. → `combat.md`
 - **Smash** — the button that ends a rush; with a direction, the ender it names (S1 forward, S2 back, S3 down). → `combat.md` (The buttons)
 - **S0** — Smash alone, no direction: a slot of `rush.json` and the panel, no ender. → `combat/rushSlots.ts` (`PLAIN`)
+- **Strength** — a shot's damage in points of 16; two shots that meet grind it off each other. → `combat.md` (The buttons), `match/shotsMeet.ts`
 - **X0, X1, X2** — Ki alone, forward + Ki, back + Ki: the ki blast, the fighter's beam, his own shot. → `combat.md` (The buttons)
 - **Charged ender** — S1, S2 or S3 held to charge it, three levels over the plain one (`smash_3_lv1`–`3`). → `combat.md` (The buttons)
 - **Boost** — RB (`W`) held with a move that charges: its own charge played fast to the top while the world stands still, for ki (`boosts`, `entity/boost.ts`). → `combat.md` (The buttons)

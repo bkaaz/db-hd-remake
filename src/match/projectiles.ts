@@ -4,6 +4,8 @@ import { Entity, NO_INPUT } from "../entity/entity";
 import { effectsNamed, spawnsNamed } from "../entity/states";
 import { loadEntityDef, type EntityDef } from "../entity/entityDef";
 import { landBlow, type BlowContext, type BlowResult } from "./blow";
+import { contact } from "../combat/hit";
+import { Grinding, strengthOf } from "./shotsMeet";
 import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
@@ -71,6 +73,8 @@ export class Projectiles {
   private readonly live: Live[] = [];
   /** Companions whose bolt is gone, playing their `onRelease` state out. */
   private readonly leaving: Entity[] = [];
+  /** Shots of the two fighters touching, a point off both every few frames. */
+  private readonly grinding = new Grinding<Live>();
   /** Balls a hit let go, shrinking where it struck. */
   private fading: { owner: Entity; x: number; y: number; radius: number }[] = [];
 
@@ -156,6 +160,8 @@ export class Projectiles {
     // Its blows come from where it is heading, not from where it is: see
     // `Entity.travels`.
     bolt.travels = true;
+    const full = strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
+    bolt.strength = { full, left: full };
     // one that falls has the floor under it, not the height it left from (Vertical Ki)
     const above = bolt.burstsAbove;
     bolt.groundY = above === undefined ? (bolt.fallsToFloor ? owner.groundY : from.y) : owner.groundY - above * this.scale;
@@ -206,11 +212,13 @@ export class Projectiles {
     const hits: ProjectileHit[] = [];
     // the first to land stops the rest where they are: Kakusan's three take their turns ($30B2)
     let halted = paused;
+    const held = paused ? new Set<Live>() : this.grind(impact);
     // oldest first, as the original's slots: of Kakusan's three, the first to be put out strikes first
     for (const shot of [...this.live]) {
       const { name, bolt, foe, owner, companions, kept, onHands, firedIn, beam, ride, thrownIn } = shot;
       // a boost stills every bolt but what lives through his move alone: it grows and goes as fast as his charge (Mr. Buu's Mightiness Bomber, owner 2026-12-05)
-      const steps = framesPlayed(paused, bolt.throughPause, !!thrownIn, owner.boosted);
+      // two that met stand where they met while they grind
+      const steps = held.has(shot) ? 0 : framesPlayed(paused, bolt.throughPause, !!thrownIn, owner.boosted);
       for (let i = 0; i < steps; i++) {
         bolt.aimAt(foe.y);
         bolt.update(NO_INPUT, null, ANYWHERE);
@@ -269,12 +277,7 @@ export class Projectiles {
         // the scene it opens draws on the same circle at once: no ball left to fade (`$0F:A417`)
         if (result && !opened && bolt.ballNow > 0) this.fading.push({ owner, x: bolt.x, y: bolt.y, radius: bolt.ballNow });
         const why = result ? "hit" : floored ? "floored" : stranded ? "strayed" : orphaned ? "orphaned" : "expired";
-        logEvent(`bolt ${name} gone (${why}) at x ${Math.round(bolt.x)}, screen x ${Math.round(bolt.x - view.x)}`);
-        bolt.view.destroy({ children: true });
-        for (const c of companions) this.release(c);
-        this.live.splice(this.live.indexOf(shot), 1);
-        if (beam) owner.beamReaches(null);
-        owner.spawnEnded();
+        this.remove(shot, `${why}) at x ${Math.round(bolt.x)}, screen x ${Math.round(bolt.x - view.x)}`);
       }
     }
     this.fadeBalls();
@@ -295,14 +298,52 @@ export class Projectiles {
    * the one flying (owner, 2026-12-05).
    */
   private throwHeld(name: string, owner: Entity): void {
-    for (const shot of this.live.filter((s) => thrownOver(s, name, owner))) {
-      logEvent(`bolt ${name} gone (thrown)`);
-      shot.bolt.view.destroy({ children: true });
-      for (const c of shot.companions) this.release(c);
-      this.live.splice(this.live.indexOf(shot), 1);
-      if (shot.beam) owner.beamReaches(null);
-      owner.spawnEnded();
+    for (const shot of this.live.filter((s) => thrownOver(s, name, owner))) this.remove(shot, "thrown)");
+  }
+
+  /**
+   * Shots of the two fighters whose hit boxes touch (`shotsMeet.ts`): a point
+   * off both as each step falls due, the hit's sound and spark between them,
+   * and one worn to nothing bursts and is gone. The ones still touching are
+   * held where they are.
+   */
+  private grind(impact: BlowContext): Set<Live> {
+    const touching: [Live, Live][] = [];
+    const where = new Map<Live, { x: number; y: number }>();
+    for (const [i, a] of this.live.entries()) {
+      for (const b of this.live.slice(i + 1)) {
+        if (a.owner === b.owner || !meets(a.bolt) || !meets(b.bolt)) continue;
+        const met = contact({ boxes: a.bolt.boxes("hit"), at: a.bolt.placement }, { boxes: b.bolt.boxes("hit"), at: b.bolt.placement });
+        if (!met) continue;
+        touching.push([a, b]);
+        where.set(a, { x: met.x + met.w / 2, y: met.y + met.h / 2 });
+      }
     }
+    for (const [a, b] of this.grinding.step(touching)) {
+      const at = where.get(a)!;
+      a.bolt.strength.left--;
+      b.bolt.strength.left--;
+      a.foe.sound(a.bolt.attackSounds.hit);
+      impact.effects.spawn(a.bolt.attackFx, at.x, at.y);
+      logEvent(`bolts ${a.name} and ${b.name} grind: ${a.bolt.strength.left} and ${b.bolt.strength.left} left`);
+    }
+    for (const shot of [...this.live]) {
+      if (shot.bolt.strength.full === 0 || shot.bolt.strength.left > 0) continue;
+      const burst = shot.bolt.attackBurst;
+      if (burst) impact.effects.spawn(burst, shot.bolt.x, shot.bolt.y);
+      this.remove(shot, `met) at x ${Math.round(shot.bolt.x)}`);
+    }
+    return new Set(touching.flat().filter((s) => this.live.includes(s)));
+  }
+
+  /** A bolt out of the world, its companions let go; `why` closes the log's bracket. */
+  private remove(shot: Live, why: string): void {
+    logEvent(`bolt ${shot.name} gone (${why}`);
+    shot.bolt.view.destroy({ children: true });
+    for (const c of shot.companions) this.release(c);
+    this.live.splice(this.live.indexOf(shot), 1);
+    if (shot.beam) shot.owner.beamReaches(null);
+    shot.owner.spawnEnded();
   }
 
   /** One step of each ball a hit let go: where it was, through the hit's pause too (Mightiness Bomber, `$2A:A597`). */
@@ -351,4 +392,9 @@ export class Projectiles {
     this.live.length = 0;
     this.leaving.length = 0;
   }
+}
+
+/** A shot that can meet another: it has strength left and a blow still to land. */
+function meets(bolt: Entity): boolean {
+  return bolt.strength.left > 0 && bolt.canHit && bolt.attackDamage > 0;
 }

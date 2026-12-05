@@ -326,6 +326,19 @@ ours are asked for comes with the rework, one move at a time (owner,
   down + Ki, Tri Eruption with Charge held as well. Vegeta's Galactic
   Gunfire keeps its 64 px and its start just off the ground.
 
+**Shots that meet grind** (owner, 2026-12-05; Burst Limit's, `inspiration.md`;
+`match/shotsMeet.ts`): two shots of the two fighters whose hit boxes touch
+stop dead where they met. Each has a **strength**, its damage in points of 16
+(at least 1): a ki blast 1, the large one 2, a Kamehameha's levels 3, 4 and 5.
+A point comes off both on the frame they touch and every 6 frames after, each
+with the hit's sound and spark between them; the one worn to nothing bursts,
+the other flies on at once, as fast and as big, and **lands for what it has
+left** — a Kamehameha of 5 worn to 4 deals 64 of its 80. Two as strong are
+gone together. One's own shots never meet. Rejected (owner, 2026-12-05): a
+shot meeting a melee blow, which it lands on as ever; a guard timed to send a
+shot back; a shot landing as many hits as its strength, as Burst Limit's do —
+a full one lands its one blow.
+
 **Goku and Gohan ask for nothing by the cartridge's commands any more**
 (owner, 2026-11-26): a motion of more than one direction is not ours. A is the
 chain, S and Ki take a direction; what is left of his moves — the Knee

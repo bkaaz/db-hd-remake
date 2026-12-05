@@ -41,6 +41,7 @@ import { moveStep } from "../fx/follow";
 import { hoverOffset, quiverOffset, soundsOn } from "./hover";
 import type { ScreenCue } from "../screen";
 import type { FinaleDef } from "../match/finale";
+import { wornDamage } from "../match/shotsMeet";
 import { moveOf, type Shoved } from "../combat/corner";
 import { approachSpeed, rushing, rushStep } from "./approach";
 import { afterDefence, type ScalingTuning } from "../combat/scaling";
@@ -266,6 +267,9 @@ export class Entity {
    * answer and its heading is the right one.
    */
   travels = false;
+
+  /** A shot's strength, full and left: one worn by another it met lands for what is left (`match/shotsMeet.ts`). */
+  strength = { full: 0, left: 0 };
 
   /** Vertical velocity in sprite px per frame, negative upward. */
   private vy = 0;
@@ -1403,7 +1407,7 @@ export class Entity {
 
   /** Health this entity's current attack takes off. */
   get attackDamage(): number {
-    return this.sm?.def.damage ?? 0;
+    return wornDamage(this.sm?.def.damage ?? 0, this.strength.left, this.strength.full);
   }
 
   /**

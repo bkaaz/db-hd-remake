@@ -69,22 +69,9 @@ hold for every fighter, not only one.
   pushes the attacker off with a wave around him — no timing, no damage, back
   to neutral, dear (ki or fatigue); the sure way out beside the counter's
   timed and cheaper one (`combat.md` §5).
-- **Shots meet, by strength** (owner, 2026-11-29/30, 2026-12-05): two shots
-  that touch take strength off each other, rather than flying through
-  (`match/projectiles.ts`); Burst Limit's effect is the one wanted.
-  - **Strength from damage**, one rule for every shot: damage ÷ 16, rounded,
-    at least 1 — a ki blast (18) 1, the large one (32) 2, a Kamehameha's
-    levels (40, 60, 80) 3, 4 and 5 — so balancing damage moves it too, and a
-    field given by hand where the rule is wrong.
-  - **The strength left is the hits it lands**, the damage split over them:
-    a Kamehameha of 5 worn to 3 hits three times.
-  - **Seen and heard**: each point taken off is the hit sound, one after the
-    other, and both shots stop a moment where they met.
-  - **What Burst Limit does** is in `inspiration.md` ("Shots that meet",
-    measured 2026-12-05). Still to check there: a shot against a melee blow
-    and the timed deflect; a beam against a beam is the struggle, below.
 - **A beam struggle** (owner, 2026-11-30): two beams that meet, pushed against
-  each other — far off, after shots meeting.
+  each other, in place of the grinding two shots do (`combat.md`) — Burst
+  Limit's still to be read (`inspiration.md`, Shots that meet).
 - **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
   vanish and its blow, guard the vanish alone, coming out beside him without
   striking — though the fight should not rest on vanishing and striking all
