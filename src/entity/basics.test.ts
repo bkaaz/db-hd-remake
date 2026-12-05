@@ -53,6 +53,12 @@ describe("basicAnims", () => {
     expect(none.steps.some((s) => (s.boxes ?? []).some((b) => b.type === "hit"))).toBe(false);
   });
 
+  it("closes on no stance where it is struck in the air", () => {
+    const made = basicAnims({ kick: { from: "mae", steps: [0, 1], air: true }, jab: { from: "mae", steps: [0, 1] } }, anims);
+    expect(made.b_kick.steps.length).toBe(made.b_jab.steps.length - 1);
+    expect(made.b_kick.steps.at(-1)?.frame).toBe(anims.mae.steps[1].frame);
+  });
+
   it("puts out an effect on a step it names, where the script's own are dropped", () => {
     const swing = basicAnims({ swing: { from: "mae", steps: [0, 1], spawns: { "1": [{ name: "arc", at: [0, 0] }] } } }, anims);
     expect(swing.b_swing.steps.map((s) => s.spawns)).toEqual([undefined, [{ name: "arc", at: [0, 0] }], undefined]);

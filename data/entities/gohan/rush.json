@@ -36,7 +36,7 @@
       "type": "high"
     }
   },
-  "counterAnim": "b_a0",
+  "counterAnim": "b_a0_air",
   "charge": [
     {
       "ender": "smash_1",

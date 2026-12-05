@@ -7470,7 +7470,7 @@
       ]
     },
     "counter_strike": {
-      "anim": "b_a0",
+      "anim": "b_a0_air",
       "vel": [
         0,
         0
@@ -7504,7 +7504,7 @@
           }
         ]
       ],
-      "startsAt": 5,
+      "startsAt": 1,
       "appears": 55,
       "appearsNear": 55,
       "appearsBehind": true,

@@ -55,7 +55,7 @@
   "charge": [
     {
       "ender": "smash_1",
-      "chaseAnim": "b_chase_kick",
+      "chaseAnim": "mc9",
       "chaseFalls": true,
       "chaseDownAnim": "m96",
       "stopOn": 0

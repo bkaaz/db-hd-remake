@@ -37,9 +37,11 @@ export interface Cut {
  * turn — a kick of a string whose wind-up ends the part before it. `slow`
  * plays every step of it that many times as long. The one named `stance` is
  * not a blow but the step the others close on, where his stance is not
- * `m90`'s first pose — Vegeta's is the first move of his Cross Punch.
+ * `m90`'s first pose — Vegeta's is the first move of his Cross Punch. `air`
+ * closes on no stance: a blow struck in the air, a vanish's, would end on a
+ * pose with the floor's shadow drawn in (Piccolo's 61, owner 2026-12-05).
  */
-export type BasicsFile = Record<string, (Cut | { parts: Cut[] }) & { slow?: number }>;
+export type BasicsFile = Record<string, (Cut | { parts: Cut[] }) & { slow?: number; air?: true }>;
 
 /** A basic blow's animation is its name behind this: `b_78`. */
 export const BASIC = "b_";
@@ -74,7 +76,7 @@ export function basicAnims(recipes: BasicsFile, anims: Record<string, Anim>, fra
         const steps = onceEach(cuts.flatMap((c) => cut(name, c, anims)))
           .map((st) => inPlace(st, frames))
           .map((st) => ({ ...st, dur: Math.round(st.dur * (recipe.slow ?? 1)) }));
-        return [`${BASIC}${name}`, { loop: false, steps: [...steps, still] }];
+        return [`${BASIC}${name}`, { loop: false, steps: recipe.air ? steps : [...steps, still] }];
       }),
   );
 }

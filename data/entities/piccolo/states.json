@@ -8573,7 +8573,7 @@
       ]
     },
     "smash_1_vanish": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -8613,7 +8613,7 @@
       ]
     },
     "smash_1_vanish_out": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -8643,7 +8643,7 @@
       ]
     },
     "smash_1_chase": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -8664,15 +8664,15 @@
       },
       "quickens": 0.25,
       "sinksAbove": true,
-      "appears": 31,
-      "appearsNear": 12,
+      "appears": 93,
+      "appearsNear": 49,
       "replays": true,
       "forces": true,
       "stillsFoe": true,
       "airborne": true,
       "air": [
         [
-          0,
+          15,
           {
             "vx": 0,
             "vy": 0,
@@ -8680,6 +8680,7 @@
           }
         ]
       ],
+      "startsAt": 15,
       "transitions": [
         {
           "when": [
@@ -9435,7 +9436,7 @@
       ]
     },
     "counter": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -9467,7 +9468,7 @@
       ]
     },
     "counter_timed": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -9499,7 +9500,7 @@
       ]
     },
     "counter_strike": {
-      "anim": "b_chase_kick",
+      "anim": "mc9",
       "vel": [
         0,
         0
@@ -9524,7 +9525,7 @@
       "airborne": true,
       "air": [
         [
-          0,
+          15,
           {
             "vx": 0,
             "vy": 0,
@@ -9532,8 +9533,9 @@
           }
         ]
       ],
-      "appears": 24,
-      "appearsNear": 24,
+      "startsAt": 15,
+      "appears": 49,
+      "appearsNear": 49,
       "appearsBehind": true,
       "transitions": [
         {

@@ -4,7 +4,7 @@
   "90": {"parts": [{"from": "ma4", "steps": [0, 0], "durs": {"0": 6}}, {"from": "ma4_2", "steps": [0, 1], "durs": {"0": 6, "1": 4}}]},
   "96": {"parts": [{"from": "ma4_3", "steps": [1, 1], "durs": {"1": 6}}, {"from": "ma4_4", "steps": [0, 2], "durs": {"0": 6, "1": 5, "2": 6}}]},
   "104": {"from": "m91", "steps": [0, 2], "durs": {"0": 5, "1": 8, "2": 6}},
-  "kick": {"from": "m97", "steps": [0, 4], "sfx": {"1": [6]}, "quiet": [2]},
+  "kick": {"from": "m97", "steps": [0, 4], "sfx": {"1": [6]}, "quiet": [2], "air": true},
   "leap_kick": {"from": "m9f", "steps": [0, 6], "durs": {"0": 3, "1": 2, "2": 3, "3": 2, "4": 5, "5": 5, "6": 16}},
   "reach_hold": {"from": "ma6", "steps": [2, 2], "durs": {"2": 20}},
   "ki_start": {"from": "m0c", "steps": [0, 0], "quiet": [0], "durs": {"0": 16}},
