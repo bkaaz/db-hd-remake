@@ -24,7 +24,7 @@ not the look. The problems found, in short:
   (§3); back + Ki loses the launcher its follow-up (§4);
 - nothing closes the distance fast (§5);
 - the chase's three a combo are long and add little (kept at three: owner, 2026-12-05);
-- nothing stops the stun between combos (§10). Read with
+- nothing stops the stun between combos (none wanted: §11). Read with
 [`audit-2026-11-28-burst-limit.md`](./audit-2026-11-28-burst-limit.md), whose
 Burst Limit (BL) numbers it uses. Numbers marked `?` are from memory, not a
 source.
@@ -420,31 +420,6 @@ as he truly has the first move. With ≤ 0 he can guard, counter on timing or
 dash away (Charge + ←); doing nothing is his choice, not a loop — ordinary
 pressure.
 
-### The stun across combos
-
-Inside a combo the stun is held to once (`oncePerCombo`).
-**Nothing holds it between combos.** The danger: S charged **braces**
-(blocks every blow for ki, `entity/block.ts`), so no blow stops it; its top
-breaks the guard and stuns; a combo; he gets up; charge again — a defender
-who guards has no way out.
-
-What answers it already: **a throw** takes a bracing charge; **the counter
-on timing** at the moment it is let go (a blow, so a counter arms); **going
-away**.
-
-Proposals:
-
-1. **Protection after a stun**: for ~5 s after a stun ends, another stun
-   only pushes him, no crumple — with a cue on him (a flash, a colour), so
-   both see it. Common in games with a stun `?`.
-2. **The guard broken only at the top**, as today: 10 ki and a long hold;
-   fatigue is the other way to a broken guard.
-3. **"A charge is broken by a throw"**, written as a rule: the throw already
-   takes a bracing charge (`combat.md`, The buttons); it is the answer the
-   defender must know.
-
-Recommended: 1 and 3; 2 unchanged.
-
 ## 11. Decided, open
 
 Decided (owner, 2026-11-29):
@@ -463,6 +438,11 @@ Decided (owner, 2026-11-29):
   catches him, so it is no extension; the chase keeps its three a combo,
   the spike its end, the stun and the relaunches their own limits. Nothing
   for the air after a dash either.
+- No protection after a stun (owner, 2026-12-05): a charged S may stun him
+  again as soon as he is up, 14 frames after at the quickest (measured on
+  Goku, the Smash's 30 frames of rest between) — a jump, a throw or a
+  counter on its letting go is the answer, and each loop costs 10 ki. A
+  longer rest after a Smash is the dial, should it prove too hard.
 - The combo-window bar, debug first.
 - Rush lengths differ by fighter, for character; its total damage alike.
 
@@ -478,4 +458,3 @@ Open:
   12 — tried on the balance tab's scale first (`ui/tuning.ts`).
 - The rush's safety when stopped (≤ 0), its last blow sending far, hitstun
   scaling on; one rush a combo in reserve (§10).
-- The stun's protection between combos; a charge broken by a throw (§10).
