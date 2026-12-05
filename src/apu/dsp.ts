@@ -35,14 +35,21 @@ class Voice {
 
 export class Dsp {
   readonly regs = new Uint8Array(128);
+  /** The last `sample()`, kept in fields: an array a sample was 32,000 allocations a second. */
+  left = 0;
+  right = 0;
   private voices = Array.from({ length: 8 }, () => new Voice());
   private counter = 0;
   private everyOther = false;
   private konLatch = 0;
   private noise = 0x4000;
   private echoPos = 0;
-  private echoHist: [number, number][] = Array.from({ length: 8 }, () => [0, 0]);
+  /** The echo's last eight samples read, left and right interleaved. */
+  private echoHist = new Int32Array(16);
   private histPos = 0;
+  /** What `echo` filtered this sample. */
+  private firL = 0;
+  private firR = 0;
 
   constructor(private ram: Uint8Array) {}
 
@@ -61,8 +68,8 @@ export class Dsp {
     return (this.regs[addr] << 24) >> 24;
   }
 
-  /** One stereo sample. */
-  sample(): [number, number] {
+  /** One stereo sample, into `left` and `right`. */
+  sample(): void {
     const r = this.regs;
     const flg = r[0x6c];
     this.counter = (this.counter + 1) % 30720;
@@ -116,11 +123,12 @@ export class Dsp {
       }
     }
 
-    const [firL, firR] = this.echo(echoL, echoR, flg);
-    let outL = clamp16(((mainL * this.s8(0x0c)) >> 7) + ((firL * this.s8(0x2c)) >> 7));
-    let outR = clamp16(((mainR * this.s8(0x1c)) >> 7) + ((firR * this.s8(0x3c)) >> 7));
+    this.echo(echoL, echoR, flg);
+    let outL = clamp16(((mainL * this.s8(0x0c)) >> 7) + ((this.firL * this.s8(0x2c)) >> 7));
+    let outR = clamp16(((mainR * this.s8(0x1c)) >> 7) + ((this.firR * this.s8(0x3c)) >> 7));
     if (flg & 0x40) outL = outR = 0;
-    return [outL, outR];
+    this.left = outL;
+    this.right = outR;
   }
 
   /** Whether an event at `rate` falls on this sample. */
@@ -242,20 +250,20 @@ export class Dsp {
     if (this.fires(rate)) v.env = env;
   }
 
-  /** The echo: what it plays from its buffer, and what it writes back into it. */
-  private echo(inL: number, inR: number, flg: number): [number, number] {
+  /** The echo: what it plays from its buffer, into `firL` and `firR`, and what it writes back into it. */
+  private echo(inL: number, inR: number, flg: number): void {
     const r = this.regs;
     const base = r[0x6d] << 8;
     const at = (base + this.echoPos) & 0xffff;
-    const rd = (a: number) => ((this.ram[a & 0xffff] | (this.ram[(a + 1) & 0xffff] << 8)) << 16) >> 16;
     this.histPos = (this.histPos + 1) & 7;
-    this.echoHist[this.histPos] = [rd(at) >> 1, rd(at + 2) >> 1];
+    this.echoHist[2 * this.histPos] = this.read16(at) >> 1;
+    this.echoHist[2 * this.histPos + 1] = this.read16(at + 2) >> 1;
     let firL = 0, firR = 0;
     for (let k = 0; k < 8; k++) {
-      const [hl, hr] = this.echoHist[(this.histPos + k + 1) & 7];
+      const h = 2 * ((this.histPos + k + 1) & 7);
       const c = this.s8((k << 4) | 0x0f);
-      firL += (hl * c) >> 6;
-      firR += (hr * c) >> 6;
+      firL += (this.echoHist[h] * c) >> 6;
+      firR += (this.echoHist[h + 1] * c) >> 6;
     }
     firL = clamp16(firL);
     firR = clamp16(firR);
@@ -271,6 +279,12 @@ export class Dsp {
     const length = (r[0x7d] & 15) * 0x800 || 4;
     this.echoPos += 4;
     if (this.echoPos >= length) this.echoPos = 0;
-    return [firL, firR];
+    this.firL = firL;
+    this.firR = firR;
+  }
+
+  /** A signed 16-bit word of RAM, little-endian, wrapping at the top. */
+  private read16(a: number): number {
+    return ((this.ram[a & 0xffff] | (this.ram[(a + 1) & 0xffff] << 8)) << 16) >> 16;
   }
 }

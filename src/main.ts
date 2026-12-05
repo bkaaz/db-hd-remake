@@ -6,6 +6,7 @@ import { Music } from "./audio/music";
 import { Toggles } from "./debug/toggles";
 import { Keyboard } from "./input/keyboard";
 import { Controls } from "./input/controls";
+import { FrameClock } from "./frameClock";
 import { startRecording, stopRecording } from "./log";
 import { queryFor, type Scene, type SceneContext, type SceneRequest } from "./scene";
 import { firstRequest, REMEMBERED } from "./sceneSource";
@@ -24,10 +25,6 @@ import { SwitchBar } from "./ui/switches";
  * a request, and this is the only place that turns a request into a scene —
  * which is also why the address bar can do it (ADR 0008).
  */
-
-const FRAME_TIME = 1 / 60;
-/** Ten seconds of catch-up. Unreachable in practice — see the loop below. */
-const MAX_CATCH_UP = 600;
 
 async function boot(): Promise<void> {
   const app = new Application();
@@ -92,17 +89,15 @@ async function boot(): Promise<void> {
   if (first.notice) setup.say(first.notice);
   go(first.request);
 
-  // The clock. Real time arrives in whatever lumps the monitor delivers and is
-  // spent in whole 1/60 steps: everything the game knows — animation timings,
-  // hitstop, the input buffer — is counted in frames, so the same fight must
-  // play identically at 60Hz and at 144Hz. The guard is belt and braces; Pixi
-  // already caps a lump at 100ms, so six steps is the real ceiling.
-  let acc = 0;
+  const clock = new FrameClock();
+  // Pixi draws on every monitor frame; the picture only changes with a game
+  // frame, so at 120Hz half of that was the same picture drawn again.
+  app.ticker.remove(app.render, app);
   app.ticker.add((ticker) => {
-    acc += ticker.deltaMS / 1000;
-    let guard = 0;
-    while (acc >= FRAME_TIME && guard++ < MAX_CATCH_UP) {
-      acc -= FRAME_TIME;
+    clock.pass(ticker.deltaMS);
+    let stepped = false;
+    while (clock.take()) {
+      stepped = true;
       if (!scene) continue;
       const next = scene.step(controls);
       if (next) {
@@ -110,8 +105,11 @@ async function boot(): Promise<void> {
         break;
       }
     }
-    scene?.render(controls);
-    if (loading) acc = 0; // Do not bank the wait as frames the new scene owes.
+    if (stepped) {
+      scene?.render(controls);
+      app.render();
+    }
+    if (loading) clock.forget();
   });
 }
 

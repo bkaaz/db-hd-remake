@@ -7,17 +7,33 @@ import { kiBars } from "./ki";
  * round the portrait; the layers' marks and the fatigue line above the health,
  * the ki bars under it, the name below. Player two's is player one's
  * mirrored; the letters and the face are only placed, never mirrored.
+ *
+ * In two halves because the frame, the face and the name are thousands of
+ * single pixels that never change, drawn once; the bars are drawn from
+ * `panelLook`, which says what they show in pixels, so a meter that moves by
+ * less than one is not drawn again.
  */
 
 export interface PanelState {
-  name: string;
-  /** His face, 32 × 32, facing as player one's should; null before it is drawn. */
-  face: CanvasImageSource | null;
   shown: number;
   ki: number;
   /** How tired, 0..1. */
   fatigue: number;
   frame: number;
+}
+
+/** What a panel's bars show, in pixels and colours: two equal looks are one picture. */
+export interface PanelLook {
+  /** A colour per layer's mark. */
+  marks: string[];
+  fatigue: number;
+  fatigueColour: string;
+  /** The layer under the top one, if any. */
+  under: string | null;
+  health: number;
+  healthColour: string | null;
+  /** Rows lit, per ki bar. */
+  ki: number[];
 }
 
 /** The panels' height: nothing of them reaches lower. */
@@ -59,7 +75,8 @@ for (let y = 1; y <= 38; y++) for (let x = 1; x <= 126; x++) if (inside(x + 0.5,
  */
 const SKY = Array.from({ length: 128 }, (_, x) => (x < 1 ? 40 : x <= 119 ? 1 : Math.min(8, 1 + x - 119)));
 
-export function drawPanel(g: CanvasRenderingContext2D, side: 0 | 1, s: PanelState): void {
+/** Where a side draws: player two's x mirrored. */
+function pen(g: CanvasRenderingContext2D, side: 0 | 1) {
   const width = g.canvas.width;
   const X = (x: number, w: number) => (side ? width - x - w : x);
   const rect = (x: number, y: number, w: number, h: number, c: string) => {
@@ -67,6 +84,12 @@ export function drawPanel(g: CanvasRenderingContext2D, side: 0 | 1, s: PanelStat
     g.fillStyle = c;
     g.fillRect(X(x, w), y, w, h);
   };
+  return { X, rect };
+}
+
+/** What never changes: the frame, the face and the name. */
+export function drawPanelFrame(g: CanvasRenderingContext2D, side: 0 | 1, name: string, face: CanvasImageSource | null): void {
+  const { X, rect } = pen(g, side);
   const line = ([x0, y0]: [number, number], [x1, y1]: [number, number], c: string) => {
     const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
     for (let k = 0; k <= n; k++) rect(x0 + Math.round(((x1 - x0) * k) / n), y0 + Math.round(((y1 - y0) * k) / n), 1, 1, c);
@@ -80,44 +103,58 @@ export function drawPanel(g: CanvasRenderingContext2D, side: 0 | 1, s: PanelStat
   for (const [x, y] of INSIDE) rect(x, y, 1, 1, BLACK);
   outline(0, 0, LINE);
   line([38, 2], [38, 28], LINE);
+  // the health's rails
+  rect(41, 10, 82, 1, LINE);
+  rect(41, 16, 82, 1, LINE);
 
-  if (s.face) {
+  if (face) {
     const at = X(4, 32);
     g.save();
     if (side) {
       g.translate(2 * at + 32, 0);
       g.scale(-1, 1);
     }
-    g.drawImage(s.face, at, 4);
+    g.drawImage(face, at, 4);
     g.restore();
   }
 
-  // how many layers are left: a square each, in its shade
-  const { count, left } = layersOf(s.shown);
-  LAYERS.forEach((c, k) => rect(42 + 6 * k, 4, 4, 4, k < count ? c : DARK));
-
-  // fatigue: its line fills, and reddens as it does
-  rect(91, 5, 26, 2, DARK);
-  rect(91, 5, Math.round(26 * Math.min(1, s.fatigue)), 2, FATIGUE.find(([below]) => s.fatigue < below)![1]);
-
-  // health: the top layer drains over the next; the last is the original's yellow, and flashes
-  const flash = flashStep(s.shown, s.frame);
-  rect(41, 10, 82, 1, LINE);
-  rect(41, 16, 82, 1, LINE);
-  if (count > 1) rect(42, 12, 80, 3, LAYERS[count - 2]);
-  if (count > 0) rect(42, 12, Math.round((80 * left) / LAYER), 3, count === 1 && flash !== null ? FLASH[flash] : LAYERS[count - 1]);
-
-  // ki: a bar a level, leaning `/`, the one filling grown from its bottom row
-  kiBars(s.ki).forEach((v, k) => {
-    const lit = Math.round(v * KI_ROWS.length);
-    KI_ROWS.forEach((c, r) => rect(43 + 8 * k + Math.floor((7 - r) / 2), 20 + r, 4, 1, r >= KI_ROWS.length - lit ? c : KI_EMPTY));
-  });
-
   // the name, outlined in black
-  const left0 = X(42, textWidth(s.name));
-  const dots = textDots(s.name);
+  const left0 = X(42, textWidth(name));
+  const dots = textDots(name);
   g.fillStyle = BLACK;
   for (const [x, y] of dots) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1]]) g.fillRect(left0 + x + dx, 32 + y + dy, 1, 1);
   g.fillStyle = "#ffffff";
   for (const [x, y] of dots) g.fillRect(left0 + x, 32 + y, 1, 1);
+}
+
+export function panelLook(s: PanelState): PanelLook {
+  const { count, left } = layersOf(s.shown);
+  // the last layer is the original's yellow, and flashes
+  const flash = flashStep(s.shown, s.frame);
+  return {
+    marks: LAYERS.map((c, k) => (k < count ? c : DARK)),
+    fatigue: Math.round(26 * Math.min(1, s.fatigue)),
+    fatigueColour: FATIGUE.find(([below]) => s.fatigue < below)![1],
+    under: count > 1 ? LAYERS[count - 2] : null,
+    health: count > 0 ? Math.round((80 * left) / LAYER) : 0,
+    healthColour: count === 0 ? null : count === 1 && flash !== null ? FLASH[flash] : LAYERS[count - 1],
+    ki: kiBars(s.ki).map((v) => Math.round(v * KI_ROWS.length)),
+  };
+}
+
+/** What changes, over the frame: the layers' marks, fatigue, health and ki. */
+export function drawPanelBars(g: CanvasRenderingContext2D, side: 0 | 1, look: PanelLook): void {
+  const { rect } = pen(g, side);
+  // how many layers are left: a square each, in its shade
+  look.marks.forEach((c, k) => rect(42 + 6 * k, 4, 4, 4, c));
+  // fatigue: its line fills, and reddens as it does
+  rect(91, 5, 26, 2, DARK);
+  rect(91, 5, look.fatigue, 2, look.fatigueColour);
+  // health: the top layer drains over the next
+  rect(42, 12, 80, 3, look.under ?? BLACK);
+  if (look.healthColour) rect(42, 12, look.health, 3, look.healthColour);
+  // ki: a bar a level, leaning `/`, the one filling grown from its bottom row
+  look.ki.forEach((lit, k) => {
+    KI_ROWS.forEach((c, r) => rect(43 + 8 * k + Math.floor((7 - r) / 2), 20 + r, 4, 1, r >= KI_ROWS.length - lit ? c : KI_EMPTY));
+  });
 }

@@ -1,6 +1,6 @@
 import { Container, Sprite, Texture } from "pixi.js";
 import { stepShown } from "./health";
-import { drawPanel, PANEL_HEIGHT } from "./panel";
+import { drawPanelBars, drawPanelFrame, panelLook, PANEL_HEIGHT } from "./panel";
 import { COUNTER_BOTTOM, drawCounter } from "./counter";
 import { HitCounter } from "./hits";
 import type { Landing } from "../match/fighters";
@@ -34,6 +34,10 @@ const FACE = 32;
 export class Hud {
   private readonly canvas = document.createElement("canvas");
   private readonly g: CanvasRenderingContext2D;
+  /** Both panels' frames, faces and names, drawn once: what every frame starts from. */
+  private readonly base = document.createElement("canvas");
+  /** What the canvas shows, as `draw` last drew it: the same again is not drawn. */
+  private drawn = "";
   private readonly texture: Texture;
   private readonly sprite: Sprite;
   private shown: (number | null)[];
@@ -46,11 +50,13 @@ export class Hud {
   private constructor(
     parent: Container,
     private readonly fighters: [HudFighter, HudFighter | null],
-    private readonly faces: (HTMLCanvasElement | null)[],
+    faces: (HTMLCanvasElement | null)[],
   ) {
-    this.canvas.width = 256;
-    this.canvas.height = Math.max(PANEL_HEIGHT, COUNTER_BOTTOM + 1);
+    this.canvas.width = this.base.width = 256;
+    this.canvas.height = this.base.height = Math.max(PANEL_HEIGHT, COUNTER_BOTTOM + 1);
     this.g = this.canvas.getContext("2d")!;
+    const base = this.base.getContext("2d")!;
+    fighters.forEach((f, side) => f && drawPanelFrame(base, side as 0 | 1, NAMES[f.name] ?? f.name, faces[side]));
     this.texture = Texture.from(this.canvas);
     this.texture.source.scaleMode = "nearest";
     this.sprite = new Sprite(this.texture);
@@ -88,13 +94,22 @@ export class Hud {
   }
 
   draw(): void {
-    this.g.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.fighters.forEach((f, side) => {
+    const looks = this.fighters.map((f, side) => {
       const shown = this.shown[side];
-      if (!f || shown === null) return;
-      const name = NAMES[f.name] ?? f.name;
-      drawPanel(this.g, side as 0 | 1, { name, face: this.faces[side], shown, ki: this.ki[side] ?? 0, fatigue: this.fatigue[side] ?? 0, frame: this.frame });
-      const combo = this.counters[side].shown;
+      if (!f || shown === null) return null;
+      return panelLook({ shown, ki: this.ki[side] ?? 0, fatigue: this.fatigue[side] ?? 0, frame: this.frame });
+    });
+    const combos = this.counters.map((c) => c.shown);
+    const now = JSON.stringify([looks, combos]);
+    if (now === this.drawn) return;
+    this.drawn = now;
+
+    this.g.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.g.drawImage(this.base, 0, 0);
+    looks.forEach((look, side) => {
+      if (!look) return;
+      drawPanelBars(this.g, side as 0 | 1, look);
+      const combo = combos[side];
       if (combo) drawCounter(this.g, side as 0 | 1, combo);
     });
     this.texture.source.update();
