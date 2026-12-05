@@ -48,7 +48,7 @@ interface Sending {
    * fast, raising dust: S1's kick stays out and slides further each level,
    * S2's a little way (owner, 2026-11-26).
    */
-  lunge?: { hold: readonly number[]; speed: readonly number[] };
+  lunge?: { hold: readonly number[]; speed: readonly number[]; stops?: boolean };
   /**
    * He hops on the blow, `rise` up each level and `ahead` forward, a puff of
    * dust as he leaves the floor, and takes the opponent up with him, level
@@ -176,9 +176,9 @@ export function withCharges(file: StatesFile, anims: Record<string, AnimSteps>, 
 }
 
 /** `file` with `ender` charged: its holds, its releases, and its way into them. */
-export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises, hop: own }: ChargeOptions = {}): StatesFile {
+export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, ender: string, { stopOn, fullCry, chargeLight, chargeShake, chaseAnim, chaseRises, chaseFalls, chaseDownAnim, chaseDownRises, hop: own, lunge: drive }: ChargeOptions = {}): StatesFile {
   if (!SENDING[ender]) throw new Error(`${ender} does not charge: ${CHARGEABLE.join(", ")} do`);
-  const sending: Sending = { ...SENDING[ender]!, ...(own && { hop: own }) };
+  const sending: Sending = { ...SENDING[ender]!, ...(own && { hop: own }), ...(drive && { lunge: { ...drive, stops: true } }) };
   const s3 = file.states[ender];
   if (!s3) throw new Error(`${ender} is not picked: nothing to charge`);
   const hold = (n: number) => `${ender}_charge_${n}`;
@@ -217,6 +217,7 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       holdFrames: until,
       velAt: [[start, sending.lunge.speed[level]], [until, 0]],
       trail: { fx: "dust", every: DUST_EVERY, from: start, to: until },
+      ...(sending.lunge.stops && { stopsOnContact: true }),
     };
   };
   // the hop from `start`, the frame of the state it begins on

@@ -85,6 +85,12 @@ export interface Charged {
   chaseDownRises?: number;
   /** A hop on its blow, his own where the ender has none: Cell's S3, his up sender's kick from a small leap (owner, 2026-12-04). */
   hop?: Hop;
+  /**
+   * His own drive on the blow's pose in place of the ender's, by level, and it
+   * stops where the blow lands: Mr. Buu's S1, the Planet Attack's flight head
+   * first, longer the more it is charged (owner, 2026-12-05).
+   */
+  lunge?: { hold: number[]; speed: number[] };
 }
 
 /** Section file `rush.json`: the rush the owner accepted, all `npm run states` needs to make it. No `step`, `DEFAULT_STEP`. */

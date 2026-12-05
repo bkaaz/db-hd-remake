@@ -209,6 +209,13 @@ describe("withCharge on S1", () => {
     expect(s1.states.smash_1_lv2.velAt![0][1]).toBeGreaterThan(s1.states.smash_1_lv1.velAt![0][1]);
   });
 
+  it("drives him with his own lunge where he names one, and stops it where the blow lands", () => {
+    const planet = withCharge(s1File, anims, "smash_1", { lunge: { hold: [4, 10, 15, 20], speed: [6, 6, 6, 6] } });
+    expect(planet.states.smash_1_lv3).toMatchObject({ velAt: [[0, 6], [6 + 20, 0]], stopsOnContact: true });
+    expect(planet.states.smash_1.velAt).toEqual([[5, 6], [5 + 6 + 4, 0]]);
+    expect(s1.states.smash_1_lv3.stopsOnContact).toBeUndefined();
+  });
+
   it("holds the blow's last pose where it has more than one, the knee at its highest", () => {
     const knee = { s3: { steps: [{ dur: 4 }, { dur: 6, boxes: [hit] }, { dur: 6, boxes: [hit] }, { dur: 4 }] } };
     const kneed = withCharge(s1File, knee, "smash_1");

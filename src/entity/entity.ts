@@ -2436,7 +2436,7 @@ export class Entity {
     this.remaining -= 1;
     if (this.remaining > 0) return;
     if (this.heldToScript && this.currentStep()?.hold) return;
-    if (staysOnStep(this.sm?.def, this.stepIndex, this.stateFrames)) return;
+    if (staysOnStep(this.sm?.def, this.stepIndex, this.stateFrames, this.swing.spent)) return;
 
     this.stepIndex += 1;
     if (this.stepIndex >= this.anim.steps.length) {

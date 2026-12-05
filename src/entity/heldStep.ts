@@ -2,8 +2,10 @@
 
 import type { StateDef } from "./states";
 
-export function staysOnStep(def: StateDef | undefined, step: number, elapsed: number): boolean {
+/** `landed`: his blow has connected — a drive that stops on contact holds its pose no longer (Mr. Buu's S1 from close in, owner 2026-12-05). */
+export function staysOnStep(def: StateDef | undefined, step: number, elapsed: number, landed = false): boolean {
   if (def?.holdStep !== step) return false;
+  if (landed && def.stopsOnContact === true) return false;
   return def.holdFrames === undefined || elapsed < def.holdFrames;
 }
 

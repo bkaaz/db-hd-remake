@@ -30,7 +30,7 @@
       "anim": "b_s0_punch"
     },
     "smash_1": {
-      "anim": "b_s1_roll",
+      "anim": "b_s1_planet",
       "type": "stagger"
     },
     "smash_3": {
@@ -48,7 +48,21 @@
       "chaseAnim": "m97",
       "chaseFalls": true,
       "chaseDownAnim": "m96",
-      "stopOn": 1
+      "stopOn": 0,
+      "lunge": {
+        "hold": [
+          4,
+          10,
+          15,
+          20
+        ],
+        "speed": [
+          6,
+          6,
+          6,
+          6
+        ]
+      }
     },
     {
       "ender": "smash_3",

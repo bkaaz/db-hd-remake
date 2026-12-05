@@ -18,6 +18,13 @@ describe("staysOnStep", () => {
     expect(staysOnStep(rise, 2, 30)).toBe(false);
   });
 
+  it("lets go once its blow lands, where the drive stops on contact", () => {
+    const drive = { ...POSE, holdFrames: 30, stopsOnContact: true as const };
+    expect(staysOnStep(drive, 2, 5, false)).toBe(true);
+    expect(staysOnStep(drive, 2, 5, true)).toBe(false);
+    expect(staysOnStep({ ...POSE, holdFrames: 30 }, 2, 5, true)).toBe(true);
+  });
+
   it("holds step 0 as any other", () => {
     expect(staysOnStep({ ...POSE, holdStep: 0 }, 0, 1)).toBe(true);
   });
