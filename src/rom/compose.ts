@@ -4,6 +4,8 @@ import { DEFAULT_STEP, withRush, type BlowAnim, type RushFile } from "../combat/
 import { withCharges } from "../combat/smashCharge";
 import { withCounter } from "../combat/counter";
 import { withBeam } from "../combat/beam";
+import { withHitTypes } from "../combat/hitTypes";
+import { REACH_FOE, type ReachAnim, type Side } from "../combat/rushReach";
 import type { CommandsFile } from "../input/command";
 import { inTableOrder } from "./entries";
 import { withOverrides, type Overrides } from "./overrides";
@@ -23,6 +25,11 @@ export const COMMON = "data/template/states.json";
 /** The lists of common states an entry's `from` names as `@name`. */
 export const GROUPS = "data/template/groups.json";
 
+function reachFoe(): Side {
+  const dir = `data/entities/${REACH_FOE}`;
+  return { states: withHitTypes(readJson<StatesFile>(`${dir}/states.json`)), anims: readJson<Record<string, ReachAnim>>(`${dir}/animations.json`) };
+}
+
 export function composeStates(name: string): StatesFile {
   const dir = `data/entities/${name}`;
   const animations = readJson<Record<string, AnimInfo>>(`${dir}/animations.json`);
@@ -41,7 +48,7 @@ export function composeStates(name: string): StatesFile {
   const rush = optional<RushFile>(`${dir}/rush.json`);
   const { hitstun } = readJson<{ hitstun: number }>(`${dir}/attributes.json`);
   const blows = animations as unknown as Record<string, BlowAnim>;
-  const withPicks = rush ? withRush(merged, blows, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back) : merged;
+  const withPicks = rush ? withRush(merged, blows, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back, name === REACH_FOE ? undefined : reachFoe()) : merged;
   // the enders he holds to charge, from each as the rush made it
   // his counter, its blow his chase's where he has one (combat/counter.ts)
   const rushed = withCounter(withCharges(withPicks, blows, rush?.charge), blows, rush?.counterAnim);

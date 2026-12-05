@@ -12,30 +12,26 @@ when*; later ones are a line.
 The order is provisional; `combat.md` says what each is. `npm run chains` has to
 hold for every fighter, not only one.
 
-Items 1–4 are `audit-2026-11-29-rush-smash.md` in slices, in this order (owner,
+Items 1–3 are `audit-2026-11-29-rush-smash.md` in slices, in this order (owner,
 2026-11-29); each takes its part of the audit into `combat.md` and
 `glossary.md` as it lands, and the last one deletes the audit. The audit's §
 is beside each.
 
-1. **A5 and A6 for the other fighters** (§2; Goku's, Gohan's, Vegeta's, Vegetto's, Freeza's, Cell's, Piccolo's, Gotenks's and Mr. Buu's are picked; Buu's a first proposal, 2026-12-05): the
-   owner's, in the editor from §2's candidates.
-2. **One budget of two extensions a combo** (§9): a chase, the stun, a dash
+1. **One budget of two extensions a combo** (§9): a chase, the stun, a dash
    after a body in flight; the spike ends it; in the air after a dash
    Attack hits, Smash sends on.
-3. **The stun between combos** (§10): protection after a stun, with a cue;
+2. **The stun between combos** (§10): protection after a stun, with a cue;
    "a throw breaks a charge" written as a rule.
-4. **What is still open in the audit** (§11), decided or dropped, then the
+3. **What is still open in the audit** (§11), decided or dropped, then the
    audit deleted.
-5. **A rush for each other fighter**, accepted by the owner, under the rush's
-   rules (`combat.md`, The buttons).
-6. **Launch scaling:** each lift raises less, so a juggle ends by the body
+4. **Launch scaling:** each lift raises less, so a juggle ends by the body
    falling out of it (`Combo.lifts`).
-7. **The aura**, with the teleport behind him and no strike that left the
+5. **The aura**, with the teleport behind him and no strike that left the
    counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
    direction.
-8. **The hit types:** one set (the original's beside our five), `stun`, a type
+6. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage and a guard break.
-9. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
+7. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
    2026-11-28: one item, taken together): take what is left of it to
    `combat.md`, `inspiration.md` and this file, then delete it. Left to decide
    or do: a sound and a flash for a counter landed; more damage for each link

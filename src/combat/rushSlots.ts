@@ -7,7 +7,7 @@ import { hopFrom, landing, type Hop } from "./hop";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, bare, closeIn, KI_CHARGE, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
-import { a1Close, withReach } from "./rushReach";
+import { a1Close, withReach, type Side } from "./rushReach";
 
 /**
  * A fighter's rush built from picks, one animation a slot — what the debug
@@ -202,7 +202,7 @@ const partEnd = (t: Transition): boolean => t.when === "animEnd" && t.to !== "id
  * animation, and open at least a frame where none can be. A slot new to the file starts as a copy of its neighbour's
  * state — rush_5 of rush_4, an ender of `smash` — for its damage and sounds.
  */
-export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, baseHitstun: number, picks: Picks, step: Step, ownBack?: string): StatesFile {
+export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, baseHitstun: number, picks: Picks, step: Step, ownBack?: string, reachFoe?: Side): StatesFile {
   // his own back + Smash, unless a blow is picked for S2 over it (the panel's)
   const back = picks.smash_2 ? undefined : ownBack;
   const states: Record<string, StateDef> = { ...file.states };
@@ -288,7 +288,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const stopped: Slot[] = line.slice(0, -1);
   if (line.length > 1 && picks[CLOSE]) stopped.push(CLOSE);
   for (const slot of stopped) states[slot] = safeStopped(states[slot], anims[states[slot].anim], baseHitstun);
-  withReach(file, states, anims, line, baseHitstun);
+  withReach(file, states, anims, line, baseHitstun, reachFoe);
   dashTo(file, states, anims, line[0]);
   return { ...file, states };
 }

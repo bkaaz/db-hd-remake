@@ -10,6 +10,8 @@ import { COUNTER_TUNING, type CounterTuning } from "../combat/counterWindow";
 import { KI_PER_RUSH, KI_REGEN } from "../combat/kiGain";
 import { FATIGUE_TUNING, type FatigueTuning } from "../combat/fatigue";
 import { readData } from "../data/files";
+import { readReachFoe } from "../data/reachFoe";
+import type { Side } from "../combat/rushReach";
 import { effectsNamed, spawnsNamed, validateStates } from "../entity/states";
 import { Effects } from "../fx/effects";
 import type { Controls } from "../input/controls";
@@ -168,7 +170,7 @@ export class DebugScene implements Scene {
     if (typeof rules === "string") return rules;
     const own = await loadFighter(req.p1);
     if (typeof own === "string") return own;
-    const ownRush = (await readData<RushFile>(`entities/${req.p1}/rush.json`)) ?? {};
+    const ownRush: OwnRush = { ...((await readData<RushFile>(`entities/${req.p1}/rush.json`)) ?? {}), reachFoe: await readReachFoe() };
     const p1 = tryRush(own, req, ownRush);
     if (typeof p1 === "string") return p1;
     const p2 = req.p2 === req.p1 ? own : await loadFighter(req.p2);
@@ -489,7 +491,7 @@ function situationOf(r: DebugRequest): string[] {
  * cannot. Untouched when the panel asks for nothing.
  */
 /** What of a fighter's `rush.json` a rush tried is made again with: the enders he charges, his back + Smash. */
-type OwnRush = Pick<RushFile, "charge" | "back">;
+type OwnRush = Pick<RushFile, "charge" | "back"> & { reachFoe?: Side };
 
 function tryRush(def: EntityDef, req: DebugRequest, own: OwnRush): EntityDef | string {
   if (req.rush1 === undefined && req.tempo1 === undefined) return def;
@@ -498,7 +500,7 @@ function tryRush(def: EntityDef, req: DebugRequest, own: OwnRush): EntityDef | s
   if (typeof picks === "string") return `${def.name}: ${picks}`;
   const animations = withTempo(def.animations, picks, req.tempo1 ?? 1);
   // his enders charged again from the new picks, or a charge holds the pose the old one had
-  const rushed = withRush(def.states, animations, def.attributes.hitstun, picks, stepOf(def.states), own.back);
+  const rushed = withRush(def.states, animations, def.attributes.hitstun, picks, stepOf(def.states), own.back, own.reachFoe);
   return { ...def, animations, states: withCharges(rushed, animations, own.charge) };
 }
 

@@ -5,7 +5,7 @@ import { startupOf } from "./swing";
 
 /**
  * Whether each blow of the rush still reaches him after the last one pushed
- * him back (audit 2026-11-29, §2.10): the step forward against the push,
+ * him back (owner, 2026-11-29): the step forward against the push,
  * frame by frame, the next press made as late as its window allows. And
  * whether the last blow throws him past where A1 reaches, so a finished rush
  * ends in neutral. Against an open floor: a wall only stops the push, which
@@ -23,6 +23,9 @@ interface Box {
 export interface ReachAnim {
   steps: { dur: number; boxes?: Box[] }[];
 }
+
+/** Whom each blow of a rush steps in to reach — the one `rush.test.ts` measures against (owner, 2026-12-05). */
+export const REACH_FOE = "goku";
 
 /** One side: its states with hit types applied, its animations. */
 export interface Side {
@@ -152,13 +155,15 @@ function played(attacker: Side, defender: Side, line: readonly string[], baseHit
  * him from where A1 lands furthest (owner, 2026-11-29: computed, not picked):
  * a blow that falls short steps that much faster through its own wind-up,
  * which plays however early or late it was pressed — a step after the last
- * blow's hit would be cut short by an early press. Against himself: his own
- * reactions and boxes. Writes into `states`.
+ * blow's hit would be cut short by an early press. Against `foe`, Goku as the
+ * rush's test measures it (owner, 2026-12-05): measured against himself, a
+ * fighter wider than Goku fell short of him. Himself where none is given.
+ * Writes into `states`.
  */
-export function withReach(file: StatesFile, states: Record<string, StateDef>, anims: Record<string, ReachAnim>, line: readonly string[], baseHitstun: number): void {
+export function withReach(file: StatesFile, states: Record<string, StateDef>, anims: Record<string, ReachAnim>, line: readonly string[], baseHitstun: number, foe?: Side): void {
   const side = (): Side => ({ states: withHitTypes({ ...file, states }), anims });
   for (let i = 0; i + 1 < line.length; i++) {
-    const link = rushReach(side(), side(), line, baseHitstun)[i];
+    const link = rushReach(side(), foe ?? side(), line, baseHitstun)[i];
     if (!link || link.margin >= 0) continue;
     const slot = line[i + 1];
     const def = states[slot];

@@ -3,6 +3,8 @@ import { labelOf, picksLine, picksOf, readPicks, writePicks } from "../combat/ru
 import { candidates } from "../combat/blowCandidates";
 import { CLOSE, ENDERS, PLAIN, RUSH, SLOTS, stepOf, withRush, type BlowAnim, type Picks, type RushFile, type Slot } from "../combat/rushSlots";
 import { readData } from "../data/files";
+import { readReachFoe } from "../data/reachFoe";
+import type { Side } from "../combat/rushReach";
 import { BASIC } from "../entity/basics";
 import type { StatesFile } from "../entity/states";
 import { blowPicker, button, effectPicker, type BlowList } from "./blowPicker";
@@ -36,6 +38,8 @@ interface Fighter extends BlowList {
   sheet: HTMLCanvasElement | null;
   /** His own back + Smash (`rush.json`'s `back`): S2's place, no pick of the panel's. */
   back?: string;
+  /** Whom his blows step in to reach, as `npm run states` measures (`data/reachFoe.ts`). */
+  reachFoe?: Side;
 }
 
 export class RushPicks {
@@ -56,7 +60,7 @@ export class RushPicks {
     const asked = rush === undefined ? null : readPicks(rush, f.anims, HIT_TYPES);
     const picks = asked && typeof asked !== "string" ? asked : picksOf(f.states);
     const anims = withTempo(f.anims, picks, tempo);
-    const made = withRush(f.states, anims, f.hitstun, picks, stepOf(f.states), f.back);
+    const made = withRush(f.states, anims, f.hitstun, picks, stepOf(f.states), f.back, f.reachFoe);
     const change = (slot: Slot, to: Picks[Slot]) => pick(writePicks({ ...picks, [slot]: to }));
     // a blow moves a place at a time, by trading with the slot under it in its own row of the tree
     const below = (slot: Slot): Slot | undefined => {
@@ -111,13 +115,14 @@ export class RushPicks {
 }
 
 async function load(name: string): Promise<Fighter | null> {
-  const [anims, states, attributes, common, frames, rush] = await Promise.all([
+  const [anims, states, attributes, common, frames, rush, reachFoe] = await Promise.all([
     readData<Record<string, BlowAnim>>(`entities/${name}/animations.json`),
     readData<StatesFile>(`entities/${name}/states.json`),
     readData<{ hitstun: number }>(`entities/${name}/attributes.json`),
     readData<StatesFile>("template/states.json"),
     readData<Record<string, FrameDef>>(`entities/${name}/frames.json`),
     readData<RushFile>(`entities/${name}/rush.json`),
+    readReachFoe(),
   ]);
   if (!anims || !states || !attributes) return null;
   const shared = new Set(Object.values(common?.states ?? {}).map((d) => d.anim));
@@ -131,6 +136,7 @@ async function load(name: string): Promise<Fighter | null> {
     frames: frames ?? {},
     sheet: null,
     ...(rush?.back && { back: rush.back }),
+    ...(reachFoe && { reachFoe }),
     basics: all.filter(basic),
     normals: all.filter((a) => !basic(a) && shared.has(a)),
     others: all.filter((a) => !basic(a) && !shared.has(a)),

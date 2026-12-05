@@ -102,7 +102,12 @@ hitstop the same way, tried before `data/hit-types.json` is changed, and
 tunes the ki refill and a rush blow's ki, and the counter's windows and
 pause (`ui/tuning.ts`); it keeps
 nothing — an accepted rush is its picks in his `rush.json`, and `npm run
-states` makes the rest. Which blow stands where is still to choose.
+states` makes the rest. Every fighter's is picked (owner, 2026-12-05), each
+blow to start up in 6 frames or fewer (A1 in 5) and strike for 4–6, hit to
+hit 12–16 with one slow beat allowed — a heavier blow late, for a rhythm —
+and to alternate what is seen, a punch, a kick, the other arm; a blow is
+made faster by its held frames (`durs`), never the tempo, which slows the
+drawing evenly.
 
 **A rush stopped short leaves no advantage** (audit 2026-11-29, to be tried
 in the game): each blow the line goes on from holds his stance until the
@@ -114,8 +119,9 @@ miss let past its window, pays it. `npm run chains` prints it as "if stopped".
 
 **Each blow reaches the next, A1 landed at its very tip** (owner, 2026-11-29;
 `withReach` in `combat/rushReach.ts`), the next press made as early or as
-late as it can be: a blow that would fall short of a body pushed back steps
-in faster through its own wind-up, just enough — the wind-up plays however
+late as it can be, Goku being hit (`REACH_FOE`; owner, 2026-12-05): a blow
+that would fall short of a body pushed back steps in faster through its own
+wind-up, just enough — the wind-up plays however
 the press was timed — computed by `npm run states`, never picked. The line's last blow throws him past A1's
 reach, so a finished rush ends in neutral. `npm run chains` prints both.
 
@@ -300,8 +306,8 @@ ours are asked for comes with the rework, one move at a time (owner,
   (owner, 2026-12-05: for now). Gotenks's Aerial Kantsu from the
   ground, the cartridge's whole, its shot forward, 5 ki, 32 (owner,
   2026-12-05). Mr. Buu's Energy Field, 5 ki, 32 (owner,
-  2026-12-05). Buu's Kantsu, a shot from the palm, 5 ki, 32 (a first
-  proposal, 2026-12-05).
+  2026-12-05). Buu's Kantsu, a shot from the palm, 5 ki, 32 (owner,
+  2026-12-05).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its

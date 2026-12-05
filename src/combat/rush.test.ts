@@ -4,7 +4,7 @@ import type { StatesFile } from "../entity/states";
 import { inTableOrder } from "../rom/entries";
 import { generatedFighters } from "../rom/fighterStates";
 import { chainLinks, stoppedAdvantage, type AnimSteps } from "./chains";
-import { rushReach, thrownPast, type ReachAnim } from "./rushReach";
+import { REACH_FOE, rushReach, thrownPast, type ReachAnim } from "./rushReach";
 import { withHitTypes } from "./hitTypes";
 import { aimed } from "./rushEntries";
 import { AIMS, CLOSE, DEFAULT_STEP, ENDERS, PLAIN, RUSH, SLOTS, withRush, type BlowAnim, type RushFile } from "./rushSlots";
@@ -85,7 +85,8 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     const anims = read<Record<string, BlowAnim>>(name, "animations.json");
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
     const disk = read<StatesFile>(name, "states.json");
-    const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back);
+    const foe = name === REACH_FOE ? undefined : { states: withHitTypes(read<StatesFile>(REACH_FOE, "states.json")), anims: read<Record<string, ReachAnim>>(REACH_FOE, "animations.json") };
+    const rushed = withRush(disk, anims, hitstun, rush.picks, rush.step ?? DEFAULT_STEP, rush.back, foe);
     const charged = (rush.charge ?? []).reduce((f, c) => (typeof c === "string" ? withCharge(f, anims, c) : withCharge(f, anims, c.ender, c)), rushed);
     // his commands' entries put back in the table's order, as `npm run states` does last (`rom/compose.ts`)
     expect(inTableOrder(charged, commandsOf(name))).toEqual(disk);
@@ -103,11 +104,11 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     expect(left).toEqual([]);
   });
 
-  it("reaches him with every blow of the line, the next press as late as its window allows (audit 2026-11-29, §2.10)", () => {
+  it("reaches him with every blow of the line, the next press as late as its window allows (owner, 2026-11-29)", () => {
     const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
     const side = (who: string) => ({ states: withHitTypes(read<StatesFile>(who, "states.json")), anims: read<Record<string, ReachAnim>>(who, "animations.json") });
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
-    const short = rushReach(side(name), side("goku"), line, hitstun).filter((r) => r.margin < 0);
+    const short = rushReach(side(name), side(REACH_FOE), line, hitstun).filter((r) => r.margin < 0);
     expect(short).toEqual([]);
   });
 
@@ -116,7 +117,7 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     const side = (who: string) => ({ states: withHitTypes(read<StatesFile>(who, "states.json")), anims: read<Record<string, ReachAnim>>(who, "animations.json") });
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
     const { gravity } = read<{ gravity: number }>("goku", "attributes.json");
-    const past = thrownPast(side(name), side("goku"), line, hitstun, gravity);
+    const past = thrownPast(side(name), side(REACH_FOE), line, hitstun, gravity);
     if (past !== null) expect(past).toBeGreaterThan(0);
   });
 

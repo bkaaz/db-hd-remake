@@ -62,210 +62,6 @@ slow. **The hitstun is not the cause**: a rush blow's is 26 frames in both
   out its other nine;
 - ~8 the next blow's start-up.
 
-## 2. Rules for a faster, longer rush (proposal)
-
-The owner wants it faster and probably longer, from what the fighters
-already have: their sprites and the cartridge's animations, cut into blows.
-
-1. **Cancel on hit** (owner, 2026-11-29: accepted, to be tried in the game).
-   A blow that **landed or was blocked** may be cancelled from the frame its
-   hitstop ends; one that **missed** keeps today's rule, the whole swing seen
-   before the next. One place: `cancelable` in `src/entity/states.ts`
-   (~line 1625), plus `cancelWindow` / `chains.ts`, which compute the windows
-   statically for `npm run chains` and `npm test`. Expected: hit to hit ~16
-   frames (8 hitstop + ~8 start-up) without touching an animation. It also
-   answers `combat.md`'s open "what punishes a string thrown at nothing":
-   a miss is slow, a hit is fast. DBFZ plays so — the next press is made
-   as the blow lands (dashfight guide).
-2. **A rush blow's start-up: 6 frames or less, R1 5 or less** — BL's lands in
-   ~6. A slower one goes to the end of the string or out of it. Gohan's R2
-   and R4 (12) fail this: cut their wind-ups (`durs` in `basics.json`) or
-   pick other blows.
-3. **Hit to hit: ~12–16 frames**, with **one slow beat** allowed, as BL's
-   X3 → X4 (ta-ta-ta… ta) — a heavier blow late in the string gives the rush
-   a rhythm; more than one makes it slow again.
-4. **Short active frames, 4–6.** With cancel on hit they no longer delay a
-   hit, but a 10-frame hit box is still dead time on a block and a miss.
-5. **Hitstop by weight**: rush blows lighter, ~5–6 (from 8), enders keep 12.
-   The contrast reads as speed more than speeding everything up. To try on
-   the balance tab's hitstop scale first (`ui/tuning.ts`), then as
-   `rushHit`-style types in `hit-types.json`.
-6. **Longer: 5–6 presses** (BL's is 5; ours is 4). More presses rather than
-   blows of several hits; a blow of 2–3 hits is a per-fighter flavour, not
-   the rule.
-7. **Less damage a blow** (owner, 2026-11-29: more hits, smaller damage).
-   Today 25–29 a blow against 400 health with scaling off: four blows and an
-   ender ~135, a third of the bar from one opening. Faster and longer, that
-   must come down. **Before more hits, decide what counts per hit**: ki (+3
-   a rush blow, `combat/kiGain.ts`), fatigue (+2), the combo counter and
-   scaling all count hits, so twice the hits would be twice of all of them.
-   Proposal: ki and fatigue from **damage**, so how a blow's damage is split
-   into hits changes nothing else.
-8. **Hitstun stays 26** — BL's. A faster cadence leaves a wider margin, which
-   scaling (§3 of `combat.md`) can spend; the combo-window bar (§6) shows it.
-9. **Reuse, cut, do not scale.** A blow is cut from an animation the fighter
-   already has (`basics.json`: `from`, `steps`, `durs`), each closed by his
-   stance. **To make one faster, shorten its held frames (`durs`)**, not the
-   rush's tempo (`rushTempo.ts`), which slows the drawing evenly and looks
-   worse; the tempo stays the panel's way to try.
-10. **Every blow steps forward enough to keep the next in reach.** Five or
-    six blows push the opponent further than four; a step that does not
-    match the push leaves R5 swinging at air. `npm run chains` should say
-    the distance as well as the frames.
-11. **No directions inside the rush** but the enders' (owner, 2026-11-29): in
-    2D forward or back is held all the time out of habit, so a direction
-    would pick by accident.
-12. **Alternate what is seen** — a punch, a kick, a different arm — so a fast
-    string still reads as blows, not a blur. The same animation never twice
-    in a row (`combat.md`: a move never cancels into itself).
-
-**What there is to cut from** (frames from the data):
-
-- **Goku**: plenty, mostly his ultimate's quick run (`mae`): `b_78`
-  (start-up 4), `b_80`, `b_82`, `b_74w`, `b_116` (5 each, ~19 frames whole),
-  `b_110` (10), `b_77` (0, a hit box 16 long), `b_119`, `b_a1`, the Quad
-  Kick's four, the knee. Five or six fast blows are there.
-- **Gohan**: fewer — the Bakuretsu's four (`b_bk1`–`b_bk4`), `b_9a` (5),
-  `b_zk`. His rush needs `durs` cuts more than new blows.
-- **Moves nothing leads to any more** (no state transitions to them):
-  Goku's Double Punch `ma7` (start-up 6, steps forward), Double Kick `ma2`
-  (4, steps), Knee Slash `ma4` (4, 10 whole), Spin Kick `ma6` (24, a jump),
-  Side Slash `ma8` (44, too slow), his senders `a0`, `a1`; Gohan's Knee
-  Slasher `ma4` (16, then **4 px a frame for ~37 frames — a ready-made
-  dashing blow**), Triangle Illusion `maa` (49), Rushing Uppercut `ma2`, his
-  senders. With every journey closed, the senders are free animations.
-
-### Choosing the blows — the owner's, in the editor
-
-**The proposals below are candidates read from the data, not picks** (owner,
-2026-11-29): the data gives frames, reach and the hit box's height, not the
-look, so the owner chooses in the editor with its preview. What the choice
-has to meet:
-
-- rules 2–6 and 10–12 above: start-up, one slow beat, short active frames,
-  reach kept, alternation;
-- **a rush blow never plays an ender's animation, nor one that looks like
-  it** — the player must tell R2 from S at a glance. Found on the proposals
-  below: Goku's A had `b_74w` (his stun, S) at R2 and `b_80` (his ↓ S) at R4;
-  Gohan's R2 cut (77 → 82) is the pose of his stun `b_bk2s`. Where a blow and
-  an ender share a pose, the ender takes the longer, heavier version (its
-  whole wind-up, its charge pose) and the rush the short one;
-- an overhead (§4) **slow on purpose**, ~20+ frames of start-up — a fast one
-  cannot be seen and is unfair; Goku's Spin Kick (24) is the right kind.
-
-### Goku's rush, candidates
-
-His blows to cut from, from the data (frames; reach and height of the hit
-box in sprite px, his body ~78 high). Which limb each is was judged from
-the boxes, not seen — **to check by eye on the panel**.
-
-| blow | start-up | out | recovery | reach | height | note |
-|---|---|---|---|---|---|---|
-| `b_78` | **4** | 6 | 8 | **67** | middle | the kick of today's R1, its box shorter |
-| `b_74w` | 5 | 5 | 4 | 49 | middle-high | |
-| `b_82` | 5 | 6 | 9 | 63 | **low** | |
-| `b_80` | 5 | 6 | 9 | **44** | **high** | short |
-| `b_116` | 5 | 6 | 8 | 45 | high | the Quad Kick's third, cut (29 → 19 whole) |
-| `b_89` | 10 | 8 | 4 | 40 | middle | the Quad Kick's second's pose |
-| `b_119` | 5 | 10 | 18 | 43 | high | the Quad Kick's last, without R4's wind-up |
-| `b_qk1_knee` | 0 | 8 | 4 | 32 | middle | today's close knee |
-
-Several of the ultimate's quick-run blows (`mae`) are **faster cuts of the
-Quad Kick itself**: the rush keeps its character and loses the dead frames.
-
-**A — six presses (recommended):**
-
-| | blow | height | start-up | damage |
-|---|---|---|---|---|
-| R1 | `b_78` | middle, long reach | 4 | 7 |
-| R1c | `b_qk1_knee` | close | 0 | 7 |
-| R2 | `b_74w` | middle-high | 5 | 7 |
-| R3 | `b_82` | **low** | 5 | 8 |
-| R4 | `b_80` | **high** | 5 | 8 |
-| R5 | `b_89` | middle, **the slow beat** | 10 | 9 |
-| R6 | `b_119` | high, heavy, sends him off | 5 | 11 |
-
-- Sum 50, §8's rush budget.
-- Rhythm with cancel on hit and a hitstop of 6: 11 frames hit to hit, R4 → R5
-  16 (the slow beat), R5 → R6 11 — "ta-ta-ta-ta… ta-TA"; ~64 frames (~1.1 s)
-  from the press to R6's hit for six blows, against ~83 today for four.
-- Heights alternate (middle, high, low, high, middle, high), so a fast string
-  reads as blows.
-- To check: **R4's reach**, 44 — if the step does not carry him there after
-  three blows, swap it with `b_116` (45) or move it to R2; **R5's look** — if
-  `b_89` reads too like the rest, the Quad Kick's R4 wind-up may be the slow
-  beat instead.
-
-**B — five presses, nearer today's Quad Kick:** R1 `b_78`, R2 `b_74w`, R3
-`b_116`, R4 `b_89` (the slow beat), R5 `b_119`; 9, 9, 10, 10, 12. Changes less
-of what was accepted; all high and middle, a shorter string.
-
-**Without his enders' animations** (`b_116` → S, `b_74w` S, `b_80` ↓ S, all
-accepted), what is left for the rush is fewer poses — a five-press variant:
-`b_78` (middle, 4), `b_82` (low, 5), `b_77` with a few frames of stance
-before it (the knee, ~4, reach 32 — short), `b_89` (the slow beat, 10),
-`b_119` (heavy, 5); 9, 9, 10, 10, 12. Still longer and lighter than Gohan's.
-
-### Gohan's rush, candidates
-
-Fewer blows than Goku, but clear families — the same sprite frames recurring
-across his animations (judged from the boxes, not seen):
-
-| frames | where | reach | height | reads as |
-|---|---|---|---|---|
-| **76** | the Bakuretsu, `b_bk1`, `b_bk3` | 45 | middle | a straight punch |
-| **82** (wound up by 80, 77) | `b_bk2`, `b_bk4` | 54 | middle | the second, heavier punch |
-| **85–95** | `b_a0` (his → S today) | **72** | middle | the long kick |
-| **97–100** | `b_a2` (his ↓ S today) | 38 | middle-high | the close uppercut |
-| **110–114** | `b_9a` | 37 | a tall box | a pose of its own `?` |
-| **122–127** | `b_zk` (his Smash alone today) | 38 | **his whole height** | the Zankuu Kyaku, a spinning kick |
-| 104 | `m95` | 67 | **low** | already ↓ + Attack, the sweep |
-
-His identity is the **Bakuretsu's flurry of fists**. Its slow blows (start-up
-12) are mostly frames 80 and 77 before the punch 82 — cut them, no new
-animation needed. With Smash alone becoming the stun and the knockdown
-(§3), **the Zankuu Kyaku is free**: his showiest blow, for the rush.
-
-**A — four presses, fewer and heavier (recommended):**
-
-| | blow | start-up | reach | damage |
-|---|---|---|---|---|
-| R1 | `b_bk1` (76) | 6 → **5** trimmed | 45 | 11 |
-| R2 | **a new cut**: 77 for 4 frames, then 82 | **4** (12 today) | 54 | 12 |
-| R3 | `b_9a` (110–114) | 5 | 37 | 12 |
-| R4 | `b_zk` trimmed, heavy, sends him off — **the slow beat** | 10 → ~8 | 38 | 15 |
-
-- Sum 50, Goku's, over four blows against his six.
-- Rhythm 10 / 11 / 14 frames hit to hit, "ta-ta-ta… TA", ~0.7 s in all: Goku
-  buries him in blows, Gohan hits hard — the character the owner wants from
-  different lengths.
-- To check: **R3's and R4's reach**, 37–38 — after two pushing blows they
-  may fall short; he needs a stronger step (rule 10), else R3 becomes the
-  punch 82 (54). **R3's look**: `b_9a` has a pose of its own and a fast
-  start-up, but nobody has looked at it yet.
-
-**B — five presses, a flurry:** punch 76, punch 82, punch 76, the long kick
-85–95 (the slow beat; its reach 72 wins the distance back), the Zankuu
-Kyaku; 9, 9, 10, 10, 12. **A conflict**: the long kick is his → S today
-(`b_a0`, his chase's and his counter's too), and → S would look like R4. B
-holds only if → S takes another blow.
-
-**Critical:**
-
-- **His whole rush is at one height**, the middle; his only low blow is the
-  sweep, every fighter's ↓ + Attack. Goku mixes heights, Gohan strikes one
-  spot — a character too, but a fast string of his blurs more easily; the
-  change of pose (R3, R4's spin) is there to make up for it.
-- **His Smashes follow**: S (the stun) may take today's stun of his,
-  `b_bk2s`, a punch; then **← S is free** for his own move from §4's roles —
-  the **Knee Slasher** (`ma4`: a hit box out 38 frames, 4 px a frame, frames
-  85–89) as the dash-in.
-
-**What can be tried before any code**: the panel has **four slots** (`RUSH`,
-`combat/rushSlots.ts`), and cancel on hit is code — so only R1–R4 from the
-new blows, for their look and reach, not yet the tempo. R5, R6 and cancel on
-hit are the implementing session's.
-
 ## 3. The Smashes — four of them
 
 Three with a direction and Smash alone. The owner finds Smash alone forced
@@ -496,8 +292,8 @@ Goku's combos, computed (defence 8), of 400:
 3. **Subtracted defence fights "more hits for less".** 8 off a 25 is a third,
    off a 52 a sixth; a 12-damage blow against Mr. Buu's 12 does nothing (then
    the floor's 1). The lighter the blows, the more defence eats — exactly
-   what the faster rush (§2) asks for.
-4. **Hits count everywhere** (§2.7): scaling, ki, fatigue and the counter
+   what the faster rush asks for.
+4. **Hits count everywhere**: scaling, ki, fatigue and the counter
    all step per hit, so a blow of three hits scales three times.
 5. **The charge's levels are cheap for what they add**: the top is +79% (29 →
    52) for 10 ki, a stun at every level.
@@ -681,7 +477,7 @@ blow (`audit-2026-11-28`: X X X leaves both free together), so it has none.
 ### Proposals for the rush
 
 1. **Cancel on hit separates speed from safety** — the key. Once a landed
-   blow is cancelled early (§2.1), its recovery is seen only when the
+   blow is cancelled early (cancel on hit), its recovery is seen only when the
    string is stopped or misses. So **R1 to the last-but-one may be given
    long recoveries without slowing the rush**. The rule: **a stopped rush
    leaves no advantage** — after any blow but the last the victim is free
@@ -757,8 +553,8 @@ Open:
 - The dash's numbers (§5): agreed as a start, to be tuned in the game; the
   neutral air dash optional.
 - Ki and fatigue per damage rather than per hit.
-- The rush's length and its blows, per fighter, from §2's candidates — the
-  owner's, in the editor.
+- Hitstop by weight: the rush's blows lighter, ~5–6 (from 8), the enders
+  12 — tried on the balance tab's scale first (`ui/tuning.ts`).
 - The rush's safety when stopped (≤ 0), its last blow sending far, hitstun
   scaling on; one rush a combo in reserve (§10).
 - The stun's protection between combos; a charge broken by a throw (§10).

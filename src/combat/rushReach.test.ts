@@ -63,6 +63,21 @@ describe("withReach", () => {
     expect(link.margin).toBe(closed.margin);
   });
 
+  it("steps in to reach the foe it is given, not himself: one pushed further is further to reach", () => {
+    const f = file();
+    f.states.rush_2.anim = "long";
+    const self = { ...f.states };
+    withReach(f, self, anims, line, 26);
+    // the foe reels back three times as fast as he does
+    const pushed = file();
+    pushed.states.reel.vel = [-3, 0];
+    const foe = { states: pushed, anims };
+    const against = { ...f.states };
+    withReach(f, against, anims, line, 26, foe);
+    expect(rushReach({ states: { ...f, states: against }, anims }, foe, line, 26)[0].margin).toBeGreaterThanOrEqual(0);
+    expect(against.rush_2.velAt![0][1]).toBeGreaterThan(self.rush_2.velAt![0][1]);
+  });
+
   it("leaves a line that already reaches as it is", () => {
     const f = file();
     f.states.rush_2.anim = "long";

@@ -6,8 +6,7 @@
     },
     "rush_2": {
       "anim": "b_hook",
-      "type": "flinch",
-      "lunge": 2.75
+      "type": "flinch"
     },
     "rush_3": {
       "anim": "b_straight",
