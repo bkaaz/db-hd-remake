@@ -164,7 +164,8 @@ Piccolo's High Mystic, a throw of long reach: the arm stretched out in
 three reaches breaks a guard (`breaksGuard`), and where it strikes, 6, the
 hand catches, pulls him in and throws him over, 20 — a body in the air
 too, the arm an anti-air as well; free, as every back + S; the
-cartridge's second command not asked for (owner, 2026-12-05). His Psychic Wave, a grab from afar that is
+cartridge's second command not asked for (owner, 2026-12-05);
+Gotenks's Sliding Headbutt, 26 (a first proposal, 2026-12-05). His Psychic Wave, a grab from afar that is
 a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
@@ -294,7 +295,8 @@ ours are asked for comes with the rework, one move at a time (owner,
   ring), held full some 50 frames, sending him off — a vanish may leave
   the ring to chase him — 5 ki, 32 (owner, 2026-12-04). Piccolo's Yuudoh in
   place of his Gekiretsudokan, a shot closing on the opponent, 5 ki, 32
-  (owner, 2026-12-05: for now).
+  (owner, 2026-12-05: for now). Gotenks's Kikoha, 5 ki, 32 (a first
+  proposal, 2026-12-05).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its

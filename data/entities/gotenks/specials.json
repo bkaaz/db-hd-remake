@@ -905,7 +905,7 @@
         0,
         0
       ],
-      "cost": 10,
+      "cost": 5,
       "transitions": [
         {
           "when": "animEnd",
