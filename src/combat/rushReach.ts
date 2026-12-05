@@ -189,7 +189,7 @@ function flownLaunch(states: Record<string, StateDef>, reaction: string): StateD
 /**
  * Px past A1's reach the line's last blow throws him, from where it lands —
  * below 0, a finished rush leaves him in reach of a new one rather than in
- * neutral (audit 2026-11-29, §10.2). The flight is its reaction's launch on
+ * neutral (owner, 2026-11-29). The flight is its reaction's launch on
  * his gravity, to the floor; A1's reach counts its step through the wind-up.
  */
 export function thrownPast(attacker: Side, defender: Side, line: readonly string[], baseHitstun: number, gravity: number): number | null {

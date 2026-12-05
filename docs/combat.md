@@ -109,8 +109,8 @@ and to alternate what is seen, a punch, a kick, the other arm; a blow is
 made faster by its held frames (`durs`), never the tempo, which slows the
 drawing evenly.
 
-**A rush stopped short leaves no advantage** (audit 2026-11-29, to be tried
-in the game): each blow the line goes on from holds his stance until the
+**A rush stopped short leaves no advantage** (owner, 2026-11-29; rejected,
+owner 2026-12-05: one rush a combo, kept in reserve should it loop): each blow the line goes on from holds his stance until the
 defender is free, however late in its active frames it landed (`safeStopped`
 in `combat/rushSlots.ts`, by `holdStep` and `holdFrames`), so no blow can
 begin again before he acts — the loop back into A1 is gone. Cancel on hit
@@ -156,7 +156,7 @@ Blast, Gohan's Renzoku (owner, 2026-11-30). A slot's own ways out stay through a
 2026-11-26), down + S is S3 — standing, crouching (over the crouching Smash) and at any depth of
 the rush, where Smash alone is Smash (`AIMS`, `combat/rushEntries.ts`).
 **Back + S is the fighter's own move where he has one** (owner, 2026-11-29;
-`back` in his `rush.json`, audit §4): one role of a short list — an overhead,
+`back` in his `rush.json`): one role of a short list — an overhead,
 a dash-in, a blow of several hits, a push away — Goku's Spin Kick, an
 overhead that beats a crouch, slow enough to see, 10 + 6; Gohan's Knee
 Slasher, a dash-in; Vegeta's Energy Field, a push away, 20, in the air as on
@@ -249,9 +249,12 @@ the ki the move goes at once uncharged — standing, crouching, in the rush,
 or breaking off the ki charge.
 
 **Smash alone: tapped it floors him, charged it stuns** (owner, 2026-11-29;
-audit §3): the tap a knockdown (`down`), the attacker's momentum, an ending;
+rejected for the tap: a heavy blow plus on block, an overhead hop): the tap a knockdown (`down`), the attacker's momentum, an ending;
 held, every level a stun (`crumple`), a new combo's opening, its top breaking
-a guard — the easiest input the strongest tool, its price the time held. Its
+a guard — the easiest input the strongest tool, its price the time held. No
+protection after it (owner, 2026-12-05): at the quickest a charged S stuns him
+again 14 frames after he is up, and a jump, a throw or a counter on its
+letting go is the answer, at 10 ki a loop. Its
 blow is the punch that was S2's: Goku's `b_74w`, Gohan's `b_bk2s` — S0, a
 pick of his `rush.json` and the panel (owner, 2026-12-01) — 14 like an ender. The hop that was Goku's Smash alone
 (`m9f`) is his A6's knee now, Gohan's Zankuu Kyaku a blow for his rush to
@@ -288,7 +291,7 @@ ours are asked for comes with the rework, one move at a time (owner,
 - **Back + Ki**: every fighter's ← ↙ ↓ ↘ → Ki move (owner, 2026-11-25) —
   Big Bang, Death Ball and their kind — or **his own**, a shot of another
   kind than his forward one, from the same list of roles as back + Smash
-  (owner, 2026-11-30; audit §4): Goku's Large Ki Blast, a big slow ball, in
+  (owner, 2026-11-30): Goku's Large Ki Blast, a big slow ball, in
   place of his upward Kamehameha; Gohan's Renzoku, a volley, in place of his
   Masenko. Those two have no way in now. Vegeta's Energy Dash in place of
   his Big Bang, 5 ki: unhittable through its wind-up, then a run at 6 px a
@@ -443,13 +446,14 @@ Everything below reads it.
 Each blow in a combo is worth less than the one before it, in **damage** and in
 **hitstun**, down to a floor (`combat/scaling.ts`). Damage scaling keeps a long
 combo from being a round; hitstun scaling ends a ground loop by itself, because
-the defender eventually recovers before the next blow. **Launch** scaling — each
-lift raising less — is not built yet. **Counted in blows, not hits** (owner,
+the defender eventually recovers before the next blow. No **launch** scaling, each
+lift raising less (owner, 2026-12-05): the relaunch budget, §4, already ends a
+juggle. **Counted in blows, not hits** (owner,
 2026-11-29; `Combo` in `combat/combo.ts`): a blow of several hits (`rehit`)
 scales once, its later hits worth what its first was; the HUD's counter still
 shows hits.
 
-**The curve** (owner, 2026-11-29; audit §8): each blow takes 6% off the next,
+**The curve** (owner, 2026-11-29): each blow takes 6% off the next,
 down to 35% of a blow's damage and half its hitstun — gentle, so a long combo
 still pays. A blow **paid for in ki** (`paid`: a charge's levels that cost ki,
 a chase's blow, the counter's) never falls below 60%, so spending at a combo's
@@ -502,7 +506,7 @@ Goku's air kick (`chaseAnim`), its reaction taken whatever he reels in
 (`forces`) — sending him back at the top's speed, always
 to the edge, and faster again with each chase after the first (`quickens`), down and
 not up while he flies above the attacker's own jump (`sinksAbove`, so a
-chase keeps to a jump's height; `combat/chaseLaunch.ts`), then falls as from a jump: up to three times a combo (`chased:N`), the opponent bounced
+chase keeps to a jump's height; `combat/chaseLaunch.ts`), then falls as from a jump: up to three times a combo (`chased:N`; rejected, owner 2026-12-05: one budget of two shared by the chase, the stun and the dash after a flight, which seldom catches him), the opponent bounced
 from side to side, then on to the wall. Made with every S1 that charges
 (`combat/smashCharge.ts`). The sendoff spends no relaunch: a throw across,
 not a lift. RB with down held vanishes **over** him instead, where his
@@ -635,7 +639,9 @@ in `adr/` (0003, 0013, 0014, 0019, 0035).
   file's `onGuard` otherwise. A body hit again in a reaction that says
   `ifHitAgain` goes where that says for its first few blows.
 - **The pause and the stun.** Hitstop freezes both fighters and every bolt;
-  hitstun then runs on the defender (§1).
+  hitstun then runs on the defender (§1). Rejected (owner, 2026-12-05): a
+  lighter pause for the rush's blows, 5–6 — their 8 against the enders' 12
+  stays.
 - **The spark** stands at the leading edge of the boxes' overlap for a melee
   blow (`impactPoint`, `combat/hit.ts`) and at its middle for a bolt — ours,
   not the cartridge's, which puts it between the boxes' centres. A blow that
@@ -666,7 +672,7 @@ The walk is a bob — the sheet has no walking legs — so the fighter really mo
 by **dashing**: a slow dash that is free and a fast one that costs ki.
 
 **The dash is RB with a direction, or the direction tapped twice** (owner,
-2026-11-30; audit §5; `dash_home`, `dash_away` in the common states), the taps
+2026-11-30; `dash_home`, `dash_away` in the common states), the taps
 up to 12 frames apart (`input/doubleTap.ts`). Its start-up is a window: any
 other button in it turns it into what that asks — RB + forward then Ki is the
 Kamehameha charged at once, as before. Each costs 5 ki, paid as he flies;
@@ -689,6 +695,8 @@ behind him as he flies.
   Only out of neutral, never out of a guard or a reaction: the away teleport
   is that.
 
+No dash in the air (owner, 2026-12-05): there is no fight up there.
+
 **Two dashes that meet clash** (`clashes`, `combat/dashClash.ts`): within 80 px
 of each other — past where a homing dash would set him down — both are thrown
 back in the dash's stop (`dash_clash`), nobody hit, a spark and a guard's
@@ -697,7 +705,7 @@ sound between them.
 Measured on Goku: from 224 px set down at 56 in 37 frames, A1 landing from 50;
 away 120 px in 24; two dashes clashing at 68 px, each thrown back 52.
 
-**The dash after a body in flight** (owner, 2026-11-30; audit §5;
+**The dash after a body in flight** (owner, 2026-11-30;
 `dash_chase`): RB + forward all the while he flies off a blow a vanish could
 chase (§5, `flown:1`) — 4 frames, and pressed early it waits there until he
 has flown 12 (`flown:12`), lands or is down, so a dash begun at once flies the

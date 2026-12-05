@@ -20,7 +20,7 @@ const FULL = 1;
 
 /** The curve's numbers, in per cent — what the balance tab tunes (`ui/tuning.ts`). */
 export interface ScalingTuning {
-  /** What each blow after the first takes off the next one's worth: gentle, so a long combo still pays (audit 2026-11-29, §8). */
+  /** What each blow after the first takes off the next one's worth: gentle, so a long combo still pays (owner, 2026-11-29). */
   step: number;
   /**
    * The damage floor, so a long combo still costs the victim something: a blow

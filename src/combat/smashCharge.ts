@@ -116,7 +116,7 @@ const LEVEL_AT = [10, 25, 45] as const;
 const FULL = 60;
 /** Frames from the first level to the second, begun in a combo. */
 const COMBO_TO_SECOND = 5;
-/** What each level is worth over the plain blow: none, then the three — the top about 30 on an ender's 14 (audit 2026-11-29, §8). */
+/** What each level is worth over the plain blow: none, then the three — the top about 30 on an ender's 14 (owner, 2026-11-29). */
 const DAMAGE = [1, 1.4, 1.8, 2.15];
 /** Ki each level past the first costs on reaching it — the first is free (owner, 2026-11-26) — and each blow blocked while he holds. */
 const LEVEL_COST = 5;

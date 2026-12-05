@@ -92,7 +92,7 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     expect(inTableOrder(charged, commandsOf(name))).toEqual(disk);
   });
 
-  it("leaves no advantage if it stops before its last blow: no loop back into A1 (audit 2026-11-29, §10)", () => {
+  it("leaves no advantage if it stops before its last blow: no loop back into A1 (owner, 2026-11-29)", () => {
     const anims = read<Record<string, AnimSteps>>(name, "animations.json");
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");
     const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
@@ -112,7 +112,7 @@ describe.each(generatedFighters())("%s's rush", (name) => {
     expect(short).toEqual([]);
   });
 
-  it("throws him past A1's reach with the line's last blow: a finished rush ends in neutral (audit 2026-11-29, §10.2)", () => {
+  it("throws him past A1's reach with the line's last blow: a finished rush ends in neutral (owner, 2026-11-29)", () => {
     const line = RUSH.filter((_, i) => RUSH.slice(0, i + 1).every((r) => rush.picks[r]));
     const side = (who: string) => ({ states: withHitTypes(read<StatesFile>(who, "states.json")), anims: read<Record<string, ReachAnim>>(who, "animations.json") });
     const { hitstun } = read<{ hitstun: number }>(name, "attributes.json");

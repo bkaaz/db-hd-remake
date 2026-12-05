@@ -1,6 +1,6 @@
 /**
  * The hitstun a reeling fighter still has to sit out, as a share of what the
- * last blow gave him (audit 2026-11-29, §6): what the hitstun bar over his
+ * last blow gave him (owner, 2026-11-29): what the hitstun bar over his
  * head shows, the instrument for tuning cancel on hit.
  *
  * Kept apart from the drawing so it runs in Node. The whole is learnt from the

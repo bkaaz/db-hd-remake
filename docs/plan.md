@@ -12,20 +12,12 @@ when*; later ones are a line.
 The order is provisional; `combat.md` says what each is. `npm run chains` has to
 hold for every fighter, not only one.
 
-Item 1 is the last of `audit-2026-11-29-rush-smash.md` (owner, 2026-11-29):
-what it holds goes into `combat.md` and `glossary.md`, and the audit is
-deleted.
-
-1. **What is still open in the audit** (§11), decided or dropped, then the
-   audit deleted.
-2. **Launch scaling:** each lift raises less, so a juggle ends by the body
-   falling out of it (`Combo.lifts`).
-3. **The aura**, with the teleport behind him and no strike that left the
+1. **The aura**, with the teleport behind him and no strike that left the
    counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
    direction.
-4. **The hit types:** one set (the original's beside our five), `stun`, a type
+2. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage and a guard break.
-5. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
+3. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
    2026-11-28: one item, taken together): take what is left of it to
    `combat.md`, `inspiration.md` and this file, then delete it. Left to decide
    or do: a sound and a flash for a counter landed; more damage for each link

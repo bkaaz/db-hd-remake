@@ -125,7 +125,7 @@ export class Combo {
   /**
    * A hit landed on this fighter — `again`, one more of a blow already landed.
    * `steps` false, a blow that takes no step of the scaling: the stun, so the
-   * combo it opens starts where this one stood (audit 2026-11-29, §8).
+   * combo it opens starts where this one stood (owner, 2026-11-29).
    * Blocked blows are not combo hits.
    */
   hit(damage: number, again = false, steps = true): void {

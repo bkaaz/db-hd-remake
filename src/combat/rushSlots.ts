@@ -116,7 +116,7 @@ export interface RushFile {
   /**
    * The state back + Smash starts, standing and off any blow of the rush: the
    * fighter's own move, from a list of roles — Goku's Spin Kick, an overhead;
-   * Gohan's Knee Slasher, a dash-in (owner, 2026-11-29; audit §4).
+   * Gohan's Knee Slasher, a dash-in (owner, 2026-11-29).
    */
   back?: string;
 }
@@ -147,7 +147,7 @@ export const ATTACK_REST = 30;
 /**
  * What a whole rush is worth, split evenly over Attack's line, the same for
  * every fighter however many blows his has: character is the rhythm and the
- * reach, not the damage (owner, 2026-11-29; audit §8). A1c is worth A1.
+ * reach, not the damage (owner, 2026-11-29). A1c is worth A1.
  */
 export const RUSH_DAMAGE = 50;
 /** What a direction + Smash's blow is worth uncharged; a charge multiplies it (`smashCharge.ts`). */
@@ -295,7 +295,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
 
 /**
  * A blow the line goes on from, made to leave no advantage if the string stops
- * on it (audit 2026-11-29, §10): its stance held until the defender is free,
+ * on it (owner, 2026-11-29): its stance held until the defender is free,
  * however late in its active frames it landed. Cancel on hit skips the hold,
  * so a string that goes on is as fast as before; only stopping, or a miss
  * past its window, pays it. A blow of several parts goes on by its

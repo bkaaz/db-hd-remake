@@ -1,5 +1,5 @@
 /**
- * Two dashes that meet clash (audit 2026-11-29, §5; owner, 2026-11-30): both
+ * Two dashes that meet clash (owner, 2026-11-30): both
  * thrown back, nobody hit — cheap, and very Dragon Ball. A body flying a dash
  * says so (`clashes`); they meet once their anchors are closer than `RANGE`.
  *
