@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { framesPlayed, leftMove, moveOfAnim, movesHeld, thrownOver } from "./thrownIn";
+import { framesPlayed, leftMove, moveOfAnim, movesHeld, landsHeld, thrownOver } from "./thrownIn";
 
 describe("thrownIn", () => {
   it("reads the move from an exported animation and its parts", () => {
@@ -30,5 +30,11 @@ describe("thrownIn", () => {
     expect(thrownOver({ ...held, thrownIn: null }, "ball", "buu")).toBe(false);
     expect(thrownOver(held, "other", "buu")).toBe(false);
     expect(thrownOver(held, "ball", "goku")).toBe(false);
+  });
+
+  it("ends his move where a shot held by it lands, not one flown free of it since", () => {
+    expect(landsHeld(["b4"], ["b4"])).toBe(true);
+    expect(landsHeld(["b4"], undefined)).toBe(false);
+    expect(landsHeld(null, ["b4"])).toBe(false);
   });
 });

@@ -80,6 +80,11 @@ describe("basicAnims", () => {
     expect(moved.steps.map((s) => s.sfx)).toEqual([undefined, [7], undefined]);
   });
 
+  it("takes his voice off a step it quiets too: a cry for a throw no longer thrown (Buu's Energy Sphere)", () => {
+    const cry: Record<string, Anim> = { ...anims, up: { loop: false, steps: [{ frame: "88", dur: 4, voice: 40 }, { frame: "89", dur: 4 }] } };
+    expect(basicAnims({ after: { from: "up", steps: [0, 1], quiet: [0] } }, cry).b_after.steps[0].voice).toBeUndefined();
+  });
+
   it("adds a sound to a step it names, a step of the cut", () => {
     const loud = basicAnims({ kick: { from: "mae", steps: [0, 1], sfx: { "0": [7] } } }, anims).b_kick;
     expect(loud.steps.map((s) => s.sfx)).toEqual([[7], undefined, undefined]);

@@ -8,7 +8,7 @@ import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
 import { keepAround } from "./around";
-import { framesPlayed, leftMove, movesHeld, thrownOver } from "./thrownIn";
+import { framesPlayed, landsHeld, leftMove, movesHeld, thrownOver } from "./thrownIn";
 
 /** No edge holds a bolt back: it is gone once it strays too far (`objectGone`). */
 const ANYWHERE: Bounds = { min: -Infinity, max: Infinity };
@@ -229,7 +229,8 @@ export class Projectiles {
       // one that lives through his move strikes through his boost, as it grows: the boost's end would throw his shot after it
       const met = halted && !(thrownIn && owner.boosted > 0) ? null : landBlow(bolt, foe, impact);
       if (met) halted = true;
-      if (met && thrownIn) owner.landedShot();
+      // still in a state that lives through his move: one already flying free (Buu's sphere thrown) lands as any shot
+      if (met && landsHeld(thrownIn, bolt.endsWithMove)) owner.landedShot();
       if (met) hits.push({ result: met, foe });
       // countered, the shot flies on at no one, and the shooter stops for the counter's pause, then is held by it
       if (met?.countered) owner.freeze(foe.counterPause);

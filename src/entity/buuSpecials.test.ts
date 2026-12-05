@@ -67,6 +67,12 @@ describe("Buu's Energy Sphere", () => {
     expect(timed("energy_sphere_4")).toEqual(["energy_sphere_go_l"]);
     expect(states.energy_sphere_2.boosts?.frames).toBe(36);
   });
+
+  it("ends without its throw where the ball landed close, held or thrown (owner, 2026-12-05)", () => {
+    for (const name of ["energy_sphere_2", "energy_sphere_3", "energy_sphere_4", "energy_sphere_go_s", "energy_sphere_go_m", "energy_sphere_go_l"]) {
+      expect(states[name].transitions?.find((t) => t.when === "shotLanded")?.to).toBe("energy_sphere_landed");
+    }
+  });
 });
 
 describe("Buu's charge", () => {

@@ -4442,6 +4442,10 @@
           "to": "energy_sphere_go_s"
         },
         {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
+        {
           "when": [
             "frames:12",
             "!held:blast"
@@ -4511,6 +4515,10 @@
         ]
       },
       "transitions": [
+        {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
         {
           "when": [
             "frames:12",
@@ -4582,6 +4590,10 @@
         ]
       },
       "transitions": [
+        {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
         {
           "when": "frames:12",
           "to": "energy_sphere_go_l"
@@ -5297,6 +5309,10 @@
       },
       "transitions": [
         {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
+        {
           "when": "animEnd",
           "to": "idle"
         }
@@ -5341,6 +5357,10 @@
         ]
       },
       "transitions": [
+        {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
         {
           "when": "animEnd",
           "to": "idle"
@@ -5393,6 +5413,10 @@
         ]
       },
       "transitions": [
+        {
+          "when": "shotLanded",
+          "to": "energy_sphere_landed"
+        },
         {
           "when": "animEnd",
           "to": "idle"
@@ -5763,6 +5787,20 @@
         }
       ],
       "fromTop": true
+    },
+    "energy_sphere_landed": {
+      "anim": "b_sphere_after",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ]
     },
     "rush_4": {
       "anim": "b_kick",

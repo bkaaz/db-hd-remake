@@ -16,8 +16,8 @@ import type { Anim, Step } from "./entityFile";
  * the hit boxes to those — `[]` to none: the others are still drawn, a knee on
  * the way to a kick, but strike nothing. `sfx` adds sounds to steps of `from`,
  * by step: a kick whose swing the string played in the part before it;
- * `quiet` takes them off steps of `from` — a swing a charge would sound on
- * the pose it holds (owner, 2026-11-26). `durs` sets how long a step of
+ * `quiet` takes them off steps of `from`, his voice too — a swing a charge
+ * would sound on the pose it holds (owner, 2026-11-26). `durs` sets how long a step of
  * `from` lasts: a wind-up held too long for a rush. `spawns` puts effects
  * out on steps of `from`, as its script did where it ran whole: Cell's
  * swing, its arc (owner, 2026-12-04) — a cut drops what the script put out.
@@ -95,7 +95,7 @@ function cut(name: string, { from, steps: [first, last], hits = [first, last], s
   return source.slice(first, last + 1).map((step, i) => {
     const added = sfx[first + i] ?? [];
     const drawn: Step = withoutLanding(striking(first + i) ? step : harmless(step));
-    const { sfx: _sounds, ...silent } = drawn;
+    const { sfx: _sounds, voice: _cry, ...silent } = drawn;
     const kept: Step = quiet.includes(first + i) ? silent : drawn;
     const put = spawns[first + i];
     const timed: Step = { ...kept, dur: durs[first + i] ?? kept.dur, ...(put && { spawns: put }) };

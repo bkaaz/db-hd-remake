@@ -36,3 +36,8 @@ export function framesPlayed(paused: boolean, throughPause: boolean, heldUp: boo
 export function thrownOver<T>(shot: { name: string; owner: T; thrownIn: readonly string[] | null }, name: string, owner: T): boolean {
   return shot.name === name && shot.owner === owner && shot.thrownIn !== null;
 }
+
+/** Whether a shot that strikes ends his move (`shotLanded`): one living through it still, not one put out so and flown free since — Buu's sphere, thrown. */
+export function landsHeld(thrownIn: readonly string[] | null, holdsNow: unknown): boolean {
+  return thrownIn !== null && holdsNow !== undefined;
+}
