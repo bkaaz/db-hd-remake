@@ -697,7 +697,7 @@ sound between them.
 Measured on Goku: from 224 px set down at 56 in 37 frames, A1 landing from 50;
 away 120 px in 24; two dashes clashing at 68 px, each thrown back 52.
 
-**The dash after a body in flight** (owner, 2026-11-30; audit §5, §9;
+**The dash after a body in flight** (owner, 2026-11-30; audit §5;
 `dash_chase`): RB + forward all the while he flies off a blow a vanish could
 chase (§5, `flown:1`) — 4 frames, and pressed early it waits there until he
 has flown 12 (`flown:12`), lands or is down, so a dash begun at once flies the

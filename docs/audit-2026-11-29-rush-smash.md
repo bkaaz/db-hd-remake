@@ -23,7 +23,7 @@ not the look. The problems found, in short:
 - Smash alone is a forced move; the tap and the charge of S must differ
   (§3); back + Ki loses the launcher its follow-up (§4);
 - nothing closes the distance fast (§5);
-- the chase's three a combo are long and add little (§9);
+- the chase's three a combo are long and add little (kept at three: owner, 2026-12-05);
 - nothing stops the stun between combos (§10). Read with
 [`audit-2026-11-28-burst-limit.md`](./audit-2026-11-28-burst-limit.md), whose
 Burst Limit (BL) numbers it uses. Numbers marked `?` are from memory, not a
@@ -70,7 +70,7 @@ agreed but for the tap of S, still open):
 
 | input | tap | charged | why |
 |---|---|---|---|
-| **S** | **floors him** (knockdown; owner, 2026-11-29) | **stun** (`crumple`), one of the combo's two extensions (§9; it was once a combo); its top breaks a guard | the easiest input gets the strongest tool, its price the time held; a charge begun in a combo already starts at the first level, so in a rush the stun is "a short hold" |
+| **S** | **floors him** (knockdown; owner, 2026-11-29) | **stun** (`crumple`), once a combo, the second floors him (`oncePerCombo`); its top breaks a guard | the easiest input gets the strongest tool, its price the time held; a charge begun in a combo already starts at the first level, so in a rush the stun is "a short hold" |
 | **→ S** | sends him away | sent off across, open to the chase (today's S1) | forward = further from me |
 | **↓ S** | **launcher**, and **anti-air / anti-dash** | higher each level | DBFZ's 2H: one blow, two jobs — a combo's way up and neutral's answer to a dash |
 | **← S** | **the fighter's own** | his own | one of a list of roles, §4 |
@@ -369,85 +369,6 @@ charge.
 time — an argument for two a combo, as the owner suspects three are too
 many. Still open.
 
-## 9. The chase — two extensions a combo
-
-**Today**: RB while he flies off a charged → S, a ↓ S or Smash alone at any
-level, a bar each, **three a combo** (`VANISH_LIMIT`,
-`combat/smashCharge.ts`), each quicker than the last (`quickens`); RB + down
-spikes him, always the last; the one chased may counter a chase's blow, an
-exchange (windows 8, 6, 4; a bar and fatigue each). The engine also has a
-**relaunch budget of 2** (`RELAUNCH_LIMIT`, `combat/combo.ts`), live only with
-the combo limits on — off today.
-
-**Why fewer than three** (owner, 2026-11-29: three may be too many):
-
-- the damage: the third adds ~2.5% (§8) for a bar and the time;
-- the victim's time: each chase is a flight, a vanish, a blow and a flight
-  again — three are seconds of watching, unless he has the ki to counter;
-  with the faster rush and the dash, three would stall the fight again;
-- DBFZ: normally one wall bounce a combo, the vanish one more — **two
-  extensions**;
-- BL: three at most, but **free in Aura Spark** — the aura is where more
-  belongs.
-
-### One budget of extensions (recommended; owner, 2026-11-29: agreed)
-
-Instead of a counter each, **a combo has two extensions**, in any mix; the
-opener is not one. What is an extension: **a chase (vanish)**, **the stun**,
-**a dash after a body in flight** (§5). **In the aura mode, three** (when it
-comes). The relaunch budget (`RELAUNCH_LIMIT = 2`) is where it is counted:
-widen what counts.
-
-| combo | extensions | |
-|---|---|---|
-| → S, vanish, vanish | 2 | yes |
-| → S, dash, blows | 1 | yes |
-| → S, dash, blows, → S, vanish | 2 | yes |
-| → S, vanish, dash, blows | 2 | yes |
-| → S, dash, vanish, vanish | 3 | only in the aura |
-| → S, vanish, dash, vanish | 3 | only in the aura |
-
-Why: **one rule** to learn, not a counter each; **a real choice** — the chase
-sure and dear, the dash cheaper and harder, the stun a second rush; **the
-damage holds by itself**, a combo with resources never past ~35% (§8)
-without tuning each way; the aura raises it to three. Its price: the stun
-is no longer "once a combo" by a rule of its own — it is one of the two, a
-simplification that changes a rule already accepted.
-
-**The spike ends the budget rather than spending it**: RB + down closes the
-combo whatever is left, or nobody would ever take it.
-
-### Where a chase starts
-
-With the Smashes changed (§3):
-
-| from | a chase |
-|---|---|
-| → S charged (sent off across) | **yes** — the chase across, as today |
-| ↓ S (the launcher) | **yes**, beside the dash |
-| S tapped (floors him) | **no** — an ending |
-| S charged (the stun) | **no** — it opens a new combo, not a chase |
-| ← S (his own) | by his role; none by default |
-| S in the air (below) | **yes** |
-
-**Where a chase may start, a dash may too** (owner, 2026-11-29): any body in
-a flight that can be chased (`chaseable`) can be caught by the dash. The
-choice: the vanish, a blow of its own for 10 ki; or the dash, 5 ki, his own
-blows after.
-
-### In the air after the dash: Attack hits, Smash sends on
-
-The air has one Attack and one Smash today. For the dash's follow-up
-(owner, 2026-11-29): **Attack is an ordinary air blow; Smash alone sends
-him further away** — a blow that opens a chase, so a dash can lead on to a
-vanish. ↓ S in the air stays the spike (ends), → S the dive. One rule on the
-floor and in the air alike: **Attack hits, Smash sends on**.
-
-**Kept**: each chase quicker than the last, the spike as the last, the
-exchange of counters — the heart of it. **To check**: the 20-frame dimmed
-pause at every counter of an exchange may be too long for the faster fight
-— a slider, not a rule.
-
 ## 10. Spam — the rush's loop and the stun
 
 The owner (2026-11-29): there is only a short gap between one rush and the
@@ -492,8 +413,7 @@ blow (`audit-2026-11-28`: X X X leaves both free together), so it has none.
    each blow shortens the hitstun and the combo falls apart by itself. It
    exists (floor 50%, `combat/scaling.ts`), switched off with the rest.
 4. **In reserve, a hard rule**: one rush a combo, a second only after the
-   stun — it fits the budget (§9): the stun is the extension that buys a
-   second rush. Likely not needed with 1; kept should play find loops.
+   stun — the stun, once a combo, is what buys a second rush. Likely not needed with 1; kept should play find loops.
 
 **Not to block**: going straight in when player two does nothing, as long
 as he truly has the first move. With ≤ 0 he can guard, counter on timing or
@@ -502,7 +422,7 @@ pressure.
 
 ### The stun across combos
 
-Inside a combo the stun is held by the budget (one of two extensions, §9).
+Inside a combo the stun is held to once (`oncePerCombo`).
 **Nothing holds it between combos.** The danger: S charged **braces**
 (blocks every blow for ki, `entity/block.ts`), so no blow stops it; its top
 breaks the guard and stuns; a combo; he gets up; charge again — a defender
@@ -538,10 +458,11 @@ Decided (owner, 2026-11-29):
 - RB stays the boost, the chase and the exchange's counter; LT/RT free.
 - The dash follows the launcher up (↓ S > dash > air blows), beside the
   chase; and any body that can be chased.
-- Two extensions a combo (chase, stun, dash after a flight), three in the
-  aura; the spike ends it; where a chase starts (§9).
-- In the air after a dash: Attack an ordinary blow, Smash alone sends him on
-  (opens a chase).
+- No budget of extensions a combo (owner, 2026-12-05, dropping the two of
+  2026-11-29): the dash after a flight runs along the ground and seldom
+  catches him, so it is no extension; the chase keeps its three a combo,
+  the spike its end, the stun and the relaunches their own limits. Nothing
+  for the air after a dash either.
 - The combo-window bar, debug first.
 - Rush lengths differ by fighter, for character; its total damage alike.
 
