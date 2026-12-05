@@ -19,10 +19,3 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-
-- **Freeza's and Mr. Buu's dashes flicker in flight** — *cosmetic*. Their
-  `m0a` / `m0b` are the cartridge's wind-up then the run's pose held while
-  the button is (Freeza 9 → 14 / 17, Mr. Buu 13 → 15 / 60), and with no
-  `m0a_2` / `m0b_2` of their own the homing dash loops both poses
-  (`dashTo`, `combat/rushSlots.ts`). RB + forward. Piccolo's was the same,
-  fixed by a run of the held pose alone (`m0a_2`, `m0b_2`).
