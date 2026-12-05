@@ -1,5 +1,5 @@
 import { combo, ROUTES, routeNamed, type RouteName } from "./combo";
-import { gap, grab, guard, jumpIn, rush, special, sweep, wait, walk, charge, counter, chase, type Plan } from "./plans";
+import { gap, grab, guard, jumpIn, jumpUp, rush, special, sweep, wait, walk, charge, counter, chase, type Plan } from "./plans";
 import type { Random } from "./random";
 import type { Sight } from "./sight";
 
@@ -141,7 +141,7 @@ function action([verb, ...rest]: string[]): ((r: Random) => Plan) | string {
     case "throw":
       return () => grab();
     case "jump":
-      return () => jumpIn();
+      return rest[0] === "up" ? () => jumpUp() : () => jumpIn();
     case "charge":
       return () => charge(n(0, 60));
     default:

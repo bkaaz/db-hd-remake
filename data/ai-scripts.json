@@ -19,6 +19,16 @@
       "name": "counter every blow",
       "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0 },
       "steps": ["blow: counter", "loop"]
+    },
+    {
+      "name": "jumps all the time",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0, "aggression": 0 },
+      "steps": ["jump up", "loop"]
+    },
+    {
+      "name": "guards all the time",
+      "setup": { "reaction": 0, "defence": 0, "counters": 0, "chase": 0, "aggression": 0 },
+      "steps": ["guard 600", "loop"]
     }
   ]
 }

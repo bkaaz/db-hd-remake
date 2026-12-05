@@ -160,10 +160,11 @@ Freeza's Kishin Ha on the ground, a wave from the palm, 20, and his Evil
 Energy from the air, 24 (owner, 2026-12-03); Cell's ki push, a push away:
 his ki charge's start (18, 19), then arms up (21), no effects spreading,
 sending him off as S1 does so a vanish may chase, 20 (owner, 2026-12-04);
-Piccolo's High Mystic, the arm stretched out in three reaches, 6, and
-where it strikes, unguarded, the hand catches, pulls him in and throws him
-over at once — the cartridge's second command not asked for — 20 more
-(owner, 2026-12-05). His Psychic Wave, a grab from afar that is
+Piccolo's High Mystic, a throw of long reach: the arm stretched out in
+three reaches breaks a guard (`breaksGuard`), and where it strikes, 6, the
+hand catches, pulls him in and throws him over, 20 — a body in the air
+too, the arm an anti-air as well; free, as every back + S; the
+cartridge's second command not asked for (owner, 2026-12-05). His Psychic Wave, a grab from afar that is
 a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his

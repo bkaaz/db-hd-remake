@@ -594,7 +594,7 @@
       "transitions": [
         {
           "when": "animEnd",
-          "to": "mystic_throw"
+          "to": "high_counter_near"
         }
       ],
       "grab": {
@@ -673,6 +673,97 @@
         }
       },
       "invulnerable": true
+    },
+    "high_counter_near": {
+      "anim": "b_pull",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "frames:4",
+          "to": "mystic_throw"
+        }
+      ],
+      "grab": {
+        "at": {
+          "goku": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "vegeta": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "gohan": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "gotenks": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "vegetto": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "piccolo": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "freeza": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "cell": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "mr_buu": [
+            [
+              32,
+              -16
+            ]
+          ],
+          "buu": [
+            [
+              32,
+              -16
+            ]
+          ]
+        },
+        "caught": true,
+        "launch": {
+          "frame": 999,
+          "damage": 0,
+          "reaction": "reel_down",
+          "vel": [
+            0,
+            0
+          ],
+          "quiet": true
+        }
+      },
+      "invulnerable": true,
+      "_comment": "Between the arm's pull and the throw: the arm short again, him half way up, so neither jumps there in a frame (owner, 2026-12-05)."
     },
     "sender_9f": {
       "sends": "up",
@@ -775,18 +866,8 @@
       "damage": 6,
       "transitions": [
         {
-          "when": [
-            "connected",
-            "!blocked"
-          ],
+          "when": "connected",
           "to": "high_counter"
-        },
-        {
-          "when": [
-            "animEnd",
-            "connected"
-          ],
-          "to": "move_a8"
         },
         {
           "when": "animEnd",
@@ -794,7 +875,8 @@
         }
       ],
       "rests": 30,
-      "restsAs": "high_mystic"
+      "restsAs": "high_mystic",
+      "breaksGuard": true
     },
     "gekiretsudokan": {
       "anim": "mbd",
@@ -1654,24 +1736,15 @@
       "damage": 6,
       "transitions": [
         {
-          "when": [
-            "connected",
-            "!blocked"
-          ],
+          "when": "connected",
           "to": "high_counter_mid"
-        },
-        {
-          "when": [
-            "animEnd",
-            "connected"
-          ],
-          "to": "move_a9"
         },
         {
           "when": "animEnd",
           "to": "high_mystic_3"
         }
-      ]
+      ],
+      "breaksGuard": true
     },
     "high_mystic_3": {
       "anim": "ma7",
@@ -1686,17 +1759,15 @@
       "damage": 6,
       "transitions": [
         {
-          "when": [
-            "connected",
-            "!blocked"
-          ],
+          "when": "connected",
           "to": "high_counter_far"
         },
         {
           "when": "animEnd",
           "to": "move_aa"
         }
-      ]
+      ],
+      "breaksGuard": true
     },
     "move_a9": {
       "anim": "ma9",

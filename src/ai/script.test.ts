@@ -62,6 +62,18 @@ describe("Script", () => {
   });
 });
 
+describe("jump up", () => {
+  it("jumps straight up, presses nothing, and is over once he is down again", () => {
+    const script = Script.from(["jump up"]);
+    if (typeof script === "string") throw new Error(script);
+    const plan = script.next(sight(), new Random(1), false)!.plan;
+    const up = plan.at(0, sight());
+    expect(up).toEqual({ hold: ["up"] });
+    expect(plan.at(20, sight({}, { airborne: true }))).toEqual({});
+    expect(plan.at(40, sight())).toBeNull();
+  });
+});
+
 describe("data/ai-scripts.json", () => {
   const { scripts } = JSON.parse(readFileSync("data/ai-scripts.json", "utf8")) as { scripts: { name: string; steps: (string | number)[] }[] };
 

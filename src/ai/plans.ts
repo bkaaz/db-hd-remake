@@ -65,6 +65,12 @@ export const jumpIn = (): Plan => ({
   at: (f) => (f >= 40 ? null : f < 3 ? { hold: ["up", "fwd"] } : f === 16 ? { press: ["attack"] } : {}),
 });
 
+/** A jump straight up and nothing in it, over when he is down again: a body for a check to catch in the air. */
+export const jumpUp = (): Plan => ({
+  name: "jump up",
+  at: (f, s) => (f > 6 && !s.me.airborne ? null : f < 6 ? { hold: ["up"] } : {}),
+});
+
 /** Frames of quiet after his blow before the guard comes down. */
 const GUARD_AFTER = 8;
 
