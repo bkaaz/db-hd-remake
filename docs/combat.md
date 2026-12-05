@@ -166,7 +166,8 @@ hand catches, pulls him in and throws him over, 20 — a body in the air
 too, the arm an anti-air as well; free, as every back + S; the
 cartridge's second command not asked for (owner, 2026-12-05);
 Gotenks's Rolling Thunder, the cartridge's whole: three blows of the spin, 4
-each, and the rising uppercut, 12 (owner, 2026-12-05). His Psychic Wave, a grab from afar that is
+each, and the rising uppercut, 12 (owner, 2026-12-05); Mr. Buu's Tornado
+Hip, three spins at 8 (a first proposal, 2026-12-05). Cell's Psychic Wave, a grab from afar that is
 a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
@@ -298,6 +299,7 @@ ours are asked for comes with the rework, one move at a time (owner,
   place of his Gekiretsudokan, a shot closing on the opponent, 5 ki, 32
   (owner, 2026-12-05: for now). Gotenks's Aerial Kantsu from the
   ground, the cartridge's whole, its shot forward, 5 ki, 32 (owner,
+  2026-12-05). Mr. Buu's Energy Field, 5 ki, 32 (a first proposal,
   2026-12-05).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —

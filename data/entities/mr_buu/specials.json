@@ -709,7 +709,7 @@
         0,
         0
       ],
-      "cost": 10,
+      "cost": 5,
       "transitions": [
         {
           "when": "animEnd",
@@ -847,7 +847,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 30,
+      "damage": 8,
       "transitions": [
         {
           "when": "animEnd",
@@ -865,7 +865,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 30,
+      "damage": 8,
       "transitions": [
         {
           "when": "animEnd",
@@ -889,7 +889,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 30,
+      "damage": 8,
       "transitions": [
         {
           "when": "animEnd",

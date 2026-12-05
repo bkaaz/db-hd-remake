@@ -1,13 +1,69 @@
 {
   "picks": {
-    "smash_1": {
-      "anim": "m93"
+    "rush_1": {
+      "anim": "b_jab",
+      "type": "flinch"
     },
-    "smash_2": {
-      "anim": "m95"
+    "rush_2": {
+      "anim": "b_belly",
+      "type": "flinch",
+      "lunge": 4
+    },
+    "rush_3": {
+      "anim": "b_fists",
+      "type": "flinch"
+    },
+    "rush_4": {
+      "anim": "b_low",
+      "type": "flinch"
+    },
+    "rush_5": {
+      "anim": "b_push",
+      "type": "flinch",
+      "pushes": -4.5
+    },
+    "rush_6": {
+      "anim": "b_swing",
+      "lunge": 4
+    },
+    "smash": {
+      "anim": "b_s0_punch"
+    },
+    "smash_1": {
+      "anim": "b_s1_roll",
+      "type": "stagger"
     },
     "smash_3": {
-      "anim": "m94"
+      "anim": "b_s3_upper",
+      "type": "high"
     }
-  }
+  },
+  "step": {
+    "windup": 1.5,
+    "hit": 2
+  },
+  "charge": [
+    {
+      "ender": "smash_1",
+      "chaseAnim": "m97",
+      "chaseFalls": true,
+      "chaseDownAnim": "m96",
+      "stopOn": 1
+    },
+    {
+      "ender": "smash_3",
+      "stopOn": 0
+    },
+    {
+      "ender": "smash",
+      "stopOn": 0,
+      "chargeLight": "ball",
+      "chargeShake": {
+        "pattern": 3,
+        "frames": 24
+      },
+      "fullCry": "voice_shout"
+    }
+  ],
+  "back": "tornado_hip"
 }
