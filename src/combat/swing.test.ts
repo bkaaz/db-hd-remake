@@ -17,6 +17,15 @@ describe("Swing", () => {
     expect(swing.blocked).toBe(false);
   });
 
+  it("lands on no one once countered, for the rest of its state, without being spent", () => {
+    const s = new Swing();
+    s.countered();
+    wait(s, 600);
+    expect([s.canHit, s.spent]).toEqual([false, false]);
+    s.reset();
+    expect(s.canHit).toBe(true);
+  });
+
   it("starts able to hit and having hit nothing", () => {
     const s = new Swing();
     expect(s.canHit).toBe(true);

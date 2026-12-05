@@ -41,6 +41,15 @@ export class Swing {
   }
 
   /**
+   * It met a counter: it lands on no one for the rest of its state — a long
+   * kick still out after the pause would strike the counter coming out beside
+   * it — yet is not spent, so nothing that hangs off a hit opens.
+   */
+  countered(): void {
+    this.wait = Infinity;
+  }
+
+  /**
    * It connected. `rehit` is the blow's own interval; without one this swing is
    * finished, which is the rule for every single-hit attack.
    */

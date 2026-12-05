@@ -18,6 +18,8 @@ const GONE = 6;
 export const COST = { counter: 10, counter_timed: 10 } as const;
 /** How far behind him he comes out, sprite px, where no blow of his own says. */
 const BEHIND = 40;
+/** Nearer than this he comes out inside the attacker's body, not beside it — Gotenks's air kick lands 6 px out (owner, 2026-12-05). */
+const NEAREST = 24;
 
 /** The state a counter starts in: armed the easy way, or timed. */
 export type CounterState = keyof typeof COST;
@@ -60,7 +62,7 @@ export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> =
   // away from the counter, slips it
   const own = anim === undefined ? null : anims[anim];
   if (anim !== undefined && !own) throw new Error(`his counter names ${anim}, no animation of his`);
-  const reach = own ? middleOfHit(own) : (appearsNear ?? appears ?? BEHIND);
+  const reach = Math.max(own ? middleOfHit(own) : (appearsNear ?? appears ?? BEHIND), NEAREST);
   // none of the chase's ways on: a vanish asks a chase, and this is none
   const ways: Transition[] = chase ? transitions.filter((t) => !t.to.includes("_vanish")) : [{ when: "animEnd", to: "idle" }];
   return {

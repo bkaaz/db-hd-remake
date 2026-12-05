@@ -9532,8 +9532,8 @@
           }
         ]
       ],
-      "appears": 12,
-      "appearsNear": 12,
+      "appears": 24,
+      "appearsNear": 24,
       "appearsBehind": true,
       "transitions": [
         {

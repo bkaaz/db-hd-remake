@@ -1271,6 +1271,7 @@ export class Entity {
   /** His blow met a counter: it holds the opponent no longer, who now holds him. */
   markCountered(): void {
     this.countered = true;
+    this.swing.countered();
   }
 
   /** The last 30 frames of the stick, if a button went down this frame — why a command was missed. */

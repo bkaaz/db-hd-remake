@@ -47,6 +47,15 @@ describe("withCounter", () => {
     expect(() => withCounter(base, {}, "nope")).toThrow(/no animation of his/);
   });
 
+  it("comes out beside the attacker, never inside him, where his blow lands close to his body", () => {
+    const anims = { air: { steps: [{ dur: 4 }, { dur: 4, boxes: [{ type: "hit", x: -6, y: 0, w: 23, h: 10 }] }] } };
+    const { states } = withCounter(base, anims as never, "air");
+    expect(states.counter_strike).toMatchObject({ appears: 24, appearsNear: 24 });
+    // and where it is his chase's blow, come out near
+    const near = { ...base.states.smash_1_chase, appearsNear: 6 };
+    expect(withCounter({ ...base, states: { ...base.states, smash_1_chase: near } }).states.counter_strike).toMatchObject({ appears: 24 });
+  });
+
   it("strikes with his S1 where he has no chase", () => {
     const { smash_1_chase: _, ...rest } = base.states;
     const { states } = withCounter({ ...base, states: rest });

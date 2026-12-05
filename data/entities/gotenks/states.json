@@ -8222,8 +8222,8 @@
         ]
       ],
       "startsAt": 5,
-      "appears": 6,
-      "appearsNear": 6,
+      "appears": 24,
+      "appearsNear": 24,
       "appearsBehind": true,
       "transitions": [
         {
