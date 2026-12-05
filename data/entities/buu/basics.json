@@ -5,7 +5,6 @@
   "kick": {"from": "m93", "steps": [1, 4], "durs": {"1": 4, "2": 4}},
   "swipe": {"from": "m94", "steps": [1, 2], "durs": {"1": 6}},
   "spin": {"from": "m91", "steps": [1, 4], "durs": {"1": 4, "2": 4, "4": 8}},
-  "s0_slide": {"from": "m95", "steps": [1, 4], "durs": {"4": 10}},
   "s1_arm": {"from": "ma4", "steps": [0, 3], "durs": {"0": 8}},
   "s3_arc": {"from": "m9f", "steps": [0, 3], "durs": {"0": 6}},
   "air_kick": {"from": "m99", "steps": [2, 4], "air": true},

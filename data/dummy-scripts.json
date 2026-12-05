@@ -20,6 +20,7 @@
     {"name": "S1 charged, vanish", "does": [20, "fwd smash 30", 6, "boost 3", 250]},
     {"name": "S tapped", "does": [20, "smash 1", 250]},
     {"name": "S3 tapped", "does": [20, "down smash 1", 250]},
+    {"name": "S0 tapped", "does": [20, "smash 1", 250]},
     {"name": "back S, then vanish at once", "does": [20, "back smash 1", 14, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
     {"name": "back Ki, then vanish", "does": [20, "back blast 1", 40, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
     {"name": "back S, then vanish", "does": [20, "back smash 1", 160, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},

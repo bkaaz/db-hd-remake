@@ -25,7 +25,7 @@
       "anim": "b_spin"
     },
     "smash": {
-      "anim": "b_s0_slide"
+      "anim": "b_spin"
     },
     "smash_1": {
       "anim": "b_s1_arm",

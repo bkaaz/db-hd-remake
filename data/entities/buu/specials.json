@@ -18,13 +18,6 @@
       "from": [
         "@ground"
       ],
-      "when": "command:a8",
-      "to": "extension_punch"
-    },
-    {
-      "from": [
-        "@ground"
-      ],
       "when": [
         "grab",
         "pressed:attack",

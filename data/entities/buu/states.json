@@ -148,10 +148,6 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a8",
-          "to": "extension_punch"
-        },
-        {
           "when": "command:b6",
           "to": "matamol"
         },
@@ -405,10 +401,6 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a8",
-          "to": "extension_punch"
-        },
-        {
           "when": "command:b6",
           "to": "matamol"
         },
@@ -656,10 +648,6 @@
         {
           "when": "command:a0",
           "to": "sender_a0"
-        },
-        {
-          "when": "command:a8",
-          "to": "extension_punch"
         },
         {
           "when": "command:b6",
@@ -916,10 +904,6 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a8",
-          "to": "extension_punch"
-        },
-        {
           "when": "command:b6",
           "to": "matamol"
         },
@@ -1085,10 +1069,6 @@
           "to": "sender_a0"
         },
         {
-          "when": "command:a8",
-          "to": "extension_punch"
-        },
-        {
           "when": "command:b6",
           "to": "matamol"
         },
@@ -1245,10 +1225,6 @@
         {
           "when": "command:a0",
           "to": "sender_a0"
-        },
-        {
-          "when": "command:a8",
-          "to": "extension_punch"
         },
         {
           "when": "command:b6",
@@ -2104,7 +2080,7 @@
       "holdFrames": 36
     },
     "smash": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -2125,8 +2101,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:2",
+            "!frames:4",
             "held:smash",
             "combo"
           ],
@@ -2134,8 +2110,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:2",
+            "!frames:4",
             "held:smash"
           ],
           "to": "smash_charge_0"
@@ -2169,14 +2145,14 @@
         "needs": 20
       },
       "holdStep": 2,
-      "holdFrames": 22,
+      "holdFrames": 18,
       "velAt": [
         [
           8,
           0.6
         ],
         [
-          22,
+          18,
           0
         ]
       ],
@@ -2184,7 +2160,7 @@
         "fx": "dust",
         "every": 4,
         "from": 8,
-        "to": 22
+        "to": 18
       }
     },
     "attack_x": {
@@ -7374,7 +7350,7 @@
       "opensChase": true
     },
     "smash_charge_0": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7390,13 +7366,13 @@
           "to": "smash_lv0"
         },
         {
-          "when": "frames:4",
+          "when": "frames:8",
           "to": "smash_charge_1"
         }
       ]
     },
     "smash_charge_1": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7423,7 +7399,7 @@
       ]
     },
     "smash_charge_1_combo": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7451,7 +7427,7 @@
       "holdsStun": true
     },
     "smash_charge_2": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7478,10 +7454,10 @@
           "to": "smash_charge_3"
         }
       ],
-      "stunsAtLeast": 6
+      "stunsAtLeast": 10
     },
     "smash_charge_3": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7506,7 +7482,7 @@
       "sound": "voice_shout"
     },
     "smash_lv0": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7528,7 +7504,7 @@
       "holdFrames": 14,
       "velAt": [
         [
-          0,
+          4,
           0.6
         ],
         [
@@ -7539,7 +7515,7 @@
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
+        "from": 4,
         "to": 14
       },
       "transitions": [
@@ -7550,7 +7526,7 @@
       ]
     },
     "smash_lv1": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7566,7 +7542,7 @@
       "holdFrames": 15,
       "velAt": [
         [
-          0,
+          4,
           1
         ],
         [
@@ -7577,7 +7553,7 @@
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
+        "from": 4,
         "to": 15
       },
       "pushes": 0,
@@ -7589,7 +7565,7 @@
       ]
     },
     "smash_lv2": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7606,7 +7582,7 @@
       "holdFrames": 16,
       "velAt": [
         [
-          0,
+          4,
           1.4
         ],
         [
@@ -7617,7 +7593,7 @@
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
+        "from": 4,
         "to": 16
       },
       "hitLight": "ball",
@@ -7635,7 +7611,7 @@
       ]
     },
     "smash_lv3": {
-      "anim": "b_s0_slide",
+      "anim": "b_spin",
       "vel": [
         0,
         0
@@ -7652,7 +7628,7 @@
       "holdFrames": 17,
       "velAt": [
         [
-          0,
+          4,
           1.8
         ],
         [
@@ -7663,7 +7639,7 @@
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
+        "from": 4,
         "to": 17
       },
       "hitFlash": 8,
