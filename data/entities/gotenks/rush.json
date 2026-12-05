@@ -1,11 +1,11 @@
 {
   "picks": {
     "rush_1": {
-      "anim": "b_punches",
+      "anim": "b_lunge_punch",
       "type": "flinch"
     },
     "rush_2": {
-      "anim": "b_lunge_punch",
+      "anim": "b_punches",
       "type": "flinch",
       "lunge": 4
     },

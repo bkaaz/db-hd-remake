@@ -1818,7 +1818,7 @@
       ]
     },
     "rush_1": {
-      "anim": "b_punches",
+      "anim": "b_lunge_punch",
       "turn": false,
       "vel": [
         0,
@@ -1909,7 +1909,7 @@
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 4,
-      "holdFrames": 40
+      "holdFrames": 38
     },
     "rush_3": {
       "anim": "b_spin_kick",
@@ -1998,7 +1998,7 @@
       "holdFrames": 40
     },
     "rush_2": {
-      "anim": "b_lunge_punch",
+      "anim": "b_punches",
       "vel": [
         0,
         0
@@ -2081,7 +2081,7 @@
       "rests": 30,
       "restsAs": "rush",
       "holdStep": 4,
-      "holdFrames": 38
+      "holdFrames": 40
     },
     "smash": {
       "anim": "b_s0_punch",
@@ -2401,7 +2401,7 @@
       "rush": {
         "from": 0,
         "speed": 6,
-        "stop": 48,
+        "stop": 40,
         "until": 40,
         "keepsCloser": true
       },
@@ -2446,7 +2446,7 @@
       "rush": {
         "from": 0,
         "speed": 6,
-        "stop": 48,
+        "stop": 40,
         "until": 40,
         "keepsCloser": true
       },
@@ -2623,7 +2623,7 @@
       "rush": {
         "from": 0,
         "speed": 12,
-        "stop": 48,
+        "stop": 40,
         "until": 40,
         "keepsCloser": true
       },
