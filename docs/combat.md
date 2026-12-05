@@ -293,8 +293,8 @@ ours are asked for comes with the rework, one move at a time (owner,
   and strikes whoever it touches (`cell_ki_field`, a hit as wide as the
   ring), held full some 50 frames, sending him off — a vanish may leave
   the ring to chase him — 5 ki, 32 (owner, 2026-12-04). Piccolo's Yuudoh in
-  place of his Gekiretsudokan, a shot closing on the opponent, 5 ki, 32 (a
-  first proposal, 2026-12-04).
+  place of his Gekiretsudokan, a shot closing on the opponent, 5 ki, 32
+  (owner, 2026-12-05: for now).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its
