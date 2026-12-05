@@ -973,24 +973,6 @@
       "transitions": [
         {
           "when": "animEnd",
-          "to": "smash_2"
-        }
-      ]
-    },
-    "smash_2": {
-      "anim": "m93_2",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "hitSound": "hit_09",
-      "blockSound": "block_17",
-      "type": "light",
-      "damage": 22,
-      "transitions": [
-        {
-          "when": "animEnd",
           "to": "idle"
         }
       ]
