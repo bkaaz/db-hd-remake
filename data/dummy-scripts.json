@@ -28,6 +28,8 @@
     {"name": "back Ki, then vanish", "does": [20, "back blast 1", 40, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
     {"name": "back S, then vanish", "does": [20, "back smash 1", 160, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
     {"name": "back Ki", "does": [20, "back blast 1", 200]},
+    {"name": "back Ki, late", "does": [50, "back blast 1", 200]},
+    {"name": "back S, late", "does": [62, "back smash 1", 200]},
     {"name": "back S, then back Ki", "does": [20, "back smash 1", 70, "back blast 1", 200]},
     {"name": "homing dash, S in flight", "does": [150, "fwd boost 3", 14, "smash 1", 300]},
     {"name": "homing dash, then A1", "does": [150, "fwd boost 3", 36, "attack 1", 100, "back boost 3", 60, "fwd dash 3", 300]},

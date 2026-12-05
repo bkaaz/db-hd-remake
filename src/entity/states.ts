@@ -892,6 +892,8 @@ export interface StatesFile {
    * of contact. Absent means this fighter cannot block at all.
    */
   onGuard?: string;
+  /** A shot's strength where its damage in points of 16 is the wrong one: a field's, which meets bigger shots than it hurts (`match/shotsMeet.ts`; owner, 2026-12-05). */
+  strength?: number;
   /** State forced on him once on his feet after fatigue is spent (`combat/fatigue.ts`): the original's tired `40`. Absent: he never tires. */
   onTired?: string;
   /**

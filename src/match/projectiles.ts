@@ -160,7 +160,7 @@ export class Projectiles {
     // Its blows come from where it is heading, not from where it is: see
     // `Entity.travels`.
     bolt.travels = true;
-    const full = strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
+    const full = def.states?.strength ?? strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
     // the ball thrown is the one held: what it lost in his hands stays lost
     bolt.strength = { full, left: Math.min(full, held?.bolt.strength.left ?? full) };
     // one that falls has the floor under it, not the height it left from (Vertical Ki)

@@ -333,6 +333,9 @@ stands; two as strong burst at once where they met (rejected, owner 2026-12-05:
 both stopping dead, as Burst Limit's do; the weaker pushed back, which
 reached a fighter behind it). Each has a **strength**, its damage in points of 16
 (at least 1): a ki blast 1, the large one 2, a Kamehameha's levels 3, 4 and 5.
+A field is given its own (`strength` in its `states.json`; owner, 2026-12-05):
+Vegeta's Energy Field, the cheaper, 3 — up to a small Kamehameha; Cell's ki
+field and Mr. Buu's Energy Field 5, the biggest too.
 A point comes off both on the frame they touch and every 10 frames after
 (Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,
