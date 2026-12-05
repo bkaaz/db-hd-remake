@@ -1789,6 +1789,10 @@
         {
           "when": "!held:fwd",
           "to": "idle"
+        },
+        {
+          "when": "animEnd",
+          "to": "dash_fwd_run"
         }
       ]
     },
@@ -1811,6 +1815,10 @@
         {
           "when": "!held:back",
           "to": "idle"
+        },
+        {
+          "when": "animEnd",
+          "to": "dash_back_run"
         }
       ]
     },
@@ -2380,7 +2388,7 @@
       }
     },
     "dash_home_fly": {
-      "anim": "m0a",
+      "anim": "m0a_2",
       "animLoops": true,
       "vel": [
         0,
@@ -2425,7 +2433,7 @@
       "clashes": true
     },
     "dash_home_fly_s": {
-      "anim": "m0a",
+      "anim": "m0a_2",
       "animLoops": true,
       "vel": [
         0,
@@ -2494,7 +2502,7 @@
       ]
     },
     "dash_away_fly": {
-      "anim": "m0b",
+      "anim": "m0b_2",
       "vel": [
         -6,
         0
@@ -2594,7 +2602,7 @@
       ]
     },
     "dash_chase_fly": {
-      "anim": "m0a",
+      "anim": "m0a_2",
       "animLoops": true,
       "vel": [
         0,
@@ -2628,7 +2636,7 @@
       ]
     },
     "dash_chase_under": {
-      "anim": "m0a",
+      "anim": "m0a_2",
       "animLoops": true,
       "vel": [
         0,
@@ -3802,6 +3810,58 @@
       "holdStep": 37,
       "transitions": [],
       "pushless": true
+    },
+    "dash_fwd_run": {
+      "anim": "m0a_2",
+      "vel": [
+        3,
+        0
+      ],
+      "turn": false,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      },
+      "transitions": [
+        {
+          "when": "!held:dash",
+          "to": "idle"
+        },
+        {
+          "when": "!held:fwd",
+          "to": "idle"
+        },
+        {
+          "when": "animEnd",
+          "to": "dash_fwd_run"
+        }
+      ]
+    },
+    "dash_back_run": {
+      "anim": "m0b_2",
+      "vel": [
+        -3,
+        0
+      ],
+      "turn": false,
+      "inputsOf": {
+        "state": "idle",
+        "only": "buttons"
+      },
+      "transitions": [
+        {
+          "when": "!held:dash",
+          "to": "idle"
+        },
+        {
+          "when": "!held:back",
+          "to": "idle"
+        },
+        {
+          "when": "animEnd",
+          "to": "dash_back_run"
+        }
+      ]
     },
     "rise_in": {
       "anim": "m1b",
