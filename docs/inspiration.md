@@ -52,6 +52,45 @@ custom one, where each button is given a move from a list.
   ultimate.
 - **Drama pieces**: cut-scenes in the middle of a fight. Out of scope for us.
 
+**Shots that meet** (the owner's session, 2026-12-05: BL's PS3 code read, then
+measured live in Training against Vegeta's Big Bang Attack, both shots' strength
+and position read every frame). Numbers are BL's own units.
+- **Every shot has a strength**: the damage it has left, plus a damage per hit.
+  Big Bang Attack 520 (5 hits of 104); Kamehameha 400 (5 × 80) or, charged
+  fully, 560 (8 × 70); a ki blast 50, a charged one 75.
+- **Two shots of different fighters that touch take strength off each other.**
+  One's own shots never meet.
+- **In steps.** Each step takes the same amount off both: the smaller of their
+  two damages per hit — at most one hit's worth. A step comes every 6 frames
+  (0.1 s) for as long as they touch, each step one hit sound in the code.
+- **Both stop dead where they met**, at once, no slowing down first, and stay
+  frozen for as long as the grinding lasts: 0.4 s for the weaker Kamehameha
+  against Big Bang, 0.7 s for the full one. A small ki blast is over in one
+  step.
+- **The weaker one vanishes; the stronger flies on at once at its usual speed**,
+  the same size, only weaker. Kamehameha 400 against Big Bang 520: five steps
+  of 80, Kamehameha gone, Big Bang flew on with 120 and hit for 202 instead of
+  ~675. The full Kamehameha (560) and Big Bang die in the same step (the
+  eighth): nothing hits. A ki blast took 50 off Big Bang, which then landed
+  weaker.
+- **The strength left is the hits left**: the game counts them anew after each
+  step (strength ÷ damage per hit). A worn shot either lands full hits and a
+  last weak one with the rest, or spreads what is left evenly over fewer hits —
+  both seen.
+- **A shot met in the opponent's hands** grinds there; when he moved, the two
+  came apart, the Kamehameha's rest flew on and hit him, and his attack was
+  lost.
+
+**A shot against guard** (measured, Big Bang, 5 hits):
+- **Unguarded**: 112–135 a hit (560–675 in all), fatigue +28–33 a hit.
+- **Held guard**: 24–29 a hit (about a quarter), fatigue +5–6 a hit. Guard does
+  not destroy the shot: it still lands all five hits, each one chipping.
+- **Timed guard** deflects a shot back, except the biggest beams (code, not
+  measured). **The ready stance** (teleport, one bar of ki) escapes shots too,
+  again except the biggest beams (code).
+- `?` A shot against a melee blow: the code checks blows and shots apart, so
+  probably they never meet; not tested.
+
 ## Budokai 3 (PS2, 2004)
 
 Four buttons: punch (□ ?), kick (△ ?), ki (○ ?) and guard (✕). Only guard on ✕

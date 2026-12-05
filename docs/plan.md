@@ -80,12 +80,9 @@ hold for every fighter, not only one.
     a Kamehameha of 5 worn to 3 hits three times.
   - **Seen and heard**: each point taken off is the hit sound, one after the
     other, and both shots stop a moment where they met.
-  - **To check in Burst Limit** first (the owner's session, its findings to
-    `inspiration.md` in our words): how long both stop; whether the stronger
-    flies on smaller, slower or the same; whether a beam is worn by small
-    shots and how it shows; what a clash looks and sounds like; whether a
-    beam against a beam is the struggle at once; whether a shot meets a
-    field, a melee blow or one's own.
+  - **What Burst Limit does** is in `inspiration.md` ("Shots that meet",
+    measured 2026-12-05). Still to check there: a shot against a melee blow
+    and the timed deflect; a beam against a beam is the struggle, below.
 - **A beam struggle** (owner, 2026-11-30): two beams that meet, pushed against
   each other — far off, after shots meeting.
 - **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
