@@ -86,7 +86,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "kikoha"
+      "to": "kantsu"
     },
     {
       "from": [
@@ -905,7 +905,7 @@
         0,
         0
       ],
-      "cost": 5,
+      "cost": 10,
       "transitions": [
         {
           "when": "animEnd",
@@ -2326,6 +2326,71 @@
           }
         ]
       }
+    },
+    "kantsu": {
+      "anim": "kantsu",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "cost": 5,
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "kantsu_2"
+        }
+      ],
+      "dips": [
+        [
+          0,
+          -2
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          6,
+          -6
+        ],
+        [
+          9,
+          -8
+        ]
+      ]
+    },
+    "kantsu_2": {
+      "anim": "kantsu_2",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "fires": {
+        "spawn": "gotenks_3_0a",
+        "at": [
+          36,
+          -40
+        ],
+        "state": "fly"
+      },
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "dips": [
+        [
+          0,
+          -8
+        ],
+        [
+          6,
+          -4
+        ]
+      ]
     }
   },
   "poses": [
