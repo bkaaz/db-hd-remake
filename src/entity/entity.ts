@@ -1535,6 +1535,11 @@ export class Entity {
     return this.fatigue.fraction;
   }
 
+  /** His ki, for what spends it from outside: a shot grinding on his brace. */
+  get kiLeft(): number {
+    return this.ki;
+  }
+
   /** How full the ki meter is, 0..1 — what the HUD's bars draw. */
   get kiFraction(): number {
     return this.maxKi > 0 ? this.ki / this.maxKi : 0;
@@ -1615,6 +1620,11 @@ export class Entity {
    * own default. Returns false when neither names a state that exists — the
    * hit still landed, it just has nothing to show for it.
    */
+  /** Whether he holds a charge that blocks where he stands (`braces`), whatever his ki: a shot grinds on him (`match/shotsMeet.ts`). */
+  get bracing(): boolean {
+    return this.sm?.def.braces !== undefined && !this.airborne;
+  }
+
   /** Enter this entity's block reaction, or pay to block where he stands (`braces`). False when it cannot block at all. */
   guardHit(): boolean {
     const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);

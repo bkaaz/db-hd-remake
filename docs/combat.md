@@ -232,7 +232,14 @@ costs 5 ki; where he cannot pay for the next he lets go at once, with the
 level he has — every charge so (`ki:N`). Once stopped in the pose he cannot be stopped: every
 blow is blocked where he stands for 5 ki, the charge going on, pushed back as
 a block is, and lands once he has too little — a throw takes him, and the
-push may leave the blow short (`braces`, `entity/block.ts`).
+push may leave the blow short (`braces`, `entity/block.ts`). A shot is not
+blocked whole: it grinds on him as on a shot (below), a point every 10
+frames for **2 ki** each, and lands for what is left once he cannot pay or
+lets go (owner, 2026-12-05; `KI_A_POINT`, `match/shotsMeet.ts`) — a ki blast
+2 ki, the biggest Kamehameha 10. Only a Smash's charge; X1's held does not.
+The charge lets go on its own, so the biggest shots outlast it and land worn
+— kept so (owner, 2026-12-05; rejected: the charge held until the shot is
+gone, a faster grind on a brace, the whole shot paid for at once).
 
 **Boost (RB) held with a move that charges has the whole charge at once**
 (owner, 2026-11-26), for what the charge costs and a bar more. The rule, one

@@ -6,6 +6,9 @@
  * left. Apart from `projectiles.ts`,
  * which moves and removes the bolts, because the rule is plain numbers.
  *
+ * A Smash's charge held, that blocks every blow where he stands, grinds a
+ * shot on his body the same way, paying ki for each point (owner, 2026-12-05).
+ *
  * Rejected (owner, 2026-12-05): a shot meeting a melee blow — the shot lands
  * as ever; a guard's timing deflecting it; every shot landing as many hits as
  * its strength — a full one lands its one blow, a worn one less of it; both
@@ -32,6 +35,14 @@ export function wornDamage(damage: number, left: number, full: number): number {
 /** Two shots' strengths after a step: a point off each, or nothing left of either when they are as strong — two equals burst at once (owner, 2026-12-05). */
 export function afterStep(first: number, second: number): [number, number] {
   return first === second ? [0, 0] : [first - 1, second - 1];
+}
+
+/** Ki a point of a shot costs one who braces in a Smash's charge (owner, 2026-12-05): a blow still costs the brace's own. */
+export const KI_A_POINT = 2;
+
+/** A shot grinding on one who braces, a step: a point off it for `KI_A_POINT` of his ki. Null when he cannot pay, and it lands for what is left. */
+export function bracedStep(ki: number, left: number): { ki: number; left: number } | null {
+  return ki >= KI_A_POINT ? { ki: ki - KI_A_POINT, left: left - 1 } : null;
 }
 
 /** How fast the stronger of two grinding goes, of its own speed, into the other. */

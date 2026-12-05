@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterStep, GRIND_EVERY, Grinding, pusher, strengthOf, wornDamage } from "./shotsMeet";
+import { afterStep, bracedStep, GRIND_EVERY, Grinding, KI_A_POINT, pusher, strengthOf, wornDamage } from "./shotsMeet";
 
 describe("strengthOf", () => {
   it("is the damage in points of 16, at least 1: a ki blast 1, the large one 2, a Kamehameha's levels 3, 4, 5", () => {
@@ -29,6 +29,16 @@ describe("afterStep", () => {
 
   it("leaves nothing of two as strong: they burst at once", () => {
     expect(afterStep(4, 4)).toEqual([0, 0]);
+  });
+});
+
+describe("bracedStep", () => {
+  it("takes a point off the shot for 2 ki of his", () => {
+    expect(bracedStep(10, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 4 });
+  });
+
+  it("is nothing once he cannot pay: the shot lands for what is left", () => {
+    expect(bracedStep(KI_A_POINT - 1, 3)).toBeNull();
   });
 });
 
