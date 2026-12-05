@@ -83,7 +83,8 @@ The in-game rush panel shows the picks as a line to paste
   (`frames:N`), or plays the cartridge's animation, not a cut (Cell's blast).
 - **What a move's script or state put out, a cut drops**: put it back on its
   step (`spawns` in `basics.json`), a copy of the object where the original
-  lived until its move ended (`endsWithMove`) — Cell's swing's arc.
+  lived until its move ended (`endsWithMove`) — Cell's swing's arc,
+  Mr. Buu's Powersault's.
 - **A Smash off the floor lands as a jump does** (a charge's `hop`): high
   enough to read, its last pose held until he lands.
 - **A beam's head comes out at his hands** (36 px, Goku's): only the head

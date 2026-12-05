@@ -2117,23 +2117,23 @@
         "bar": 10,
         "needs": 20
       },
-      "holdStep": 1,
-      "holdFrames": 16,
+      "holdStep": 2,
+      "holdFrames": 20,
       "velAt": [
         [
-          8,
+          12,
           0.6
         ],
         [
-          16,
+          20,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 8,
-        "to": 16
+        "from": 12,
+        "to": 20
       }
     },
     "attack_x": {
@@ -7557,7 +7557,7 @@
           "to": "smash_charge_3"
         }
       ],
-      "stunsAtLeast": 6
+      "stunsAtLeast": 10
     },
     "smash_charge_3": {
       "anim": "b_s0_punch",
@@ -7603,23 +7603,23 @@
           -4
         ]
       },
-      "holdStep": 1,
-      "holdFrames": 8,
+      "holdStep": 2,
+      "holdFrames": 12,
       "velAt": [
         [
-          0,
+          4,
           0.6
         ],
         [
-          8,
+          12,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 8
+        "from": 4,
+        "to": 12
       },
       "transitions": [
         {
@@ -7641,23 +7641,23 @@
       "blockSound": "block_17",
       "rests": 30,
       "restsAs": "smash",
-      "holdStep": 1,
-      "holdFrames": 9,
+      "holdStep": 2,
+      "holdFrames": 13,
       "velAt": [
         [
-          0,
+          4,
           1
         ],
         [
-          9,
+          13,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 9
+        "from": 4,
+        "to": 13
       },
       "pushes": 0,
       "transitions": [
@@ -7681,23 +7681,23 @@
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
-      "holdStep": 1,
-      "holdFrames": 10,
+      "holdStep": 2,
+      "holdFrames": 14,
       "velAt": [
         [
-          0,
+          4,
           1.4
         ],
         [
-          10,
+          14,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 10
+        "from": 4,
+        "to": 14
       },
       "hitLight": "ball",
       "hitLightSize": 0.75,
@@ -7727,23 +7727,23 @@
       "rests": 30,
       "restsAs": "smash",
       "paid": true,
-      "holdStep": 1,
-      "holdFrames": 11,
+      "holdStep": 2,
+      "holdFrames": 15,
       "velAt": [
         [
-          0,
+          4,
           1.8
         ],
         [
-          11,
+          15,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 0,
-        "to": 11
+        "from": 4,
+        "to": 15
       },
       "hitFlash": 8,
       "hitLight": "ball",
