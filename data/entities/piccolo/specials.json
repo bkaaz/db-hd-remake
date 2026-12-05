@@ -594,7 +594,7 @@
       "transitions": [
         {
           "when": "animEnd",
-          "to": "counter_throw"
+          "to": "mystic_throw"
         }
       ],
       "grab": {
@@ -772,12 +772,12 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 22,
+      "damage": 6,
       "transitions": [
         {
           "when": [
             "connected",
-            "command:ab"
+            "!blocked"
           ],
           "to": "high_counter"
         },
@@ -1651,12 +1651,12 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 22,
+      "damage": 6,
       "transitions": [
         {
           "when": [
             "connected",
-            "command:ab"
+            "!blocked"
           ],
           "to": "high_counter_mid"
         },
@@ -1683,12 +1683,12 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 22,
+      "damage": 6,
       "transitions": [
         {
           "when": [
             "connected",
-            "command:ab"
+            "!blocked"
           ],
           "to": "high_counter_far"
         },
@@ -2778,6 +2778,225 @@
       "behindAt": 30,
       "stillCamera": true,
       "flipsOnLeaving": true
+    },
+    "mystic_throw": {
+      "anim": "m9d",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "invulnerable": true,
+      "grab": {
+        "at": {
+          "goku": [
+            [
+              16,
+              -32
+            ],
+            [
+              16,
+              -30
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "vegeta": [
+            [
+              24,
+              -44
+            ],
+            [
+              16,
+              -38
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "gohan": [
+            [
+              16,
+              -32
+            ],
+            [
+              16,
+              -30
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "gotenks": [
+            [
+              10,
+              -43
+            ],
+            [
+              10,
+              -38
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "vegetto": [
+            [
+              8,
+              -20
+            ],
+            [
+              8,
+              -14
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "piccolo": [
+            [
+              19,
+              -28
+            ],
+            [
+              19,
+              -24
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "freeza": [
+            [
+              22,
+              -24
+            ],
+            [
+              22,
+              -20
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "cell": [
+            [
+              36,
+              -8
+            ],
+            [
+              36,
+              -4
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "mr_buu": [
+            [
+              20,
+              -34
+            ],
+            [
+              20,
+              -30
+            ],
+            [
+              -16,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ],
+          "buu": [
+            [
+              12,
+              -38
+            ],
+            [
+              12,
+              -34
+            ],
+            [
+              0,
+              -120
+            ],
+            [
+              -48,
+              -32
+            ]
+          ]
+        },
+        "launch": {
+          "frame": 34,
+          "damage": 20,
+          "reaction": "reel_down",
+          "vel": [
+            2.5,
+            -7
+          ],
+          "ahead": true,
+          "stillCamera": true
+        },
+        "caught": true,
+        "flips": {
+          "step": 2,
+          "frame": 30
+        }
+      },
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ],
+      "behindAt": 30,
+      "stillCamera": true,
+      "flipsOnLeaving": true,
+      "_comment": "High Mystic's throw: the arm that caught him pulls him in and over, at once, no command (owner, 2026-12-05); counter_throw, the low one's, keeps the cartridge's 40."
     },
     "intro": {
       "anim": "m3c",
