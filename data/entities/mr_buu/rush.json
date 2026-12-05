@@ -1,30 +1,31 @@
 {
   "picks": {
     "rush_1": {
-      "anim": "b_jab",
-      "type": "flinch"
+      "anim": "b_fists",
+      "type": "flinch",
+      "still": true
     },
     "rush_2": {
       "anim": "b_belly",
       "type": "flinch",
-      "lunge": 4
+      "lunge": 6.25
     },
     "rush_3": {
-      "anim": "b_fists",
-      "type": "flinch"
+      "anim": "b_kicks",
+      "type": "flinch",
+      "slides": 2
     },
     "rush_4": {
-      "anim": "b_low",
+      "anim": "b_hip",
       "type": "flinch"
     },
     "rush_5": {
-      "anim": "b_push",
-      "type": "flinch",
-      "pushes": -4.5
+      "anim": "b_held",
+      "type": "flinch"
     },
     "rush_6": {
-      "anim": "b_swing",
-      "lunge": 4
+      "anim": "b_rising",
+      "lunge": 3.3125
     },
     "smash": {
       "anim": "b_s0_punch"
@@ -37,10 +38,6 @@
       "anim": "b_s3_upper",
       "type": "high"
     }
-  },
-  "step": {
-    "windup": 1.5,
-    "hit": 2
   },
   "charge": [
     {

@@ -54,6 +54,10 @@ export interface Pick {
   pushes?: number;
   /** Off the floor on the blow, from his wind-up's last frames, landing as a jump does: Piccolo's A6 (owner, 2026-12-05). */
   hop?: Hop;
+  /** Px a frame forward while its hit boxes are out, over the rush's step: Mr. Buu's A3, the original's slide on his back (owner, 2026-12-05). */
+  slides?: number;
+  /** None of the rush's step, wind-up or blow: Mr. Buu's A1, which reaches far enough standing (owner, 2026-12-05). */
+  still?: true;
 }
 /** A slot not picked is not in the rush: Attack's line stops at its first gap. */
 export type Picks = Partial<Record<Slot, Pick>>;
@@ -205,12 +209,13 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
   const enders = ENDERS.filter((e) => picks[e]);
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
-    const { anim, type: picked, lunge, pushes, hop } = picks[slot]!;
+    const { anim, type: picked, lunge, pushes, hop, slides, still } = picks[slot]!;
     const startup = startupOf(anims[anim]);
     // the pick's push is its slot's alone: not handed to the slot after, made from this one
     const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, pushes: _push, ...rest } = base;
     // his own blow of several parts picked again keeps its own step, none if it had none
-    const made: StateDef["velAt"] = startup === 0 ? [[0, step.hit]] : [[0, lunge ?? step.windup], [startup, step.hit]];
+    const blow: StateDef["velAt"] = slides === undefined ? [[startup, step.hit]] : [[startup, slides], [activeEndOf(anims[anim]), step.hit]];
+    const made: StateDef["velAt"] = still ? [[0, 0]] : startup === 0 ? blow : [[0, lunge ?? step.windup], ...blow];
     const velAt = goesOn(base, anim) ? own : STEPS.has(slot) ? made : undefined;
     // a window only where a way out asks for one: a charge's own ways are not cancels
     const cancels = exits.some((t) => [t.when].flat().includes("cancelable"));

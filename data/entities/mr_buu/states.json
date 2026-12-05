@@ -1789,7 +1789,7 @@
       ]
     },
     "rush_1": {
-      "anim": "b_jab",
+      "anim": "b_fists",
       "vel": [
         0,
         0
@@ -1869,26 +1869,26 @@
       "velAt": [
         [
           0,
-          1.5
-        ],
-        [
-          6,
-          2
+          0
         ]
       ],
-      "cancelBy": 16,
+      "cancelBy": 22,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 2,
+      "holdStep": 4,
       "holdFrames": 38
     },
     "rush_3": {
-      "anim": "b_fists",
-      "turn": false,
+      "anim": "b_kicks",
       "vel": [
         0,
         0
       ],
+      "turn": false,
+      "type": "flinch",
+      "damage": 8,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
       "transitions": [
         {
           "when": [
@@ -1948,23 +1948,25 @@
           "to": "idle"
         }
       ],
-      "type": "flinch",
       "velAt": [
         [
           0,
-          1.5
+          1.1875
         ],
         [
           6,
           2
+        ],
+        [
+          20,
+          0.625
         ]
       ],
       "cancelBy": 19,
       "rests": 30,
       "restsAs": "rush",
-      "damage": 8,
-      "holdStep": 4,
-      "holdFrames": 38
+      "holdStep": 5,
+      "holdFrames": 46
     },
     "rush_2": {
       "anim": "b_belly",
@@ -2039,11 +2041,11 @@
       "velAt": [
         [
           0,
-          4
+          6.25
         ],
         [
           6,
-          2
+          0.625
         ]
       ],
       "cancelBy": 20,
@@ -2074,8 +2076,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:4",
+            "!frames:6",
             "held:smash",
             "combo"
           ],
@@ -2083,8 +2085,8 @@
         },
         {
           "when": [
-            "frames:6",
-            "!frames:8",
+            "frames:4",
+            "!frames:6",
             "held:smash"
           ],
           "to": "smash_charge_0"
@@ -2118,22 +2120,22 @@
         "needs": 20
       },
       "holdStep": 2,
-      "holdFrames": 20,
+      "holdFrames": 18,
       "velAt": [
         [
-          12,
+          10,
           0.6
         ],
         [
-          20,
+          18,
           0
         ]
       ],
       "trail": {
         "fx": "dust",
         "every": 4,
-        "from": 12,
-        "to": 20
+        "from": 10,
+        "to": 18
       }
     },
     "attack_x": {
@@ -2370,7 +2372,7 @@
       "rush": {
         "from": 0,
         "speed": 6,
-        "stop": 73,
+        "stop": 64,
         "until": 40,
         "keepsCloser": true
       },
@@ -2415,7 +2417,7 @@
       "rush": {
         "from": 0,
         "speed": 6,
-        "stop": 73,
+        "stop": 64,
         "until": 40,
         "keepsCloser": true
       },
@@ -2592,7 +2594,7 @@
       "rush": {
         "from": 0,
         "speed": 12,
-        "stop": 73,
+        "stop": 64,
         "until": 40,
         "keepsCloser": true
       },
@@ -4994,29 +4996,6 @@
         }
       ]
     },
-    "rush_3_2": {
-      "anim": "m92_2",
-      "turn": false,
-      "vel": [
-        0,
-        0
-      ],
-      "fires": {
-        "spawn": "mr_buu_8_08",
-        "at": [
-          0,
-          0
-        ],
-        "state": "fly"
-      },
-      "transitions": [
-        {
-          "when": "animEnd",
-          "to": "idle"
-        }
-      ],
-      "damage": 0
-    },
     "crouch_y_2": {
       "anim": "m94_2",
       "turn": false,
@@ -5842,12 +5821,16 @@
       ]
     },
     "rush_4": {
-      "anim": "b_low",
-      "turn": false,
+      "anim": "b_hip",
       "vel": [
         0,
         0
       ],
+      "turn": false,
+      "type": "flinch",
+      "damage": 8,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
       "transitions": [
         {
           "when": [
@@ -5907,31 +5890,33 @@
           "to": "idle"
         }
       ],
-      "type": "flinch",
       "restsAs": "rush",
-      "damage": 8,
       "velAt": [
         [
           0,
-          1.5
+          1.1875
         ],
         [
-          6,
-          2
+          9,
+          0.625
         ]
       ],
-      "cancelBy": 17,
+      "cancelBy": 20,
       "rests": 30,
-      "holdStep": 2,
-      "holdFrames": 40
+      "holdStep": 3,
+      "holdFrames": 43
     },
     "rush_5": {
-      "anim": "b_push",
-      "turn": false,
+      "anim": "b_held",
       "vel": [
         0,
         0
       ],
+      "turn": false,
+      "type": "flinch",
+      "damage": 9,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
       "transitions": [
         {
           "when": [
@@ -5991,32 +5976,33 @@
           "to": "idle"
         }
       ],
-      "type": "flinch",
       "restsAs": "rush",
-      "damage": 9,
       "velAt": [
         [
           0,
-          1.5
+          1.1875
         ],
         [
-          6,
-          2
+          10,
+          0.625
         ]
       ],
-      "pushes": -4.5,
-      "cancelBy": 16,
+      "cancelBy": 18,
       "rests": 30,
       "holdStep": 3,
-      "holdFrames": 42
+      "holdFrames": 52
     },
     "rush_6": {
-      "anim": "b_swing",
-      "turn": false,
+      "anim": "b_rising",
       "vel": [
         0,
         0
       ],
+      "turn": false,
+      "type": "knockback",
+      "damage": 8,
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
       "transitions": [
         {
           "when": [
@@ -6069,17 +6055,15 @@
           "to": "idle"
         }
       ],
-      "type": "knockback",
       "restsAs": "rush",
-      "damage": 8,
       "velAt": [
         [
           0,
-          4
+          3.3125
         ],
         [
-          6,
-          2
+          12,
+          0.625
         ]
       ],
       "cancelBy": 24,
@@ -7476,7 +7460,7 @@
           "to": "smash_lv0"
         },
         {
-          "when": "frames:4",
+          "when": "frames:6",
           "to": "smash_charge_1"
         }
       ]

@@ -19,3 +19,11 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
+
+- **The rush's computed step and its reach test measure against different
+  bodies** — *annoying*. `withReach` (`combat/rushReach.ts`) steps each blow in
+  until it reaches *himself*; `rush.test.ts` checks the same line against
+  *Goku*. A fighter wider than Goku (Mr. Buu) composes a rush that the test
+  then fails, short by up to 16 px, and the gap has to be closed by hand with
+  `lunge`. Seen 2026-12-05 composing Mr. Buu's rush: `npm run states`, then
+  `npm test`.

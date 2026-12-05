@@ -73,6 +73,19 @@ describe("withRush", () => {
     expect([picked.states.rush_1.pushes, picked.states.rush_3.pushes]).toEqual([undefined, undefined]);
   });
 
+  it("slides him forward while a pick's hit boxes are out where it slides, back to the step once they are gone", () => {
+    const picked = withRush(file, anims, 14, { rush_1: { anim: "a" }, rush_2: { anim: "b", slides: 3 } }, step);
+    // b: a 4-frame wind-up, its blow 8 frames
+    expect(picked.states.rush_2.velAt).toEqual([[0, 2], [4, 3], [12, 1]]);
+    expect(picked.states.rush_1.velAt).toEqual([[0, 2], [6, 1]]);
+  });
+
+  it("steps him nowhere through a pick that stands still, wind-up or blow", () => {
+    const picked = withRush(file, anims, 14, { rush_1: { anim: "a", still: true }, rush_2: { anim: "b" } }, step);
+    expect(picked.states.rush_1.velAt).toEqual([[0, 0]]);
+    expect(picked.states.rush_2.velAt).toEqual([[0, 2], [4, 1]]);
+  });
+
   it("gives Smash alone the blow picked for S0 at an ender's damage, its ways in left as they are", () => {
     const plain = withRush(file, anims, 14, { ...three, smash: { anim: "s" } }, step);
     expect([plain.states.smash.anim, plain.states.smash.damage, plain.states.smash.type]).toEqual(["s", 14, "heavy"]);
