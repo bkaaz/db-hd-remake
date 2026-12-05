@@ -3110,6 +3110,43 @@
         }
       ]
     },
+    "driven": {
+      "_comment": "Bounce (owner, 2026-12-05): driven gently down and ahead, off the floor in `driven_up` — a knockback's flight by another way, no cost for the floor: Piccolo's A6.",
+      "anim": "m24",
+      "rank": 3,
+      "launch": [
+        -3,
+        3.5
+      ],
+      "airborne": true,
+      "turn": false,
+      "sound": "voice_hurt",
+      "transitions": [
+        {
+          "when": "landed",
+          "to": "driven_up"
+        }
+      ]
+    },
+    "driven_up": {
+      "_comment": "Off the floor `driven` sent him into, flying back as a knockback does, down for the get-up where he lands.",
+      "anim": "m24",
+      "rank": 3,
+      "launch": [
+        -5,
+        -4.5
+      ],
+      "airborne": true,
+      "turn": false,
+      "sound": "land_0d",
+      "groundFx": "dust",
+      "transitions": [
+        {
+          "when": "landed",
+          "to": "downed"
+        }
+      ]
+    },
     "downed": {
       "anim": "m1f",
       "rank": 4,

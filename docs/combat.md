@@ -159,7 +159,9 @@ across, 6 + 6 + 6 + 8, in the air from its second (owner, 2026-12-01);
 Freeza's Kishin Ha on the ground, a wave from the palm, 20, and his Evil
 Energy from the air, 24 (owner, 2026-12-03); Cell's ki push, a push away:
 his ki charge's start (18, 19), then arms up (21), no effects spreading,
-sending him off as S1 does so a vanish may chase, 20 (owner, 2026-12-04). His Psychic Wave, a grab from afar that is
+sending him off as S1 does so a vanish may chase, 20 (owner, 2026-12-04);
+Piccolo's High Mystic, the arm stretched out in three reaches, 22 (a first
+proposal, 2026-12-04). His Psychic Wave, a grab from afar that is
 a hit first, stays his a6. Off any blow of the rush too, never out of the ki charge, whose ways
 out are the enders'. Goku's Spin Kick that **landed** takes Smash into his
 Knee Slash **once he touches the floor** (`spin_kick_land`, his
@@ -287,7 +289,9 @@ ours are asked for comes with the rework, one move at a time (owner,
   ring of ki round him that sounds and grows as Mr. Buu's Energy Field's
   and strikes whoever it touches (`cell_ki_field`, a hit as wide as the
   ring), held full some 50 frames, sending him off — a vanish may leave
-  the ring to chase him — 5 ki, 32 (owner, 2026-12-04).
+  the ring to chase him — 5 ki, 32 (owner, 2026-12-04). Piccolo's Yuudoh in
+  place of his Gekiretsudokan, a shot closing on the opponent, 5 ki, 32 (a
+  first proposal, 2026-12-04).
 - **A special out of a combo holds him, half** (owner, 2026-11-30;
   `combat/superFlash.ts`): one paid in ki, begun by forward or back + Ki —
   not the ultimate's down + Ki — off a blow while he still reels, holds him still on a share of its
@@ -345,6 +349,7 @@ a blow that needs another reaction is another type.
 | knockback | `kb` | flies away and bounces |
 | launch | `la` | lifted into the air, to be juggled |
 | slam | `sl` | driven into the floor |
+| bounce | `bo` | driven gently down and ahead, off the floor flying back as a knockback does, then down (`driven`, `driven_up`) — Piccolo's A6 |
 | light | `li` | the original's light reaction: 14 frames, held where they stand |
 | heavy | `he` | the original's heavy one: 26 frames, pushed further |
 | down | `dn` | the original's knockdown: thrown up and back, then the get-up |

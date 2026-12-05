@@ -18,7 +18,7 @@ sprite numbers — **ask, never guess which pose is which** (`npm run sheet --
   joined, and `stance`, the pose every blow closes on. `npm run basics`
   writes them into his `animations.json`.
 - `rush.json` — `picks` (A1–A6 as `rush_1`…`rush_6`, `smash` = S0, `smash_1`,
-  `smash_3`; each `anim`, `type`, and `lunge` / `pushes`), `charge` (one per
+  `smash_3`; each `anim`, `type`, and `lunge` / `pushes` / `hop`), `charge` (one per
   Smash: `ender`, `stopOn`, `fullCry`, `chargeLight`, `chargeShake`, the
   `chase*` of S1), `back` (S2: his own state), `step`.
 - His own back + S, back + Ki, air moves: `specials.json`.

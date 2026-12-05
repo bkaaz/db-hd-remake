@@ -34,6 +34,13 @@
     "hitstop": 6,
     "relaunch": true
   },
+  "bounce": {
+    "code": "bo",
+    "onHit": "driven",
+    "hitstun": 20,
+    "hitstop": 12,
+    "relaunch": true
+  },
   "light": {
     "code": "li",
     "onHit": "reel_light",

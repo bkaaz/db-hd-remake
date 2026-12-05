@@ -170,6 +170,18 @@ export function withReach(file: StatesFile, states: Record<string, StateDef>, an
 }
 
 /**
+ * The launch `reaction` throws him up with: one driven down into the floor
+ * is off it at once, so it is the flight of the reaction he bounces into
+ * (`driven` → `driven_up`, the bounce's knockback).
+ */
+function flownLaunch(states: Record<string, StateDef>, reaction: string): StateDef["launch"] {
+  const launch = states[reaction]?.launch;
+  if (!launch || (launch[1] ?? 0) <= 0) return launch;
+  const off = states[reaction].transitions?.find((t) => t.when === "landed")?.to;
+  return off === undefined ? undefined : states[off]?.launch;
+}
+
+/**
  * Px past A1's reach the line's last blow throws him, from where it lands —
  * below 0, a finished rush leaves him in reach of a new one rather than in
  * neutral (audit 2026-11-29, §10.2). The flight is its reaction's launch on
@@ -178,7 +190,7 @@ export function withReach(file: StatesFile, states: Record<string, StateDef>, an
 export function thrownPast(attacker: Side, defender: Side, line: readonly string[], baseHitstun: number, gravity: number): number | null {
   const links = rushReach(attacker, defender, line, baseHitstun);
   const last = attacker.states.states[line[line.length - 1]];
-  const launch = defender.states.states[last?.onHit ?? ""]?.launch;
+  const launch = flownLaunch(defender.states.states, last?.onHit ?? "");
   if (links.length === 0 || !launch || gravity <= 0) return null;
   const [vx, vy] = launch.map((v) => Math.abs(v ?? 0));
   const flight = vx * ((2 * vy) / gravity);

@@ -3,7 +3,7 @@ import { beamFrom, beamOf } from "./beam";
 import { chainLinks, framesOf, type Link } from "./chains";
 import type { ShakeDef } from "../camera/shake";
 import type { HitLightKind } from "./hitLight";
-import type { Hop } from "./smashCharge";
+import { hopFrom, landing, type Hop } from "./hop";
 import { withHitTypes } from "./hitTypes";
 import { aimed, aimsIn, bare, closeIn, KI_CHARGE, restIn, throwIn, type Aim } from "./rushEntries";
 import { activeEndOf, startupOf, type AnimSteps } from "./swing";
@@ -28,6 +28,8 @@ export const ENDERS = ["smash_1", "smash_2", "smash_3"] as const;
  * not picked, A1 is thrown at any range.
  */
 export const CLOSE = "rush_1_close";
+/** Frames before its blow a rush blow's hop leaves the floor: up as the blow comes out. */
+const HOP_LEAD = 3;
 
 /** Whether `name` is one of Attack's blows of the rush, A1–A6 or the close A1: what pays its attacker ki on landing. */
 export const isRushBlow = (name: string): boolean => (RUSH as readonly string[]).includes(name) || name === CLOSE;
@@ -50,6 +52,8 @@ export interface Pick {
   lunge?: number;
   /** The shove its reaction takes, px a frame, − back: Gohan's A5 sending him off for A6 to dash after (owner, 2026-12-01). */
   pushes?: number;
+  /** Off the floor on the blow, from his wind-up's last frames, landing as a jump does: Piccolo's A6 (owner, 2026-12-05). */
+  hop?: Hop;
 }
 /** A slot not picked is not in the rush: Attack's line stops at its first gap. */
 export type Picks = Partial<Record<Slot, Pick>>;
@@ -195,7 +199,7 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
   const line = gap === -1 ? [...RUSH] : RUSH.slice(0, gap);
   const enders = ENDERS.filter((e) => picks[e]);
   const make = (slot: Slot, base: StateDef, type: string | undefined, exits: Transition[]) => {
-    const { anim, type: picked, lunge, pushes } = picks[slot]!;
+    const { anim, type: picked, lunge, pushes, hop } = picks[slot]!;
     const startup = startupOf(anims[anim]);
     // the pick's push is its slot's alone: not handed to the slot after, made from this one
     const { cancelBy: _old, velAt: own, holdStep: _held, holdFrames: _until, rests: _rest, pushes: _push, ...rest } = base;
@@ -211,9 +215,10 @@ export function withRush(file: StatesFile, anims: Record<string, BlowAnim>, base
       ...(velAt && { velAt }),
       ...(pushes !== undefined && { pushes }),
       ...(cancels && { cancelBy: framesOf(anims[anim]) }),
+      ...(hop && hopFrom(hop, 0, Math.max(0, startup - HOP_LEAD))),
       rests: ATTACK_REST,
       restsAs: "rush",
-      transitions: exits,
+      transitions: hop ? landing(exits) : exits,
     };
   };
   // the ways on that time each window: Attack down the line, and off every

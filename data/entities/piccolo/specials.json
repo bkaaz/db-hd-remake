@@ -82,7 +82,7 @@
         "!held:up",
         "pressed:blast"
       ],
-      "to": "gekiretsudokan"
+      "to": "yuudoh"
     },
     {
       "from": [
@@ -772,7 +772,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 32,
+      "damage": 22,
       "transitions": [
         {
           "when": [
@@ -792,7 +792,9 @@
           "when": "animEnd",
           "to": "high_mystic_2"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "high_mystic"
     },
     "gekiretsudokan": {
       "anim": "mbd",
@@ -1667,7 +1669,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 32,
+      "damage": 22,
       "transitions": [
         {
           "when": [
@@ -1699,7 +1701,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 32,
+      "damage": 22,
       "transitions": [
         {
           "when": [

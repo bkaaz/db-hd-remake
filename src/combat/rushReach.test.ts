@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StatesFile } from "../entity/states";
-import { rushReach, withReach, type ReachAnim } from "./rushReach";
+import { rushReach, thrownPast, withReach, type ReachAnim } from "./rushReach";
 
 const hurt = { type: "hurt", x: -10, w: 20 };
 /** A blow: 4 frames of wind-up, its box `reach` px ahead for 4, then 8 of stance. */
@@ -70,5 +70,27 @@ describe("withReach", () => {
     const states = { ...f.states };
     withReach(f, states, anims, line, 26);
     expect(states.rush_1.velAt).toEqual([[0, 0.5], [4, 0.5]]);
+  });
+});
+
+describe("thrownPast", () => {
+  /** The line with its last blow sending him into `reaction`, and the reactions a bounce needs. */
+  function thrown(reaction: string): StatesFile {
+    const f = file();
+    f.states.rush_2.onHit = reaction;
+    f.states.blown = { anim: "stand", launch: [-5, -5] };
+    f.states.driven = { anim: "stand", launch: [-3, 3.5], transitions: [{ when: "landed", to: "driven_up" }] };
+    f.states.driven_up = { anim: "stand", launch: [-5, -5] };
+    f.states.sunk = { anim: "stand", launch: [-3, 3.5] };
+    return f;
+  }
+  const past = (reaction: string) => thrownPast({ states: thrown(reaction), anims }, { states: thrown(reaction), anims }, line, 26, 0.5);
+
+  it("counts a blow that drives him into the floor as the flight he bounces off it into", () => {
+    expect(past("driven")).toBe(past("blown"));
+  });
+
+  it("has nothing to count for one driven down with no bounce", () => {
+    expect(past("sunk")).toBeNull();
   });
 });
