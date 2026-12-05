@@ -58,6 +58,12 @@ describe("his beam", () => {
     expect([made.states.arm.boosts, made.states.kame.boosts?.frames]).toEqual([undefined, 32]);
   });
 
+  it("charges on past a let-go by Ki no longer held, ahead of its release (Buu's Energy Sphere)", () => {
+    const early = { when: ["frames:20", "!held:blast"], to: "go_s" };
+    const buu = { ...file.states, kame: { ...file.states.kame, transitions: [early, ...file.states.kame.transitions!] } };
+    expect(chargeOf(buu, "kame")).toEqual({ states: ["kame", "kame_2"], frames: 32 });
+  });
+
   it("is the same made again over itself", () => {
     expect(withBeam(withBeam(file))).toEqual(withBeam(file));
   });

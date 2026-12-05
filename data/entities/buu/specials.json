@@ -447,14 +447,13 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 20,
+      "damage": 30,
       "transitions": [
         {
           "when": "animEnd",
           "to": "idle"
         }
-      ],
-      "rests": 30
+      ]
     },
     "putty_uppercut": {
       "anim": "mb7",
@@ -582,21 +581,25 @@
       "transitions": [
         {
           "when": [
-            "animEnd",
+            "frames:12",
             "!held:blast"
           ],
           "to": "energy_sphere_go_s"
         },
         {
           "when": [
-            "animEnd",
+            "frames:12",
             "released:blast"
           ],
           "to": "energy_sphere_go_s"
         },
         {
-          "when": "animEnd",
+          "when": "frames:12",
           "to": "energy_sphere_3"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
         }
       ]
     },
@@ -641,21 +644,25 @@
       "transitions": [
         {
           "when": [
-            "animEnd",
+            "frames:12",
             "!held:blast"
           ],
           "to": "energy_sphere_go_m"
         },
         {
           "when": [
-            "animEnd",
+            "frames:12",
             "released:blast"
           ],
           "to": "energy_sphere_go_m"
         },
         {
-          "when": "animEnd",
+          "when": "frames:12",
           "to": "energy_sphere_4"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
         }
       ]
     },
@@ -706,10 +713,15 @@
       },
       "transitions": [
         {
-          "when": "animEnd",
+          "when": "frames:12",
           "to": "energy_sphere_go_l"
+        },
+        {
+          "when": "animEnd",
+          "to": "idle"
         }
-      ]
+      ],
+      "charging": true
     },
     "disk_tackle": {
       "anim": "mb2",
@@ -731,7 +743,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "heavy",
-      "damage": 40,
+      "damage": 22,
       "transitions": [
         {
           "when": "connected",
@@ -742,7 +754,8 @@
           "to": "idle"
         }
       ],
-      "catches": true
+      "catches": true,
+      "rests": 30
     },
     "slashdown_blast": {
       "anim": "md2",

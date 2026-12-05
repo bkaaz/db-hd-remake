@@ -15,7 +15,8 @@ const ASKED = ["held:fwd", "!held:down", "!held:up", "pressed:blast"].join();
 const BAR = 10;
 
 const words = (t: Transition): string[] => [t.when].flat();
-const letGo = (t: Transition) => words(t).includes("released:blast");
+/** Ki let go of: released in the pose, or no longer held as it ends — Buu's, let go during the wind-up. */
+const letGo = (t: Transition) => words(t).includes("released:blast") || words(t).includes("!held:blast");
 const boosting = (t: Transition) => words(t)[0] === "held:boost";
 
 /** The state forward + Ki starts standing, none where he has no such way in. */

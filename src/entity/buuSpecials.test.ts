@@ -18,7 +18,7 @@ describe("Buu's Earth Stab", () => {
 describe("Buu's Disk Tackle", () => {
   it("is a command on the ground, whichever area of the table holds its row", () => {
     expect(commands.filter((c) => c.move === "b2").map((c) => c.where)).toEqual(["ground"]);
-    expect(states.idle.transitions?.some((t) => t.when === "command:b2" && t.to === "disk_tackle")).toBe(true);
+    expect(states.idle.transitions?.some((t) => [t.when].flat()[0] === "command:b2" && t.to === "disk_tackle")).toBe(true);
   });
 
   it("springs back from a blow that connects, at frame 8 of 1a ($10:D85F)", () => {
@@ -61,8 +61,11 @@ describe("Buu's Floater, between its two poses", () => {
 
 describe("Buu's Energy Sphere", () => {
   it("goes on a stage up only while A is held, and lets the ball go once it has let go", () => {
-    expect(states.energy_sphere_2.transitions?.map((t) => t.to)).toEqual(["energy_sphere_go_s", "energy_sphere_go_s", "energy_sphere_3"]);
-    expect(states.energy_sphere_4.transitions?.map((t) => t.to)).toEqual(["energy_sphere_go_l"]);
+    // RB's way first, computed (combat/beam.ts); the last, idle, never taken while the pose is held
+    const timed = (name: string) => states[name].transitions?.filter((t) => [t.when].flat().some((w) => w.startsWith("frames:"))).map((t) => t.to);
+    expect(timed("energy_sphere_2")).toEqual(["energy_sphere_go_s", "energy_sphere_go_s", "energy_sphere_3"]);
+    expect(timed("energy_sphere_4")).toEqual(["energy_sphere_go_l"]);
+    expect(states.energy_sphere_2.boosts?.frames).toBe(36);
   });
 });
 
