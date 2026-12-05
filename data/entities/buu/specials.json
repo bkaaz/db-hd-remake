@@ -1489,7 +1489,10 @@
       },
       "transitions": [
         {
-          "when": "shotLanded",
+          "when": [
+            "shotLanded",
+            "!frames:20"
+          ],
           "to": "energy_sphere_landed"
         },
         {
@@ -1538,7 +1541,10 @@
       },
       "transitions": [
         {
-          "when": "shotLanded",
+          "when": [
+            "shotLanded",
+            "!frames:20"
+          ],
           "to": "energy_sphere_landed"
         },
         {
@@ -1594,7 +1600,10 @@
       },
       "transitions": [
         {
-          "when": "shotLanded",
+          "when": [
+            "shotLanded",
+            "!frames:20"
+          ],
           "to": "energy_sphere_landed"
         },
         {

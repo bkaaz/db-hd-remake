@@ -69,8 +69,12 @@ describe("Buu's Energy Sphere", () => {
   });
 
   it("ends without its throw where the ball landed close, held or thrown (owner, 2026-12-05)", () => {
-    for (const name of ["energy_sphere_2", "energy_sphere_3", "energy_sphere_4", "energy_sphere_go_s", "energy_sphere_go_m", "energy_sphere_go_l"]) {
+    for (const name of ["energy_sphere_2", "energy_sphere_3", "energy_sphere_4"]) {
       expect(states[name].transitions?.find((t) => t.when === "shotLanded")?.to).toBe("energy_sphere_landed");
+    }
+    // thrown, only before the arm goes forward — 20 counts the hit's pause, landed by 9: after, the throw plays out, or the arm would rise again
+    for (const name of ["energy_sphere_go_s", "energy_sphere_go_m", "energy_sphere_go_l"]) {
+      expect(states[name].transitions?.find((t) => [t.when].flat()[0] === "shotLanded")).toEqual({ when: ["shotLanded", "!frames:20"], to: "energy_sphere_landed" });
     }
   });
 });

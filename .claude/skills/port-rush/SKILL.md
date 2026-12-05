@@ -91,6 +91,11 @@ The in-game rush panel shows the picks as a line to paste
 - **A ball forming at his hands** (`endsWithMove`) is his move's: it plays
   through RB, a landing of it ends his move (`shotLanded`), the shot of its
   name throws it — Mr. Buu's Mightiness Bomber.
+- **A beam's charge stepping by `animEnd` gets no RB**: the boost times
+  the charge in `frames:N` and finds nothing else — write it so (Buu's
+  Energy Sphere, 12 a level).
+- **A pose with no hit box in the cartridge cannot strike**, however it
+  looks: check the boxes before offering it (Buu's 144).
 - **A Smash off the floor lands as a jump does** (a charge's `hop`): high
   enough to read, its last pose held until he lands.
 - **A beam's head comes out at his hands** (36 px, Goku's): only the head
