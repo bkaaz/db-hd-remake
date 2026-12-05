@@ -34,7 +34,7 @@
       "type": "stagger"
     },
     "smash_3": {
-      "anim": "b_upper",
+      "anim": "m91",
       "type": "high"
     }
   },
@@ -52,7 +52,7 @@
     },
     {
       "ender": "smash_3",
-      "stopOn": 0
+      "stopOn": 1
     },
     {
       "ender": "smash",
@@ -65,5 +65,5 @@
       }
     }
   ],
-  "back": "sliding_headbutt"
+  "back": "rolling_thunder"
 }

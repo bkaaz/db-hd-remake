@@ -116,7 +116,10 @@
       "turn": true,
       "transitions": [
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -144,10 +147,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -293,16 +293,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "idle"
         },
@@ -373,7 +373,10 @@
       "turn": true,
       "transitions": [
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -401,10 +404,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -550,16 +550,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "walk_fwd"
         },
@@ -626,7 +626,10 @@
       "turn": true,
       "transitions": [
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -654,10 +657,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -803,16 +803,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "walk_back"
         },
@@ -884,7 +884,10 @@
           "to": "guard_low"
         },
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -912,10 +915,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -1010,16 +1010,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "crouch_down"
         },
@@ -1053,7 +1053,10 @@
           "to": "guard_low"
         },
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -1081,10 +1084,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -1179,16 +1179,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "crouch"
         },
@@ -1215,7 +1215,10 @@
           "to": "crouch_down"
         },
         {
-          "when": "command:b4",
+          "when": [
+            "command:b4",
+            "!resting:rolling_thunder"
+          ],
           "to": "rolling_thunder"
         },
         {
@@ -1243,10 +1246,7 @@
           "to": "sender_a0"
         },
         {
-          "when": [
-            "command:a5",
-            "!resting:sliding_headbutt"
-          ],
+          "when": "command:a5",
           "to": "sliding_headbutt"
         },
         {
@@ -1340,16 +1340,16 @@
             "held:back",
             "!held:up",
             "pressed:smash",
-            "!resting:sliding_headbutt"
+            "!resting:rolling_thunder"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
             "held:back",
             "!held:up",
             "pressed:smash",
-            "resting:sliding_headbutt"
+            "resting:rolling_thunder"
           ],
           "to": "stand_up"
         },
@@ -1610,7 +1610,9 @@
           "when": "landed",
           "to": "land"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "jump_y": {
       "anim": "m96",
@@ -1869,7 +1871,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -1955,7 +1957,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -2041,7 +2043,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -4327,9 +4329,7 @@
           "when": "animEnd",
           "to": "move_a6"
         }
-      ],
-      "rests": 30,
-      "restsAs": "sliding_headbutt"
+      ]
     },
     "sender_a0": {
       "sends": "side",
@@ -5130,9 +5130,7 @@
           "to": "idle"
         }
       ],
-      "behind": true,
-      "rests": 30,
-      "restsAs": "sliding_headbutt"
+      "behind": true
     },
     "ghost_kamikaze": {
       "anim": "mad",
@@ -5241,13 +5239,15 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "halt",
-      "damage": 19,
+      "damage": 4,
       "transitions": [
         {
           "when": "animEnd",
           "to": "rolling_thunder_2"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "rolling_thunder_2": {
       "anim": "mb4_2",
@@ -5259,13 +5259,15 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "halt",
-      "damage": 19,
+      "damage": 4,
       "transitions": [
         {
           "when": "animEnd",
           "to": "rolling_thunder_3"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "rolling_thunder_3": {
       "anim": "mb4_3",
@@ -5283,11 +5285,11 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "halt",
-      "damage": 19,
+      "damage": 4,
       "transitions": [
         {
           "when": [
-            "frames:17",
+            "frames:13",
             "within:48"
           ],
           "to": "rolling_thunder_4"
@@ -5301,7 +5303,9 @@
         "fx": "dust",
         "every": 4,
         "from": 17
-      }
+      },
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "rolling_thunder_4": {
       "anim": "mb4_4",
@@ -5315,7 +5319,9 @@
           "when": "animEnd",
           "to": "rolling_thunder_5"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "rolling_thunder_5": {
       "anim": "mb4_5",
@@ -5337,7 +5343,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 25,
+      "damage": 12,
       "transitions": [
         {
           "when": "landed",
@@ -5347,7 +5353,9 @@
           "when": "animEnd",
           "to": "rolling_thunder_6"
         }
-      ]
+      ],
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "rolling_thunder_6": {
       "anim": "mb4_6",
@@ -5356,7 +5364,7 @@
       "hitSound": "hit_09",
       "blockSound": "block_17",
       "type": "high",
-      "damage": 25,
+      "damage": 12,
       "transitions": [
         {
           "when": "landed",
@@ -5367,7 +5375,9 @@
           "to": "jump_fall_attacked"
         }
       ],
-      "sameSwing": true
+      "sameSwing": true,
+      "rests": 30,
+      "restsAs": "rolling_thunder"
     },
     "volleyball": {
       "anim": "mae",
@@ -5592,9 +5602,7 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ],
-      "rests": 30,
-      "restsAs": "sliding_headbutt"
+      ]
     },
     "move_aa": {
       "anim": "maa",
@@ -6171,7 +6179,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -6257,7 +6265,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -6337,7 +6345,7 @@
             "!held:up",
             "pressed:smash"
           ],
-          "to": "sliding_headbutt"
+          "to": "rolling_thunder"
         },
         {
           "when": [
@@ -6484,7 +6492,7 @@
       }
     },
     "smash_3": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
@@ -6543,8 +6551,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:8",
+            "!frames:10",
             "held:smash",
             "combo"
           ],
@@ -6552,8 +6560,8 @@
         },
         {
           "when": [
-            "frames:4",
-            "!frames:6",
+            "frames:8",
+            "!frames:10",
             "held:smash"
           ],
           "to": "smash_3_charge_0"
@@ -7349,13 +7357,13 @@
       ]
     },
     "smash_3_charge_0": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "holdStep": 0,
+      "holdStep": 1,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7365,19 +7373,19 @@
           "to": "smash_3_lv0"
         },
         {
-          "when": "frames:6",
+          "when": "frames:2",
           "to": "smash_3_charge_1"
         }
       ]
     },
     "smash_3_charge_1": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "holdStep": 0,
+      "holdStep": 1,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7398,13 +7406,13 @@
       ]
     },
     "smash_3_charge_1_combo": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "holdStep": 0,
+      "holdStep": 1,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7426,13 +7434,13 @@
       "holdsStun": true
     },
     "smash_3_charge_2": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "holdStep": 0,
+      "holdStep": 1,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7453,16 +7461,16 @@
           "to": "smash_3_charge_3"
         }
       ],
-      "stunsAtLeast": 9
+      "stunsAtLeast": 6
     },
     "smash_3_charge_3": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
       ],
       "turn": false,
-      "holdStep": 0,
+      "holdStep": 1,
       "damage": 0,
       "braces": 5,
       "charging": true,
@@ -7480,7 +7488,7 @@
       ]
     },
     "smash_3_lv0": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
@@ -7545,7 +7553,7 @@
       "opensChase": true
     },
     "smash_3_lv1": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
@@ -7610,7 +7618,7 @@
       "opensChase": true
     },
     "smash_3_lv2": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
@@ -7676,7 +7684,7 @@
       "opensChase": true
     },
     "smash_3_lv3": {
-      "anim": "b_upper",
+      "anim": "m91",
       "vel": [
         0,
         0
