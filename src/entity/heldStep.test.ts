@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StateDef } from "./states";
-import { playedFrames, staysOnStep } from "./heldStep";
+import { heldTurn, playedFrames, staysOnStep } from "./heldStep";
 
 const POSE: StateDef = { anim: "pose", holdStep: 2, transitions: [] };
 
@@ -27,6 +27,13 @@ describe("staysOnStep", () => {
 
   it("holds step 0 as any other", () => {
     expect(staysOnStep({ ...POSE, holdStep: 0 }, 0, 1)).toBe(true);
+  });
+});
+
+describe("heldTurn", () => {
+  it("goes back to the first of the steps it plays over, and stays on the held one with none", () => {
+    expect(heldTurn({ holdStep: 2, holdFrom: 1 }, 2)).toBe(1);
+    expect(heldTurn({ holdStep: 2 }, 2)).toBe(2);
   });
 });
 

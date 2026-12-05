@@ -92,9 +92,10 @@ export interface Charged {
   /**
    * His own drive on the blow's pose in place of the ender's, by level, and it
    * stops where the blow lands: Mr. Buu's S1, the Planet Attack's flight head
-   * first, longer the more it is charged (owner, 2026-12-05).
+   * first, longer the more it is charged (owner, 2026-12-05). `cycles`: the
+   * blow's poses play over in turn through it, not its last held — 140 and 141.
    */
-  lunge?: { hold: number[]; speed: number[] };
+  lunge?: { hold: number[]; speed: number[]; cycles?: boolean };
 }
 
 /** Section file `rush.json`: the rush the owner accepted, all `npm run states` needs to make it. No `step`, `DEFAULT_STEP`. */

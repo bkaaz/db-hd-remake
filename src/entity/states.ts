@@ -717,6 +717,8 @@ export interface StateDef {
   holdStep?: number;
   /** Let go of that step on this frame of the state, for a hold that ends: Psychic Lift's rise. */
   holdFrames?: number;
+  /** While it holds, the steps from this one to `holdStep` play over in turn: Mr. Buu's Planet Attack, 140 and 141 through its flight. */
+  holdFrom?: number;
   /** Its animation from the top though the state before played the same one: a script that goes round ($10:D155). */
   fromTop?: boolean;
   /** The script's sounds stay silent here: Buu's charge says its line once, though its script goes round (recorded). */
@@ -1021,6 +1023,8 @@ export interface Signals {
   restingFrom?: string;
   /** The ball of this entity's `finale` has reached the floor, this state. */
   ballLanded?: boolean;
+  /** A bolt of his that lives through his move alone has landed, this state: Mr. Buu's ball forming at his hands (`shotLanded`). */
+  shotLanded?: boolean;
   /** This entity's `finale` is over — the white gone — this state. */
   finaleDone?: boolean;
   /** Health left — what `health:N` (N or less) asks: an ultimate opens below a red bar. */
@@ -1117,6 +1121,7 @@ export const TRIGGERS = [
   "arrived",
   "freed",
   "ballLanded",
+  "shotLanded",
   "finaleDone",
 ] as const;
 
@@ -1282,6 +1287,9 @@ function evaluate(trigger: string, input: InputSnapshot, signals: Signals): bool
       break;
     case "ballLanded":
       value = signals.ballLanded === true;
+      break;
+    case "shotLanded":
+      value = signals.shotLanded === true;
       break;
     case "finaleDone":
       value = signals.finaleDone === true;

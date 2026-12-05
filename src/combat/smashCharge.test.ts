@@ -216,6 +216,13 @@ describe("withCharge on S1", () => {
     expect(s1.states.smash_1_lv3.stopsOnContact).toBeUndefined();
   });
 
+  it("plays the blow's poses over in turn through its drive where it cycles", () => {
+    const knee = { s3: { steps: [{ dur: 4 }, { dur: 6, boxes: [hit] }, { dur: 6, boxes: [hit] }, { dur: 4 }] } };
+    const cycled = withCharge(s1File, knee, "smash_1", { lunge: { hold: [4, 10, 15, 20], speed: [6, 6, 6, 6], cycles: true } });
+    expect(cycled.states.smash_1_lv3).toMatchObject({ holdStep: 2, holdFrom: 1 });
+    expect(withCharge(s1File, knee, "smash_1").states.smash_1_lv3.holdFrom).toBeUndefined();
+  });
+
   it("holds the blow's last pose where it has more than one, the knee at its highest", () => {
     const knee = { s3: { steps: [{ dur: 4 }, { dur: 6, boxes: [hit] }, { dur: 6, boxes: [hit] }, { dur: 4 }] } };
     const kneed = withCharge(s1File, knee, "smash_1");

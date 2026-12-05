@@ -36,7 +36,7 @@ export function beamFrom(beam: string): Transition {
 export function chargeOf(states: Record<string, StateDef>, beam: string): { states: string[]; frames: number } {
   const held: string[] = [];
   let frames = 0;
-  for (let name: string | undefined = beam; name && !held.includes(name); ) {
+  for (let name: string | undefined = windUp(states, beam); name && !held.includes(name); ) {
     const ways: Transition[] = states[name]?.transitions ?? [];
     if (!ways.some(letGo) && !states[name]?.charging) break;
     held.push(name);
@@ -48,6 +48,22 @@ export function chargeOf(states: Record<string, StateDef>, beam: string): { stat
   return { states: held, frames };
 }
 
+/**
+ * The first state of the beam Ki may be let go of in, past a wind-up that
+ * leads on by itself — Mr. Buu's Mightiness Bomber, its arm drawn back first.
+ */
+function windUp(states: Record<string, StateDef>, beam: string): string {
+  const seen = new Set<string>();
+  let name = beam;
+  while (!seen.has(name)) {
+    seen.add(name);
+    const ways: Transition[] = states[name]?.transitions ?? [];
+    if (ways.some(letGo) || states[name]?.charging || ways.length !== 1 || words(ways[0]).join() !== "animEnd") return name;
+    name = ways[0].to;
+  }
+  return name;
+}
+
 /** `file` with his beam's charge marked and boosted: RB at its start plays it to the top, or lets the least go at once without the ki. */
 export function withBeam(file: StatesFile): StatesFile {
   const beam = beamOf(file.states);
@@ -57,9 +73,10 @@ export function withBeam(file: StatesFile): StatesFile {
   if (charge.frames === 0) return file;
   const states = { ...file.states };
   for (const name of charge.states) states[name] = { ...states[name], charging: true };
-  const first = states[beam];
+  const start = charge.states[0];
+  const first = states[start];
   const least = (first.transitions ?? []).find(letGo)!.to;
-  states[beam] = {
+  states[start] = {
     ...first,
     boosts: { hold: "blast", frames: charge.frames, bar: BAR, needs: BAR },
     transitions: [{ when: ["held:boost", `!ki:${BAR}`], to: least }, ...(first.transitions ?? []).filter((t) => !boosting(t))],

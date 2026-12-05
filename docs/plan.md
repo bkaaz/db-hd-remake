@@ -76,6 +76,10 @@ is beside each.
   it costs, what it gains, how it is answered), and quick, so neither player
   waits out an animation. To think through with the owner first.
 
+- **Damage balanced across fighters** (owner, 2026-12-05): roughly even, not
+  the cartridge's — the beams' levels, the shots, back + Ki and the specials
+  still carry what the ROM gave and differ from fighter to fighter
+  (`npm run blows -- <name>`, `data/spawns/`).
 - **A fighter's character as parameters** of the common states (walk, dash,
   jump, gravity, the get-up frame) in place of the same number overridden in
   several states — when tuning them gets in the way.

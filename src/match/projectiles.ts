@@ -8,7 +8,7 @@ import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
 import { keepAround } from "./around";
-import { leftMove, movesHeld } from "./thrownIn";
+import { framesPlayed, leftMove, movesHeld } from "./thrownIn";
 
 /** No edge holds a bolt back: it is gone once it strays too far (`objectGone`). */
 const ANYWHERE: Bounds = { min: -Infinity, max: Infinity };
@@ -208,7 +208,9 @@ export class Projectiles {
     // oldest first, as the original's slots: of Kakusan's three, the first to be put out strikes first
     for (const shot of [...this.live]) {
       const { name, bolt, foe, owner, companions, kept, onHands, firedIn, beam, ride, thrownIn } = shot;
-      if (!paused || bolt.throughPause) {
+      // a boost stills every bolt but what lives through his move alone: it grows and goes as fast as his charge (Mr. Buu's Mightiness Bomber, owner 2026-12-05)
+      const steps = framesPlayed(paused, bolt.throughPause, !!thrownIn, owner.boosted);
+      for (let i = 0; i < steps; i++) {
         bolt.aimAt(foe.y);
         bolt.update(NO_INPUT, null, ANYWHERE);
       }
@@ -218,13 +220,15 @@ export class Projectiles {
         bolt.x = owner.x + ride.ahead * owner.facing;
         bolt.y = bolt.groundY = owner.y + ride.down;
       }
-      if (!paused) for (const c of companions) c.update(NO_INPUT, null, ANYWHERE);
+      for (let i = 0; i < framesPlayed(paused, false, !!thrownIn, owner.boosted); i++) for (const c of companions) c.update(NO_INPUT, null, ANYWHERE);
       for (const [c, around] of kept) keepAround(c, bolt, around, this.scale);
       this.keepOnHands(shot, owner, onHands, firedIn);
       // the thrower draws the band to it, if its state has one (combat/band.ts)
       if (beam) owner.beamReaches(bolt.x);
-      const met = halted ? null : landBlow(bolt, foe, impact);
+      // one that lives through his move strikes through his boost, as it grows: the boost's end would throw his shot after it
+      const met = halted && !(thrownIn && owner.boosted > 0) ? null : landBlow(bolt, foe, impact);
       if (met) halted = true;
+      if (met && thrownIn) owner.landedShot();
       if (met) hits.push({ result: met, foe });
       // countered, the shot flies on at no one, and the shooter stops for the counter's pause, then is held by it
       if (met?.countered) owner.freeze(foe.counterPause);

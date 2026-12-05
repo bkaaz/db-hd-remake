@@ -19,3 +19,15 @@ export function movesHeld(endsWithMove: true | readonly string[], throwerAnim: s
 export function leftMove(moves: readonly string[], throwerAnim: string): boolean {
   return !moves.includes(moveOfAnim(throwerAnim));
 }
+
+/**
+ * Frames a bolt plays this frame of the fight. A pause stills it, unless it
+ * flies through pauses; a boost stills every bolt but one held up by its
+ * thrower's move, which keeps up with his charge — Mr. Buu's ball forming at
+ * his hands grows and goes as fast, rather than waiting beside the one he
+ * throws (owner, 2026-12-05).
+ */
+export function framesPlayed(paused: boolean, throughPause: boolean, heldUp: boolean, ownerBoosted: number): number {
+  if (!paused || throughPause) return 1;
+  return heldUp ? ownerBoosted : 0;
+}

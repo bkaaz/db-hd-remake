@@ -51,6 +51,13 @@ describe("his beam", () => {
     expect(made.states.kame.transitions?.[0]).toEqual({ when: ["held:boost", "!ki:10"], to: "go_s" });
   });
 
+  it("charges past a wind-up that leads on by itself, boosted where the charge begins (Mr. Buu's Mightiness Bomber)", () => {
+    const wound: StatesFile = { ...file, states: { ...file.states, idle: { anim: "i", transitions: [{ when: fwdKi, to: "arm" }] }, arm: { anim: "a", transitions: [{ when: "animEnd", to: "kame" }] } } };
+    expect(chargeOf(wound.states, "arm")).toEqual({ states: ["kame", "kame_2"], frames: 32 });
+    const made = withBeam(wound);
+    expect([made.states.arm.boosts, made.states.kame.boosts?.frames]).toEqual([undefined, 32]);
+  });
+
   it("is the same made again over itself", () => {
     expect(withBeam(withBeam(file))).toEqual(withBeam(file));
   });

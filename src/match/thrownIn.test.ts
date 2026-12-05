@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leftMove, moveOfAnim, movesHeld } from "./thrownIn";
+import { framesPlayed, leftMove, moveOfAnim, movesHeld } from "./thrownIn";
 
 describe("thrownIn", () => {
   it("reads the move from an exported animation and its parts", () => {
@@ -14,5 +14,13 @@ describe("thrownIn", () => {
   it("keeps Final Flash's head through ac and its hold b5 ($0F:BE66)", () => {
     const moves = movesHeld(["ac", "b5"], "mac_2");
     expect([leftMove(moves, "mb5"), leftMove(moves, "mac_2"), leftMove(moves, "m00")]).toEqual([false, false, true]);
+  });
+
+  it("stills a bolt in a pause, but one held up by his move keeps up with his boost", () => {
+    expect(framesPlayed(false, false, true, 0)).toBe(1);
+    expect(framesPlayed(true, true, false, 0)).toBe(1);
+    expect(framesPlayed(true, false, false, 4)).toBe(0);
+    expect(framesPlayed(true, false, true, 4)).toBe(4);
+    expect(framesPlayed(true, false, true, 0)).toBe(0);
   });
 });

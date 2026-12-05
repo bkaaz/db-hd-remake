@@ -5252,6 +5252,17 @@
       "transitions": [
         {
           "when": [
+            "held:boost",
+            "!ki:10"
+          ],
+          "to": "mightiness_go_s"
+        },
+        {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
+        {
+          "when": [
             "frames:16",
             "!spawnEnd",
             "released:blast"
@@ -5270,6 +5281,13 @@
           "to": "idle"
         }
       ],
+      "charging": true,
+      "boosts": {
+        "hold": "blast",
+        "frames": 70,
+        "bar": 10,
+        "needs": 10
+      },
       "damage": 0
     },
     "mightiness_bomber_3": {
@@ -5290,6 +5308,10 @@
       },
       "transitions": [
         {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
+        {
           "when": [
             "frames:23",
             "!spawnEnd",
@@ -5309,6 +5331,7 @@
           "to": "idle"
         }
       ],
+      "charging": true,
       "damage": 0
     },
     "mightiness_bomber_4": {
@@ -5329,6 +5352,10 @@
       },
       "transitions": [
         {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
+        {
           "when": [
             "frames:31",
             "!spawnEnd"
@@ -5340,6 +5367,7 @@
           "to": "idle"
         }
       ],
+      "charging": true,
       "damage": 0
     },
     "mightiness_go_s": {
@@ -5820,6 +5848,20 @@
         }
       ]
     },
+    "mightiness_landed": {
+      "anim": "b_bomber_after",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ]
+    },
     "rush_4": {
       "anim": "b_hip",
       "vel": [
@@ -6160,6 +6202,7 @@
       },
       "holdStep": 2,
       "holdFrames": 24,
+      "holdFrom": 1,
       "velAt": [
         [
           10,
@@ -6421,6 +6464,7 @@
       "restsAs": "smash_1",
       "holdStep": 2,
       "holdFrames": 14,
+      "holdFrom": 1,
       "velAt": [
         [
           0,
@@ -6504,6 +6548,7 @@
       },
       "holdStep": 2,
       "holdFrames": 20,
+      "holdFrom": 1,
       "velAt": [
         [
           0,
@@ -6588,6 +6633,7 @@
       },
       "holdStep": 2,
       "holdFrames": 25,
+      "holdFrom": 1,
       "velAt": [
         [
           0,
@@ -6672,6 +6718,7 @@
       },
       "holdStep": 2,
       "holdFrames": 30,
+      "holdFrom": 1,
       "velAt": [
         [
           0,
@@ -6818,6 +6865,7 @@
       "blockSound": "block_17",
       "rests": 30,
       "restsAs": "smash_1",
+      "holdFrom": 1,
       "stopsOnContact": true,
       "paid": true,
       "appears": 9,
@@ -6970,6 +7018,7 @@
       "blockSound": "block_17",
       "rests": 30,
       "restsAs": "smash_1",
+      "holdFrom": 1,
       "stopsOnContact": true,
       "paid": true,
       "launches": {
@@ -7828,6 +7877,7 @@
       "blockSound": "block_17",
       "rests": 30,
       "restsAs": "smash_1",
+      "holdFrom": 1,
       "stopsOnContact": true,
       "paid": true,
       "launches": {

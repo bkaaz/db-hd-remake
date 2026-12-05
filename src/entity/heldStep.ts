@@ -9,6 +9,11 @@ export function staysOnStep(def: StateDef | undefined, step: number, elapsed: nu
   return def.holdFrames === undefined || elapsed < def.holdFrames;
 }
 
+/** The step shown next while `held` holds its step: the first of the steps it plays over (`holdFrom`), or the held one. */
+export function heldTurn(def: Pick<StateDef, "holdStep" | "holdFrom">, step: number): number {
+  return def.holdFrom !== undefined && def.holdFrom < step ? def.holdFrom : step;
+}
+
 /**
  * Frames a state plays its animation before it ends, its held step counted
  * to `holdFrames`: what a blow's recovery really is once a hold lengthens it.

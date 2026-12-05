@@ -48,7 +48,7 @@ interface Sending {
    * fast, raising dust: S1's kick stays out and slides further each level,
    * S2's a little way (owner, 2026-11-26).
    */
-  lunge?: { hold: readonly number[]; speed: readonly number[]; stops?: boolean };
+  lunge?: { hold: readonly number[]; speed: readonly number[]; stops?: boolean; cycles?: boolean };
   /**
    * He hops on the blow, `rise` up each level and `ahead` forward, a puff of
    * dust as he leaves the floor, and takes the opponent up with him, level
@@ -215,6 +215,7 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
     return {
       holdStep: lastBlow,
       holdFrames: until,
+      ...(sending.lunge.cycles && lastBlow > blowStep && { holdFrom: blowStep }),
       velAt: [[start, sending.lunge.speed[level]], [until, 0]],
       trail: { fx: "dust", every: DUST_EVERY, from: start, to: until },
       ...(sending.lunge.stops && { stopsOnContact: true }),

@@ -908,6 +908,20 @@ describe("freed", () => {
   });
 });
 
+describe("a shot of his move landed", () => {
+  it("leaves the charge where the ball at his hands struck, before any way on to the shot", () => {
+    const sm = new StateMachine({
+      initial: "charge",
+      states: {
+        charge: { anim: "idle", transitions: [{ when: "shotLanded", to: "after" }, { when: "frames:1", to: "shot" }] },
+        after: { anim: "idle" },
+        shot: { anim: "idle" },
+      },
+    } as never);
+    expect(sm.update(NONE, { ...QUIET, shotLanded: true })).toBe("after");
+  });
+});
+
 describe("a finale's news", () => {
   const waiting = {
     initial: "drop",

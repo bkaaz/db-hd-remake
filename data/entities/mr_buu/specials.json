@@ -1426,6 +1426,10 @@
       },
       "transitions": [
         {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
+        {
           "when": [
             "frames:16",
             "!spawnEnd",
@@ -1463,6 +1467,10 @@
         "state": "charge"
       },
       "transitions": [
+        {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
         {
           "when": [
             "frames:23",
@@ -1502,6 +1510,10 @@
       },
       "transitions": [
         {
+          "when": "shotLanded",
+          "to": "mightiness_landed"
+        },
+        {
           "when": [
             "frames:31",
             "!spawnEnd"
@@ -1512,7 +1524,8 @@
           "when": "animEnd",
           "to": "idle"
         }
-      ]
+      ],
+      "charging": true
     },
     "mightiness_go_s": {
       "anim": "mae_2",
@@ -2069,6 +2082,20 @@
       "turn": false,
       "holdStep": 26,
       "transitions": []
+    },
+    "mightiness_landed": {
+      "anim": "b_bomber_after",
+      "turn": false,
+      "vel": [
+        0,
+        0
+      ],
+      "transitions": [
+        {
+          "when": "animEnd",
+          "to": "idle"
+        }
+      ]
     }
   }
 }

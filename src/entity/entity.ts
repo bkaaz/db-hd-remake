@@ -1,7 +1,7 @@
 import { Container, Graphics, Sprite } from "pixi.js";
 import { aimSpeed, aimsOn } from "./aim";
 import { alsoFired } from "./alsoFired";
-import { staysOnStep } from "./heldStep";
+import { heldTurn, staysOnStep } from "./heldStep";
 import { blockOf } from "./block";
 import { Boost } from "./boost";
 import { Afterimage, APPEAR_FRAMES, dithered } from "../fx/dissolve";
@@ -1154,6 +1154,8 @@ export class Entity {
     const fires = this.fired;
     if (!fires) return null;
     this.fired = null;
+    // put out the frame the move's own bolt landed, after it: not thrown
+    if (this.shotLanded) return null;
     this.thrown++;
     const [small, large] = fires.size ?? [1, 1];
     const size = small + (large - small) * this.charge;
@@ -1210,6 +1212,16 @@ export class Entity {
   spawnAdded(): void {
     this.thrown++;
   }
+
+  /**
+   * A bolt that lives through his move alone has landed (`match/projectiles.ts`):
+   * the move's own shot is not thrown after it — Mr. Buu's ball forming at his
+   * hands strikes, and no second ball follows (owner, 2026-12-05).
+   */
+  landedShot(): void {
+    this.shotLanded = true;
+  }
+  private shotLanded = false;
 
   /** One of the things this entity threw has left the world. */
   spawnEnded(): void {
@@ -1796,6 +1808,7 @@ export class Entity {
     this.countered = false;
     this.freed = false;
     this.finaleSaid = { ballLanded: false, finaleDone: false };
+    this.shotLanded = false;
     this.clockHeld = false;
     this.landed = false;
     this.walled = false;
@@ -1916,11 +1929,15 @@ export class Entity {
       this.appearing--;
       this.applyFrame();
     }
+    this.boosted = 0;
     if (!this.boost) return this.step(input, opponent, bounds);
     const held = { ...NO_INPUT, holding: { ...NO_INPUT.holding, [this.boost.def.hold]: true } };
-    for (let steps = this.boost.take(); steps > 0 && this.boost; steps--) this.step(held, opponent, bounds);
+    for (let steps = this.boost.take(); steps > 0 && this.boost; steps--, this.boosted++) this.step(held, opponent, bounds);
     if (this.boost) this.foeFreeze = 1;
   }
+
+  /** Steps of his own a boost played this frame of the fight, none unboosted: what lives only through his move keeps up with it (`match/projectiles.ts`). */
+  boosted = 0;
 
   /**
    * A boost begins on entering the state its charge begins in, RB held and
@@ -2192,6 +2209,7 @@ export class Entity {
         freed: this.freed,
         restingFrom: this.attackRest.from,
         ...this.finaleSaid,
+        shotLanded: this.shotLanded,
         health: this.hp,
         ki: this.ki,
         spawnEnded: this.thrown === 0,
@@ -2436,7 +2454,11 @@ export class Entity {
     this.remaining -= 1;
     if (this.remaining > 0) return;
     if (this.heldToScript && this.currentStep()?.hold) return;
-    if (staysOnStep(this.sm?.def, this.stepIndex, this.stateFrames, this.swing.spent)) return;
+    if (staysOnStep(this.sm?.def, this.stepIndex, this.stateFrames, this.swing.spent)) {
+      this.stepIndex = heldTurn(this.sm!.def, this.stepIndex);
+      if (this.stepIndex !== this.sm!.def.holdStep) this.remaining = Math.max(1, this.currentStep()?.dur ?? 1);
+      return;
+    }
 
     this.stepIndex += 1;
     if (this.stepIndex >= this.anim.steps.length) {

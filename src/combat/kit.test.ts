@@ -81,7 +81,8 @@ describe.each(finished)("%s's kit", (name) => {
     const beam = beamOf(states.states)!;
     for (const blow of RUSH) expect(states.states[blow]?.transitions, blow).toContainEqual(beamFrom(beam));
     // one let go of at once, Freeza's Jubaku Ha, has nothing to boost (ADR 0097)
-    if (chargeOf(states.states, beam).frames > 0) expect(states.states[beam]?.boosts, `${beam}'s RB`).toBeDefined();
+    const charge = chargeOf(states.states, beam);
+    if (charge.frames > 0) expect(states.states[charge.states[0]]?.boosts, `${beam}'s RB`).toBeDefined();
   });
 
   it("swings his chases' blows and his counter before they strike", () => {
