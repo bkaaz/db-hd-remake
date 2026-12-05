@@ -69,14 +69,23 @@ hold for every fighter, not only one.
   pushes the attacker off with a wave around him — no timing, no damage, back
   to neutral, dear (ki or fatigue); the sure way out beside the counter's
   timed and cheaper one (`combat.md` §5).
-- **Shots meet, by strength** (owner, 2026-11-29/30): every shot has a
-  strength in hits — a small ball 1, a Kamehameha 3, say — and two that touch
-  take it off each other, rather than flying through (`match/projectiles.ts`):
-  1 against 1 both burst; a Kamehameha of 3 against a ball of 1 flies on at 2.
-  Small shots can wear a beam down, as Burst Limit's do. **To weigh when it is
-  taken up** (owner, 2026-11-30): is the strength left also how many times it
-  hits him — a Kamehameha worn to 2 hitting twice, not three times? The
-  simplest reading, and the clearest.
+- **Shots meet, by strength** (owner, 2026-11-29/30, 2026-12-05): two shots
+  that touch take strength off each other, rather than flying through
+  (`match/projectiles.ts`); Burst Limit's effect is the one wanted.
+  - **Strength from damage**, one rule for every shot: damage ÷ 16, rounded,
+    at least 1 — a ki blast (18) 1, the large one (32) 2, a Kamehameha's
+    levels (40, 60, 80) 3, 4 and 5 — so balancing damage moves it too, and a
+    field given by hand where the rule is wrong.
+  - **The strength left is the hits it lands**, the damage split over them:
+    a Kamehameha of 5 worn to 3 hits three times.
+  - **Seen and heard**: each point taken off is the hit sound, one after the
+    other, and both shots stop a moment where they met.
+  - **To check in Burst Limit** first (the owner's session, its findings to
+    `inspiration.md` in our words): how long both stop; whether the stronger
+    flies on smaller, slower or the same; whether a beam is worn by small
+    shots and how it shows; what a clash looks and sounds like; whether a
+    beam against a beam is the struggle at once; whether a shot meets a
+    field, a melee blow or one's own.
 - **A beam struggle** (owner, 2026-11-30): two beams that meet, pushed against
   each other — far off, after shots meeting.
 - **The chase on two buttons** (owner, 2026-11-28, to think over): RB the
