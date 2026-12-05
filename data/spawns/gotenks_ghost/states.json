@@ -1,6 +1,7 @@
 {
   "_comment": "Gotenks's ghost, ad (object 3/06, $0F:C328). Frames by npm run rom -- export --fighter gotenks; this file by hand. It hangs, climbs at 2 from 16, leans forward at 32 and from 36 goes at 3 with vy closing on the opponent's height ($0F:CC45, logs/fight-9.txt); gone at 96 ($0F:C334). Type and damage are the objects' hit table's ($3D:9624).",
   "initial": "fly",
+  "strength": 1,
   "states": {
     "fly": {
       "anim": "play",

@@ -268,6 +268,15 @@ export class Entity {
    */
   travels = false;
 
+  /**
+   * What share of the game's frames he plays: slowed while a shot grinds on a
+   * move that meets shots (`match/projectiles.ts`) — the move's clock with
+   * his speed, or a timed flight runs out short of its target.
+   */
+  slowedTo = 1;
+  /** Frames owed at `slowedTo`: he plays one once it reaches a whole. */
+  private slowClock = 0;
+
   /** A shot's strength, full and left: one worn by another it met lands for what is left (`match/shotsMeet.ts`). */
   strength = { full: 0, left: 0 };
 
@@ -1625,6 +1634,11 @@ export class Entity {
     return this.sm?.def.braces !== undefined && !this.airborne;
   }
 
+  /** The move he is in meets shots as a shot (`meetsShots`): Freeza's Flaming Headbutt. */
+  get meetsShots(): StateDef["meetsShots"] {
+    return this.sm?.def.meetsShots;
+  }
+
   /** Enter this entity's block reaction, or pay to block where he stands (`braces`). False when it cannot block at all. */
   guardHit(): boolean {
     const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);
@@ -2123,6 +2137,12 @@ export class Entity {
       }
       return;
     }
+    // slowed, he sits out the frames between his own, as in a hit pause
+    if (this.slowedTo < 1) {
+      this.slowClock += this.slowedTo;
+      if (this.slowClock < 1) return;
+      this.slowClock -= 1;
+    } else this.slowClock = 0;
     this.attackRest.tick();
     if (this.burning) this.burnFrame++;
     // an object's palette run, every 4 frames of its life ($01:84EF)

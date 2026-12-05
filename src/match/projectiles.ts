@@ -4,8 +4,8 @@ import { Entity, NO_INPUT } from "../entity/entity";
 import { effectsNamed, spawnsNamed } from "../entity/states";
 import { loadEntityDef, type EntityDef } from "../entity/entityDef";
 import { landBlow, type BlowContext, type BlowResult } from "./blow";
-import { contact, type WorldRect } from "../combat/hit";
-import { afterStep, bracedStep, Grinding, KI_A_POINT, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
+import { boxToWorld, contact, type WorldRect } from "../combat/hit";
+import { afterStep, bracedStep, Grinding, movedStep, wentThrough, KI_A_POINT, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
 import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
@@ -77,6 +77,10 @@ export class Projectiles {
   private readonly grinding = new Grinding<Live>();
   /** Shots grinding on a fighter who braces in a Smash's charge, each paired with itself. */
   private readonly onBraces = new Grinding<Live>();
+  /** Fighters a shot slowed last frame, in a move that meets shots: their speed back once it no longer does. */
+  private slowed = new Set<Entity>();
+  /** How far ahead of each shot its foe was last frame: one it went through between a beam's strikes still met. */
+  private ahead = new Map<Live, number>();
   /** Balls a hit let go, shrinking where it struck. */
   private fading: { owner: Entity; x: number; y: number; radius: number }[] = [];
 
@@ -245,7 +249,7 @@ export class Projectiles {
       if (beam) owner.beamReaches(bolt.x);
       // one that lives through his move strikes through his boost, as it grows: the boost's end would throw his shot after it
       // one that reaches a brace now grinds on it from the next frame, not blocked whole
-      const met = braced.has(shot) || touchesBrace(shot) || (halted && !(thrownIn && owner.boosted > 0)) ? null : landBlow(bolt, foe, impact);
+      const met = braced.has(shot) || this.touchesBrace(shot) || (halted && !(thrownIn && owner.boosted > 0)) ? null : landBlow(bolt, foe, impact);
       if (met) halted = true;
       // still in a state that lives through his move: one already flying free (Buu's sphere thrown) lands as any shot
       if (met && landsHeld(thrownIn, bolt.endsWithMove)) owner.landedShot();
@@ -349,25 +353,28 @@ export class Projectiles {
   }
 
   /**
-   * Shots on a fighter bracing in a Smash's charge, whose box reaches his
-   * body: each held there and worn a point a step for his ki
-   * (`bracedStep`), the guard's sound and spark at each. Once he cannot pay,
+   * Shots on a fighter bracing in a Smash's charge, or in a move that meets
+   * shots, whose box reaches his body: each held there and worn a point a
+   * step for his ki (`bracedStep`, `movedStep`), the guard's sound and spark
+   * at each; the move slowed meanwhile, stopped by one as strong. Once he cannot pay,
    * or lets go, it is let go and lands as any shot, for what is left.
    */
   private grindOnBraces(impact: BlowContext): Set<Live> {
     const touching: [Live, Live][] = [];
     const where = new Map<Live, { x: number; y: number }>();
     for (const shot of this.live) {
-      const met = touchesBrace(shot);
+      const met = this.touchesBrace(shot);
       if (!met) continue;
       touching.push([shot, shot]);
       where.set(shot, { x: met.x + met.w / 2, y: met.y + met.h / 2 });
     }
     for (const [shot] of this.onBraces.step(touching)) {
-      const step = bracedStep(shot.foe.kiLeft, shot.bolt.strength.left);
+      const move = shot.foe.meetsShots;
+      const step = move ? movedStep(shot.foe.kiLeft, shot.bolt.strength.left, move.strength) : bracedStep(shot.foe.kiLeft, shot.bolt.strength.left);
       if (!step) continue;
       shot.foe.setKi(step.ki);
       shot.bolt.strength.left = step.left;
+      if (move && "stops" in step && step.stops) shot.foe.forceState(move.stopsTo);
       const at = where.get(shot) ?? { x: shot.bolt.x, y: shot.bolt.y };
       const noise = shot.bolt.attackSounds;
       shot.foe.sound(noise.block ?? noise.hit);
@@ -375,7 +382,14 @@ export class Projectiles {
       logEvent(`bolt ${shot.name} grinds on a brace: ${shot.bolt.strength.left} left, ${Math.round(shot.foe.kiLeft)} ki`);
     }
     this.burstWorn(impact);
-    return new Set(this.onBraces.grindingNow().map(([shot]) => shot).filter((shot) => this.live.includes(shot) && braces(shot)));
+    this.ahead = new Map(this.live.map((shot) => [shot, aheadOf(shot)]));
+    const held = new Set(this.onBraces.grindingNow().map(([shot]) => shot).filter((shot) => this.live.includes(shot) && braces(shot)));
+    // a move that meets shots goes on slowed while one grinds on it, as the stronger of two shots
+    const slowed = new Set([...held].map((shot) => shot.foe).filter((foe) => foe.meetsShots !== undefined));
+    for (const foe of this.slowed) if (!slowed.has(foe)) foe.slowedTo = 1;
+    for (const foe of slowed) foe.slowedTo = SLOWED_TO;
+    this.slowed = slowed;
+    return held;
   }
 
   /** Every shot worn to nothing bursts where it is and is gone. */
@@ -386,6 +400,18 @@ export class Projectiles {
       if (burst) impact.effects.spawn(burst, shot.bolt.x, shot.bolt.y);
       this.remove(shot, `met) at x ${Math.round(shot.bolt.x)}`);
     }
+  }
+
+  /** Where a shot that can meet reaches the body of a foe who braces — or the blow of a move that meets shots — or went through it since the last frame at its height; null where neither. */
+  private touchesBrace(shot: Live): WorldRect | null {
+    if (!meets(shot.bolt) || !braces(shot)) return null;
+    // a move that meets shots as a shot meets them with all of him: Freeza flies his Headbutt with no body to
+    // hit, and the last pose before it has only his push boxes
+    const body = shot.foe.meetsShots ? [...shot.foe.boxes("hit"), ...shot.foe.boxes("hurt"), ...shot.foe.boxes("push")] : shot.foe.boxes("hurt");
+    const met = contact({ boxes: shot.bolt.boxes("hit"), at: shot.bolt.placement }, { boxes: body, at: shot.foe.placement });
+    if (met || !wentThrough(this.ahead.get(shot), aheadOf(shot))) return met;
+    const at = body.map((b) => boxToWorld(b, shot.foe.placement)).find((r) => shot.bolt.y >= r.y && shot.bolt.y <= r.y + r.h);
+    return at ?? null;
   }
 
   /** A bolt out of the world, its companions let go; `why` closes the log's bracket. */
@@ -451,13 +477,12 @@ function meets(bolt: Entity): boolean {
   return bolt.strength.left > 0 && bolt.canHit && bolt.attackDamage > 0;
 }
 
-/** Whether his foe braces in a Smash's charge with the ki for a point of it, and can be touched. */
+/** Whether his foe braces in a Smash's charge, or is in a move that meets shots, with the ki for a point of it, and can be touched. */
 function braces(shot: Live): boolean {
-  return shot.foe.bracing && shot.foe.kiLeft >= KI_A_POINT && !shot.foe.invulnerable;
+  return (shot.foe.bracing || shot.foe.meetsShots !== undefined) && shot.foe.kiLeft >= KI_A_POINT && !shot.foe.invulnerable;
 }
 
-/** Where a shot that can meet reaches the body of a foe who braces; null where it does not. */
-function touchesBrace(shot: Live): WorldRect | null {
-  if (!meets(shot.bolt) || !braces(shot)) return null;
-  return contact({ boxes: shot.bolt.boxes("hit"), at: shot.bolt.placement }, { boxes: shot.foe.boxes("hurt"), at: shot.foe.placement });
+/** How far ahead of a shot, the way it flies, its foe stands. */
+function aheadOf(shot: Live): number {
+  return (shot.foe.x - shot.bolt.x) * shot.bolt.facing;
 }

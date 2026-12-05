@@ -342,7 +342,15 @@ reached a fighter behind it). Each has a **strength**, its damage in points of 1
 (at least 1): a ki blast 1, the large one 2, a Kamehameha's levels 3, 4 and 5.
 A field is given its own (`strength` in its `states.json`; owner, 2026-12-05):
 Vegeta's Energy Field, the cheaper, 3 — up to a small Kamehameha; Cell's ki
-field and Mr. Buu's Energy Field 5, the biggest too.
+field and Mr. Buu's Energy Field 5, the biggest too. Gotenks's ghosts 1: each
+gone at any touch, though it hurts for 50. **Freeza's Flaming Headbutt meets
+shots as a shot of 5** (owner, 2026-12-05; `meetsShots` on its states, the
+whole move): a weaker shot grinds on him as on a Smash's charge, 2 ki a
+point, his whole move at a quarter meanwhile — its clock too, or the flight
+ran out short of the opponent — and lands worn once he cannot pay;
+one of 5 is gone at once for 2 ki and he stops (`flaming_headbutt_out`). He
+flies it with no body to hit, so a shot meets his blow; a melee blow lands
+as ever.
 A point comes off both on the frame they touch and every 10 frames after
 (Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,

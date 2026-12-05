@@ -7,7 +7,8 @@
  * which moves and removes the bolts, because the rule is plain numbers.
  *
  * A Smash's charge held, that blocks every blow where he stands, grinds a
- * shot on his body the same way, paying ki for each point (owner, 2026-12-05).
+ * shot on his body the same way, paying ki for each point; a move that meets
+ * shots as a shot does too, and stops on one as strong (owner, 2026-12-05).
  *
  * Rejected (owner, 2026-12-05): a shot meeting a melee blow — the shot lands
  * as ever; a guard's timing deflecting it; every shot landing as many hits as
@@ -43,6 +44,27 @@ export const KI_A_POINT = 2;
 /** A shot grinding on one who braces, a step: a point off it for `KI_A_POINT` of his ki. Null when he cannot pay, and it lands for what is left. */
 export function bracedStep(ki: number, left: number): { ki: number; left: number } | null {
   return ki >= KI_A_POINT ? { ki: ki - KI_A_POINT, left: left - 1 } : null;
+}
+
+/**
+ * A shot grinding on a move that meets shots as a shot of `strength`
+ * (Freeza's Flaming Headbutt, owner 2026-12-05), a step: a weaker loses a
+ * point for `KI_A_POINT` of his ki, as on a brace; one as strong is gone at
+ * once, for the same, and the move `stops`. Null when he cannot pay.
+ */
+export function movedStep(ki: number, left: number, strength: number): { ki: number; left: number; stops: boolean } | null {
+  const paid = bracedStep(ki, left);
+  if (!paid) return null;
+  return left >= strength ? { ki: paid.ki, left: 0, stops: true } : { ...paid, stops: false };
+}
+
+/**
+ * Whether a shot went through a body between two frames, by how far ahead of
+ * it the body was: a beam's head strikes on some frames only, and a body
+ * flying at it passed it between them (Freeza's Flaming Headbutt).
+ */
+export function wentThrough(aheadBefore: number | undefined, aheadNow: number): boolean {
+  return aheadBefore !== undefined && aheadBefore > 0 && aheadNow <= 0;
 }
 
 /** How fast the stronger of two grinding goes, of its own speed, into the other. */

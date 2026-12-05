@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterStep, bracedStep, GRIND_EVERY, Grinding, KI_A_POINT, pusher, strengthOf, wornDamage } from "./shotsMeet";
+import { afterStep, bracedStep, movedStep, wentThrough, GRIND_EVERY, Grinding, KI_A_POINT, pusher, strengthOf, wornDamage } from "./shotsMeet";
 
 describe("strengthOf", () => {
   it("is the damage in points of 16, at least 1: a ki blast 1, the large one 2, a Kamehameha's levels 3, 4, 5", () => {
@@ -39,6 +39,30 @@ describe("bracedStep", () => {
 
   it("is nothing once he cannot pay: the shot lands for what is left", () => {
     expect(bracedStep(KI_A_POINT - 1, 3)).toBeNull();
+  });
+});
+
+describe("movedStep", () => {
+  it("grinds a weaker shot as a brace does: a point for 2 ki, the move going on", () => {
+    expect(movedStep(10, 3, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 2, stops: false });
+  });
+
+  it("ends a shot as strong as the move at once, for the same 2 ki, and stops the move", () => {
+    expect(movedStep(10, 5, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 0, stops: true });
+  });
+
+  it("is nothing once he cannot pay: the shot lands", () => {
+    expect(movedStep(KI_A_POINT - 1, 5, 5)).toBeNull();
+  });
+});
+
+describe("wentThrough", () => {
+  it("is a body ahead of the shot one frame and behind it the next", () => {
+    expect(wentThrough(12, -6)).toBe(true);
+  });
+
+  it("is nothing for a body still ahead, already behind, or not seen before", () => {
+    expect([wentThrough(12, 4), wentThrough(-3, -9), wentThrough(undefined, -9)]).toEqual([false, false, false]);
   });
 });
 
