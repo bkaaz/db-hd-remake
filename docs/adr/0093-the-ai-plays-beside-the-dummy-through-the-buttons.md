@@ -1,7 +1,8 @@
 # 0093 — Each side is played by the keyboard, the dummy or the AI, through the buttons
 
 **Status:** accepted 2026-11-28 · replaces the dummy's on/off switch, and the
-debug modes (`data/debug.json`), the same day
+debug modes (`data/debug.json`), the same day · the AI scripts cut to the few
+both sides know, 2026-12-05
 
 Who plays each side is the request's (`c1`/`c2`: `player`, `dummy`, `ai`),
 with the script it plays by name (`s1`/`s2`) and, for a check, where it
@@ -22,7 +23,9 @@ the reaction and the weights are the AI tab's, in the request
 (`data/ai-scripts.json`, `ai/script.ts`): plans in an order, each begun once
 what it waits for is seen, with weights of its own over the tab's. The
 dummy's timelines are `data/dummy-scripts.json`. Both files are Claude's to
-write for a check.
+write for a check. The AI scripts stay few, each named for the one thing it
+does, and the owner's checks and Claude's use the same ones (owner,
+2026-12-05).
 
 **Rejected:**
 
@@ -34,6 +37,9 @@ write for a check.
 - **`Math.random`** for its choices — no run could be asked for twice.
 - **Conditions in the dummy's timeline** for a check that must wait on the
   fight — it stays blind; a check that waits is an AI script.
+- **AI scripts kept from one-off checks** — by 2026-12-05 nobody could say
+  what they did; a script written for one check goes when it is done, or
+  becomes one of the few.
 - **Numbered modes bundling both sides** — who plays a side, its script and
   where it stands are three picks; a number named none of them, and shifted.
 - **One switch stepping off → dummy → AI** for player two alone (its first

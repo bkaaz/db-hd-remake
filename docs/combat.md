@@ -526,8 +526,14 @@ chase, so an exchange is one button each way, as Sparking! Zero's
 counter. A rush that lands may be escaped, as in Burst
 Limit (owner, 2026-11-28; it was closed before). It arms only **while the opponent attacks** — in a blow, or gone
 in a vanish or a counter coming — and only with the ki for it: a guard put up
-at nothing is a guard, and costs nothing. The windows, the pause and the slowing are the balance tab's
-to tune.
+at nothing is a guard, and costs nothing. So **a charged Smash is not
+countered on reaction**: its charge is no blow, and its release strikes as
+it starts (S0) or within frames — the reward of a charge that roots him
+where he can be hit; a tapped one is countered as any blow (owner,
+2026-12-05). A counter also comes out at least 24 px behind, beside him and
+not in him, and the blow it met lands on no one after (`combat/counter.ts`,
+`combat/swing.ts`). The windows, the pause and the slowing are the balance
+tab's to tune.
 
 All but the timed one cost fatigue too (§8): 10 from neutral and in an
 exchange, **15 from a reaction** — an escape out of a combo is worth more
