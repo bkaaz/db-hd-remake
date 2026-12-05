@@ -19,9 +19,3 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-
-- **A step naming a drawing `frames.json` lacks passes every test** —
-  *breaks play*. A hand-made animation of Gotenks with `199_0,-2` (an offset
-  pose his sheet never drew) passed `npm run states` and `npm test`, and in
-  the game the move never started. Make: point a step of any animation at a
-  frame key missing from his `frames.json`, run `npm test`.
