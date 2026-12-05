@@ -1818,7 +1818,7 @@
       ]
     },
     "rush_1": {
-      "anim": "b_106",
+      "anim": "b_punches",
       "turn": false,
       "vel": [
         0,
@@ -1908,11 +1908,11 @@
       "cancelBy": 16,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 2,
-      "holdFrames": 38
+      "holdStep": 4,
+      "holdFrames": 40
     },
     "rush_3": {
-      "anim": "b_116",
+      "anim": "b_spin_kick",
       "turn": false,
       "vel": [
         0,
@@ -1987,18 +1987,18 @@
           1.5
         ],
         [
-          6,
+          8,
           2
         ]
       ],
-      "cancelBy": 13,
+      "cancelBy": 15,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 3,
-      "holdFrames": 38
+      "holdStep": 7,
+      "holdFrames": 40
     },
     "rush_2": {
-      "anim": "b_108",
+      "anim": "b_lunge_punch",
       "vel": [
         0,
         0
@@ -2070,7 +2070,7 @@
       "velAt": [
         [
           0,
-          1.5
+          4
         ],
         [
           6,
@@ -2080,7 +2080,7 @@
       "cancelBy": 14,
       "rests": 30,
       "restsAs": "rush",
-      "holdStep": 3,
+      "holdStep": 4,
       "holdFrames": 38
     },
     "smash": {
@@ -6199,7 +6199,7 @@
       ]
     },
     "rush_4": {
-      "anim": "b_120",
+      "anim": "b_high_kick",
       "turn": false,
       "vel": [
         0,
@@ -6272,7 +6272,7 @@
       "velAt": [
         [
           0,
-          4
+          1.5
         ],
         [
           6,
@@ -6281,11 +6281,11 @@
       ],
       "cancelBy": 11,
       "rests": 30,
-      "holdStep": 3,
+      "holdStep": 7,
       "holdFrames": 38
     },
     "rush_5": {
-      "anim": "b_115",
+      "anim": "b_swing",
       "turn": false,
       "vel": [
         0,
@@ -6368,11 +6368,11 @@
       "pushes": -4.5,
       "cancelBy": 10,
       "rests": 30,
-      "holdStep": 3,
+      "holdStep": 4,
       "holdFrames": 38
     },
     "rush_6": {
-      "anim": "b_chop",
+      "anim": "b_punches_held",
       "turn": false,
       "vel": [
         0,
@@ -6438,14 +6438,14 @@
       "velAt": [
         [
           0,
-          4
+          1.5
         ],
         [
           6,
           2
         ]
       ],
-      "cancelBy": 20,
+      "cancelBy": 35,
       "rests": 30
     },
     "smash_1": {
