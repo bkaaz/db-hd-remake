@@ -56,7 +56,7 @@
         "pattern": 3,
         "frames": 24
       },
-      "fullCry": "voice_shout"
+      "fullCry": "line_28"
     }
   ],
   "back": "disk_tackle"
