@@ -56,5 +56,5 @@ export async function startPicks(scene: Scene, params: URLSearchParams, changed:
     $(`f${n}`).addEventListener("change", () => void pickFighter(scene, n).then(changed));
     for (const id of [`d${n}`, `x${n}`, `r${n}`]) $(id).addEventListener("change", changed);
   }
-  await Promise.all([pickArena(scene, params.get("time") ?? "day"), pickFighter(scene, 1, params.get("d1") ?? "18"), pickFighter(scene, 2, params.get("d2") ?? "0")]);
+  await Promise.all([pickArena(scene, params.get("time") ?? "day"), pickFighter(scene, 1, params.get("d1") ?? "18_bare"), pickFighter(scene, 2, params.get("d2") ?? "0")]);
 }
