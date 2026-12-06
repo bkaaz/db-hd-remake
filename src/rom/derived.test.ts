@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Rgba } from "../sprites/png";
-import { addDrawings, withoutColours } from "./derived";
+import { addDrawings, madeOver } from "./derived";
 
 /** An indexed sheet from rows of digits: a digit is a colour index, `.` nothing. */
 function sheet(rows: string[]): Rgba {
@@ -10,18 +10,24 @@ function sheet(rows: string[]): Rgba {
   return { width, height, data };
 }
 const rows = (img: Rgba) => Array.from({ length: img.height }, (_, y) => Array.from({ length: img.width }, (_, x) => (img.data[(y * img.width + x) * 4 + 3] ? String(img.data[(y * img.width + x) * 4]) : ".")).join(""));
-const whole = (s: Rgba) => ({ x: 0, y: 0, w: s.width, h: s.width, anchor: [0, 0] as [number, number] });
 
-describe("withoutColours", () => {
-  it("takes the dropped colours away round him, and keeps one he surrounds", () => {
-    // 1 is the aura's colour: all round him, and once inside him
-    const s = sheet(["1111111", "1155511", "1151511", "1155511", "1111111", "......."]);
-    expect(rows(withoutColours(s, { ...whole(s), h: 6 }, [1]))).toEqual([".......", "..555..", "..515..", "..555..", ".......", "......."]);
+describe("madeOver", () => {
+  const frame = (s: Rgba) => ({ x: 0, y: 0, w: s.width, h: s.height, anchor: [0, 0] as [number, number] });
+
+  it("takes the aura away round him and keeps what is on him", () => {
+    // 1 is the aura: all round him, and inside him once
+    const s = sheet(["1111111", "1155511", "1151511", "1155511", "1111111"]);
+    expect(rows(madeOver(s, frame(s), { from: "a", drop: [1] }))).toEqual([".......", "..555..", "..515..", "..555..", "......."]);
   });
 
-  it("leaves every other colour as it was", () => {
+  it("lays an even outline round him, its colours from him outwards, where the aura was or nothing was", () => {
+    const s = sheet([".......", ".1.....", "...5...", "...5...", "......."]);
+    expect(rows(madeOver(s, frame(s), { from: "a", drop: [1], outline: [7, 8] }))).toEqual([".88888.", ".87778.", ".87578.", ".87578.", ".87778."]);
+  });
+
+  it("leaves every colour not dropped as it was", () => {
     const s = sheet(["2345", "6789"]);
-    expect(rows(withoutColours(s, { x: 0, y: 0, w: 4, h: 2, anchor: [0, 0] }, [1]))).toEqual(["2345", "6789"]);
+    expect(rows(madeOver(s, frame(s), { from: "a", drop: [1] }))).toEqual(["2345", "6789"]);
   });
 });
 
