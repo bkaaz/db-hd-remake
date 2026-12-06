@@ -1,4 +1,6 @@
+import type { FrameDef } from "../entity/entityFile";
 import type { StateDef, Transition } from "../entity/states";
+import type { Rgba } from "../sprites/png";
 import { counterFrom } from "./counterWindow";
 import { PUSH_FRICTION } from "./knockback";
 
@@ -53,15 +55,42 @@ export interface BlastCircle {
   reach: number;
 }
 
+/** A drawing's round: the middle of what is drawn, from his feet (x facing-relative, y down), and how far its farthest px is — the head, the feet. */
+export interface Round {
+  dx: number;
+  dy: number;
+  radius: number;
+}
+
+/** The round of `frame` on `sheet`: what is drawn, not its empty edges (owner, 2026-12-06); null for a frame with nothing drawn. */
+export function roundOf(sheet: Rgba, frame: FrameDef): Round | null {
+  const drawn = (x: number, y: number) => sheet.data[((frame.y + y) * sheet.width + frame.x + x) * 4 + 3] > 0;
+  let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (let y = 0; y < frame.h; y++) {
+    for (let x = 0; x < frame.w; x++) {
+      if (!drawn(x, y)) continue;
+      [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+    }
+  }
+  if (left === Infinity) return null;
+  const cx = (left + right + 1) / 2, cy = (top + bottom + 1) / 2;
+  let radius = 0;
+  // to each drawn px's far corner, so the whole px is inside
+  for (let y = top; y <= bottom; y++) {
+    for (let x = left; x <= right; x++) {
+      if (drawn(x, y)) radius = Math.max(radius, Math.hypot(Math.max(Math.abs(x - cx), Math.abs(x + 1 - cx)), Math.max(Math.abs(y - cy), Math.abs(y + 1 - cy))));
+    }
+  }
+  return { dx: cx - frame.anchor[0], dy: cy - frame.anchor[1], radius };
+}
+
 /**
- * Round the drawing he bursts in, centred on it — the whole drawing inside
- * it, its corners on it (owner, 2026-12-06) — then grown by `grow`: a tall
- * fighter's blast is bigger. The ball drawn is that circle, and its reach is
- * what hits.
+ * The blast round the drawing he bursts in, centred on what is drawn, all of
+ * it inside — his head and his feet on its edge (owner, 2026-12-06) — then
+ * grown by `grow`. The ball drawn is that circle, and its reach is what hits.
  */
-export function blastCircle({ w, h, anchor }: { w: number; h: number; anchor: [number, number] }, grow: number): BlastCircle {
-  const start = Math.hypot(w, h) / 2;
-  return { dx: w / 2 - anchor[0], dy: h / 2 - anchor[1], start, reach: start + grow };
+export function blastCircle({ dx, dy, radius }: Round, grow: number): BlastCircle {
+  return { dx, dy, start: radius, reach: radius + grow };
 }
 
 /** RB with Ki, kept through a hit pause and a few frames more, till he may burst. */

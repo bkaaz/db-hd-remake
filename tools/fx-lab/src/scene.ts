@@ -11,6 +11,8 @@ import { drawFighter } from "../../../src/cartridge/romSheets";
 import { readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
 import type { DrawingsFile } from "../../../src/rom/derived";
+import { roundOf, type Round } from "../../../src/combat/burst";
+import type { Rgba } from "../../../src/sprites/png";
 import { VIEW } from "../../../src/view";
 import { WORLD } from "../../../src/stage";
 
@@ -31,12 +33,15 @@ export interface Figure {
 export interface Body {
   shape: HTMLCanvasElement;
   anchor: [number, number];
+  /** What is drawn, measured as the game measures it (`roundOf`). */
+  round: Round | null;
   x: number;
   facing: 1 | -1;
 }
 
 interface Sheet {
   canvas: HTMLCanvasElement;
+  pixels: Rgba;
   frames: Record<string, FrameDef>;
 }
 
@@ -70,7 +75,7 @@ export class Scene {
     if (this.sheets.has(fighter)) return;
     const drawings = (await readData<DrawingsFile>(`entities/${fighter}/drawings.json`)) ?? {};
     const drawn = drawFighter(await cartridge(), fighter, undefined, drawings);
-    this.sheets.set(fighter, drawn && { canvas: toCanvas(drawn.sheet), frames: drawn.frames });
+    this.sheets.set(fighter, drawn && { canvas: toCanvas(drawn.sheet), pixels: drawn.sheet, frames: drawn.frames });
   }
 
   /** The drawings a fighter has, by id. */
@@ -115,6 +120,6 @@ export class Scene {
       ctx.fillRect(0, 0, f.w, f.h);
       this.shapes.set(key, shape);
     }
-    return { shape, anchor: f.anchor, x: figure.x, facing: figure.facing };
+    return { shape, anchor: f.anchor, round: roundOf(sheet.pixels, f), x: figure.x, facing: figure.facing };
   }
 }

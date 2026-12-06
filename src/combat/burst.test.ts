@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StateDef } from "../entity/states";
-import { ballHeldFor, blastCircle, BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
+import { ballHeldFor, blastCircle, BURST_BUFFER, roundOf, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
 import { PUSH_FRICTION } from "./knockback";
 
 const hands = { blastPressed: false, boostPressed: false, blastHeld: false, boostHeld: false, aimed: false };
@@ -126,11 +126,35 @@ describe("shoveToClear", () => {
   });
 });
 
+describe("roundOf", () => {
+  /** A sheet `w` by `h`, drawn where `on` says. */
+  const sheet = (w: number, h: number, on: (x: number, y: number) => boolean) => {
+    const data = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(x, y)) data[(y * w + x) * 4 + 3] = 255;
+    return { width: w, height: h, data };
+  };
+
+  it("is centred on what is drawn, not the drawing's empty edges, its farthest px inside", () => {
+    // a 2 by 4 body in a 10 by 10 drawing, its feet at 5, 9
+    const s = sheet(10, 10, (x, y) => x >= 4 && x < 6 && y >= 5 && y < 9);
+    const r = roundOf(s, { x: 0, y: 0, w: 10, h: 10, anchor: [5, 9] })!;
+    expect([r.dx, r.dy]).toEqual([0, -2]);
+    expect(r.radius).toBeCloseTo(Math.hypot(1, 2));
+  });
+
+  it("reaches the head and the feet of a tall body", () => {
+    const s = sheet(4, 20, (x, y) => x === 1 && (y === 0 || y === 19 || y === 10));
+    expect(roundOf(s, { x: 0, y: 0, w: 4, h: 20, anchor: [1, 20] })!.radius).toBeCloseTo(Math.hypot(0.5, 10));
+  });
+
+  it("is nothing for a frame with nothing drawn", () => {
+    expect(roundOf(sheet(3, 3, () => false), { x: 0, y: 0, w: 3, h: 3, anchor: [0, 0] })).toBeNull();
+  });
+});
+
 describe("blastCircle", () => {
-  it("is centred on the drawing, the whole of it inside, and reaches `grow` further", () => {
-    // 60 wide, 80 tall, his feet at 30, 80 of it: corners 50 px from its middle
-    expect(blastCircle({ w: 60, h: 80, anchor: [30, 80] }, 0)).toEqual({ dx: 0, dy: -40, start: 50, reach: 50 });
-    expect(blastCircle({ w: 60, h: 80, anchor: [36, 75] }, 10)).toEqual({ dx: -6, dy: -35, start: 50, reach: 60 });
+  it("starts at the round and reaches `grow` further", () => {
+    expect(blastCircle({ dx: -6, dy: -45, radius: 50 }, 10)).toEqual({ dx: -6, dy: -45, start: 50, reach: 60 });
   });
 });
 

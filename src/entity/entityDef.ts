@@ -55,6 +55,8 @@ export interface EntityDef {
   commands: CommandDef[];
   /** Each palette variant's sheet, cut into the same frames as `frames`. */
   variants: Map<string, Map<string, Texture>>;
+  /** The sheet as pixels and where each frame is on it: what measures a drawing (the combo break's `roundOf`). */
+  drawing: { sheet: Rgba; cuts: Record<string, FrameDef> };
 }
 
 /** An entity read, its sheet drawn from the ROM and cut into textures — once a page, shared by every scene (`data/once.ts`). */
@@ -101,6 +103,7 @@ async function drawEntityDef(name: string): Promise<EntityDef> {
     attributes,
     commands: data.commands?.commands ?? [],
     variants,
+    drawing: { sheet: drawn.sheet, cuts },
   };
 }
 

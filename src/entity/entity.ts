@@ -29,7 +29,7 @@ import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
-import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
@@ -1682,11 +1682,12 @@ export class Entity {
     return !!this.sm?.def.comboBreak;
   }
 
-  /** His combo break's blast: fitted round the drawing he entered its state in, so it stays as it went off. */
+  /** His combo break's blast: round what is drawn in the drawing he entered its state in, so it stays as it went off. */
   private get blastNow(): BlastCircle | null {
     if (!this.sm?.def.blast) return null;
-    const frame = this.blastFit ? undefined : this.frameId && this.def.frames.get(this.frameId);
-    if (frame) this.blastFit = blastCircle(frame, SHOCK_LOOK.ball.grow);
+    const cut = this.blastFit ? undefined : this.frameId && this.def.drawing.cuts[this.frameId];
+    const round = cut && roundOf(this.def.drawing.sheet, cut);
+    if (round) this.blastFit = blastCircle(round, SHOCK_LOOK.ball.grow);
     return this.blastFit;
   }
 

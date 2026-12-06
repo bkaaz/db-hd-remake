@@ -14,7 +14,7 @@ import { ballAt, ballLast, rimAt, ringPixels, type ShockLook, whiteness } from "
 import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
-import { FLOOR, type Body } from "./scene";
+import { FLOOR } from "./scene";
 
 const GROUPS: Group[] = [
   { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.from", label: "starts at × his size", min: 0, max: 1, step: 0.05 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "middle brightness (0: rim only)", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }] },
@@ -25,8 +25,6 @@ const GROUPS: Group[] = [
 const shock = (look: Look) => look as unknown as ShockLook;
 /** Frames he holds the ball on his feet, from the blast: the template's, as the game counts them. */
 const HELD = ballHeldFor(template.states as unknown as Record<string, StateDef>, "burst_blast");
-/** His drawing's size and feet, as the game's `blastCircle` takes it. */
-const drawing = (body: Body) => ({ w: body.shape.width, h: body.shape.height, anchor: body.anchor });
 
 export const BREAK: Effect = {
   name: "combo-break",
@@ -48,9 +46,9 @@ export const BREAK: Effect = {
   },
   // the ball behind him, as the game draws it
   drawUnder(ctx, zoom, look, frame, [x, y], _facing, body) {
-    if (!body) return;
+    if (!body?.round) return;
     const l = shock(look);
-    const c = blastCircle(drawing(body), l.ball.grow);
+    const c = blastCircle(body.round, l.ball.grow);
     const ball = ballAt(l, frame, c.start, c.reach, HELD);
     if (!ball) return;
     ctx.save();
@@ -73,8 +71,7 @@ export const BREAK: Effect = {
   },
   // centred on his drawing, as the game puts it
   start(x, floor, facing, body) {
-    if (!body) return [x, floor - 50];
-    const c = blastCircle(drawing(body), 0);
-    return [x + facing * c.dx, floor + c.dy];
+    if (!body?.round) return [x, floor - 50];
+    return [x + facing * body.round.dx, floor + body.round.dy];
   },
 };
