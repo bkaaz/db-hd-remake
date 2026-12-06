@@ -971,6 +971,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "burstBall": true,
       "sound": "burst_0a",
       "glow": 0,
       "invulnerable": true,
@@ -1008,6 +1009,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "burstBall": true,
       "glow": 0,
       "transitions": [
         {
@@ -1076,6 +1078,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "burstBall": true,
       "sound": "burst_0a",
       "glow": 0,
       "invulnerable": true,
@@ -1110,6 +1113,7 @@
       "airborne": true,
       "turn": false,
       "comboBreak": true,
+      "burstBall": true,
       "glow": 0,
       "air": [
         [

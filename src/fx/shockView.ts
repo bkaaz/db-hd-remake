@@ -1,16 +1,17 @@
 import { ColorMatrixFilter, Graphics, type Sprite } from "pixi.js";
-import { ballAt, shockLast, whiteness } from "./shock";
+import { ballAt, shrinkLast, whiteness } from "./shock";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
- * The combo break's look on screen (`shock.ts`): the ball, added light, where
- * the blast went off — he may be thrown or fall while it plays out — and him
- * whitened, by a filter on his own sprite, so his outline is what goes white.
+ * The combo break's look on screen (`shock.ts`): the ball, added light over
+ * him, where the blast went off, held while he is in a state that holds it
+ * (`StateDef.burstBall`) and shrinking once he is not; and him whitened, by
+ * a filter on his own sprite, so his outline is what goes white.
  */
 export class ShockView {
   readonly ball = new Graphics();
   private readonly white = new ColorMatrixFilter();
-  private blast: { x: number; y: number; start: number; reach: number; frame: number } | null = null;
+  private blast: { x: number; y: number; start: number; reach: number; frame: number; released: number | null } | null = null;
 
   constructor() {
     this.ball.blendMode = "add";
@@ -18,19 +19,23 @@ export class ShockView {
 
   /** The blast goes off at world x, y, from `start` out to `reach` world px. */
   burst(x: number, y: number, start: number, reach: number): void {
-    this.blast = { x, y, start, reach, frame: 0 };
+    this.blast = { x, y, start, reach, frame: 0, released: null };
   }
 
-  /** One frame of the game on, a hit pause's too: the blast lands with one, and frozen it read as nothing but a flash. */
-  step(): void {
-    if (this.blast && ++this.blast.frame >= shockLast(LOOK)) this.blast = null;
+  /** One frame of the game on, a hit pause's too (frozen, it read as nothing but a flash), `held` while he is in a state holding the ball. */
+  step(held: boolean): void {
+    const b = this.blast;
+    if (!b) return;
+    b.frame++;
+    if (!held) b.released ??= b.frame;
+    if (b.released !== null && b.frame >= b.released + shrinkLast(LOOK)) this.blast = null;
   }
 
   /** The ball drawn, and `sprite` whitened as far as the frame says. */
   draw(sprite: Sprite): void {
     this.ball.clear();
     const b = this.blast;
-    const ball = b && ballAt(LOOK, b.frame, b.start, b.reach);
+    const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: ball.alpha });
     const w = b ? whiteness(LOOK, b.frame) : 0;
     if (w > 0) {

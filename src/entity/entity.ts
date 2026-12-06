@@ -2289,7 +2289,7 @@ export class Entity {
     this.tapDashHeld = tap.held;
     this.airFrames = this.airborne ? this.airFrames + 1 : 0;
 
-    this.breakLook.step();
+    this.breakLook.step(!!this.sm?.def.burstBall);
     // A hit pause freezes the whole entity, animation included — the pose the
     // blow landed on is exactly what should be held still. The buffer is not
     // ticked below either, so the pause cannot age a press out of existence.

@@ -564,6 +564,8 @@ export interface StateDef {
    * holds it slides out past it.
    */
   blast?: { from: number; to: number };
+  /** The combo break's ball stays up while he is in this state, as Cell's Energy Field's does (`fx/shock.ts`); it shrinks once he leaves. */
+  burstBall?: true;
   /** A state of the combo break: no counter meets its blast, and a spent gauge pants once it is over, not in it. */
   comboBreak?: true;
   /** An effect put on the floor at a beat while the state plays (`entity/trail.ts`). */
