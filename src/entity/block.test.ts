@@ -10,6 +10,7 @@ const file: StatesFile = {
     guard: { anim: "a", guarding: true, transitions: [] },
     guard_hit: { anim: "a", guarding: true, shove: -2, transitions: [] },
     holding: { anim: "a", braces: 5, transitions: [] },
+    letGo: { anim: "a", braces: 5, bracesFor: 6, transitions: [] },
   },
 };
 
@@ -26,5 +27,10 @@ describe("blockOf", () => {
   it("lets the blow land once he has too little ki to brace, and in the air", () => {
     expect(blockOf(file.states.holding, file, 4, false)).toBeNull();
     expect(blockOf(file.states.holding, file, 60, true)).toBeNull();
+  });
+
+  it("braces a charged blow let go only until it is out, its first frames", () => {
+    expect(blockOf(file.states.letGo, file, 60, false, 5)).toEqual({ cost: 5, shove: -2 });
+    expect(blockOf(file.states.letGo, file, 60, false, 6)).toBeNull();
   });
 });

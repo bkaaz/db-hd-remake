@@ -1,5 +1,6 @@
 {
   "initial": "fly",
+  "strength": 5,
   "states": {
     "fly": {
       "anim": "play",

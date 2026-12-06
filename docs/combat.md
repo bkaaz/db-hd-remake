@@ -230,13 +230,16 @@ hit by that level let go on its cue (`combat/stunHold.ts`; owner,
 his to drop. It can be blocked. The first level is free and each past it
 costs 5 ki; where he cannot pay for the next he lets go at once, with the
 level he has — every charge so (`ki:N`). Once stopped in the pose he cannot be stopped: every
-blow is blocked where he stands for 5 ki, the charge going on, pushed back as
+blow is blocked where he stands for 3 ki, the charge going on, pushed back as
 a block is, and lands once he has too little — a throw takes him, and the
-push may leave the blow short (`braces`, `entity/block.ts`). A shot is not
+push may leave the blow short (`braces`, `entity/block.ts`). Let go, it
+braces the same until the blow is over, its return not (owner, 2026-12-06;
+`bracesFor`); a Smash tapped, never charged, does not, nor its chase. A shot is not
 blocked whole: it grinds on him as on a shot (below), a point every 10
-frames for **2 ki** each, and lands for what is left once he cannot pay or
-lets go (owner, 2026-12-05; `KI_A_POINT`, `match/shotsMeet.ts`) — a ki blast
-2 ki, the biggest Kamehameha 10. Only a Smash's charge; X1's held does not.
+frames for **3 ki** each, the price of a blow — one price for both (owner,
+2026-12-06; rejected: 2 a point beside 5 a blow, and 5 for both), and lands for what is left once he cannot pay or
+his blow is over (owner, 2026-12-05; `KI_A_POINT`, `match/shotsMeet.ts`) — a ki blast
+3 ki, the biggest Kamehameha 15. Only a Smash's charge; X1's held does not.
 The charge lets go on its own, so the biggest shots outlast it and land worn
 — kept so (owner, 2026-12-05; rejected: the charge held until the shot is
 gone, a faster grind on a brace, the whole shot paid for at once).
@@ -342,13 +345,17 @@ reached a fighter behind it). Each has a **strength**, its damage in points of 1
 (at least 1): a ki blast 1, the large one 2, a Kamehameha's levels 3, 4 and 5.
 A field is given its own (`strength` in its `states.json`; owner, 2026-12-05):
 Vegeta's Energy Field, the cheaper, 3 — up to a small Kamehameha; Cell's ki
-field and Mr. Buu's Energy Field 5, the biggest too. Gotenks's ghosts 1: each
-gone at any touch, though it hurts for 50. **Freeza's Flaming Headbutt meets
+field and Mr. Buu's Energy Field 5, the biggest too. Piccolo's beam 3, 4 and
+5 by level, as a Kamehameha's: it strikes again and again for less a hit,
+and by its damage a full one was only 3. Gotenks's ghosts 1: each
+gone at any touch, though it hurts for 50. Freeza's Jubaku Ha **eats every
+shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
+2026-12-05), though it hurts for nothing. **Freeza's Flaming Headbutt meets
 shots as a shot of 5** (owner, 2026-12-05; `meetsShots` on its states, the
-whole move): a weaker shot grinds on him as on a Smash's charge, 2 ki a
+whole move): a weaker shot grinds on him as on a Smash's charge, 3 ki a
 point, his whole move at a quarter meanwhile — its clock too, or the flight
 ran out short of the opponent — and lands worn once he cannot pay;
-one of 5 is gone at once for 2 ki and he stops (`flaming_headbutt_out`). He
+one of 5 is gone at once for 3 ki and he stops (`flaming_headbutt_out`). He
 flies it with no body to hit, so a shot meets his blow; a melee blow lands
 as ever.
 A point comes off both on the frame they touch and every 10 frames after

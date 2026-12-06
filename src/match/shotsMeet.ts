@@ -33,13 +33,17 @@ export function wornDamage(damage: number, left: number, full: number): number {
   return full > 0 && left < full ? Math.round((damage * left) / full) : damage;
 }
 
-/** Two shots' strengths after a step: a point off each, or nothing left of either when they are as strong — two equals burst at once (owner, 2026-12-05). */
+/** Two shots' strengths after a step: a point off each, or nothing left of either when they are as strong — two equals burst at once — or the other gone whole against one that eats shots, at `Infinity` (owner, 2026-12-05). */
 export function afterStep(first: number, second: number): [number, number] {
-  return first === second ? [0, 0] : [first - 1, second - 1];
+  if (first === second) return [0, 0];
+  // one that eats shots, of no end of strength, takes the other whole and loses nothing (Freeza's Jubaku Ha)
+  if (first === Infinity) return [first, 0];
+  if (second === Infinity) return [0, second];
+  return [first - 1, second - 1];
 }
 
-/** Ki a point of a shot costs one who braces in a Smash's charge (owner, 2026-12-05): a blow still costs the brace's own. */
-export const KI_A_POINT = 2;
+/** Ki a point of a shot costs one who braces, or meets shots in a move — and what a blocked blow costs a brace (`combat/smashCharge.ts`): one price (owner, 2026-12-06; rejected: 2 a point beside 5 a blow, and 5 for both). */
+export const KI_A_POINT = 3;
 
 /** A shot grinding on one who braces, a step: a point off it for `KI_A_POINT` of his ki. Null when he cannot pay, and it lands for what is left. */
 export function bracedStep(ki: number, left: number): { ki: number; left: number } | null {

@@ -30,10 +30,15 @@ describe("afterStep", () => {
   it("leaves nothing of two as strong: they burst at once", () => {
     expect(afterStep(4, 4)).toEqual([0, 0]);
   });
+
+  it("takes a shot whole against one that eats shots, which loses nothing, either way round", () => {
+    expect(afterStep(Infinity, 5)).toEqual([Infinity, 0]);
+    expect(afterStep(1, Infinity)).toEqual([0, Infinity]);
+  });
 });
 
 describe("bracedStep", () => {
-  it("takes a point off the shot for 2 ki of his", () => {
+  it("takes a point off the shot for KI_A_POINT of his ki", () => {
     expect(bracedStep(10, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 4 });
   });
 
@@ -43,11 +48,11 @@ describe("bracedStep", () => {
 });
 
 describe("movedStep", () => {
-  it("grinds a weaker shot as a brace does: a point for 2 ki, the move going on", () => {
+  it("grinds a weaker shot as a brace does: a point for KI_A_POINT, the move going on", () => {
     expect(movedStep(10, 3, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 2, stops: false });
   });
 
-  it("ends a shot as strong as the move at once, for the same 2 ki, and stops the move", () => {
+  it("ends a shot as strong as the move at once, for the same KI_A_POINT, and stops the move", () => {
     expect(movedStep(10, 5, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 0, stops: true });
   });
 

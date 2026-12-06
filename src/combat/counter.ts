@@ -74,6 +74,9 @@ export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> =
       counter_strike: {
         // his own drawing, swung at once as the chase's is (owner, 2026-11-28): the chase's cut is its own blow's
         ...(own && anim ? { ...withoutTiming(strike), anim, ...(windUpCut(own.steps) > 0 && { startsAt: windUpCut(own.steps) }) } : strike),
+        // nor the charged blow's brace: it is struck at once
+        braces: undefined,
+        bracesFor: undefined,
         appears: reach,
         appearsNear: reach,
         appearsBehind: true,

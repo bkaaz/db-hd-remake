@@ -6560,7 +6560,7 @@
       "turn": false,
       "holdStep": 1,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "transitions": [
         {
@@ -6582,7 +6582,7 @@
       "turn": false,
       "holdStep": 1,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -6609,7 +6609,7 @@
       "turn": false,
       "holdStep": 1,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -6637,7 +6637,7 @@
       "turn": false,
       "holdStep": 1,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 4,
@@ -6667,7 +6667,7 @@
       "turn": false,
       "holdStep": 1,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 2,
@@ -6713,6 +6713,8 @@
         "from": 0,
         "to": 16
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -6795,6 +6797,8 @@
         "from": 0,
         "to": 18
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -6878,6 +6882,8 @@
         "from": 0,
         "to": 20
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -6962,6 +6968,8 @@
         "to": 22
       },
       "hitFlash": 8,
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7328,7 +7336,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "transitions": [
         {
@@ -7350,7 +7358,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -7377,7 +7385,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -7405,7 +7413,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 4,
@@ -7435,7 +7443,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 2,
@@ -7469,6 +7477,8 @@
           -3.75
         ]
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7534,6 +7544,8 @@
           -8.25
         ]
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7600,6 +7612,8 @@
           -9
         ]
       },
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7667,6 +7681,8 @@
         ]
       },
       "hitFlash": 8,
+      "braces": 3,
+      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7722,7 +7738,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "transitions": [
         {
@@ -7744,7 +7760,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -7771,7 +7787,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "blinks": 6,
       "transitions": [
@@ -7799,7 +7815,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 4,
@@ -7829,7 +7845,7 @@
       "turn": false,
       "holdStep": 0,
       "damage": 0,
-      "braces": 5,
+      "braces": 3,
       "charging": true,
       "cost": 5,
       "blinks": 2,
@@ -7882,6 +7898,8 @@
         "from": 0,
         "to": 24
       },
+      "braces": 3,
+      "bracesFor": 22,
       "transitions": [
         {
           "when": "animEnd",
@@ -7921,6 +7939,8 @@
         "to": 25
       },
       "pushes": 0,
+      "braces": 3,
+      "bracesFor": 22,
       "transitions": [
         {
           "when": "animEnd",
@@ -7967,6 +7987,8 @@
         "frames": 16
       },
       "pushes": 0,
+      "braces": 3,
+      "bracesFor": 22,
       "transitions": [
         {
           "when": "animEnd",
@@ -8014,6 +8036,8 @@
       },
       "breaksGuard": true,
       "pushes": 0,
+      "braces": 3,
+      "bracesFor": 22,
       "transitions": [
         {
           "when": "animEnd",

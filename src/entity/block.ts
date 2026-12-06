@@ -8,9 +8,9 @@ import { guardStateFor, type StateDef, type StatesFile } from "./states";
  */
 export type Block = { reaction: string } | { cost: number; shove: number } | null;
 
-export function blockOf(current: StateDef | undefined, file: StatesFile | null | undefined, ki: number, airborne: boolean): Block {
+export function blockOf(current: StateDef | undefined, file: StatesFile | null | undefined, ki: number, airborne: boolean, frames = 0): Block {
   if (airborne) return null;
-  const braces = current?.braces;
+  const braces = bracesNow(current, frames) ? current?.braces : undefined;
   if (braces !== undefined) {
     if (ki < braces) return null;
     const stance = guardStateFor(undefined, file);
@@ -18,4 +18,9 @@ export function blockOf(current: StateDef | undefined, file: StatesFile | null |
   }
   const reaction = guardStateFor(current, file);
   return current?.guarding && reaction !== undefined ? { reaction } : null;
+}
+
+/** Whether a state braces `frames` into it: a charged blow let go only until it is out (`bracesFor`). */
+export function bracesNow(current: StateDef | undefined, frames: number): boolean {
+  return current?.braces !== undefined && (current.bracesFor === undefined || frames < current.bracesFor);
 }

@@ -1,5 +1,6 @@
 {
   "initial": "wait",
+  "eatsShots": true,
   "states": {
     "wait": {
       "anim": "play",

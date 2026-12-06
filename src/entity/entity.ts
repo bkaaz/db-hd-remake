@@ -2,7 +2,7 @@ import { Container, Graphics, Sprite } from "pixi.js";
 import { aimSpeed, aimsOn } from "./aim";
 import { alsoFired } from "./alsoFired";
 import { heldTurn, staysOnStep } from "./heldStep";
-import { blockOf } from "./block";
+import { blockOf, bracesNow } from "./block";
 import { Boost } from "./boost";
 import { Afterimage, APPEAR_FRAMES, dithered } from "../fx/dissolve";
 import { DITHER_LEVELS } from "../fx/dither";
@@ -1406,7 +1406,7 @@ export class Entity {
    * the point of jumping in.
    */
   get guarding(): boolean {
-    return blockOf(this.sm?.def, this.def.states, this.ki, this.airborne) !== null;
+    return blockOf(this.sm?.def, this.def.states, this.ki, this.airborne, this.stateFrames) !== null;
   }
 
   /** Sound this entity's current attack makes on landing, and on being blocked. */
@@ -1631,7 +1631,7 @@ export class Entity {
    */
   /** Whether he holds a charge that blocks where he stands (`braces`), whatever his ki: a shot grinds on him (`match/shotsMeet.ts`). */
   get bracing(): boolean {
-    return this.sm?.def.braces !== undefined && !this.airborne;
+    return bracesNow(this.sm?.def, this.stateFrames) && !this.airborne;
   }
 
   /** The move he is in meets shots as a shot (`meetsShots`): Freeza's Flaming Headbutt. */
@@ -1641,7 +1641,7 @@ export class Entity {
 
   /** Enter this entity's block reaction, or pay to block where he stands (`braces`). False when it cannot block at all. */
   guardHit(): boolean {
-    const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);
+    const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne, this.stateFrames);
     if (block === null) return false;
     if ("reaction" in block) return this.forceState(block.reaction);
     // where he stands: the state and its clock go on

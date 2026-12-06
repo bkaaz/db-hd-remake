@@ -1,3 +1,4 @@
+import { KI_A_POINT } from "../match/shotsMeet";
 import type { StateDef, StatesFile, Transition } from "../entity/states";
 import { HIT_TYPES } from "./hitTypes";
 import { aimed, type Aim, KI_CHARGE } from "./rushEntries";
@@ -118,9 +119,10 @@ const FULL = 60;
 const COMBO_TO_SECOND = 5;
 /** What each level is worth over the plain blow: none, then the three — the top about 30 on an ender's 14 (owner, 2026-11-29). */
 const DAMAGE = [1, 1.4, 1.8, 2.15];
-/** Ki each level past the first costs on reaching it — the first is free (owner, 2026-11-26) — and each blow blocked while he holds. */
+/** Ki each level past the first costs on reaching it — the first is free (owner, 2026-11-26). */
 const LEVEL_COST = 5;
-const BRACE_COST = 5;
+/** Ki each blow blocked while he braces costs: a shot's point's price, one for both (owner, 2026-12-06). */
+const BRACE_COST = KI_A_POINT;
 /**
  * Frames a stunned opponent is left past what the blow takes to land, as a
  * charge begun in a combo reaches its second level: time to let go on its cue,
@@ -319,6 +321,9 @@ export function withCharge(file: StatesFile, anims: Record<string, AnimSteps>, e
       ...(level >= EFFECTS_FROM && chargeShake && { hitShake: shakeAt(chargeShake, level) }),
       ...(sending.breaksFrom !== undefined && level >= sending.breaksFrom && { breaksGuard: true }),
       ...(sending.push?.[level] !== undefined && { pushes: sending.push[level] }),
+      // charged, it braces as the charge did until the blow is over, its return not (owner, 2026-12-06)
+      braces: BRACE_COST,
+      bracesFor: shape.afterPose + shape.blowFrames,
       // a level is let go of, not begun: no throw for the other button
       transitions: landed(others.filter((t) => t.to !== "throw")),
     };
@@ -479,7 +484,8 @@ function chased(states: Record<string, StateDef>, blow: string, { vanish, chase,
   // the blow played whole, its wind-up too: he comes out of nothing, already in
   // reach, so no lunge; sending him at the top's speed every time, to the edge;
   // a fall like a jump's once it is thrown
-  const { velAt: _slide, holdFrames: _held, holdStep: _out, trail: _dust, launches: _sent, transitions = [], ...where } = struck;
+  // nor its brace: a chase comes out of nothing, braced against nothing
+  const { velAt: _slide, holdFrames: _held, holdStep: _out, trail: _dust, launches: _sent, braces: _b, bracesFor: _bf, transitions = [], ...where } = struck;
   states[chase] = {
     ...where,
     // a bar of ki for it: its damage keeps the scaling's floor for paid blows

@@ -166,7 +166,7 @@ export class Projectiles {
     // Its blows come from where it is heading, not from where it is: see
     // `Entity.travels`.
     bolt.travels = true;
-    const full = def.states?.strength ?? strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
+    const full = def.states?.eatsShots ? Infinity : def.states?.strength ?? strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
     // the ball thrown is the one held: what it lost in his hands stays lost
     bolt.strength = { full, left: Math.min(full, held?.bolt.strength.left ?? full) };
     // one that falls has the floor under it, not the height it left from (Vertical Ki)
@@ -404,7 +404,8 @@ export class Projectiles {
 
   /** Where a shot that can meet reaches the body of a foe who braces — or the blow of a move that meets shots — or went through it since the last frame at its height; null where neither. */
   private touchesBrace(shot: Live): WorldRect | null {
-    if (!meets(shot.bolt) || !braces(shot)) return null;
+    // one that eats shots is not worn on a body: it is blocked or lands as ever
+    if (!meets(shot.bolt) || !braces(shot) || shot.bolt.strength.left === Infinity) return null;
     // a move that meets shots as a shot meets them with all of him: Freeza flies his Headbutt with no body to
     // hit, and the last pose before it has only his push boxes
     const body = shot.foe.meetsShots ? [...shot.foe.boxes("hit"), ...shot.foe.boxes("hurt"), ...shot.foe.boxes("push")] : shot.foe.boxes("hurt");
@@ -472,9 +473,9 @@ export class Projectiles {
   }
 }
 
-/** A shot that can meet another: it has strength left and a blow still to land. */
+/** A shot that can meet another: it has strength left and a blow still to land — or eats shots, which hurts for nothing. */
 function meets(bolt: Entity): boolean {
-  return bolt.strength.left > 0 && bolt.canHit && bolt.attackDamage > 0;
+  return bolt.strength.left > 0 && bolt.canHit && (bolt.attackDamage > 0 || bolt.strength.left === Infinity);
 }
 
 /** Whether his foe braces in a Smash's charge, or is in a move that meets shots, with the ki for a point of it, and can be touched. */

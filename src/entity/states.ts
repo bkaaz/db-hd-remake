@@ -323,6 +323,8 @@ export interface StateDef {
    * lands once he has less: a charged S3 holding (owner, 2026-11-26).
    */
   braces?: number;
+  /** Braces only its first this many frames: a charged blow let go, until it is out (owner, 2026-12-06). */
+  bracesFor?: number;
   /**
    * The move meets shots as a shot of this `strength` (Freeza's Flaming
    * Headbutt, owner 2026-12-05): a weaker grinds on him for ki, as on a
@@ -901,6 +903,8 @@ export interface StatesFile {
   onGuard?: string;
   /** A shot's strength where its damage in points of 16 is the wrong one: a field's, which meets bigger shots than it hurts (`match/shotsMeet.ts`; owner, 2026-12-05). */
   strength?: number;
+  /** A shot that eats every shot it meets, whole, and flies on untouched, though it hurts for nothing: Freeza's Jubaku Ha (owner, 2026-12-05). */
+  eatsShots?: true;
   /** State forced on him once on his feet after fatigue is spent (`combat/fatigue.ts`): the original's tired `40`. Absent: he never tires. */
   onTired?: string;
   /**
@@ -2055,6 +2059,9 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
     }
     if (def.braces !== undefined && (typeof def.braces !== "number" || def.braces < 0)) {
       errors.push(`${where}: "braces" must be ki a blow, 0 or more`);
+    }
+    if (def.bracesFor !== undefined && (def.braces === undefined || !Number.isInteger(def.bracesFor) || def.bracesFor < 1)) {
+      errors.push(`${where}: "bracesFor" must be a whole number of frames, on a state that "braces"`);
     }
     if (def.meetsShots !== undefined) {
       const { strength, stopsTo } = def.meetsShots;
