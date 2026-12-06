@@ -1,11 +1,11 @@
 import { ColorMatrixFilter, Graphics, type Sprite } from "pixi.js";
-import { ballAt, shrinkLast, whiteness } from "./shock";
+import { ballAt, whiteness } from "./shock";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
  * The combo break's look on screen (`shock.ts`): the ball, added light behind
  * him, where the blast went off, held while he is in a state that holds it
- * (`StateDef.burstBall`) and shrinking once he is not; and him whitened, by
+ * (`StateDef.burstBall`) and going once he is not; and him whitened, by
  * a filter on his own sprite, so his outline is what goes white.
  */
 export class ShockView {
@@ -28,7 +28,8 @@ export class ShockView {
     if (!b) return;
     b.frame++;
     if (!held) b.released ??= b.frame;
-    if (b.released !== null && b.frame >= b.released + shrinkLast(LOOK)) this.blast = null;
+    // over once he is back to his colours and the ball is gone
+    if (b.frame >= b.held && !ballAt(LOOK, b.frame, b.start, b.reach, b.released)) this.blast = null;
   }
 
   /** The ball drawn, and `sprite` whitened as far as the frame says. */

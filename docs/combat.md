@@ -663,14 +663,16 @@ It plays as Burst Limit's, shorter: **curled up** 8 frames in his ki charge's
 first pose and its cry, untouchable; then **flung open** — a small shake, the
 sound `burst_0a` once (not the charge's loop), **a white ball fitted round
 the drawing he bursts in**, centred on it, swelling from there by a set
-amount and then **held behind him, flickering, as Cell's Energy Field is**, as
-long as he is in his charge (`burstBall`), shrinking away once he leaves it;
+amount, **held behind him a while, flickering, as Cell's Energy Field is**,
+then spreading out and fading — sooner if he leaves his charge (`burstBall`)
+first;
 he goes white as it goes off and fades back to his colours over that charge (owner, 2026-12-06: kept small; `combat/burst.ts`'s
 `blastCircle`, `fx/shock.ts`, its numbers `data/fx/combo-break.json`, set in
 the FX lab). The ball is the blast's reach — what is seen is what hits, so a
 bigger fighter's reaches further — for 5 frames, and runs on through the hit
 pause the blast lands with. Rejected: a ball out of a fixed middle, the size
-of Cell's Energy Field (64 px); a ball fading as it grows, gone with the blast; rays, a gathering sphere, streaks and rings
+of Cell's Energy Field (64 px); a ball fading as it grows, gone with the blast;
+a ball shrinking away; rays, a gathering sphere, streaks and rings
 round a dark-rimmed sphere, the arena white; a burst of his own outline. Then about 31 frames of its end, where he
 can be hit (owner, 2026-12-06; it was 30, then 15): his ki charge played whole
 — its start as he curls up, its loop from the blast and on round about twice

@@ -3,20 +3,21 @@
  * light added, fitted round fighter 1's drawing and grown as the game grows
  * it (`combat/burst.ts`), and him whitened — his drawing laid over in white,
  * as far as the frame says, which is what the game's filter does to his
- * colours. Held as long as his charge holds it in the game, then shrinking.
+ * colours. Held a while once grown, then spreading out and fading — sooner
+ * if his charge ends first, as in the game.
  * Moved, it goes off where it is put, the size it would be on him.
  */
 
 import { ballHeldFor, blastCircle } from "../../../src/combat/burst";
 import template from "../../../data/template/states.json";
-import { ballAt, shrinkLast, type ShockLook, whiteness } from "../../../src/fx/shock";
+import { ballAt, ballLast, type ShockLook, whiteness } from "../../../src/fx/shock";
 import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
 import { FLOOR, type Body } from "./scene";
 
 const GROUPS: Group[] = [
-  { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.shrink", label: "frames shrinking", min: 1, max: 30 }, { path: "colour", label: "colour", colour: true }] },
+  { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }] },
   { title: "him, white", controls: [{ path: "body.alpha", label: "how white at first (gone by his charge's end)", min: 0, max: 1, step: 0.05 }] },
 ];
 
@@ -30,7 +31,7 @@ export const BREAK: Effect = {
   name: "combo-break",
   label: "Combo break",
   groups: GROUPS,
-  length: (look) => HELD + shrinkLast(shock(look)) + 20,
+  length: (look) => Math.max(HELD, ballLast(shock(look))) + 20,
   // him whitened, over his drawing
   draw(ctx, zoom, look, frame, _at, _facing, body) {
     const w = whiteness(shock(look), frame, HELD);

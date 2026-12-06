@@ -4,7 +4,9 @@
     "frames": 16,
     "alpha": 0.6,
     "flicker": 1,
-    "shrink": 8
+    "hold": 8,
+    "spread": 16,
+    "fade": 12
   },
   "body": {
     "alpha": 1
