@@ -21,6 +21,7 @@ change.
 - **Colour set** — colours of our own for a fighter, a rule over his palette (`palettes.json`). → ADR 0063
 - **Combo** — a chain whose links hold: the defender never gets control back. → `combat.md`
 - **Combo break** (`burst`) — RB with Ki held: he curls up untouchable, then bursts where he is, a white ball swelling out to its blast's reach while he goes white (`blast`, `fx/shock.ts`); 20 ki and fatigue, no timing. → `combat.md` §5
+- **Drawing of ours** (`drawings.json`) — a drawing made from one of his by a recipe, in the browser from the ROM (Goku's `18_bare`: his charge without its aura); never a picture in git. → ADR 0098
 - **Hitstun bar** — the hitstun a reeling fighter has left, drawn over him by the debug scene's `hitstun` switch. → `debug/hitstunBar.ts`
 - **Command** — a special's input as the cartridge's table has it. → `input/command.ts`, ADR 0050
 - **Common states** — the states every fighter shares, by hand; his `states.json` is them on his numbers with his specials. → `data/template/states.json`, ADR 0038

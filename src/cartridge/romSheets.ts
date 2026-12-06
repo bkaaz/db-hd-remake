@@ -12,10 +12,13 @@ import { drawingTables, fighterVariants } from "../rom/fighterVariants";
 import type { FrameDef } from "../entity/entityFile";
 import type { Rgba } from "../sprites/png";
 import { drawSpawn, type SpawnLook } from "../rom/spawnLook";
+import { addDrawings, type DrawingsFile } from "../rom/derived";
 
 /** Pictures drawn from the ROM: the sheet and its variants, frame for frame. */
 export interface Drawn {
   frames: Record<string, FrameDef>;
+  /** Our own drawings among `frames` (`drawings.json`): the sheet's committed frames do not name them. */
+  added: Record<string, FrameDef>;
   sheet: Rgba;
   /** Each variant's sheet, painted when first asked for. */
   variant(name: string): Rgba;
@@ -28,6 +31,7 @@ export function drawSpawnLook(rom: Uint8Array, look: SpawnLook): Drawn {
   const { sheet, frames, variants } = drawSpawn(rom, t, look);
   return {
     frames,
+    added: {},
     sheet,
     variant(v) {
       if (!variants[v]) throw new Error(`a ${look.type.toString(16)}/${look.anim.toString(16)} object has no palette "${v}"`);
@@ -36,16 +40,17 @@ export function drawSpawnLook(rom: Uint8Array, look: SpawnLook): Drawn {
   };
 }
 
-/** A fighter of the cartridge drawn, or null for a name it does not hold (a spawn). */
-export function drawFighter(rom: Uint8Array, name: string, sets?: PalettesFile): Drawn | null {
+/** A fighter of the cartridge drawn, with our `drawings` made from his, or null for a name it does not hold (a spawn). */
+export function drawFighter(rom: Uint8Array, name: string, sets?: PalettesFile, drawings: DrawingsFile = {}): Drawn | null {
   const t = drawingTables(rom, name);
   if (!t) return null;
   const drawn = exportFighter(rom, { ...t, variants: {} });
   const palettes = fighterVariants(rom, name, t, sets);
-  const indexed = drawn.indexed!;
+  const { sheet: indexed, added } = addDrawings(drawn.indexed!, drawn.frames, drawings);
   return {
-    frames: drawn.frames,
-    sheet: drawn.sheet,
+    frames: { ...drawn.frames, ...added },
+    added,
+    sheet: indexed === drawn.indexed ? drawn.sheet : paint(indexed, readPalette(rom, t.palette)),
     variant(v) {
       const p: number | Rgb[] | undefined = palettes[v];
       if (p === undefined) throw new Error(`${name} has no palette "${v}"`);

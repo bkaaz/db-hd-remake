@@ -67,8 +67,10 @@ async function drawEntityDef(name: string): Promise<EntityDef> {
   const drawn = await drawnFrom(data);
   const sheet = texture(drawn.sheet);
 
+  // the committed frames, and our own drawings made from them
+  const cuts = { ...(data.frames ?? {}), ...drawn.added };
   const frames = new Map<string, FrameTex>();
-  for (const [id, f] of Object.entries(data.frames ?? {})) {
+  for (const [id, f] of Object.entries(cuts)) {
     frames.set(id, {
       tex: new Texture({ source: sheet.source, frame: new Rectangle(f.x, f.y, f.w, f.h) }),
       anchor: f.anchor,
@@ -84,7 +86,7 @@ async function drawEntityDef(name: string): Promise<EntityDef> {
   for (const name of attributes.palettes) {
     const variant = texture(drawn.variant(name));
     const cut = new Map<string, Texture>();
-    for (const [id, f] of Object.entries(data.frames ?? {})) {
+    for (const [id, f] of Object.entries(cuts)) {
       cut.set(id, new Texture({ source: variant.source, frame: new Rectangle(f.x, f.y, f.w, f.h) }));
     }
     variants.set(name, cut);
@@ -105,7 +107,7 @@ async function drawEntityDef(name: string): Promise<EntityDef> {
 /** A fighter's or a spawn's pictures, drawn from the cartridge (ADR 0090). */
 async function drawnFrom(data: EntityFile): Promise<Drawn> {
   if (data.look) return drawSpawnLook(await cartridge(), data.look);
-  const drawn = drawFighter(await cartridge(), data.name, data.palettes);
+  const drawn = drawFighter(await cartridge(), data.name, data.palettes, data.drawings);
   if (!drawn) throw new Error(`${data.name}: neither a fighter of the cartridge nor a spawn with a look.json`);
   return drawn;
 }

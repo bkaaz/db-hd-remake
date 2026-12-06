@@ -10,6 +10,7 @@ import { cartridge } from "../../../src/cartridge/romFile";
 import { drawFighter } from "../../../src/cartridge/romSheets";
 import { readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
+import type { DrawingsFile } from "../../../src/rom/derived";
 import { VIEW } from "../../../src/view";
 import { WORLD } from "../../../src/stage";
 
@@ -67,7 +68,8 @@ export class Scene {
   /** A fighter's drawings, read from the cartridge once. */
   async load(fighter: string): Promise<void> {
     if (this.sheets.has(fighter)) return;
-    const drawn = drawFighter(await cartridge(), fighter);
+    const drawings = (await readData<DrawingsFile>(`entities/${fighter}/drawings.json`)) ?? {};
+    const drawn = drawFighter(await cartridge(), fighter, undefined, drawings);
     this.sheets.set(fighter, drawn && { canvas: toCanvas(drawn.sheet), frames: drawn.frames });
   }
 

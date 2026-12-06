@@ -111,8 +111,11 @@ wireSave("save-animations", saveAnimations);
 /** The sheet as the ROM draws it, for an entity the cartridge holds: a fighter or a spawn with its `look.json`. */
 async function drawnSheet(entity: EntityFileIn): Promise<HTMLCanvasElement | null> {
   const rom = await cartridge();
-  const drawn = entity.look ? drawSpawnLook(rom, entity.look) : drawFighter(rom, entity.name, entity.palettes);
-  return drawn ? toCanvas(drawn.sheet) : null;
+  const drawn = entity.look ? drawSpawnLook(rom, entity.look) : drawFighter(rom, entity.name, entity.palettes, entity.drawings);
+  if (!drawn) return null;
+  // our own drawings (drawings.json) shown beside his; the editor never saves frames, so they stay out of frames.json
+  for (const [id, f] of Object.entries(drawn.added)) state.frames.push({ id, x: f.x, y: f.y, w: f.w, h: f.h, anchor: [f.anchor[0], f.anchor[1]] });
+  return toCanvas(drawn.sheet);
 }
 
 /**

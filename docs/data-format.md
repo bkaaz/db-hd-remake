@@ -41,6 +41,7 @@ are by hand, and what the cartridge says is taken over by hand.
 | `sounds.json` | the editor's Sounds tab; `npm run rom -- export` writes a fighter's voices beside |
 | `attributes.json` | by hand |
 | `palettes.json` | by hand: colour sets of ours (ADR 0063) |
+| `drawings.json` | by hand: drawings of ours made from his by the browser as it draws him, a recipe each, never a picture (`rom/derived.ts`, ADR 0098) |
 | `look.json` | a spawn's only: made by `npm run rom -- export` (ADR 0036), beside since the port's end |
 
 The editor saves **one section per Save**, chosen by the active tab, so a script

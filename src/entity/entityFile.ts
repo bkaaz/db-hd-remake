@@ -1,3 +1,4 @@
+import type { DrawingsFile } from "../rom/derived";
 /**
  * The shape of an entity on disk, and the only declaration of it.
  *
@@ -210,4 +211,6 @@ export interface EntityFile {
   palettes?: PalettesFile;
   /** Section file `look.json`: what a spawn's pictures are drawn from (`rom/spawnLook.ts`). */
   look?: SpawnLook;
+  /** Section file `drawings.json`: drawings of our own made from the cartridge's (`rom/derived.ts`, ADR 0098). */
+  drawings?: DrawingsFile;
 }
