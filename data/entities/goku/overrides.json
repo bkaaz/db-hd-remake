@@ -1,5 +1,11 @@
 {
   "charge": {
     "anim": "m0c_2_bare"
+  },
+  "burst_blast": {
+    "anim": "m0c_2_bare"
+  },
+  "burst_end": {
+    "anim": "m0c_2_bare"
   }
 }
