@@ -11,15 +11,15 @@ import { SHOCK_LOOK as LOOK } from "./shockLook";
 export class ShockView {
   readonly ball = new Graphics();
   private readonly white = new ColorMatrixFilter();
-  private blast: { x: number; y: number; start: number; reach: number; frame: number; released: number | null } | null = null;
+  private blast: { x: number; y: number; start: number; reach: number; held: number; frame: number; released: number | null } | null = null;
 
   constructor() {
     this.ball.blendMode = "add";
   }
 
-  /** The blast goes off at world x, y, from `start` out to `reach` world px. */
-  burst(x: number, y: number, start: number, reach: number): void {
-    this.blast = { x, y, start, reach, frame: 0, released: null };
+  /** The blast goes off at world x, y, from `start` out to `reach` world px; he holds his charge `held` frames. */
+  burst(x: number, y: number, start: number, reach: number, held: number): void {
+    this.blast = { x, y, start, reach, held, frame: 0, released: null };
   }
 
   /** One frame of the game on, a hit pause's too (frozen, it read as nothing but a flash), `held` while he is in a state holding the ball. */
@@ -37,7 +37,7 @@ export class ShockView {
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: ball.alpha });
-    const w = b ? whiteness(LOOK, b.frame) : 0;
+    const w = b ? whiteness(LOOK, b.frame, b.held) : 0;
     if (w > 0) {
       // each colour moved `w` of the way to white, its alpha kept
       this.white.matrix = [1 - w, 0, 0, 0, w, 0, 1 - w, 0, 0, w, 0, 0, 1 - w, 0, w, 0, 0, 0, 1, 0];

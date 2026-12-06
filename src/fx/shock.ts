@@ -4,7 +4,7 @@
  * swelling out from there by `grow`, then held up, flickering, while he is in
  * his charge — as Cell's Energy Field is — and shrinking away once he leaves
  * it, drawn behind him (owner, 2026-12-06: over him it hid him). He goes white as it goes off and fades back to his
- * colours. The ball is the blast's reach: what is seen is what hits. Rejected: a ball out of a fixed middle the size
+ * colours over his charge. The ball is the blast's reach: what is seen is what hits. Rejected: a ball out of a fixed middle the size
  * of Cell's Energy Field; a ball fading as it grows, gone with the blast;
  * rays, a gathering sphere, streaks and rings round a
  * dark-rimmed sphere (git keeps them); a burst of his own outline. Pure: what
@@ -18,8 +18,8 @@ export interface ShockLook {
    * flickers by while held, every other frame; frames it takes to shrink away.
    */
   ball: { grow: number; frames: number; alpha: number; flicker: number; shrink: number };
-  /** Frames he takes from white back to his colours, and how white he starts, 0..1. */
-  body: { frames: number; alpha: number };
+  /** How white he starts, 0..1: back to his colours by the time his charge ends (owner, 2026-12-06). */
+  body: { alpha: number };
   /** `#rrggbb`. */
   colour: string;
 }
@@ -42,10 +42,10 @@ export function ballAt({ ball }: ShockLook, frame: number, start: number, reach:
   return { radius, alpha: ball.alpha };
 }
 
-/** How white he is `frame` frames after it went off, 0..1. */
-export function whiteness({ body }: ShockLook, frame: number): number {
-  if (frame < 0 || frame >= body.frames) return 0;
-  return body.alpha * (1 - frame / body.frames);
+/** How white he is `frame` frames after it went off, 0..1, fading over the `held` frames he holds his charge. */
+export function whiteness({ body }: ShockLook, frame: number, held: number): number {
+  if (frame < 0 || frame >= held) return 0;
+  return body.alpha * (1 - frame / held);
 }
 
 /** Frames after he lets go until the ball is gone. */

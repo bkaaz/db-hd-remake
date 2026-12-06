@@ -1,4 +1,4 @@
-import type { StateDef } from "../entity/states";
+import type { StateDef, Transition } from "../entity/states";
 import { counterFrom } from "./counterWindow";
 import { PUSH_FRICTION } from "./knockback";
 
@@ -117,4 +117,22 @@ export function shoveToClear(gap: number, frames: number): number {
     const n = Math.min(frames, Math.floor(v / PUSH_FRICTION));
     if (n * v - (PUSH_FRICTION * n * (n - 1)) / 2 >= gap) return v;
   }
+}
+
+/**
+ * Frames he holds the combo break's ball from state `from` on: each state
+ * marked `burstBall`, one into the next, as long as its `frames:` way out
+ * says — what his whitening fades over (`fx/shock.ts`).
+ */
+export function ballHeldFor(states: Record<string, StateDef>, from: string): number {
+  let total = 0;
+  const seen = new Set<string>();
+  for (let name: string | undefined = from; name && states[name]?.burstBall && !seen.has(name); ) {
+    seen.add(name);
+    const out: Transition | undefined = states[name].transitions?.find((t) => typeof t.when === "string" && t.when.startsWith("frames:"));
+    if (!out) break;
+    total += Number((out.when as string).slice("frames:".length));
+    name = out.to;
+  }
+  return total;
 }

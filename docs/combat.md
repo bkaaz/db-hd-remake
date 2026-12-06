@@ -665,7 +665,7 @@ sound `burst_0a` once (not the charge's loop), **a white ball fitted round
 the drawing he bursts in**, centred on it, swelling from there by a set
 amount and then **held behind him, flickering, as Cell's Energy Field is**, as
 long as he is in his charge (`burstBall`), shrinking away once he leaves it;
-he goes white as it goes off and fades back to his colours (owner, 2026-12-06: kept small; `combat/burst.ts`'s
+he goes white as it goes off and fades back to his colours over that charge (owner, 2026-12-06: kept small; `combat/burst.ts`'s
 `blastCircle`, `fx/shock.ts`, its numbers `data/fx/combo-break.json`, set in
 the FX lab). The ball is the blast's reach — what is seen is what hits, so a
 bigger fighter's reaches further — for 5 frames, and runs on through the hit

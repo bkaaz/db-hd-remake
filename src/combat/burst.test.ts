@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StateDef } from "../entity/states";
-import { blastCircle, BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
+import { ballHeldFor, blastCircle, BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
 import { PUSH_FRICTION } from "./knockback";
 
 const hands = { blastPressed: false, boostPressed: false, blastHeld: false, boostHeld: false, aimed: false };
@@ -131,5 +131,18 @@ describe("blastCircle", () => {
     // 64 wide, 100 tall, his feet at 38, 95 of it
     expect(blastCircle({ w: 64, h: 100, anchor: [38, 95] }, 32)).toEqual({ dx: -6, dy: -45, start: 50, reach: 82 });
     expect(blastCircle({ w: 120, h: 80, anchor: [60, 80] }, 0)).toEqual({ dx: 0, dy: -40, start: 60, reach: 60 });
+  });
+});
+
+describe("ballHeldFor", () => {
+  it("adds the frames of each state holding the ball, one into the next, and stops at one that does not", () => {
+    const states: Record<string, StateDef> = {
+      blast: { anim: "a", burstBall: true, transitions: [{ when: "frames:8", to: "end" }] },
+      end: { anim: "a", burstBall: true, transitions: [{ when: "landed", to: "x" }, { when: "frames:24", to: "settle" }] },
+      settle: { anim: "a", transitions: [{ when: "frames:7", to: "idle" }] },
+    };
+    expect(ballHeldFor(states, "blast")).toBe(32);
+    expect(ballHeldFor(states, "end")).toBe(24);
+    expect(ballHeldFor(states, "settle")).toBe(0);
   });
 });

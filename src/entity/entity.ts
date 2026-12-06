@@ -29,7 +29,7 @@ import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
-import { BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
@@ -2205,7 +2205,9 @@ export class Entity {
     const blast = this.sm?.def.blast;
     const c = this.blastNow;
     const k = this.scale * this.size;
-    if (blast && c && this.stateFrames === blast.from) this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k);
+    if (!blast || !c || this.stateFrames !== blast.from || !this.sm) return;
+    const held = ballHeldFor(this.def.states?.states ?? {}, this.sm.current);
+    this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k, held);
   }
 
 
