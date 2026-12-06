@@ -456,6 +456,7 @@
       ]
     },
     "putty_uppercut": {
+      "meetsShots": true,
       "anim": "mb7",
       "cost": 30,
       "turn": false,
@@ -1134,6 +1135,7 @@
       "pushless": true
     },
     "candy_scene": {
+      "meetsShots": true,
       "anim": "mb8",
       "turn": false,
       "vel": [
@@ -1243,6 +1245,7 @@
       "sound": "sfx_08"
     },
     "candy_scene_2": {
+      "meetsShots": true,
       "anim": "mb8_2",
       "turn": false,
       "vel": [
@@ -1290,6 +1293,7 @@
       }
     },
     "candy_scene_3": {
+      "meetsShots": true,
       "anim": "mb8_3",
       "turn": false,
       "vel": [
@@ -1874,6 +1878,7 @@
       ]
     },
     "candy_scene_4": {
+      "meetsShots": true,
       "anim": "mb8_3",
       "turn": false,
       "vel": [

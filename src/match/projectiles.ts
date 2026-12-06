@@ -169,7 +169,7 @@ export class Projectiles {
     bolt.travels = true;
     const full = def.states?.eatsShots ? Infinity : def.states?.strength ?? strengthOf(Math.max(0, ...Object.values(def.states?.states ?? {}).map((s) => s.damage ?? 0)));
     // the ball thrown is the one held: what it lost in his hands stays lost
-    bolt.strength = { full, left: Math.min(full, held?.bolt.strength.left ?? full) };
+    bolt.strength = { full, left: Math.min(full, held?.bolt.strength.left ?? full), own: def.states?.strength !== undefined || full === Infinity };
     // one that falls has the floor under it, not the height it left from (Vertical Ki)
     const above = bolt.burstsAbove;
     bolt.groundY = above === undefined ? (bolt.fallsToFloor ? owner.groundY : from.y) : owner.groundY - above * this.scale;
@@ -474,9 +474,13 @@ export class Projectiles {
   }
 }
 
-/** A shot that can meet another: it has strength left and a blow still to land — or eats shots, which hurts for nothing. */
+/**
+ * A shot that can meet another: it has strength left and a blow still to land — or a
+ * strength of its own though it hurts for nothing: one that eats shots, one that
+ * opens a scene (Gotenks's volleyball).
+ */
 function meets(bolt: Entity): boolean {
-  return bolt.strength.left > 0 && bolt.canHit && (bolt.attackDamage > 0 || bolt.strength.left === Infinity);
+  return bolt.strength.left > 0 && bolt.canHit && (bolt.attackDamage > 0 || bolt.strength.own === true);
 }
 
 /** Whether his foe braces in a Smash's charge, or is in a move that meets shots, alive and able to be touched: without ki he pays in health. */

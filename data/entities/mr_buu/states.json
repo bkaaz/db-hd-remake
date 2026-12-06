@@ -4534,6 +4534,7 @@
       ]
     },
     "buu_breath": {
+      "meetsShots": true,
       "anim": "mb0",
       "cost": 30,
       "turn": false,
@@ -4549,6 +4550,7 @@
       ]
     },
     "buu_breath_2": {
+      "meetsShots": true,
       "anim": "mb0_2",
       "turn": false,
       "vel": [

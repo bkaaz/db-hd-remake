@@ -707,6 +707,7 @@
       "catches": true
     },
     "galactic_juggle": {
+      "meetsShots": true,
       "anim": "mb0",
       "cost": 30,
       "turn": false,
@@ -1523,6 +1524,7 @@
       "startsAt": 96
     },
     "juggle_scene": {
+      "meetsShots": true,
       "anim": "mb1",
       "turn": false,
       "vel": [
@@ -1931,6 +1933,7 @@
       "pushless": true
     },
     "juggle_scene_2": {
+      "meetsShots": true,
       "anim": "mb1_2",
       "turn": false,
       "vel": [
@@ -1948,6 +1951,7 @@
       "pushless": true
     },
     "juggle_scene_3": {
+      "meetsShots": true,
       "anim": "mb1_3",
       "turn": false,
       "vel": [
@@ -1965,6 +1969,7 @@
       "pushless": true
     },
     "juggle_scene_4": {
+      "meetsShots": true,
       "anim": "mb1_4",
       "turn": false,
       "vel": [
@@ -1982,6 +1987,7 @@
       "pushless": true
     },
     "juggle_scene_5": {
+      "meetsShots": true,
       "anim": "mb1_5",
       "turn": false,
       "vel": [
@@ -2162,6 +2168,7 @@
       ]
     },
     "juggle_scene_6": {
+      "meetsShots": true,
       "anim": "mb1_6",
       "turn": false,
       "vel": [

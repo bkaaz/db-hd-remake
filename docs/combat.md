@@ -357,11 +357,14 @@ A field is given its own (`strength` in its `states.json`; owner, 2026-12-05):
 Vegeta's Energy Field, the cheaper, 3 — up to a small Kamehameha; Cell's ki
 field and Mr. Buu's Energy Field 5, the biggest too. Piccolo's beam 3, 4 and
 5 by level, as a Kamehameha's: it strikes again and again for less a hit,
-and by its damage a full one was only 3. Gotenks's ghosts 1: each
+and by its damage a full one was only 3. Gotenks's volleyball, his ultimate's ball, 5, though it hurts for
+nothing (owner, 2026-12-06). Gotenks's ghosts 1: each
 gone at any touch, though it hurts for 50. Freeza's Jubaku Ha **eats every
 shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
 2026-12-05), though it hurts for nothing. **The ultimates meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush and Tri
-Eruption, Gohan's Suki Combo (owner, 2026-12-05/06; `meetsShots` on their states, the whole
+Eruption, Gohan's Suki Combo, Vegetto's Galactic Juggle
+(not its tired pose once it misses),
+Buu's Putty Uppercut, Mr. Buu's Buu Breath (owner, 2026-12-05/06; `meetsShots` on their states, the whole
 move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
 whole move at a quarter meanwhile — its clock too, or the flight ran out
 short of the opponent — his health once he has no ki, as on a charge; none stops him

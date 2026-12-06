@@ -277,8 +277,8 @@ export class Entity {
   /** Frames owed at `slowedTo`: he plays one once it reaches a whole. */
   private slowClock = 0;
 
-  /** A shot's strength, full and left: one worn by another it met lands for what is left (`match/shotsMeet.ts`). */
-  strength = { full: 0, left: 0 };
+  /** A shot's strength, full and left: one worn by another it met lands for what is left (`match/shotsMeet.ts`); `own` where its file gives it, not its damage, so it meets though it hurts for nothing. */
+  strength: { full: number; left: number; own?: boolean } = { full: 0, left: 0 };
 
   /** Vertical velocity in sprite px per frame, negative upward. */
   private vy = 0;
