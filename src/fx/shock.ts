@@ -30,8 +30,8 @@ export interface ShockLook {
    * Its edge, after Burst Limit's (owner, 2026-12-06): px wide, how bright,
    * 0..1, and its colour as the ball's made darker (below 0) or lighter
    * (above 0), -1..1 — never BL's black rim. Drawn in whole px, as Vegeta's
-   * charge draws its ring (drawings 25, 26): thick and in this colour while
-   * the ball grows and holds, one px and the ball's own colour as it goes.
+   * charge draws its ring (drawings 25, 26): thick while the ball grows and
+   * holds, one px as it goes, in this colour throughout.
    */
   rim: { width: number; alpha: number; shade: number };
   /** More rings after the first, `apart` frames after one another — its rim only, each living as the first does. */
@@ -86,9 +86,9 @@ export function shaded(colour: string, shade: number): string {
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
 }
 
-/** The ring a frame draws: px wide, and its colour. */
+/** The ring a frame draws: px wide — one as it spreads and goes — and its colour, the same all through (owner, 2026-12-06; it turned his aura's colour as it went). */
 export function rimAt(look: ShockLook, shown: number): { width: number; colour: string } {
-  return shown < 1 ? { width: Math.min(1, look.rim.width), colour: look.colour } : { width: look.rim.width, colour: shaded(look.colour, look.rim.shade) };
+  return { width: shown < 1 ? Math.min(1, look.rim.width) : look.rim.width, colour: shaded(look.colour, look.rim.shade) };
 }
 
 /** The whole px of a ring `width` px wide inside a circle of `radius` round 0, 0, as x, y offsets — crisp, as a drawing's. */

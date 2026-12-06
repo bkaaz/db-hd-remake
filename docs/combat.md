@@ -666,8 +666,8 @@ behind him until all that is drawn of him is inside it**, filled solid in
 what is left of his aura's colour, — his head and his
 feet on its edge (`roundOf`), centred on what is drawn, — the rim of a ball whose middle is not drawn,
 after Burst Limit's sphere (owner, 2026-12-06), drawn in whole px as
-Vegeta's charge draws its ring: thick and white, then one px in his aura's
-colour as it goes — centred on it, swelling from
+Vegeta's charge draws its ring: thick and white, then one px, still white,
+as it goes — centred on it, swelling from
 there by a set amount, **held behind him a while, flickering, as Cell's Energy
 Field is**, then spreading out and fading — sooner if he leaves his charge
 (`burstBall`) first;

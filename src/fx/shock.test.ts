@@ -61,10 +61,10 @@ describe("shaded", () => {
 });
 
 describe("rimAt", () => {
-  it("is thick and shaded while the ball grows and holds, one px in the ball's own colour as it goes, as Vegeta's ring", () => {
+  it("is thick while the ball grows and holds, one px as it goes, its colour the same all through", () => {
     const l = { ...look, colour: "#f8e058", rim: { width: 2, alpha: 1, shade: 1 } };
     expect(rimAt(l, 1)).toEqual({ width: 2, colour: "#ffffff" });
-    expect(rimAt(l, 0.5)).toEqual({ width: 1, colour: "#f8e058" });
+    expect(rimAt(l, 0.5)).toEqual({ width: 1, colour: "#ffffff" });
   });
 });
 
