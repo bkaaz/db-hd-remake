@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ballAt, ballLast, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
-const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, shade: -0.3 } };
+const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
 const radius = (frame: number, released: number | null = null) => ballAt(look, frame, 50, 80, released)?.radius;
 
 describe("ballAt", () => {
@@ -12,16 +12,16 @@ describe("ballAt", () => {
     expect(radius(15)).toBe(80);
   });
 
-  it("holds its size a while once grown, flickering as Cell's Energy Field, its brightness kept", () => {
+  it("holds its size a while once grown, flickering as Cell's Energy Field, all of it showing", () => {
     expect([radius(16), radius(17), radius(18), radius(19), radius(23)]).toEqual([80, 79, 80, 79, 79]);
-    expect(ballAt(look, 23, 50, 80, null)!.alpha).toBe(0.6);
+    expect(ballAt(look, 23, 50, 80, null)!.shown).toBe(1);
   });
 
   it("then spreads out and fades, never shrinking, and is gone", () => {
     const fading = [24, 25, 26, 27, 28].map((f) => ballAt(look, f, 50, 80, null)!);
     for (let k = 1; k < fading.length; k++) {
       expect(fading[k].radius).toBeGreaterThan(fading[k - 1].radius);
-      expect(fading[k].alpha).toBeLessThan(fading[k - 1].alpha);
+      expect(fading[k].shown).toBeLessThan(fading[k - 1].shown);
     }
     expect(fading[1].radius).toBeGreaterThan(80);
     expect(radius(ballLast(look) - 1)).toBeDefined();
@@ -29,7 +29,7 @@ describe("ballAt", () => {
   });
 
   it("goes as soon as he leaves his charge, grown or not", () => {
-    expect(ballAt(look, 11, 50, 80, 10)!.alpha).toBeLessThan(0.6);
+    expect(ballAt(look, 11, 50, 80, 10)!.shown).toBeLessThan(1);
     expect(radius(11, 10)).toBeGreaterThan(radius(10, 10)!);
     expect(radius(10, 10)).toBeLessThan(80);
     expect(radius(-1)).toBeUndefined();

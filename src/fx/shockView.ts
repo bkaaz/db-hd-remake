@@ -43,9 +43,9 @@ export class ShockView {
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) {
-      this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: ball.alpha });
+      if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
       // inside the ball's edge, so the reach stays the ball's
-      if (LOOK.rim.width > 0) this.rim.circle(b.x, b.y, ball.radius).stroke({ width: LOOK.rim.width * b.k, color: shaded(LOOK.colour, LOOK.rim.shade), alpha: ball.alpha, alignment: 1 });
+      if (LOOK.rim.width > 0) this.rim.circle(b.x, b.y, ball.radius).stroke({ width: LOOK.rim.width * b.k, color: shaded(LOOK.colour, LOOK.rim.shade), alpha: LOOK.rim.alpha * ball.shown, alignment: 1 });
     }
     const w = b ? whiteness(LOOK, b.frame, b.held) : 0;
     if (w > 0) {
