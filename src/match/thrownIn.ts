@@ -15,9 +15,13 @@ export function movesHeld(endsWithMove: true | readonly string[], throwerAnim: s
   return endsWithMove === true ? [moveOfAnim(throwerAnim)] : endsWithMove;
 }
 
-/** Whether the thrower has left every move the bolt lives through. */
-export function leftMove(moves: readonly string[], throwerAnim: string): boolean {
-  return !moves.includes(moveOfAnim(throwerAnim));
+/**
+ * Whether the thrower has left every move the bolt lives through — or is
+ * held by the other, whose hold may keep his pose, and so that move's
+ * animation, while he is out of it (owner, 2026-12-06).
+ */
+export function leftMove(moves: readonly string[], throwerAnim: string, held = false): boolean {
+  return held || !moves.includes(moveOfAnim(throwerAnim));
 }
 
 /**

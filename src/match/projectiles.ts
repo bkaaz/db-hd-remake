@@ -268,8 +268,8 @@ export class Projectiles {
       if (opened && bolt.ballNow > 0) owner.showThrownBall({ x: bolt.x, y: bolt.y, radius: bolt.ballNow });
       // strayed too far from the screen's middle, off a side or the top ($0F:B47D)
       const stranded = objectGone(bolt.x, bolt.y, view);
-      // and is gone the moment he leaves the move that put it out ($0F:BB51)
-      const orphaned = thrownIn !== null && bolt.endsWithMove !== undefined && leftMove(thrownIn, owner.animation);
+      // and is gone the moment he leaves the move that put it out ($0F:BB51) — or is held, whose pose may stay that move's
+      const orphaned = thrownIn !== null && bolt.endsWithMove !== undefined && leftMove(thrownIn, owner.animation, owner.isHeld);
       // down on its floor: its burst where it is, as the original rewrites the slot ($0F:BB05)
       const floored = bolt.burstsAbove !== undefined && bolt.hasLanded;
       const burst = bolt.attackBurst;

@@ -11,6 +11,10 @@ describe("thrownIn", () => {
     expect([leftMove(moves, "mab_2"), leftMove(moves, "m00")]).toEqual([false, true]);
   });
 
+  it("ends a bolt whose thrower is held, though his pose is still the move's", () => {
+    expect(leftMove(movesHeld(true, "mab"), "mab_2", true)).toBe(true);
+  });
+
   it("keeps Final Flash's head through ac and its hold b5 ($0F:BE66)", () => {
     const moves = movesHeld(["ac", "b5"], "mac_2");
     expect([leftMove(moves, "mb5"), leftMove(moves, "mac_2"), leftMove(moves, "m00")]).toEqual([false, false, true]);

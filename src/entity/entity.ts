@@ -800,6 +800,17 @@ export class Entity {
   }
 
   /** Draw a scene's bars of light, world px (`match/sceneLight.ts`); none for none. */
+  /**
+   * Out of his move by force — hit, or held — what it drew on him goes with
+   * it at once: the charging ball and the pillar would otherwise ride along
+   * on him, held, where nothing of his runs to shrink them (owner,
+   * 2026-12-06). His objects that end with his move go too (`match/projectiles.ts`).
+   */
+  private dropMoveLight(): void {
+    this.ballRadius = 0;
+    this.pillarRun = null;
+  }
+
   /** The state's light on the floor (`combat/pillar.ts`), kept on him, gone when it says. */
   private drawPillar(): void {
     if (!this.pillarRun) return;
@@ -995,6 +1006,7 @@ export class Entity {
    * nothing else until let go — no input, no physics, no blows, no push.
    */
   hold(anim: string): void {
+    this.dropMoveLight();
     this.held = true;
     this.previewing = true;
     this.heldStill = false;
@@ -1813,6 +1825,7 @@ export class Entity {
   /** `restart` plays its animation from the top even when the state names the one already playing. */
   private enterState(restart = false): void {
     if (!this.sm) return;
+    if ((this.sm.def.rank ?? 0) > 0) this.dropMoveLight();
     this.attackRest.enter(this.sm.def);
     this.flashOn(this.sm.def);
     // he is held still from here, however soon this one strikes
