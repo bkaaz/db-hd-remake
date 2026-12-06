@@ -23,7 +23,7 @@ hold for every fighter, not only one.
    or do: a sound and a flash for a counter landed; more damage for each link
    of an exchange; the stun and the smash strings against Burst Limit's (its
    point 8, deferred); a tech roll, deflecting a ki blast by the guard's
-   timing, a push-off out of a combo; what LB is once the aura needs it; the
+   timing; what LB is once the aura needs it; the
    unused `collapse` states; the tired pose's length and the camera's ease
    toward a vanish as balance fields. To watch in play: on a full gauge the
    timed counter costs no fatigue, so good timing escapes as long as ki lasts;
@@ -65,10 +65,13 @@ hold for every fighter, not only one.
 - **A fighter's character as parameters** of the common states (walk, dash,
   jump, gravity, the get-up frame) in place of the same number overridden in
   several states — when tuning them gets in the way.
-- **A shockwave out of a combo** (owner, 2026-11-28): the one being hit
-  pushes the attacker off with a wave around him — no timing, no damage, back
-  to neutral, dear (ki or fatigue); the sure way out beside the counter's
-  timed and cheaper one (`combat.md` §5).
+- **The combo break against Burst Limit's** (owner, 2026-12-06; the owner
+  reads it in his Burst Limit repo): how its animation plays out, and which
+  buttons it takes and when — then ours (`combat.md` §5) changed where it
+  should be.
+- **The combo break against shots** (owner, 2026-12-06): its rings wipe out
+  the shots in their reach — how many points of grinding it takes off each,
+  and whether it works so at all (`combat.md` §5).
 - **A beam struggle** (owner, 2026-11-30): two beams that meet, pushed against
   each other, in place of the grinding two shots do (`combat.md`) — Burst
   Limit's still to be read (`inspiration.md`, Shots that meet).

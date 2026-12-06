@@ -28,7 +28,9 @@ import { Fatigue, type FatigueTuning } from "../combat/fatigue";
 import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
-import { armFor, attacks, counterFatigue, CounterWindow, type CounterTuning } from "../combat/counterWindow";
+import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
+import { BLAST_MIDDLE, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { ringsAt, RINGS_LAST } from "../fx/rings";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
 import { shoveAfter } from "../combat/knockback";
@@ -140,6 +142,12 @@ export interface Opponent {
   nearGround?: boolean;
   /** In a combo: blows have landed on him since he was last free. */
   inCombo?: boolean;
+  /** In a throw, a seize or an ultimate: no combo break against him (`combat/burst.ts`). */
+  stopsBreak?: boolean;
+  /** Gone in a vanish or a counter, or out of one striking: a combo break beats it. */
+  comingAtHim?: boolean;
+  /** In the combo break: no vanish or counter of his holds this one still. */
+  breaksCombo?: boolean;
 }
 
 export const NO_INPUT: WorldInput = {
@@ -538,6 +546,12 @@ export class Entity {
   private counterNo = 0;
   /** His counter dimmed the screen: lifted as soon as he is out of the gone part, however he leaves it. */
   private dimmedByCounter = false;
+  /** LB with guard held, waiting out a hit pause till he may burst (`combat/burst.ts`). */
+  private readonly burstAsk = new BurstAsk();
+  /** The combo break's rings: where its blast went off, how long ago, how far it reaches (`fx/rings.ts`). */
+  private rings: { x: number; y: number; frame: number; reach: number } | null = null;
+  /** His combo break began this frame, for the match to draw a vanish out into it (`takeBurstBegan`). */
+  private burstBegan = false;
 
   constructor(
     private def: EntityDef,
@@ -666,6 +680,10 @@ export class Entity {
 
   /** Boxes of one type active on the current animation step. */
   boxes(type: Box["type"]): Box[] {
+    const blast = this.sm?.def.blast;
+    if (type === "hit" && blast && this.stateFrames >= blast.from && this.stateFrames <= blast.to) {
+      return [{ type, x: -blast.reach, y: -BLAST_MIDDLE - blast.reach, w: 2 * blast.reach, h: 2 * blast.reach }];
+    }
     // a body drawn in a pose with no boxes of its own, a flight's, stands in another's (`boxesOf`)
     const body = this.sm?.def.boxesOf;
     const from = body && type !== "hit" ? this.def.animations[body]?.steps[0] : this.currentStep();
@@ -1653,6 +1671,42 @@ export class Entity {
   }
 
   /** Enter this entity's block reaction, or pay to block where he stands (`braces`, `meetsShots`), ki and a share of the blow's `damage`, or all of it with no ki. False when it cannot block at all. */
+  /** In a state of the combo break: no counter meets it. */
+  get breaksCombo(): boolean {
+    return !!this.sm?.def.comboBreak;
+  }
+
+  /** His blast's reach, px of his drawing, where his state has one. */
+  get blastReach(): number | undefined {
+    return this.sm?.def.blast?.reach;
+  }
+
+  /** Gone in a vanish or a counter, or out of one striking with his blow still to land: a combo break beats it. */
+  get comingAtHim(): boolean {
+    return this.vanished || (!!this.sm?.def.stillsFoe && this.attacking && !this.swing.spent);
+  }
+
+  /** In a throw, a seize or an ultimate: no combo break against him. */
+  get stopsBreak(): boolean {
+    return holds(this.sm?.def, !!this.sm?.inUltimate);
+  }
+
+  /**
+   * Held the combo break's blast from `fromX`: slid away till his body is past
+   * its `reach` (world px), where its rings end, before the guard's reaction may be left —
+   * a guard still held goes back to its stance there, and the stance's shove is none.
+   */
+  shoveOut(fromX: number, reach: number): void {
+    // his near edge out of it, not his middle: the reach is a blow's, and it lands on his hurt boxes
+    const gap = (reach - nearestEdge(fromX, this.boxes("hurt").map((b) => boxToWorld(b, this.placement)))) / this.scale;
+    const steps = this.anim?.steps ?? [];
+    let frames = this.remaining;
+    for (let i = this.stepIndex + 1; i < steps.length; i++) frames += steps[i].dur;
+    const free = this.sm?.def.inputsOf?.from;
+    if (free !== undefined) frames = Math.min(frames, free - this.stateFrames);
+    this.shove = -shoveToClear(gap, frames);
+  }
+
   guardHit(damage: number): boolean {
     const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);
     if (block === null) return false;
@@ -2064,14 +2118,71 @@ export class Entity {
 
   /** The state he comes out in, `depth` hidden states ahead at most. */
   private comingOut(def: StateDef, depth: number): StateDef | null {
+    const name = this.comingOutName(def, depth);
+    return name ? (this.def.states?.states[name] ?? null) : null;
+  }
+
+  /** The name of the state he comes out in, `depth` hidden states ahead at most. */
+  private comingOutName(def: StateDef, depth: number): string | null {
     const states = this.def.states?.states ?? {};
     for (const t of def.transitions ?? []) {
       const next = states[t.to];
-      if (next?.appears !== undefined) return next;
-      const deeper = next?.hidden && depth > 1 ? this.comingOut(next, depth - 1) : null;
+      if (next?.appears !== undefined) return t.to;
+      const deeper = next?.hidden && depth > 1 ? this.comingOutName(next, depth - 1) : null;
       if (deeper) return deeper;
     }
     return null;
+  }
+
+  /**
+   * The combo break, asked and allowed (`combat/burst.ts`): paid, he bursts
+   * where he is — hanging in the air — facing the opponent. A gauge it fills,
+   * or full already, spends him: he pants as soon as it is over (owner, 2026-12-06).
+   */
+  private burstIfFree(opponent: Opponent | null): boolean {
+    const states = this.def.states;
+    if (!states?.states.burst || !this.sm) return false;
+    const where = { ki: this.ki, panting: this.sm.current === states.onTired, foeHolds: !!opponent?.stopsBreak, countered: this.countered };
+    if (!mayBurst(this.sm.def, where)) return false;
+    this.burstAsk.clear();
+    this.counterWindow.clear();
+    this.ki -= BURST_COST;
+    if (!this.fatigue.full) this.fatigue.add(BURST_FATIGUE);
+    if (this.fatigue.full) {
+      this.fatigue.reset();
+      this.pantsOnFeet = true;
+    }
+    if (opponent) this.turnToward(opponent.x);
+    this.forceState(this.airborne && states.states.burst_air ? "burst_air" : "burst");
+    this.burstBegan = true;
+    return true;
+  }
+
+  /** His combo break began this frame: a vanish or a counter gone at him is drawn out into its blast (`drawnOut`). */
+  takeBurstBegan(): boolean {
+    const began = this.burstBegan;
+    this.burstBegan = false;
+    return began;
+  }
+
+  /**
+   * Gone in a vanish or a counter as the opponent bursts: out at once where he
+   * would have come out — beside him, into the blast — rather than out of reach
+   * till it is over (owner, 2026-12-06: the break beats them).
+   */
+  drawnOut(): void {
+    if (!this.vanished || !this.sm) return;
+    const out = this.comingOutName(this.sm.def, 3);
+    if (out) this.forceState(out);
+  }
+
+  /** The rings run on, and a blast going off sends new ones out from his middle. */
+  private ringsOn(): void {
+    if (this.rings && ++this.rings.frame >= RINGS_LAST) this.rings = null;
+    const blast = this.sm?.def.blast;
+    if (blast && this.stateFrames === blast.from) {
+      this.rings = { x: this.x, y: this.y - BLAST_MIDDLE * this.scale * this.size, frame: 0, reach: blast.reach * this.scale * this.size };
+    }
   }
 
   /** One step of his own: facing, state, movement, animation. */
@@ -2084,7 +2195,7 @@ export class Entity {
     }
     // spent, he pants once on his feet again: not mid-juggle, not lying (owner, 2026-11-28)
     const tired = this.def.states?.onTired;
-    if (this.pantsOnFeet && tired && this.sm && (this.sm.def.rank ?? 0) === 0 && !this.airborne && !this.sm.def.hidden) {
+    if (this.pantsOnFeet && tired && this.sm && (this.sm.def.rank ?? 0) === 0 && !this.airborne && !this.sm.def.hidden && !this.sm.def.comboBreak) {
       this.pantsOnFeet = false;
       this.forceState(tired);
     }
@@ -2093,7 +2204,8 @@ export class Entity {
     // a state with no blow of its own holds him for good: a vanish's coming out, whose last blow did land
     const blowless = this.attackReaction === undefined && this.attackDamage === 0;
     // not one gone in a counter of it: he holds this one, and neither would move again
-    if (this.sm?.def.stillsFoe && (blowless || !this.swing.spent) && !this.countered && !opponent?.hidden) this.foeFreeze = 1;
+    // nor one bursting out of it: the combo break beats a vanish and a counter (owner, 2026-12-06)
+    if (this.sm?.def.stillsFoe && (blowless || !this.swing.spent) && !this.countered && !opponent?.hidden && !opponent?.breaksCombo) this.foeFreeze = 1;
     // a special out of a combo holds him on a share of its start-up
     if (this.superFlash.on) {
       if (this.superFlash.holds(this.flashHold)) this.foeFreeze = 1;
@@ -2139,6 +2251,10 @@ export class Entity {
       // panting, no teleport out of it (owner, 2026-11-28)
       this.def.states?.states.counter && this.sm && this.sm.current !== this.def.states.onTired ? armFor(this.sm.def, this.countered, opponent?.counterDepth ?? 0) : null,
     );
+    const hands = { guardPressed: input.guard, chargePressed: input.charge, guardHeld: input.holding.guard, chargeHeld: input.holding.charge };
+    this.burstAsk.read(hands, this.countered || counterFrom(this.sm.def) === "reaction", this.frozen);
+    // a vanish or a counter coming holds him still, but the break beats it, its pause too (owner, 2026-12-06)
+    if (this.freezeFrames > 0 && this.burstAsk.asked && opponent?.comingAtHim && this.burstIfFree(opponent)) this.freezeFrames = 0;
     // the cartridge records the pad in a hit pause too ($0E:829C), so a
     // command's windows count the frames the pause took
     this.pad.record(
@@ -2170,6 +2286,8 @@ export class Entity {
       if (this.slowClock < 1) return;
       this.slowClock -= 1;
     } else this.slowClock = 0;
+    if (this.burstAsk.asked) this.burstIfFree(opponent);
+    this.ringsOn();
     this.attackRest.tick();
     if (this.burning) this.burnFrame++;
     // an object's palette run, every 4 frames of its life ($01:84EF)
@@ -2422,6 +2540,11 @@ export class Entity {
       const [dx, dy] = this.ballAt;
       const k = this.scale * this.size;
       this.ballG.circle(this.x + this.facing * dx * k, this.y + dy * k, this.ballRadius * k).fill(BALL_COLOUR);
+    }
+    if (this.rings) {
+      const { x, y, frame, reach } = this.rings;
+      const k = this.scale * this.size;
+      for (const ring of ringsAt(frame, reach)) this.ballG.circle(x, y, ring.radius).stroke({ width: ring.width * k, color: 0xffffff, alpha: ring.alpha });
     }
     const band = this.sm?.def.band;
     if (band && this.beamHead !== null) this.drawBand(band, this.bandFrames, 0, this.beamHead);

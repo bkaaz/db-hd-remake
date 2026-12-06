@@ -311,7 +311,7 @@ guides, later patches may differ]
   windows; consider rising damage per link so it ends with a payoff.
 - **A defence that succeeds costs the attacker** (ki or fatigue), as Sonic Sway.
 - **The sure way out stays separate from the timed one**: the push-off out of
-  a combo (`plan.md`, "a shockwave") for a resource, the counter for timing.
+  a combo (the combo break, `combat.md` §5) for a resource, the counter for timing.
 - **Ki refilling by itself** at least slowly, with Charge as a faster, risky
   option — or none; and decide LB before the aura needs it.
 - Feedback for every timed action: a sound and a flash on a counter or a
@@ -355,7 +355,7 @@ guides, later patches may differ]
 - The **away teleport stays**: more resources for freedom — behind him, then
   another attack. Also planned with the aura mode (BL's Aura Spark: LB +
   direction vanishes behind, LB alone a vanishing attack).
-- A **push-off to break a combo**, as BL, is planned.
+- A **push-off to break a combo**, as BL: the combo break (`combat.md` §5).
 - **No sprite-based dodge**; instead **better timing costs less**. A "blink"
   with an afterimage (`fx/dissolve.ts`) is still to consider.
 - **The pursuit: Sparking! Zero's model is enough**; escaping it is not to be

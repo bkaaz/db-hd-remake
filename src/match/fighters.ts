@@ -228,6 +228,9 @@ export class Fighters {
       // a boost: the other stands still, and with him every bolt (`entity/boost.ts`)
       this.opponent.freeze(this.player.takeFoeFreeze());
       this.player.freeze(this.opponent.takeFoeFreeze());
+      // a vanish or a counter gone at one bursting comes out into his blast (`combat/burst.ts`)
+      if (this.player.takeBurstBegan()) this.opponent.drawnOut();
+      if (this.opponent.takeBurstBegan()) this.player.drawnOut();
       // a charge in a combo holds the stunned one's clock (`combat/stunHold.ts`)
       this.opponent.askStun(this.player.takeFoeStun());
       this.player.askStun(this.opponent.takeFoeStun());

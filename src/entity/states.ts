@@ -556,6 +556,15 @@ export interface StateDef {
   carries?: boolean;
   /** On an attack: a guard it meets does not hold, the blow lands as on an open body (a charged S2's top). */
   breaksGuard?: boolean;
+  /**
+   * A blow all round him, from no drawing's box: the combo break's blast, its
+   * reach in px each way from his middle, on the state's frames `from` to `to`
+   * (`combat/burst.ts`). A guard that holds it slides out past the reach, and
+   * the rings drawn are that reach (`fx/rings.ts`).
+   */
+  blast?: { from: number; to: number; reach: number };
+  /** A state of the combo break: no counter meets its blast, and a spent gauge pants once it is over, not in it. */
+  comboBreak?: true;
   /** An effect put on the floor at a beat while the state plays (`entity/trail.ts`). */
   trail?: Trail;
   /** Closing on the opponent by a share of the distance (`entity/approach.ts`). */
@@ -1459,6 +1468,9 @@ export class StateMachine {
   /** The button of the last command taken: it stays through the states the move goes on in. */
   commandPress: string | null = null;
 
+  /** The move he is in was begun by down + Ki, the ultimate: kept through the states it goes on in by itself — no combo break against it. */
+  inUltimate = false;
+
   /**
    * The move he is in, one token per move: new where a player asked for the
    * state (a button, a direction, a command) or something forced it, kept
@@ -1526,6 +1538,7 @@ export class StateMachine {
     if (!this.file.states[name]) return false;
     this.enter(name);
     this.move = {};
+    this.inUltimate = false;
     return true;
   }
 
@@ -1674,7 +1687,10 @@ export class StateMachine {
     this.kept = new Set(unused);
     this.handedOn = new Set(unused);
     const triggers = triggersOf(t.when);
-    if (asked(t.when)) this.move = {};
+    if (asked(t.when)) {
+      this.move = {};
+      this.inUltimate = triggers.includes("pressed:blast") && triggers.includes("held:down") && !triggers.includes("held:fwd") && !triggers.includes("held:back");
+    }
     this.startedByCommand = triggers.some((k) => k.startsWith("command:"));
     this.startsStopped = this.startedByCommand || (triggers.includes("pressed:blast") && triggers.some((k) => DIRECTED.has(k)));
     this.startedBySideKi = triggers.includes("pressed:blast") && (triggers.includes("held:fwd") || triggers.includes("held:back"));
@@ -1863,6 +1879,7 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
       errors.push(`${where}: unknown animation "${def.anim}"`);
     }
     if (def.fallAnim !== undefined && !anims[def.fallAnim]) errors.push(`${where}: unknown "fallAnim" "${def.fallAnim}"`);
+    if (def.blast && !(def.blast.reach > 0 && def.blast.from <= def.blast.to)) errors.push(`${where}: "blast" needs a reach above 0 and "from" no later than "to"`);
     if (def.sends !== undefined && !WAYS.includes(def.sends)) errors.push(`${where}: "sends" is one of ${WAYS.join(", ")}`);
 
     // A state whose only way out is animEnd, playing a looping animation, is a

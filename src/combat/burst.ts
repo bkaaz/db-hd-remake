@@ -1,0 +1,99 @@
+import type { StateDef } from "../entity/states";
+import { counterFrom } from "./counterWindow";
+import { PUSH_FRICTION } from "./knockback";
+
+/**
+ * The combo break (owner, 2026-12-06; `combat.md` §5): LB with guard held, or
+ * the two together, and he bursts with anger where he is — on his feet, in the
+ * air, guarding, or in a combo. Easy to do and dear: ki and fatigue, and a
+ * whiff stands in its end where it can be hit. It may come wherever a counter
+ * may be armed, but needs no blow coming, and from a blow of his countered;
+ * never where he is held, nor against a throw or an ultimate. It beats a
+ * vanish or a counter coming at him (owner, 2026-12-06). Pure.
+ */
+
+/** Ki it costs: two bars. */
+export const BURST_COST = 20;
+/** Fatigue it costs: more than a counter out of a combo (15), an escape that needs no timing. */
+export const BURST_FATIGUE = 25;
+/** Frames a press waits through a hit pause, so one made as the blow lands is not lost. */
+export const BURST_BUFFER = 8;
+
+/** This frame's hands, as the break reads them: LB is the charge's button. */
+export interface BurstHands {
+  guardPressed: boolean;
+  chargePressed: boolean;
+  guardHeld: boolean;
+  chargeHeld: boolean;
+}
+
+/**
+ * LB pressed with guard held, or the two at once. Guard pressed with LB held
+ * is a guard put up out of a charge, not a break — but reeling, or flying off
+ * a blow that may be chased, any order breaks: there is nothing to charge
+ * (owner, 2026-12-06; rejected: RB, which a reeling body's counter and the
+ * chase already take).
+ */
+export function burstChord({ guardPressed, chargePressed, guardHeld, chargeHeld }: BurstHands, reeling: boolean): boolean {
+  if (!guardHeld || !chargeHeld) return false;
+  return chargePressed || (guardPressed && reeling);
+}
+
+/** The blast's middle, px above his feet: the box and the rings go out from it. */
+export const BLAST_MIDDLE = 36;
+
+/** LB with guard, kept through a hit pause and a few frames more, till he may burst. */
+export class BurstAsk {
+  private left = 0;
+
+  /** This frame's hands, reeling or not (`burstChord`); a pause ages nothing. */
+  read(hands: BurstHands, reeling: boolean, frozen: boolean): void {
+    if (burstChord(hands, reeling)) this.left = BURST_BUFFER;
+    else if (!frozen && this.left > 0) this.left--;
+  }
+
+  get asked(): boolean {
+    return this.left > 0;
+  }
+
+  clear(): void {
+    this.left = 0;
+  }
+}
+
+/** Where he stands, as the break asks. */
+export interface BurstWhere {
+  ki: number;
+  /** Panting from a spent gauge: he has no break, as no counter. */
+  panting: boolean;
+  /** The opponent holds him in a throw or an ultimate (`foeHolds`). */
+  foeHolds: boolean;
+  /** His blow in `def` met a counter: the counter's strike is coming, and the break beats it. */
+  countered: boolean;
+}
+
+/** Whether a body in `def` may burst now. */
+export function mayBurst(def: StateDef | undefined, { ki, panting, foeHolds, countered }: BurstWhere): boolean {
+  return (counterFrom(def) !== null || countered) && ki >= BURST_COST && !panting && !foeHolds;
+}
+
+/** Whether an opponent in `def` stops a break: in a throw or a seize, or in an ultimate (down + Ki, `StateMachine.inUltimate`). */
+export const holds = (def: StateDef | undefined, inUltimate: boolean): boolean => inUltimate || (!!def && (def.grab !== undefined || def.seize !== undefined));
+
+/** How far a body's nearest box is from `x`, world px, across: 0 where one covers it, Infinity where it has none. */
+export function nearestEdge(x: number, boxes: readonly { x: number; w: number }[]): number {
+  return Math.min(...boxes.map((b) => Math.max(0, b.x - x, x - (b.x + b.w))));
+}
+
+/**
+ * The shove, px a frame, whose friction run carries a body `gap` px within
+ * `frames`: a guard that held the blast slides out past its reach.
+ */
+export function shoveToClear(gap: number, frames: number): number {
+  if (gap <= 0 || frames <= 0) return 0;
+  // the run of n frames from speed v covers n·v − friction·n(n−1)/2, n no more than the frames the speed lasts
+  for (let v = PUSH_FRICTION; ; v += PUSH_FRICTION) {
+    const n = Math.min(frames, Math.floor(v / PUSH_FRICTION));
+    if (n * v - (PUSH_FRICTION * n * (n - 1)) / 2 >= gap) return v;
+  }
+}

@@ -68,7 +68,8 @@ export function landBlow(
   const took = defender.state;
   // a counter armed meets it: he is gone and nothing lands, the swing not spent (`combat/counter.ts`);
   // a shot's too, and he comes out behind the shooter (`Projectiles.update` stops the shooter)
-  if (defender.counters()) {
+  // not the combo break's blast: no counter meets it (owner, 2026-12-06)
+  if (!attacker.breaksCombo && defender.counters()) {
     attacker.markCountered();
     // everyone stops as he vanishes, the screen dimming (owner, 2026-11-28)
     attacker.freeze(defender.counterPause);
@@ -105,6 +106,9 @@ export function landBlow(
   const blocked = defender.guarding && (!attacker.attackBreaksGuard || !!defender.meetsShots) && defender.guardHit(attacker.attackDamage);
   if (blocked) attacker.markBlocked();
   if (blocked) defender.wearGuard();
+  // a guard holds the combo break's blast and slides out past its reach (owner, 2026-12-06); nothing pushes an ultimate
+  const reach = attacker.blastReach;
+  if (blocked && reach !== undefined && !defender.meetsShots) defender.shoveOut(attacker.placement.x, reach * attacker.placement.scale);
   // a shot that opens a scene takes him whole: no blow, no spark, no pause ($0F:C2FC)
   if (!blocked && attacker.opens) return { attack, damage: 0, blocked, took, flash: 0 };
   const noise = attacker.attackSounds;

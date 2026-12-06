@@ -2315,6 +2315,122 @@
         }
       ]
     },
+    "burst": {
+      "_comment": "The combo break (owner, 2026-12-06; combat.md §5, combat/burst.ts): RB with guard, and he bursts with anger in his ki charge's pose — untouchable while the blast goes out all round him, a guard it meets slid out past its reach, the rest knocked down; then its end, where a whiff can be hit.",
+      "anim": "m0c_3",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "animLoops": true,
+      "glow": 0,
+      "loopSound": "charge_19",
+      "loopEvery": 8,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "type": "down",
+      "damage": 10,
+      "launches": {
+        "reel_down": [
+          -4,
+          -4
+        ]
+      },
+      "blast": {
+        "from": 2,
+        "to": 8,
+        "reach": 72
+      },
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "transitions": [
+        {
+          "when": "frames:16",
+          "to": "burst_end"
+        }
+      ]
+    },
+    "burst_end": {
+      "anim": "m0c_3",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "animLoops": true,
+      "glow": 0,
+      "loopSound": "charge_19",
+      "loopEvery": 8,
+      "transitions": [
+        {
+          "when": "frames:24",
+          "to": "idle"
+        }
+      ]
+    },
+    "burst_air": {
+      "_comment": "The combo break in the air: his charge's airborne pose (move 71), hanging while it goes out, then falling.",
+      "anim": "m71_3",
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "animLoops": true,
+      "glow": 0,
+      "loopSound": "charge_19",
+      "loopEvery": 8,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "type": "down",
+      "damage": 10,
+      "launches": {
+        "reel_down": [
+          -4,
+          -4
+        ]
+      },
+      "blast": {
+        "from": 2,
+        "to": 8,
+        "reach": 72
+      },
+      "hitSound": "hit_09",
+      "blockSound": "block_17",
+      "transitions": [
+        {
+          "when": "frames:16",
+          "to": "burst_air_end"
+        }
+      ]
+    },
+    "burst_air_end": {
+      "anim": "m71_3",
+      "airborne": true,
+      "turn": false,
+      "comboBreak": true,
+      "animLoops": true,
+      "glow": 0,
+      "loopSound": "charge_19",
+      "loopEvery": 8,
+      "transitions": [
+        {
+          "when": "landed",
+          "to": "land"
+        }
+      ]
+    },
     "charge_end": {
       "anim": "m0c_4",
       "vel": [

@@ -24,7 +24,7 @@ pad out (owner, 2026-11-24; `inspiration.md`). Which key is which is
 | **Ki** | B | `X` | the ki blast; forward + Ki is the kamehameha, back + Ki the ← ↙ ↓ ↘ → one, down + Ki the ultimate |
 | **Attack** | X | `A` | the rush: pressed again, walks the string one blow further |
 | **Smash** | Y | `S` | ends the string, at any depth, with a heavier blow |
-| **Charge** | LB | `Q` | held, fills the ki meter |
+| **Charge** | LB | `Q` | held, fills the ki meter; pressed with Guard held, the combo break (§5) |
 | **Boost** | RB | `W` | held with a move that charges, has the whole charge at once, for ki |
 | **Strike** | LT | `E` | the original's X, for its senders, until they are ours |
 | **Throw** | X + Y | `A` + `S` | Attack and Smash together, the opponent in reach (`grab`), ahead of either alone, for every fighter (owner, 2026-11-26); the other a frame or two late turns the A1 or Smash just begun into it (`throwIn`) |
@@ -644,6 +644,33 @@ in, and so on — a chase's blow countered from the flight it sent him on is
 the exchange the owner asked for. Each counter after the first has a
 shorter window, 6, then 4 frames; three at most; a bar and 15 fatigue paid
 for each (`armFor`).
+
+**The combo break: LB with guard held**, or the two at once (owner,
+2026-12-06; `combat/burst.ts`). Guard pressed with LB held is a guard put up
+out of the ki charge, not a break — but reeling, or flying off a blow a
+vanish may chase, any order breaks: nothing is charged there. He bursts with anger
+in his ki charge's pose, and its cry: the sure way out beside the counter's
+timed one — no timing, **dear**: 20 ki and 25 fatigue. A gauge it fills, or
+full already, spends him: he pants as soon as it is over, not in it. It
+comes wherever a counter may be armed — on his feet, guarding, reeling,
+juggled, from a blow of his countered — and needs no blow coming: done at nothing it is a whiff, punished
+by its end. **Not from the floor nor getting up, nor while held, nor against
+a throw or an ultimate** (down + Ki, the whole move; `StateMachine.inUltimate`),
+nor panting. In the air he hangs while it goes out, then falls (move 71,
+his charge's airborne pose). Untouchable for 16 frames, its blast going out
+all round him on frames 2–8, **72 px** each way from his middle; then 24
+frames of its end where he can be hit. The blast lands a knockdown (`down`)
+for 10, thrown a little further (`launches`) and no chase after it; **no
+counter meets it**; a guard holds it and slides out past its reach. **It
+beats a vanish and a counter** (owner, 2026-12-06): one coming at him holds
+him still no longer once he bursts, its pause neither, and one gone at him
+comes out at once where he would have, into the blast. White
+rings run out to that reach, hollow, one after another (`fx/rings.ts`): what
+is seen is what hits. Rejected (owner, 2026-12-06): RB with guard, which
+a reeling body's counter and the chase already take; a break from the floor
+or getting up, where a fall already ended the combo; a break the opponent
+may counter, an escape escaped. Its numbers are the template's
+(`burst`, `burst_air`, `data/template/states.json`) and `burst.ts`'s.
 
 ### 6. The corner
 

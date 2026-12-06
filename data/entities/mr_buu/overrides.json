@@ -147,5 +147,17 @@
   },
   "slam_air": {
     "anim": "m25"
+  },
+  "burst": {
+    "anim": "m0c_3"
+  },
+  "burst_end": {
+    "anim": "m0c_3"
+  },
+  "burst_air": {
+    "anim": "m71_3"
+  },
+  "burst_air_end": {
+    "anim": "m71_3"
   }
 }

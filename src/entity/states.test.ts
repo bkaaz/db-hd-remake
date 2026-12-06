@@ -110,6 +110,16 @@ describe("validateStates", () => {
     expect(validateStates(f, ANIMS).errors).toContain('state "idle": unknown "fallAnim" "idel"');
   });
 
+  it("reports a blast with no reach or its frames the wrong way round", () => {
+    const f = machine();
+    f.states.idle.blast = { from: 2, to: 8, reach: 70 };
+    expect(validateStates(f, ANIMS).errors).toEqual([]);
+    f.states.idle.blast = { from: 9, to: 8, reach: 70 };
+    expect(validateStates(f, ANIMS).errors).toContain('state "idle": "blast" needs a reach above 0 and "from" no later than "to"');
+    f.states.idle.blast = { from: 2, to: 8, reach: 0 };
+    expect(validateStates(f, ANIMS).errors).toHaveLength(1);
+  });
+
   it("reports a transition to a state that does not exist", () => {
     const f = machine();
     f.states.idle.transitions = [{ when: "held:fwd", to: "walk_fwrd" }];
@@ -738,6 +748,33 @@ describe("startedBySideKi", () => {
     expect(by("fwd")).toEqual(["punch", true]);
     expect(by("back")).toEqual(["punch", true]);
     expect(by("down")).toEqual(["punch", false]);
+  });
+});
+
+describe("inUltimate", () => {
+  const begun = (dir: "fwd" | "back" | "down") => {
+    const f = withAttack();
+    f.states.punch.transitions = [{ when: "frames:1", to: "punch_2" }];
+    f.states.punch_2 = { anim: "punch", transitions: [] };
+    f.states.idle.transitions = [{ when: [`held:${dir}`, "pressed:blast"], to: "punch" }, ...(f.states.idle.transitions ?? [])];
+    const sm = new StateMachine(f);
+    sm.update({ ...NONE, [dir]: true, blast: true }, QUIET);
+    return sm;
+  };
+
+  it("is down + Ki's move, kept through the states it goes on in by itself", () => {
+    const sm = begun("down");
+    expect([sm.current, sm.inUltimate]).toEqual(["punch", true]);
+    sm.update(NONE, { ...QUIET, framesIn: 1 });
+    expect([sm.current, sm.inUltimate]).toEqual(["punch_2", true]);
+  });
+
+  it("is not forward or back + Ki's, and ends where something forces a state", () => {
+    expect(begun("fwd").inUltimate).toBe(false);
+    expect(begun("back").inUltimate).toBe(false);
+    const sm = begun("down");
+    sm.force("idle");
+    expect(sm.inUltimate).toBe(false);
   });
 });
 

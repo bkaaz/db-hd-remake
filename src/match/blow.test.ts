@@ -173,6 +173,29 @@ describe("landBlow", () => {
     expect(ultimate.turnFrom).not.toHaveBeenCalled();
   });
 
+  it("meets no counter with the combo break's blast", () => {
+    const defender = body("hurt", { counters: vi.fn(() => true) });
+    const result = landBlow(body("hit", { breaksCombo: true } as Partial<Entity>), defender, context());
+    expect(defender.counters).not.toHaveBeenCalled();
+    expect(result?.countered).toBeUndefined();
+    expect(defender.gotHit).toHaveBeenCalled();
+  });
+
+  it("slides a guard that holds the blast out past its reach — not an ultimate tanking it, nor for another blow", () => {
+    const guarding = body("hurt", { guarding: true, shoveOut: vi.fn() } as Partial<Entity>);
+    const blast = { blastReach: 70, placement: { x: 4, y: 0, facing: 1 as const, scale: 2 } };
+    landBlow(body("hit", blast as Partial<Entity>), guarding, context());
+    expect(guarding.shoveOut).toHaveBeenCalledWith(4, 140);
+
+    const other = body("hurt", { guarding: true, shoveOut: vi.fn() } as Partial<Entity>);
+    landBlow(body("hit"), other, context());
+    expect(other.shoveOut).not.toHaveBeenCalled();
+
+    const ultimate = body("hurt", { guarding: true, meetsShots: true, shoveOut: vi.fn() } as Partial<Entity>);
+    landBlow(body("hit", blast as Partial<Entity>), ultimate, context());
+    expect(ultimate.shoveOut).not.toHaveBeenCalled();
+  });
+
   it("turns the defender to face whoever landed the blow", () => {
     // The bug this stops: knockback is facing-relative and no airborne state
     // recomputes facing, so a fighter hit after crossing the opponent used to
