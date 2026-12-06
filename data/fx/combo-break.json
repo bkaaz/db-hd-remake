@@ -23,12 +23,12 @@
     "drawings": [
       {
         "drawing": 25,
-        "frames": 6,
+        "frames": 16,
         "band": 4
       },
       {
         "drawing": 26,
-        "frames": 4,
+        "frames": 16,
         "band": 3
       }
     ]
