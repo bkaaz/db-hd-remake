@@ -62,9 +62,11 @@ function render(): void {
   const shown = frame < effect.length(look);
   const white = shown && !!effect.white?.(look, frame);
   scene.drawBack(ctx, zoom, white ? "#ffffff" : "#0c0e1e", white);
-  for (const f of [figure(1), figure(2)]) if (f) scene.drawFigure(ctx, zoom, f);
   const one = figure(1);
-  if (shown) effect.draw(ctx, zoom, look, frame, point(), one?.facing ?? 1, one && scene.body(one));
+  const body = one && scene.body(one);
+  if (shown) effect.drawUnder?.(ctx, zoom, look, frame, point(), one?.facing ?? 1, body);
+  for (const f of [figure(1), figure(2)]) if (f) scene.drawFigure(ctx, zoom, f);
+  if (shown) effect.draw(ctx, zoom, look, frame, point(), one?.facing ?? 1, body);
   const [x, y] = point();
   ctx.strokeStyle = "#ff00ff";
   ctx.strokeRect(x * zoom - 2, y * zoom - 2, 4, 4);

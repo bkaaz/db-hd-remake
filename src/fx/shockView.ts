@@ -3,7 +3,7 @@ import { ballAt, shrinkLast, whiteness } from "./shock";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
- * The combo break's look on screen (`shock.ts`): the ball, added light over
+ * The combo break's look on screen (`shock.ts`): the ball, added light behind
  * him, where the blast went off, held while he is in a state that holds it
  * (`StateDef.burstBall`) and shrinking once he is not; and him whitened, by
  * a filter on his own sprite, so his outline is what goes white.

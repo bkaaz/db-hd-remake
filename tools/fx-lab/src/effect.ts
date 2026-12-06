@@ -15,6 +15,8 @@ export interface Effect {
   length(look: Look): number;
   /** `frame` frames after it was fired, at `at` (game px), turned to `facing`, on a canvas of `zoom` px a game px; `body` is fighter 1's drawing, for an effect made of him. */
   draw(ctx: CanvasRenderingContext2D, zoom: number, look: Look, frame: number, at: [number, number], facing: 1 | -1, body: Body | null): void;
+  /** What of it is drawn behind the fighters, before them; the same arguments as `draw`. */
+  drawUnder?(ctx: CanvasRenderingContext2D, zoom: number, look: Look, frame: number, at: [number, number], facing: 1 | -1, body: Body | null): void;
   /** Whether the arena is white on `frame`. */
   white?(look: Look, frame: number): boolean;
   /** Where it goes off by itself, by fighter 1 standing at `x` on `floor` in `body`: where it is moved from. */

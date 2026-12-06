@@ -32,20 +32,23 @@ export const BREAK: Effect = {
   label: "Combo break",
   groups: GROUPS,
   length: (look) => HELD + shrinkLast(shock(look)) + 20,
-  draw(ctx, zoom, look, frame, [x, y], _facing, body) {
-    const l = shock(look);
-    const w = whiteness(l, frame);
-    if (body && w > 0) {
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      ctx.globalAlpha = w;
-      ctx.scale(zoom, zoom);
-      ctx.translate(body.x, FLOOR);
-      ctx.scale(body.facing, 1);
-      ctx.drawImage(body.shape, -body.anchor[0], -body.anchor[1]);
-      ctx.restore();
-    }
+  // him whitened, over his drawing
+  draw(ctx, zoom, look, frame, _at, _facing, body) {
+    const w = whiteness(shock(look), frame);
+    if (!body || w <= 0) return;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalAlpha = w;
+    ctx.scale(zoom, zoom);
+    ctx.translate(body.x, FLOOR);
+    ctx.scale(body.facing, 1);
+    ctx.drawImage(body.shape, -body.anchor[0], -body.anchor[1]);
+    ctx.restore();
+  },
+  // the ball behind him, as the game draws it
+  drawUnder(ctx, zoom, look, frame, [x, y], _facing, body) {
     if (!body) return;
+    const l = shock(look);
     const c = blastCircle(drawing(body), l.ball.grow);
     const ball = ballAt(l, frame, c.start, c.reach, HELD);
     if (!ball) return;

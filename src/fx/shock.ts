@@ -3,7 +3,7 @@
  * round the drawing he bursts in and centred on it (`combat/burst.ts`),
  * swelling out from there by `grow`, then held up, flickering, while he is in
  * his charge — as Cell's Energy Field is — and shrinking away once he leaves
- * it; it may cover him. He goes white as it goes off and fades back to his
+ * it, drawn behind him (owner, 2026-12-06: over him it hid him). He goes white as it goes off and fades back to his
  * colours. The ball is the blast's reach: what is seen is what hits. Rejected: a ball out of a fixed middle the size
  * of Cell's Energy Field; a ball fading as it grows, gone with the blast;
  * rays, a gathering sphere, streaks and rings round a
