@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, rimAt, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -78,5 +78,18 @@ describe("ringPixels", () => {
     }
     for (const at of [[10, 0], [-10, 0], [0, 10], [0, -10]]) expect(ring).toContainEqual(at);
     expect(ringPixels(10, 1).length).toBeLessThan(ring.length);
+  });
+});
+
+describe("ringFrames", () => {
+  it("is the first ring alone without echoes", () => {
+    expect(ringFrames(look, 7)).toEqual([7]);
+  });
+
+  it("sends each echo `apart` frames after the one before, once it is out", () => {
+    const echoed = { ...look, echo: { count: 2, apart: 4 } };
+    expect(ringFrames(echoed, 3)).toEqual([3]);
+    expect(ringFrames(echoed, 5)).toEqual([5, 1]);
+    expect(ringFrames(echoed, 10)).toEqual([10, 6, 2]);
   });
 });

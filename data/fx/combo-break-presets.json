@@ -1,0 +1,338 @@
+{
+  "presets": [
+    {
+      "name": "baseline",
+      "about": "the starting point: a white ring from behind him round all of him, him whitened",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "gold ring",
+      "about": "the ring in his aura's yellow, not white",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 0
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "thin and quick",
+      "about": "1 px, grown in 8 frames, gone sooner",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 8,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 4,
+          "spread": 16,
+          "fade": 8
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 1,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "slow bloom",
+      "about": "grows slowly, holds long, spreads wide",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 24,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 16,
+          "spread": 30,
+          "fade": 20
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "double echo",
+      "about": "a second ring 4 frames after the first",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 1,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "triple wave",
+      "about": "three thin rings 3 frames apart, a wave",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 1,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 2,
+          "apart": 3
+        }
+      }
+    },
+    {
+      "name": "wide wave",
+      "about": "spreads far as it goes, 40 px",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 40,
+          "fade": 16
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "no whitening",
+      "about": "the ring alone, him in his colours",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 0
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "soft flash",
+      "about": "him half white, the ring as it is",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 0.5
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "aura disc",
+      "about": "the ring with his aura's yellow inside it",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 1,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 2,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
+    },
+    {
+      "name": "Vegeta's ring",
+      "about": "a test: the ring of Vegeta's charge start, copied from the ROM, none of ours",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 0,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12
+        },
+        "body": {
+          "alpha": 0
+        },
+        "colour": "#f8e058",
+        "rim": {
+          "width": 0,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        },
+        "copy": {
+          "fighter": "vegeta",
+          "drawings": [
+            {
+              "drawing": 25,
+              "frames": 16,
+              "band": 4
+            },
+            {
+              "drawing": 26,
+              "frames": 16,
+              "band": 3
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

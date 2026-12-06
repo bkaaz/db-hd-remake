@@ -34,6 +34,8 @@ export interface ShockLook {
    * the ball grows and holds, one px and the ball's own colour as it goes.
    */
   rim: { width: number; alpha: number; shade: number };
+  /** More rings after the first, `apart` frames after one another — its rim only, each living as the first does. */
+  echo?: { count: number; apart: number };
   /**
    * A test (owner, 2026-12-06): another fighter's effect copied out of his
    * drawings (`copied.ts`) — Vegeta's charge-start ring, 25 then 26 — shown,
@@ -99,5 +101,12 @@ export function ringPixels(radius: number, width: number): [number, number][] {
       if (d <= radius && d > radius - width) out.push([x, y]);
     }
   }
+  return out;
+}
+
+/** The frames each ring is at, `frame` frames after it went off: the first, then each echo after it, those not out yet left off. */
+export function ringFrames(look: ShockLook, frame: number): number[] {
+  const out = [frame];
+  for (let i = 1; i <= (look.echo?.count ?? 0); i++) if (frame - i * look.echo!.apart >= 0) out.push(frame - i * look.echo!.apart);
   return out;
 }

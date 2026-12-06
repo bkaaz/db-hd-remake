@@ -1,5 +1,5 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
-import { ballAt, rimAt, ringPixels, whiteness } from "./shock";
+import { ballAt, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
 import { copiedAt, copiedFrames } from "./copiedLook";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
@@ -35,8 +35,10 @@ export class ShockView {
     if (!b) return;
     b.frame++;
     if (!held) b.released ??= b.frame;
-    // over once he is back to his colours and the ball is gone
-    if (b.frame >= b.held && !ballAt(LOOK, b.frame, b.start, b.reach, b.released)) this.blast = null;
+    // over once he is back to his colours and the last ring is gone, its echoes too
+    const lag = (LOOK.echo?.count ?? 0) * (LOOK.echo?.apart ?? 0);
+    const released = b.released === null ? null : b.released - lag;
+    if (b.frame >= b.held && b.frame >= lag && !ballAt(LOOK, b.frame - lag, b.start, b.reach, released)) this.blast = null;
   }
 
   /** The ball drawn, and `sprite` whitened as far as the frame says. */
@@ -49,11 +51,13 @@ export class ShockView {
     if (b && ball) {
       // inside the ring, in what is left of his aura's colour (owner, 2026-12-06)
       if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, Math.max(0, ball.radius - rimAt(LOOK, ball.shown).width * b.k)).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
-      // whole px of his drawing, inside the ball's edge, so the reach stays the ball's
-      const rim = rimAt(LOOK, ball.shown);
-      if (rim.width > 0) {
-        for (const [x, y] of ringPixels(ball.radius / b.k, rim.width)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
-        this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ball.shown });
+      // whole px of his drawing, inside the ball's edge, so the reach stays the ball's; then each echo
+      for (const f of ringFrames(LOOK, b.frame)) {
+        const ring = f === b.frame ? ball : ballAt(LOOK, f, b.start, b.reach, b.released === null ? null : b.released - (b.frame - f));
+        const rim = ring && rimAt(LOOK, ring.shown);
+        if (!ring || !rim || rim.width <= 0) continue;
+        for (const [x, y] of ringPixels(ring.radius / b.k, rim.width)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ring.shown });
       }
     }
     const copied = b && copiedFrames(LOOK);

@@ -11,6 +11,7 @@ import { BREAK } from "./breakEffect";
 import { buildControls, type Look } from "./controls";
 import type { Effect } from "./effect";
 import { SHOT, WAVE } from "./energyEffect";
+import { readPresets, showPresets } from "./presets";
 import { figure, options, query, startPicks } from "./picks";
 import { FLOOR, Scene } from "./scene";
 
@@ -141,6 +142,11 @@ async function start(): Promise<void> {
   $("said").textContent = sessionStorage.getItem(SAID) ?? "";
   wire();
   await Promise.all([startPicks(scene, params, remember), loadLook()]);
+  showPresets($<HTMLSelectElement>("preset"), $("about"), await readPresets(effect.name), (preset) => {
+    look = preset;
+    buildControls($("controls"), effect.groups, look, () => undefined);
+    fire();
+  });
   remember();
   let last = performance.now();
   const tick = (now: number) => {
