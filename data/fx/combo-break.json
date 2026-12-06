@@ -1,6 +1,6 @@
 {
   "ball": {
-    "grow": 12,
+    "grow": 6,
     "frames": 16,
     "alpha": 0.6,
     "flicker": 1,
@@ -11,5 +11,5 @@
   "body": {
     "alpha": 1
   },
-  "colour": "#ffffff"
+  "colour": "#f8e058"
 }
