@@ -27,7 +27,9 @@ export interface ShockLook {
   /**
    * Its edge, after Burst Limit's (owner, 2026-12-06): px wide, how bright,
    * 0..1, and its colour as the ball's made darker (below 0) or lighter
-   * (above 0), -1..1 — never BL's black rim.
+   * (above 0), -1..1 — never BL's black rim. Drawn in whole px, as Vegeta's
+   * charge draws its ring (drawings 25, 26): thick and in this colour while
+   * the ball grows and holds, one px and the ball's own colour as it goes.
    */
   rim: { width: number; alpha: number; shade: number };
 }
@@ -71,4 +73,22 @@ export function shaded(colour: string, shade: number): string {
   const one = (v: number) => Math.round(v + (to - v) * t);
   const [r, g, b] = [(c >> 16) & 255, (c >> 8) & 255, c & 255].map(one);
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+}
+
+/** The ring a frame draws: px wide, and its colour. */
+export function rimAt(look: ShockLook, shown: number): { width: number; colour: string } {
+  return shown < 1 ? { width: Math.min(1, look.rim.width), colour: look.colour } : { width: look.rim.width, colour: shaded(look.colour, look.rim.shade) };
+}
+
+/** The whole px of a ring `width` px wide inside a circle of `radius` round 0, 0, as x, y offsets — crisp, as a drawing's. */
+export function ringPixels(radius: number, width: number): [number, number][] {
+  const out: [number, number][] = [];
+  const r = Math.round(radius);
+  for (let y = -r; y <= r; y++) {
+    for (let x = -r; x <= r; x++) {
+      const d = Math.hypot(x, y);
+      if (d <= radius && d > radius - width) out.push([x, y]);
+    }
+  }
+  return out;
 }

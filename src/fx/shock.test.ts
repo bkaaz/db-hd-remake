@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, shaded, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, rimAt, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -51,5 +51,26 @@ describe("shaded", () => {
     expect(shaded("#808080", -0.5)).toBe("#404040");
     expect(shaded("#808080", 0.5)).toBe("#c0c0c0");
     expect(shaded("#123456", -1)).toBe("#000000");
+  });
+});
+
+describe("rimAt", () => {
+  it("is thick and shaded while the ball grows and holds, one px in the ball's own colour as it goes, as Vegeta's ring", () => {
+    const l = { ...look, colour: "#f8e058", rim: { width: 2, alpha: 1, shade: 1 } };
+    expect(rimAt(l, 1)).toEqual({ width: 2, colour: "#ffffff" });
+    expect(rimAt(l, 0.5)).toEqual({ width: 1, colour: "#f8e058" });
+  });
+});
+
+describe("ringPixels", () => {
+  it("is whole px within `width` inside the circle's edge, all round", () => {
+    const ring = ringPixels(10, 2);
+    for (const [x, y] of ring) {
+      expect(Number.isInteger(x) && Number.isInteger(y)).toBe(true);
+      expect(Math.hypot(x, y)).toBeLessThanOrEqual(10);
+      expect(Math.hypot(x, y)).toBeGreaterThan(8);
+    }
+    for (const at of [[10, 0], [-10, 0], [0, 10], [0, -10]]) expect(ring).toContainEqual(at);
+    expect(ringPixels(10, 1).length).toBeLessThan(ring.length);
   });
 });

@@ -1,5 +1,5 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
-import { ballAt, shaded, whiteness } from "./shock";
+import { ballAt, rimAt, ringPixels, whiteness } from "./shock";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
@@ -44,8 +44,12 @@ export class ShockView {
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) {
       if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
-      // inside the ball's edge, so the reach stays the ball's
-      if (LOOK.rim.width > 0) this.rim.circle(b.x, b.y, ball.radius).stroke({ width: LOOK.rim.width * b.k, color: shaded(LOOK.colour, LOOK.rim.shade), alpha: LOOK.rim.alpha * ball.shown, alignment: 1 });
+      // whole px of his drawing, inside the ball's edge, so the reach stays the ball's
+      const rim = rimAt(LOOK, ball.shown);
+      if (rim.width > 0) {
+        for (const [x, y] of ringPixels(ball.radius / b.k, rim.width)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ball.shown });
+      }
     }
     const w = b ? whiteness(LOOK, b.frame, b.held) : 0;
     if (w > 0) {

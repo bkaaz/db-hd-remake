@@ -663,7 +663,9 @@ It plays as Burst Limit's, shorter: **curled up** 8 frames in his ki charge's
 first pose and its cry, untouchable; then **flung open** — a small shake, the
 sound `burst_0a` once (not the charge's loop), **a white ring fitted round
 the drawing he bursts in** — the rim of a ball whose middle is not drawn,
-after Burst Limit's sphere (owner, 2026-12-06) — centred on it, swelling from
+after Burst Limit's sphere (owner, 2026-12-06), drawn in whole px as
+Vegeta's charge draws its ring: thick and white, then one px in his aura's
+colour as it goes — centred on it, swelling from
 there by a set amount, **held behind him a while, flickering, as Cell's Energy
 Field is**, then spreading out and fading — sooner if he leaves his charge
 (`burstBall`) first;
@@ -673,7 +675,7 @@ the FX lab). The ball is the blast's reach — what is seen is what hits, so a
 bigger fighter's reaches further — for 5 frames, and runs on through the hit
 pause the blast lands with. Rejected: a ball out of a fixed middle, the size
 of Cell's Energy Field (64 px); a ball fading as it grows, gone with the blast;
-a ball shrinking away; BL's black rim; a filled ball, in white or in his aura's yellow; rays, a gathering sphere, streaks and rings
+a ball shrinking away; BL's black rim; a filled ball, in white or in his aura's yellow; a smooth line; rays, a gathering sphere, streaks and rings
 round a dark-rimmed sphere, the arena white; a burst of his own outline. Then about 31 frames of its end, where he
 can be hit (owner, 2026-12-06; it was 30, then 15): his ki charge played whole
 — its start as he curls up, its loop from the blast and on round about twice
