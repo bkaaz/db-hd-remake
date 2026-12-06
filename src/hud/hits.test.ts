@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { FROM_HITS, HitCounter, HOLD } from "./hits";
+import { HitCounter, hitsWord, HOLD } from "./hits";
 
 describe("the hit counter", () => {
-  it("shows a combo from its second hit, not its first", () => {
+  it("shows a combo from its first hit, and nothing before it", () => {
     const c = new HitCounter();
-    c.tick(FROM_HITS - 1, 20);
+    c.tick(0, 0);
     expect(c.shown).toBeNull();
-    c.tick(FROM_HITS, 45);
-    expect(c.shown).toEqual({ hits: FROM_HITS, damage: 45, since: 0 });
+    c.tick(1, 20);
+    expect(c.shown).toEqual({ hits: 1, damage: 20, since: 0 });
   });
 
   it("keeps the last combo a while after it ends, then lets it go", () => {
@@ -27,5 +27,11 @@ describe("the hit counter", () => {
     expect(c.shown?.since).toBe(2);
     c.tick(3, 44);
     expect(c.shown?.since).toBe(0);
+  });
+});
+
+describe("hitsWord", () => {
+  it("is HIT for one, HITS for more", () => {
+    expect([hitsWord(1), hitsWord(2), hitsWord(12)]).toEqual(["HIT", "HITS", "HITS"]);
   });
 });

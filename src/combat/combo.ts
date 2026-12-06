@@ -44,6 +44,8 @@ export class Combo {
   tuning: ScalingTuning = { ...SCALING_TUNING };
 
   private count = 0;
+  /** Hits that cost something: what the HUD's counter shows (`shownHits`). */
+  private costly = 0;
   /** Blows, where `count` is hits: a blow of several hits (`rehit`) is one, and scales once. */
   private struck = 0;
   private total = 0;
@@ -68,6 +70,15 @@ export class Combo {
   /** Blows landed since the fighter last had control. */
   get hits(): number {
     return this.count;
+  }
+
+  /**
+   * The hits the HUD's counter shows: only those that cost health — a grab
+   * that opens an ultimate's scene lands for nothing and is no hit to count
+   * (owner, 2026-12-06). `hits` counts them all: the AI and the log read it.
+   */
+  get shownHits(): number {
+    return this.costly;
   }
 
   /** What those blows have cost in health. */
@@ -130,6 +141,7 @@ export class Combo {
    */
   hit(damage: number, again = false, steps = true): void {
     this.count++;
+    if (damage > 0) this.costly++;
     if (!again && steps) this.struck++;
     this.total += damage;
   }
@@ -160,6 +172,7 @@ export class Combo {
     this.rank = rank;
     if (rank === 0) {
       this.count = 0;
+      this.costly = 0;
       this.struck = 0;
       this.total = 0;
       this.relaunches = 0;

@@ -16,6 +16,14 @@ describe("Combo", () => {
     expect(c.damage).toBe(16);
   });
 
+  it("shows only the hits that cost something: a grab opening a scene for nothing is none", () => {
+    const c = new Combo();
+    c.hit(0);
+    expect([c.hits, c.shownHits]).toEqual([1, 0]);
+    c.hit(30);
+    expect([c.hits, c.shownHits]).toEqual([2, 1]);
+  });
+
   it("keeps counting while the fighter stays in reactions", () => {
     const c = new Combo();
     c.hit(7);

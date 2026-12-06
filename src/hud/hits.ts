@@ -1,5 +1,5 @@
 /**
- * What the hit counter shows: a combo from its second hit, and the last one it
+ * What the hit counter shows: a combo from its first hit, and the last one it
  * showed for a second after it ends — the combo itself is gone the moment the
  * victim is his own again (`combat/combo.ts`). Kept apart from the drawing so
  * the timing can be tested.
@@ -12,8 +12,13 @@ export interface Shown {
   since: number;
 }
 
-/** A combo is shown from this many hits. */
-export const FROM_HITS = 2;
+/** A combo is shown from this many hits: from the first (owner, 2026-12-06; it was the second). */
+export const FROM_HITS = 1;
+/** The word beside the count: one HIT, else HITS (owner, 2026-12-06). */
+export function hitsWord(hits: number): string {
+  return hits === 1 ? "HIT" : "HITS";
+}
+
 /** Frames it stays after the combo ends. */
 export const HOLD = 60;
 

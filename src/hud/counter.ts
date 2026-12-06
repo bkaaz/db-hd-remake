@@ -1,5 +1,5 @@
 import { smallDots, smallWidth, textDots, textWidth } from "./font";
-import type { Shown } from "./hits";
+import { hitsWord, type Shown } from "./hits";
 
 /**
  * The hit counter, drawn under the panel of whoever lands the combo, after
@@ -30,7 +30,7 @@ export function heatOf(hits: number): string {
 }
 
 export function drawCounter(g: CanvasRenderingContext2D, side: 0 | 1, s: Shown): void {
-  const rows = [[String(s.hits), "HITS"], [String(s.damage), "DAMAGE"]];
+  const rows = [[String(s.hits), hitsWord(s.hits)], [String(s.damage), "DAMAGE"]];
   const numbers = Math.max(...rows.map(([n]) => smallWidth(n)));
   const wide = numbers + GAP + Math.max(...rows.map(([, w]) => smallWidth(w)));
   const left = side ? g.canvas.width - EDGE - wide : EDGE;

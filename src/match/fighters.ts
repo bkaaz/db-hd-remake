@@ -535,8 +535,8 @@ export class Fighters {
       ki: [this.player.kiFraction, this.opponent?.kiFraction ?? null],
       fatigue: [this.player.fatigueFraction, this.opponent?.fatigueFraction ?? null],
       landing: [
-        this.opponent ? { hits: this.opponent.combo.hits, damage: this.opponent.combo.damage } : { hits: 0, damage: 0 },
-        this.opponent ? { hits: this.player.combo.hits, damage: this.player.combo.damage } : null,
+        this.opponent ? { hits: this.opponent.combo.shownHits, damage: this.opponent.combo.damage } : { hits: 0, damage: 0 },
+        this.opponent ? { hits: this.player.combo.shownHits, damage: this.player.combo.damage } : null,
       ],
     };
   }
