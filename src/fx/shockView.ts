@@ -1,5 +1,5 @@
-import { ColorMatrixFilter, Graphics, type Sprite } from "pixi.js";
-import { ballAt, whiteness } from "./shock";
+import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
+import { ballAt, shaded, whiteness } from "./shock";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
@@ -9,17 +9,21 @@ import { SHOCK_LOOK as LOOK } from "./shockLook";
  * a filter on his own sprite, so his outline is what goes white.
  */
 export class ShockView {
-  readonly ball = new Graphics();
+  /** Behind him: the ball's light, added, and its rim over it, drawn as it is — added light cannot darken. */
+  readonly view = new Container();
+  private readonly ball = new Graphics();
+  private readonly rim = new Graphics();
   private readonly white = new ColorMatrixFilter();
-  private blast: { x: number; y: number; start: number; reach: number; held: number; frame: number; released: number | null } | null = null;
+  private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null } | null = null;
 
   constructor() {
     this.ball.blendMode = "add";
+    this.view.addChild(this.ball, this.rim);
   }
 
-  /** The blast goes off at world x, y, from `start` out to `reach` world px; he holds his charge `held` frames. */
-  burst(x: number, y: number, start: number, reach: number, held: number): void {
-    this.blast = { x, y, start, reach, held, frame: 0, released: null };
+  /** The blast goes off at world x, y, from `start` out to `reach` world px, `k` of them a px of his drawing; he holds his charge `held` frames. */
+  burst(x: number, y: number, start: number, reach: number, k: number, held: number): void {
+    this.blast = { x, y, start, reach, k, held, frame: 0, released: null };
   }
 
   /** One frame of the game on, a hit pause's too (frozen, it read as nothing but a flash), `held` while he is in a state holding the ball. */
@@ -35,9 +39,14 @@ export class ShockView {
   /** The ball drawn, and `sprite` whitened as far as the frame says. */
   draw(sprite: Sprite): void {
     this.ball.clear();
+    this.rim.clear();
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
-    if (b && ball) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: ball.alpha });
+    if (b && ball) {
+      this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: ball.alpha });
+      // inside the ball's edge, so the reach stays the ball's
+      if (LOOK.rim.width > 0) this.rim.circle(b.x, b.y, ball.radius).stroke({ width: LOOK.rim.width * b.k, color: shaded(LOOK.colour, LOOK.rim.shade), alpha: ball.alpha, alignment: 1 });
+    }
     const w = b ? whiteness(LOOK, b.frame, b.held) : 0;
     if (w > 0) {
       // each colour moved `w` of the way to white, its alpha kept

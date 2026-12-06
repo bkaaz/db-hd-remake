@@ -10,7 +10,7 @@
 
 import { ballHeldFor, blastCircle } from "../../../src/combat/burst";
 import template from "../../../data/template/states.json";
-import { ballAt, ballLast, type ShockLook, whiteness } from "../../../src/fx/shock";
+import { ballAt, ballLast, shaded, type ShockLook, whiteness } from "../../../src/fx/shock";
 import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
@@ -18,6 +18,7 @@ import { FLOOR, type Body } from "./scene";
 
 const GROUPS: Group[] = [
   { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }] },
+  { title: "rim", controls: [{ path: "rim.width", label: "px wide", min: 0, max: 8, step: 0.5 }, { path: "rim.shade", label: "darker − / lighter +", min: -1, max: 1, step: 0.05 }] },
   { title: "him, white", controls: [{ path: "body.alpha", label: "how white at first (gone by his charge's end)", min: 0, max: 1, step: 0.05 }] },
 ];
 
@@ -60,6 +61,15 @@ export const BREAK: Effect = {
     ctx.beginPath();
     ctx.arc(x * zoom, y * zoom, ball.radius * zoom, 0, 2 * Math.PI);
     ctx.fill();
+    // its rim drawn as it is, inside its edge: added light cannot darken
+    if (l.rim.width > 0) {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = shaded(l.colour, l.rim.shade);
+      ctx.lineWidth = l.rim.width * zoom;
+      ctx.beginPath();
+      ctx.arc(x * zoom, y * zoom, Math.max(0, ball.radius - l.rim.width / 2) * zoom, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
     ctx.restore();
   },
   // centred on his drawing, as the game puts it

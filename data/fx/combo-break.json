@@ -11,5 +11,9 @@
   "body": {
     "alpha": 1
   },
-  "colour": "#f8e058"
+  "colour": "#f8e058",
+  "rim": {
+    "width": 2,
+    "shade": -0.3
+  }
 }

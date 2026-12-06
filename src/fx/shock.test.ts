@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
-const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff" };
+const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, shade: -0.3 } };
 const radius = (frame: number, released: number | null = null) => ballAt(look, frame, 50, 80, released)?.radius;
 
 describe("ballAt", () => {
@@ -42,5 +42,14 @@ describe("whiteness", () => {
     for (let f = 1; f < 32; f++) expect(whiteness(look, f, 32)).toBeLessThan(whiteness(look, f - 1, 32));
     expect(whiteness(look, 32, 32)).toBe(0);
     expect(whiteness(look, -1, 32)).toBe(0);
+  });
+});
+
+describe("shaded", () => {
+  it("takes a colour towards black below 0 and towards white above, none at 0", () => {
+    expect(shaded("#f8e058", 0)).toBe("#f8e058");
+    expect(shaded("#808080", -0.5)).toBe("#404040");
+    expect(shaded("#808080", 0.5)).toBe("#c0c0c0");
+    expect(shaded("#123456", -1)).toBe("#000000");
   });
 });

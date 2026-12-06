@@ -582,7 +582,7 @@ export class Entity {
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
     // the combo break's ball behind him: it does not cover him (owner, 2026-12-06)
-    this.view.addChild(this.shadow, this.breakLook.ball, this.sprite, this.bandG, this.ballG, this.boxG);
+    this.view.addChild(this.shadow, this.breakLook.view, this.sprite, this.bandG, this.ballG, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -2207,7 +2207,7 @@ export class Entity {
     const k = this.scale * this.size;
     if (!blast || !c || this.stateFrames !== blast.from || !this.sm) return;
     const held = ballHeldFor(this.def.states?.states ?? {}, this.sm.current);
-    this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k, held);
+    this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k, k, held);
   }
 
 

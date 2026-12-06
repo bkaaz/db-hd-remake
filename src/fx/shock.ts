@@ -23,6 +23,12 @@ export interface ShockLook {
   body: { alpha: number };
   /** `#rrggbb`. */
   colour: string;
+  /**
+   * Its edge, after Burst Limit's (owner, 2026-12-06): px wide, and its colour
+   * as the ball's made darker (below 0) or lighter (above 0), -1..1 — never
+   * BL's black rim.
+   */
+  rim: { width: number; shade: number };
 }
 
 /**
@@ -55,3 +61,13 @@ export function whiteness({ body }: ShockLook, frame: number, held: number): num
 
 /** Frames from it going off until the ball is gone, held to its end. */
 export const ballLast = ({ ball }: ShockLook): number => ball.frames + ball.hold + Math.max(1, ball.fade);
+
+/** `#rrggbb` taken `shade` of the way to black (below 0) or to white (above 0). */
+export function shaded(colour: string, shade: number): string {
+  const c = parseInt(colour.slice(1), 16);
+  const to = shade < 0 ? 0 : 255;
+  const t = Math.min(1, Math.abs(shade));
+  const one = (v: number) => Math.round(v + (to - v) * t);
+  const [r, g, b] = [(c >> 16) & 255, (c >> 8) & 255, c & 255].map(one);
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+}
