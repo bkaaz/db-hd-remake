@@ -3,34 +3,39 @@ import type { StateDef } from "../entity/states";
 import { BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
 import { PUSH_FRICTION } from "./knockback";
 
-const hands = { guardPressed: false, chargePressed: false, guardHeld: false, chargeHeld: false };
+const hands = { blastPressed: false, boostPressed: false, blastHeld: false, boostHeld: false, aimed: false };
 
 describe("burstChord", () => {
-  const lbOnGuard = { ...hands, chargePressed: true, chargeHeld: true, guardHeld: true };
-  const guardOnLb = { ...hands, guardPressed: true, guardHeld: true, chargeHeld: true };
-  const both = { ...hands, guardPressed: true, chargePressed: true, guardHeld: true, chargeHeld: true };
+  const kiOnRb = { ...hands, blastPressed: true, blastHeld: true, boostHeld: true };
+  const rbOnKi = { ...hands, boostPressed: true, boostHeld: true, blastHeld: true };
+  const both = { ...hands, blastPressed: true, boostPressed: true, blastHeld: true, boostHeld: true };
 
-  it("is LB pressed with guard held, or the two at once, reeling or not", () => {
+  it("is Ki pressed with RB held, or the two at once, reeling or not", () => {
     for (const reeling of [false, true]) {
-      expect(burstChord(lbOnGuard, reeling)).toBe(true);
+      expect(burstChord(kiOnRb, reeling)).toBe(true);
       expect(burstChord(both, reeling)).toBe(true);
     }
   });
 
-  it("is a guard put up out of a charge on his feet, but a break reeling", () => {
-    expect(burstChord(guardOnLb, false)).toBe(false);
-    expect(burstChord(guardOnLb, true)).toBe(true);
+  it("on his feet, is not RB boosting a charge held, nor a direction + Ki", () => {
+    expect(burstChord(rbOnKi, false)).toBe(false);
+    expect(burstChord({ ...kiOnRb, aimed: true }, false)).toBe(false);
   });
 
-  it("is neither alone, nor both held with nothing pressed, nor RB", () => {
-    expect(burstChord({ ...hands, chargePressed: true, chargeHeld: true }, true)).toBe(false);
-    expect(burstChord({ ...hands, guardPressed: true, guardHeld: true }, true)).toBe(false);
-    expect(burstChord({ ...hands, guardHeld: true, chargeHeld: true }, true)).toBe(false);
+  it("reeling, breaks in any order and any direction", () => {
+    expect(burstChord(rbOnKi, true)).toBe(true);
+    expect(burstChord({ ...kiOnRb, aimed: true }, true)).toBe(true);
+  });
+
+  it("is neither alone, nor both held with nothing pressed", () => {
+    expect(burstChord({ ...hands, blastPressed: true, blastHeld: true }, true)).toBe(false);
+    expect(burstChord({ ...hands, boostPressed: true, boostHeld: true }, true)).toBe(false);
+    expect(burstChord({ ...hands, blastHeld: true, boostHeld: true }, true)).toBe(false);
   });
 });
 
 describe("BurstAsk", () => {
-  const chord = { ...hands, chargePressed: true, chargeHeld: true, guardHeld: true };
+  const chord = { ...hands, blastPressed: true, blastHeld: true, boostHeld: true };
 
   it("keeps the press through a hit pause, and a few frames after it", () => {
     const ask = new BurstAsk();

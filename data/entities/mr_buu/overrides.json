@@ -148,13 +148,13 @@
   "slam_air": {
     "anim": "m25"
   },
-  "burst": {
+  "burst_blast": {
     "anim": "m0c_3"
   },
   "burst_end": {
     "anim": "m0c_3"
   },
-  "burst_air": {
+  "burst_air_blast": {
     "anim": "m71_3"
   },
   "burst_air_end": {

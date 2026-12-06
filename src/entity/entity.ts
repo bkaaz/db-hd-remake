@@ -29,7 +29,7 @@ import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
-import { BLAST_MIDDLE, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { BLAST_GUARD_FATIGUE, BLAST_MIDDLE, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { ringsAt, RINGS_LAST } from "../fx/rings";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -546,7 +546,7 @@ export class Entity {
   private counterNo = 0;
   /** His counter dimmed the screen: lifted as soon as he is out of the gone part, however he leaves it. */
   private dimmedByCounter = false;
-  /** LB with guard held, waiting out a hit pause till he may burst (`combat/burst.ts`). */
+  /** RB with Ki, waiting out a hit pause till he may burst (`combat/burst.ts`). */
   private readonly burstAsk = new BurstAsk();
   /** The combo break's rings: where its blast went off, how long ago, how far it reaches (`fx/rings.ts`). */
   private rings: { x: number; y: number; frame: number; reach: number } | null = null;
@@ -1289,7 +1289,8 @@ export class Entity {
 
   /** His blow landed on an open body: a rush blow pays him its share of a whole rush's ki (`KI_PER_RUSH`), by its damage. */
   landedOpen(): void {
-    if (this.sm && isRushBlow(this.sm.current)) this.ki = Math.min(this.maxKi, this.ki + rushKi(this.attackDamage, this.kiPerRush));
+    // the combo break's blast too, as Burst Limit's pays as a blow
+    if (this.sm && (isRushBlow(this.sm.current) || this.sm.def.comboBreak)) this.ki = Math.min(this.maxKi, this.ki + rushKi(this.attackDamage, this.kiPerRush));
   }
 
   /** A hitstop to begin on arriving in the next state (`catches`), that state's first frame still played. */
@@ -1697,6 +1698,10 @@ export class Entity {
    * a guard still held goes back to its stance there, and the stance's shove is none.
    */
   shoveOut(fromX: number, reach: number): void {
+    // slid in a reaction of its own where he has one, slowing as Burst Limit's (owner, 2026-12-06)
+    if (this.def.states?.states.guard_shoved) this.forceState("guard_shoved");
+    const tired = this.def.states?.onTired;
+    if (tired && !this.pantsOnFeet && this.sm?.current !== tired) this.fatigue.add(BLAST_GUARD_FATIGUE);
     // his near edge out of it, not his middle: the reach is a blow's, and it lands on his hurt boxes
     const gap = (reach - nearestEdge(fromX, this.boxes("hurt").map((b) => boxToWorld(b, this.placement)))) / this.scale;
     const steps = this.anim?.steps ?? [];
@@ -2146,6 +2151,9 @@ export class Entity {
     if (!mayBurst(this.sm.def, where)) return false;
     this.burstAsk.clear();
     this.counterWindow.clear();
+    // its presses spent: no ki blast nor vanish after it
+    this.buffer.consume("blast");
+    this.buffer.consume("boost");
     this.ki -= BURST_COST;
     if (!this.fatigue.full) this.fatigue.add(BURST_FATIGUE);
     if (this.fatigue.full) {
@@ -2251,7 +2259,7 @@ export class Entity {
       // panting, no teleport out of it (owner, 2026-11-28)
       this.def.states?.states.counter && this.sm && this.sm.current !== this.def.states.onTired ? armFor(this.sm.def, this.countered, opponent?.counterDepth ?? 0) : null,
     );
-    const hands = { guardPressed: input.guard, chargePressed: input.charge, guardHeld: input.holding.guard, chargeHeld: input.holding.charge };
+    const hands = { blastPressed: input.blast, boostPressed: input.boost, blastHeld: input.holding.blast, boostHeld: input.holding.boost, aimed: input.down || input.left || input.right };
     this.burstAsk.read(hands, this.countered || counterFrom(this.sm.def) === "reaction", this.frozen);
     // a vanish or a counter coming holds him still, but the break beats it, its pause too (owner, 2026-12-06)
     if (this.freezeFrames > 0 && this.burstAsk.asked && opponent?.comingAtHim && this.burstIfFree(opponent)) this.freezeFrames = 0;

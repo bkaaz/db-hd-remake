@@ -2353,7 +2353,25 @@
       ]
     },
     "burst": {
-      "_comment": "The combo break (owner, 2026-12-06; combat.md §5, combat/burst.ts): RB with guard, and he bursts with anger in his ki charge's pose — untouchable while the blast goes out all round him, a guard it meets slid out past its reach, the rest knocked down; then its end, where a whiff can be hit.",
+      "_comment": "The combo break (owner, 2026-12-06; combat.md §5, combat/burst.ts), after Burst Limit's mega crush (inspiration.md): curled up in his ki charge's first pose, untouchable, then flung open in the blast (burst_blast), then its end, where a whiff is punished.",
+      "anim": "m0c",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "burst_blast"
+        }
+      ]
+    },
+    "burst_blast": {
+      "_comment": "Flung open: the arena white two frames, a small shake, the rings out to the blast's reach; who it meets is thrown far, a guard slid back (guard_shoved).",
       "anim": "m0c_2",
       "vel": [
         0,
@@ -2366,25 +2384,38 @@
       "loopSound": "charge_19",
       "loopEvery": 8,
       "invulnerable": true,
-      "sound": "voice_shout",
-      "type": "down",
+      "type": "knockback",
       "damage": 10,
       "launches": {
-        "reel_down": [
-          -4,
-          -4
+        "blown": [
+          -8,
+          -5
         ]
       },
       "blast": {
-        "from": 2,
-        "to": 8,
+        "from": 0,
+        "to": 5,
         "reach": 72
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
+      "screen": [
+        [
+          0,
+          "white"
+        ],
+        [
+          2,
+          "restore"
+        ]
+      ],
+      "shake": {
+        "pattern": 1,
+        "frames": 8
+      },
       "transitions": [
         {
-          "when": "frames:16",
+          "when": "frames:8",
           "to": "burst_end"
         }
       ]
@@ -2403,13 +2434,37 @@
       "loopEvery": 8,
       "transitions": [
         {
-          "when": "frames:24",
+          "when": "frames:30",
           "to": "idle"
         }
       ]
     },
     "burst_air": {
-      "_comment": "The combo break in the air: his charge's airborne pose (move 71), hanging while it goes out, then falling.",
+      "_comment": "The combo break in the air: his charge's airborne poses (move 71), hanging while it goes out, then falling.",
+      "anim": "m71",
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "transitions": [
+        {
+          "when": "frames:8",
+          "to": "burst_air_blast"
+        }
+      ]
+    },
+    "burst_air_blast": {
       "anim": "m71_2",
       "airborne": true,
       "air": [
@@ -2429,25 +2484,38 @@
       "loopSound": "charge_19",
       "loopEvery": 8,
       "invulnerable": true,
-      "sound": "voice_shout",
-      "type": "down",
+      "type": "knockback",
       "damage": 10,
       "launches": {
-        "reel_down": [
-          -4,
-          -4
+        "blown": [
+          -8,
+          -5
         ]
       },
       "blast": {
-        "from": 2,
-        "to": 8,
+        "from": 0,
+        "to": 5,
         "reach": 72
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
+      "screen": [
+        [
+          0,
+          "white"
+        ],
+        [
+          2,
+          "restore"
+        ]
+      ],
+      "shake": {
+        "pattern": 1,
+        "frames": 8
+      },
       "transitions": [
         {
-          "when": "frames:16",
+          "when": "frames:8",
           "to": "burst_air_end"
         }
       ]
@@ -2465,6 +2533,29 @@
         {
           "when": "landed",
           "to": "land"
+        }
+      ]
+    },
+    "guard_shoved": {
+      "_comment": "A guard that held the combo break's blast, slid back slowing (Burst Limit's: ~54 units over 0.32 s), unhurt (Entity.shoveOut).",
+      "anim": "m0d",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "guarding": true,
+      "transitions": [
+        {
+          "when": [
+            "frames:20",
+            "held:guard"
+          ],
+          "to": "guard"
+        },
+        {
+          "when": "frames:20",
+          "to": "idle"
         }
       ]
     },

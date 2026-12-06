@@ -3,9 +3,9 @@ import { counterFrom } from "./counterWindow";
 import { PUSH_FRICTION } from "./knockback";
 
 /**
- * The combo break (owner, 2026-12-06; `combat.md` §5): LB with guard held, or
- * the two together, and he bursts with anger where he is — on his feet, in the
- * air, guarding, or in a combo. Easy to do and dear: ki and fatigue, and a
+ * The combo break (owner, 2026-12-06; `combat.md` §5), after Burst Limit's
+ * mega crush: RB with Ki, and he curls up and bursts with anger where he is —
+ * on his feet, in the air, guarding, or in a combo. Easy to do and dear: ki and fatigue, and a
  * whiff stands in its end where it can be hit. It may come wherever a counter
  * may be armed, but needs no blow coming, and from a blow of his countered;
  * never where he is held, nor against a throw or an ultimate. It beats a
@@ -18,31 +18,37 @@ export const BURST_COST = 20;
 export const BURST_FATIGUE = 25;
 /** Frames a press waits through a hit pause, so one made as the blow lands is not lost. */
 export const BURST_BUFFER = 8;
+/** Fatigue a guard that holds the blast takes: Burst Limit's 8. */
+export const BLAST_GUARD_FATIGUE = 8;
 
-/** This frame's hands, as the break reads them: LB is the charge's button. */
+/** This frame's hands, as the break reads them. */
 export interface BurstHands {
-  guardPressed: boolean;
-  chargePressed: boolean;
-  guardHeld: boolean;
-  chargeHeld: boolean;
+  blastPressed: boolean;
+  boostPressed: boolean;
+  blastHeld: boolean;
+  boostHeld: boolean;
+  /** Forward, back or down held: a direction + Ki is a special, RB boosting it. */
+  aimed: boolean;
 }
 
 /**
- * LB pressed with guard held, or the two at once. Guard pressed with LB held
- * is a guard put up out of a charge, not a break — but reeling, or flying off
- * a blow that may be chased, any order breaks: there is nothing to charge
- * (owner, 2026-12-06; rejected: RB, which a reeling body's counter and the
- * chase already take).
+ * Ki pressed with RB held, or the two at once, no direction held. On his feet
+ * RB pressed with Ki held boosts a charge, and a direction + Ki with RB is a
+ * special (Cell's Tri Eruption, the Kamehameha out of the dash) — but reeling,
+ * or with his blow countered, any order breaks: nothing is charged or aimed
+ * there (owner, 2026-12-06; rejected: LB with guard, which Burst Limit's RT + B
+ * replaced, and RB with guard, which a reeling body's counter takes).
  */
-export function burstChord({ guardPressed, chargePressed, guardHeld, chargeHeld }: BurstHands, reeling: boolean): boolean {
-  if (!guardHeld || !chargeHeld) return false;
-  return chargePressed || (guardPressed && reeling);
+export function burstChord({ blastPressed, boostPressed, blastHeld, boostHeld, aimed }: BurstHands, reeling: boolean): boolean {
+  if (!blastHeld || !boostHeld) return false;
+  if (reeling) return blastPressed || boostPressed;
+  return blastPressed && !aimed;
 }
 
 /** The blast's middle, px above his feet: the box and the rings go out from it. */
 export const BLAST_MIDDLE = 36;
 
-/** LB with guard, kept through a hit pause and a few frames more, till he may burst. */
+/** RB with Ki, kept through a hit pause and a few frames more, till he may burst. */
 export class BurstAsk {
   private left = 0;
 

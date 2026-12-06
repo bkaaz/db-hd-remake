@@ -2294,6 +2294,62 @@
         }
       ]
     },
+    "burst": {
+      "_comment": "The combo break (owner, 2026-12-06; combat.md §5, combat/burst.ts), after Burst Limit's mega crush (inspiration.md): curled up in his ki charge's first pose, untouchable, then flung open in the blast (burst_blast), then its end, where a whiff is punished.",
+      "anim": "m0c",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "transitions": []
+    },
+    "burst_air": {
+      "_comment": "The combo break in the air: his charge's airborne poses (move 71), hanging while it goes out, then falling.",
+      "anim": "m71",
+      "airborne": true,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "invulnerable": true,
+      "sound": "voice_shout",
+      "transitions": []
+    },
+    "guard_shoved": {
+      "_comment": "A guard that held the combo break's blast, slid back slowing (Burst Limit's: ~54 units over 0.32 s), unhurt (Entity.shoveOut).",
+      "anim": "m0d",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "guarding": true,
+      "transitions": [
+        {
+          "when": [
+            "frames:20",
+            "held:guard"
+          ],
+          "to": "guard"
+        },
+        {
+          "when": "frames:20",
+          "to": "idle"
+        }
+      ]
+    },
     "dash_home": {
       "_comment": "RB + forward, or forward tapped twice (owner, 2026-11-30; audit §5): its start-up a window in which any other button turns it into what that asks — RB + forward then Ki is the Kamehameha charged at once, as before — then flown straight at him, homing on where he is now, and set down close, where his A1 lands with the near edge of its box (`stop`, by withRush); left where he is when already closer. Free at once on arrival. 5 ki, paid as he flies; without it the free dash runs instead (`dash_fwd`). It sounds as he takes off and raises dust behind him as he flies (owner, 2026-11-30). Smash in its flight is S1 on arrival (`dash_home_fly_s`; owner, 2026-11-30).",
       "anim": "m0a",
@@ -5816,8 +5872,7 @@
         }
       ]
     },
-    "burst": {
-      "_comment": "The common combo break on his own charge's animations: he has no m0c_2 or m71_2, so the common one is dropped for him.",
+    "burst_blast": {
       "anim": "m0c",
       "vel": [
         0,
@@ -5830,28 +5885,42 @@
       "loopSound": "charge_19",
       "loopEvery": 8,
       "invulnerable": true,
-      "sound": "voice_shout",
-      "type": "down",
+      "type": "knockback",
       "damage": 10,
       "launches": {
-        "reel_down": [
-          -4,
-          -4
+        "blown": [
+          -8,
+          -5
         ]
       },
       "blast": {
-        "from": 2,
-        "to": 8,
+        "from": 0,
+        "to": 5,
         "reach": 72
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
+      "screen": [
+        [
+          0,
+          "white"
+        ],
+        [
+          2,
+          "restore"
+        ]
+      ],
+      "shake": {
+        "pattern": 1,
+        "frames": 8
+      },
       "transitions": [
         {
-          "when": "frames:16",
+          "when": "frames:8",
           "to": "burst_end"
         }
-      ]
+      ],
+      "_comment": "The common combo break's blast and end on his own charge's animation: he has no m0c_2 or m71_2, so the common ones are dropped for him."
     },
     "burst_end": {
       "anim": "m0c",
@@ -5867,12 +5936,12 @@
       "loopEvery": 8,
       "transitions": [
         {
-          "when": "frames:24",
+          "when": "frames:30",
           "to": "idle"
         }
       ]
     },
-    "burst_air": {
+    "burst_air_blast": {
       "anim": "m71",
       "airborne": true,
       "air": [
@@ -5892,25 +5961,38 @@
       "loopSound": "charge_19",
       "loopEvery": 8,
       "invulnerable": true,
-      "sound": "voice_shout",
-      "type": "down",
+      "type": "knockback",
       "damage": 10,
       "launches": {
-        "reel_down": [
-          -4,
-          -4
+        "blown": [
+          -8,
+          -5
         ]
       },
       "blast": {
-        "from": 2,
-        "to": 8,
+        "from": 0,
+        "to": 5,
         "reach": 72
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
+      "screen": [
+        [
+          0,
+          "white"
+        ],
+        [
+          2,
+          "restore"
+        ]
+      ],
+      "shake": {
+        "pattern": 1,
+        "frames": 8
+      },
       "transitions": [
         {
-          "when": "frames:16",
+          "when": "frames:8",
           "to": "burst_air_end"
         }
       ]
