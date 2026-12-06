@@ -34,6 +34,12 @@ export interface ShockLook {
    * the ball grows and holds, one px and the ball's own colour as it goes.
    */
   rim: { width: number; alpha: number; shade: number };
+  /**
+   * A test (owner, 2026-12-06): another fighter's effect copied out of his
+   * drawings (`copied.ts`) — Vegeta's charge-start ring, 25 then 26 — shown,
+   * centred on him, as long as each says, as it goes off.
+   */
+  copy?: { fighter: string; drawings: { drawing: number; frames: number; band: number }[] };
 }
 
 /**

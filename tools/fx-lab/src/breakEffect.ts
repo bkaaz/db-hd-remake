@@ -15,6 +15,7 @@ import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
 import { FLOOR } from "./scene";
+import { copiedAt, copiedFrames } from "../../../src/fx/copiedLook";
 
 const GROUPS: Group[] = [
   { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.from", label: "starts at × his size", min: 0, max: 1, step: 0.05 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "middle brightness (0: rim only)", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }] },
@@ -48,6 +49,13 @@ export const BREAK: Effect = {
   drawUnder(ctx, zoom, look, frame, [x, y], _facing, body) {
     if (!body?.round) return;
     const l = shock(look);
+    // another fighter's effect, copied, as the game shows it
+    const copied = copiedFrames(l);
+    const shownCopy = copied && copiedAt(copied, frame);
+    for (const p of shownCopy?.px ?? []) {
+      ctx.fillStyle = `#${p.colour.toString(16).padStart(6, "0")}`;
+      ctx.fillRect((Math.round(x) + p.x) * zoom, (Math.round(y) + p.y) * zoom, zoom, zoom);
+    }
     const c = blastCircle(body.round, l.ball.grow);
     const ball = ballAt(l, frame, c.start, c.reach, HELD);
     if (!ball) return;

@@ -3,19 +3,34 @@
     "grow": 0,
     "from": 0.25,
     "frames": 16,
-    "alpha": 1,
+    "alpha": 0,
     "flicker": 1,
     "hold": 8,
     "spread": 16,
     "fade": 12
   },
   "body": {
-    "alpha": 1
+    "alpha": 0
   },
   "colour": "#f8e058",
   "rim": {
-    "width": 2,
+    "width": 0,
     "alpha": 1,
     "shade": 1
+  },
+  "copy": {
+    "fighter": "vegeta",
+    "drawings": [
+      {
+        "drawing": 25,
+        "frames": 6,
+        "band": 4
+      },
+      {
+        "drawing": 26,
+        "frames": 4,
+        "band": 3
+      }
+    ]
   }
 }

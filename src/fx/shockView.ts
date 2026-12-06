@@ -1,5 +1,6 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
 import { ballAt, rimAt, ringPixels, whiteness } from "./shock";
+import { copiedAt, copiedFrames } from "./copiedLook";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
 /**
@@ -11,13 +12,16 @@ import { SHOCK_LOOK as LOOK } from "./shockLook";
 export class ShockView {
   /** Behind him: the ball's middle and its rim over it, both in their own colours — added light washed the aura's yellow out on a pale arena. */
   readonly view = new Container();
+  /** Another fighter's effect, copied (`copiedLook.ts`). */
+  private readonly copy = new Graphics();
   private readonly ball = new Graphics();
   private readonly rim = new Graphics();
   private readonly white = new ColorMatrixFilter();
   private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null } | null = null;
 
   constructor() {
-    this.view.addChild(this.ball, this.rim);
+    this.view.addChild(this.ball, this.rim, this.copy);
+    copiedFrames(LOOK);
   }
 
   /** The blast goes off at world x, y, from `start` out to `reach` world px, `k` of them a px of his drawing; he holds his charge `held` frames. */
@@ -39,6 +43,7 @@ export class ShockView {
   draw(sprite: Sprite): void {
     this.ball.clear();
     this.rim.clear();
+    this.copy.clear();
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) {
@@ -51,6 +56,9 @@ export class ShockView {
         this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ball.shown });
       }
     }
+    const copied = b && copiedFrames(LOOK);
+    const shown = b && copied && copiedAt(copied, b.frame);
+    if (b && shown) for (const p of shown.px) this.copy.rect(b.x + p.x * b.k, b.y + p.y * b.k, b.k, b.k).fill(p.colour);
     const w = b ? whiteness(LOOK, b.frame, b.held) : 0;
     if (w > 0) {
       // each colour moved `w` of the way to white, its alpha kept
