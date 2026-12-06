@@ -123,5 +123,37 @@
       -2.8984375,
       0
     ]
+  },
+  "hurt_air": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "hurt_heavy_air": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "juggle": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "launched": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "blown": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "wall_bounce": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "spiked": {
+    "anim": "m1b",
+    "fallAnim": "m24"
+  },
+  "ground_bounce": {
+    "anim": "m1b",
+    "fallAnim": "m24"
   }
 }

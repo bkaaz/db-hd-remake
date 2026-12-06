@@ -104,6 +104,12 @@ describe("validateStates", () => {
     expect(validateStates(f, ANIMS).errors).toContain('state "idle": unknown animation "idel"');
   });
 
+  it("reports a falling animation that does not exist", () => {
+    const f = machine();
+    f.states.idle.fallAnim = "idel";
+    expect(validateStates(f, ANIMS).errors).toContain('state "idle": unknown "fallAnim" "idel"');
+  });
+
   it("reports a transition to a state that does not exist", () => {
     const f = machine();
     f.states.idle.transitions = [{ when: "held:fwd", to: "walk_fwrd" }];

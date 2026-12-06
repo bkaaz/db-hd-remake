@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite } from "pixi.js";
 import { aimSpeed, aimsOn } from "./aim";
 import { alsoFired } from "./alsoFired";
+import { landingPose } from "./landingPose";
 import { heldTurn, staysOnStep } from "./heldStep";
 import { blockOf, braceToll } from "./block";
 import { Boost } from "./boost";
@@ -2383,6 +2384,9 @@ export class Entity {
     if (!this.clockHeld && delays?.at === this.stateFrames) for (const id of this.anim?.steps[delays.step]?.sfx ?? []) this.audio?.playRom(id);
     if (!this.clockHeld) this.stateFrames++;
 
+    // thrown in one pose, landing in another, kept through the touchdown
+    const landing = landingPose(this.sm.def, this.airborne && this.vy > 0 ? (this.groundY - this.y) / this.scale : undefined);
+    if (landing !== undefined) this.setAnim(landing);
     if (!this.clockHeld) this.advanceAnim();
   }
 

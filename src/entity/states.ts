@@ -494,6 +494,8 @@ export interface StateDef {
    * (owner, 2026-11-26).
    */
   boxesOf?: string;
+  /** In the air, the animation he plays the last few px before the ground, `anim` being the flight's (`entity/landingPose.ts`): thrown upright, landing flat. */
+  fallAnim?: string;
   /** Not drawn while in this state: a vanish, with no picture of its own yet. */
   hidden?: boolean;
   /** Entering it, he stands this many sprite px past the opponent, on his far side, at his height, facing him: a vanish's coming out. */
@@ -1860,6 +1862,7 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
     } else if (!anim) {
       errors.push(`${where}: unknown animation "${def.anim}"`);
     }
+    if (def.fallAnim !== undefined && !anims[def.fallAnim]) errors.push(`${where}: unknown "fallAnim" "${def.fallAnim}"`);
     if (def.sends !== undefined && !WAYS.includes(def.sends)) errors.push(`${where}: "sends" is one of ${WAYS.join(", ")}`);
 
     // A state whose only way out is animEnd, playing a looping animation, is a

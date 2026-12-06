@@ -55,6 +55,7 @@
     {"name": "rush, the stun, rush again", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "back smash 8", 16, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
     {"name": "the rush mashed", "does": ["attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, "attack 1", 5, 200]},
     {"name": "six presses", "does": ["attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
+    {"name": "S3 charged, walk in, the rush in the air", "does": [10, "fwd 45", "down smash 45", 20, "fwd 10", "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 10, "attack 1", 200]},
     {"name": "S3 charged, then A in the air", "does": ["down smash 45", 24, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 6, "attack 1", 200]}
   ]
 }
