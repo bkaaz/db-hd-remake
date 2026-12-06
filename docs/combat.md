@@ -364,7 +364,7 @@ shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
 2026-12-05), though it hurts for nothing. **The ultimates meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush and Tri
 Eruption, Gohan's Suki Combo, Vegetto's Galactic Juggle
 (not its tired pose once it misses),
-Buu's Putty Uppercut, Mr. Buu's Buu Breath, Goku's Saiyan Meteor (owner, 2026-12-05/06; `meetsShots` on their states, the whole
+Buu's Putty Uppercut, Mr. Buu's Buu Breath, Goku's Saiyan Meteor's run (owner, 2026-12-05/06; `meetsShots` on their states, the whole
 move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
 whole move at a quarter meanwhile — its clock too, or the flight ran out
 short of the opponent — his health once he has no ki, as on a charge; none stops him
@@ -377,9 +377,10 @@ none — its whole damage, and on he goes (rejected: the blow landing once he
 has no ki, as on a Smash's charge). A blow he tanks does not turn him: a
 counter's from behind, or one from a body that jumped over him, turned
 Gohan's and Cell's runs back onto whoever dodged them (owner, 2026-12-06:
-too strong). Goku's Meteor goes on to its scene only
-when the blow after the teleport lands open: blocked, it ends there
-(owner, 2026-12-06). **Goku's and Cell's back + Ki tank the same**, the whole
+too strong). Goku's Meteor tanks only its run: the blows
+after the teleport can be cut short (owner, 2026-12-06; rejected: the whole
+move tanking), and it goes on to its scene only when the first of them
+lands open: blocked, it ends there. **Goku's and Cell's back + Ki tank the same**, the whole
 move from its first frame to its last (owner, 2026-12-06): Goku's Large Ki
 Blast, Cell's ki field. Piccolo's has none of this: it is a grab.
 A point comes off both on the frame they touch and every 10 frames after

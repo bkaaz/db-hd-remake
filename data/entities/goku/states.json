@@ -4735,7 +4735,6 @@
       ]
     },
     "meteor_2": {
-      "meetsShots": true,
       "anim": "mad_2",
       "vel": [
         0,
