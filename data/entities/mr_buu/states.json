@@ -2371,7 +2371,7 @@
       ]
     },
     "burst_end": {
-      "_comment": "His charge played once whole (owner, 2026-12-06): the rest of its loop, then its end (burst_settle) back to his stance, 15 frames in all to be punished in.",
+      "_comment": "His charge played once whole and its loop held a while (owner, 2026-12-06): the loop goes round about twice, then its end (burst_settle) back to his stance — about 31 frames in all to be punished in.",
       "anim": "m0c_3",
       "vel": [
         0,
@@ -2382,14 +2382,11 @@
       "glow": 0,
       "transitions": [
         {
-          "when": "animEnd",
+          "when": "frames:24",
           "to": "burst_settle"
-        },
-        {
-          "when": "frames:15",
-          "to": "idle"
         }
-      ]
+      ],
+      "animLoops": true
     },
     "burst_settle": {
       "anim": "m0c_4",
@@ -2401,7 +2398,11 @@
       "comboBreak": true,
       "transitions": [
         {
-          "when": "frames:11",
+          "when": "animEnd",
+          "to": "idle"
+        },
+        {
+          "when": "frames:12",
           "to": "idle"
         }
       ]

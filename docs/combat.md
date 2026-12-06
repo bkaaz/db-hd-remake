@@ -670,11 +670,11 @@ the FX lab). The ball is the blast's reach — what is seen is what hits, so a
 bigger fighter's reaches further — for 5 frames, and runs on through the hit
 pause the blast lands with. Rejected: a ball out of a fixed middle, the size
 of Cell's Energy Field (64 px); rays, a gathering sphere, streaks and rings
-round a dark-rimmed sphere, the arena white; a burst of his own outline. Then 15 frames of its end, where he can
-be hit (owner, 2026-12-06; it was 30): his ki charge played once whole — its
-start as he curls up, its loop once from the blast, its end back to his stance
-(`burst_settle`; rejected: the charge looping, its last pose held, and Goku's
-sprite 142). In the air (move 71) he hangs while it goes out and a little
+round a dark-rimmed sphere, the arena white; a burst of his own outline. Then about 31 frames of its end, where he
+can be hit (owner, 2026-12-06; it was 30, then 15): his ki charge played whole
+— its start as he curls up, its loop from the blast and on round about twice
+more, its end back to his stance (`burst_settle`; rejected: the charge looped
+the whole end, its last pose held, and Goku's sprite 142). In the air (move 71) he hangs while it goes out and a little
 longer, then comes down in a somersault — his jump back's flip, up and back a
 little as off Goku's Slash Down Kick that connects (`burst_air_flip`, owner,
 2026-12-06; rejected: simply falling). The blast

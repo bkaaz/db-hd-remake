@@ -2039,7 +2039,7 @@
       "_comment": "The common combo break's blast and end on his own charge's animation: he has no m0c_2 or m71_2, so the common ones are dropped for him."
     },
     "burst_end": {
-      "_comment": "His charge (m0c) has no end of its own: held to the end of the 15 frames.",
+      "_comment": "His charge (m0c) has no end of its own: its loop held the whole 31 frames.",
       "anim": "m0c",
       "vel": [
         0,
@@ -2050,10 +2050,11 @@
       "glow": 0,
       "transitions": [
         {
-          "when": "frames:15",
+          "when": "frames:31",
           "to": "idle"
         }
-      ]
+      ],
+      "animLoops": true
     },
     "burst_air_blast": {
       "anim": "m71",
