@@ -2066,7 +2066,7 @@
       ]
     },
     "charge": {
-      "anim": "m0c_2",
+      "anim": "m0c_2_bare",
       "vel": [
         0,
         0
