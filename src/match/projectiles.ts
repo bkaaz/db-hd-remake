@@ -5,12 +5,13 @@ import { effectsNamed, spawnsNamed } from "../entity/states";
 import { loadEntityDef, type EntityDef } from "../entity/entityDef";
 import { landBlow, type BlowContext, type BlowResult } from "./blow";
 import { boxToWorld, contact, type WorldRect } from "../combat/hit";
-import { afterStep, bracedStep, Grinding, wentThrough, KI_A_POINT, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
+import { afterStep, bracedStep, Grinding, wentThrough, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
 import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
 import { keepAround } from "./around";
 import { framesPlayed, landsHeld, leftMove, movesHeld, thrownOver } from "./thrownIn";
+import { braceToll } from "../entity/block";
 
 /** No edge holds a bolt back: it is gone once it strays too far (`objectGone`). */
 const ANYWHERE: Bounds = { min: -Infinity, max: Infinity };
@@ -355,9 +356,9 @@ export class Projectiles {
   /**
    * Shots on a fighter bracing in a Smash's charge, or in a move that meets
    * shots, whose box reaches his body: each held there and worn a point a
-   * step for his ki (`bracedStep`), the guard's sound and spark
-   * at each; the move slowed meanwhile, stopped by one as strong. Once he cannot pay,
-   * or lets go, it is let go and lands as any shot, for what is left.
+   * step for his ki and half the point's damage (`bracedStep`, `braceToll`), all of it once he has no ki, the guard's
+   * sound and spark at each; the move slowed meanwhile. Once he lets go, it is
+   * let go and lands as any shot, for what is left.
    */
   private grindOnBraces(impact: BlowContext): Set<Live> {
     const touching: [Live, Live][] = [];
@@ -370,14 +371,16 @@ export class Projectiles {
     }
     for (const [shot] of this.onBraces.step(touching)) {
       const step = bracedStep(shot.foe.kiLeft, shot.bolt.strength.left);
-      if (!step) continue;
+      const whole = shot.bolt.attackDamage;
       shot.foe.setKi(step.ki);
       shot.bolt.strength.left = step.left;
+      // of the point's share of the shot's damage, what it would have dealt: worn, the shot deals that much less
+      shot.foe.bleed(braceToll(whole - shot.bolt.attackDamage, !step.bleeds));
       const at = where.get(shot) ?? { x: shot.bolt.x, y: shot.bolt.y };
       const noise = shot.bolt.attackSounds;
       shot.foe.sound(noise.block ?? noise.hit);
       impact.effects.spawn(shot.bolt.attackGuardFx, at.x, at.y);
-      logEvent(`bolt ${shot.name} grinds on a brace: ${shot.bolt.strength.left} left, ${Math.round(shot.foe.kiLeft)} ki`);
+      logEvent(`bolt ${shot.name} grinds on a brace: ${shot.bolt.strength.left} left, ${Math.round(shot.foe.kiLeft)} ki, ${shot.foe.health} health`);
     }
     this.burstWorn(impact);
     this.ahead = new Map(this.live.map((shot) => [shot, aheadOf(shot)]));
@@ -476,9 +479,9 @@ function meets(bolt: Entity): boolean {
   return bolt.strength.left > 0 && bolt.canHit && (bolt.attackDamage > 0 || bolt.strength.left === Infinity);
 }
 
-/** Whether his foe braces in a Smash's charge, or is in a move that meets shots, with the ki for a point of it, and can be touched. */
+/** Whether his foe braces in a Smash's charge, or is in a move that meets shots, alive and able to be touched: without ki he pays in health. */
 function braces(shot: Live): boolean {
-  return (shot.foe.bracing || shot.foe.meetsShots !== undefined) && shot.foe.kiLeft >= KI_A_POINT && !shot.foe.invulnerable;
+  return (shot.foe.bracing || shot.foe.meetsShots !== undefined) && shot.foe.health > 0 && !shot.foe.invulnerable;
 }
 
 /** How far ahead of a shot, the way it flies, its foe stands. */

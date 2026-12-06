@@ -116,8 +116,8 @@ describe("withCharge", () => {
     expect(made.states.smash_3.braces).toBeUndefined();
   });
 
-  it("blocks as it did let go, until the blow is over: the pose straight into its 6 frames, the return not", () => {
-    for (const n of [0, 1, 2, 3]) expect([made.states[`smash_3_lv${n}`].braces, made.states[`smash_3_lv${n}`].bracesFor]).toEqual([KI_A_POINT, 6]);
+  it("blocks as it did let go, the whole move", () => {
+    for (const n of [0, 1, 2, 3]) expect(made.states[`smash_3_lv${n}`].braces).toBe(KI_A_POINT);
   });
 
   it("does nothing on a hold but let go: the release keeps S3's own ways out", () => {

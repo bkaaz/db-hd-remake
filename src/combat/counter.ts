@@ -76,7 +76,6 @@ export function withCounter(file: StatesFile, anims: Record<string, AnimSteps> =
         ...(own && anim ? { ...withoutTiming(strike), anim, ...(windUpCut(own.steps) > 0 && { startsAt: windUpCut(own.steps) }) } : strike),
         // nor the charged blow's brace: it is struck at once
         braces: undefined,
-        bracesFor: undefined,
         appears: reach,
         appearsNear: reach,
         appearsBehind: true,

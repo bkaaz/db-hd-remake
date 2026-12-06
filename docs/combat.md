@@ -233,16 +233,25 @@ level he has — every charge so (`ki:N`). Once stopped in the pose he cannot be
 blow is blocked where he stands for 3 ki, the charge going on, pushed back as
 a block is, and lands once he has too little — a throw takes him, and the
 push may leave the blow short (`braces`, `entity/block.ts`). Let go, it
-braces the same until the blow is over, its return not (owner, 2026-12-06;
-`bracesFor`); a Smash tapped, never charged, does not, nor its chase. A shot is not
+braces the same, the whole move to his stance (owner, 2026-12-06; rejected:
+until the blow is over — a shot grinding landed whole on his return); a
+Smash tapped, never charged, does not, nor its chase. **A brace is not
+free** (owner, 2026-12-06): each blow or point held off costs half its
+damage in health besides the ki (`braceToll`, `entity/block.ts`), all of it
+once he has no ki; fatigue counts that health as damage taken, though it
+never spends a full gauge, which waits for a blow. A shot is not
 blocked whole: it grinds on him as on a shot (below), a point every 10
 frames for **3 ki** each, the price of a blow — one price for both (owner,
-2026-12-06; rejected: 2 a point beside 5 a blow, and 5 for both), and lands for what is left once he cannot pay or
-his blow is over (owner, 2026-12-05; `KI_A_POINT`, `match/shotsMeet.ts`) — a ki blast
-3 ki, the biggest Kamehameha 15. Only a Smash's charge; X1's held does not.
-The charge lets go on its own, so the biggest shots outlast it and land worn
-— kept so (owner, 2026-12-05; rejected: the charge held until the shot is
-gone, a faster grind on a brace, the whole shot paid for at once).
+2026-12-06; rejected: 2 a point beside 5 a blow, and 5 for both;
+`KI_A_POINT`, `match/shotsMeet.ts`): a ki blast 3 ki, the biggest Kamehameha
+15, and half its damage. With no ki left a point costs its whole damage,
+his move going on — he can die of it (owner, 2026-12-06; rejected: the shot
+let go to land for what is left, ending his move, and health in place of
+ki). Once his blow is over the shot lands for what is left.
+Only a Smash's charge; X1's held does not. The charge lets go on its own, so
+the biggest shots outlast it and land worn — kept so (owner, 2026-12-05;
+rejected: the charge held until the shot is gone, a faster grind on a brace,
+the whole shot paid for at once).
 
 **Boost (RB) held with a move that charges has the whole charge at once**
 (owner, 2026-11-26), for what the charge costs and a bar more. The rule, one
@@ -355,7 +364,7 @@ shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
 Eruption, Gohan's Suki Combo (owner, 2026-12-05/06; `meetsShots` on their states, the whole
 move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
 whole move at a quarter meanwhile — its clock too, or the flight ran out
-short of the opponent — and lands worn once he cannot pay; none stops him
+short of the opponent — his health once he has no ki, as on a charge; none stops him
 (rejected, owner 2026-12-06: the move as a shot of 5, one as strong gone at
 once and him stopped). Freeza flies with no body to hit, so a shot meets all
 of his boxes; a melee blow lands as ever.

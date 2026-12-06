@@ -91,11 +91,11 @@ export function landBlow(
   // 2026-08-25). What travels pushes the way it travels.
   if (attacker.travels) defender.turnFrom(attacker.facing);
   else defender.turnToward(attacker.placement.x);
-  // A blocked blow costs nothing and only moves you. Chip damage belongs to
-  // specials, which do not exist yet, so a normal attack on guard is free to
-  // eat — deliberately, since a block you cannot afford is not a block.
-  // a blow that breaks guard lands as on an open body
-  const blocked = defender.guarding && !attacker.attackBreaksGuard && defender.guardHit();
+  // A blow blocked in the guard costs nothing and only moves you; chip damage
+  // there is a decision still open (`plan.md`). One a brace holds off costs
+  // ki and half its damage (`braceToll`). A blow that breaks guard lands as on
+  // an open body.
+  const blocked = defender.guarding && !attacker.attackBreaksGuard && defender.guardHit(attacker.attackDamage);
   if (blocked) attacker.markBlocked();
   if (blocked) defender.wearGuard();
   // a shot that opens a scene takes him whole: no blow, no spark, no pause ($0F:C2FC)

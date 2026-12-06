@@ -2,7 +2,7 @@ import { Container, Graphics, Sprite } from "pixi.js";
 import { aimSpeed, aimsOn } from "./aim";
 import { alsoFired } from "./alsoFired";
 import { heldTurn, staysOnStep } from "./heldStep";
-import { blockOf, bracesNow } from "./block";
+import { blockOf, braceToll } from "./block";
 import { Boost } from "./boost";
 import { Afterimage, APPEAR_FRAMES, dithered } from "../fx/dissolve";
 import { DITHER_LEVELS } from "../fx/dither";
@@ -1406,7 +1406,7 @@ export class Entity {
    * the point of jumping in.
    */
   get guarding(): boolean {
-    return blockOf(this.sm?.def, this.def.states, this.ki, this.airborne, this.stateFrames) !== null;
+    return blockOf(this.sm?.def, this.def.states, this.ki, this.airborne) !== null;
   }
 
   /** Sound this entity's current attack makes on landing, and on being blocked. */
@@ -1631,7 +1631,7 @@ export class Entity {
    */
   /** Whether he holds a charge that blocks where he stands (`braces`), whatever his ki: a shot grinds on him (`match/shotsMeet.ts`). */
   get bracing(): boolean {
-    return bracesNow(this.sm?.def, this.stateFrames) && !this.airborne;
+    return this.sm?.def.braces !== undefined && !this.airborne;
   }
 
   /** The move he is in meets shots as a shot (`meetsShots`): Freeza's Flaming Headbutt. */
@@ -1639,13 +1639,14 @@ export class Entity {
     return this.sm?.def.meetsShots;
   }
 
-  /** Enter this entity's block reaction, or pay to block where he stands (`braces`). False when it cannot block at all. */
-  guardHit(): boolean {
-    const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne, this.stateFrames);
+  /** Enter this entity's block reaction, or pay to block where he stands (`braces`), ki and a share of the blow's `damage`. False when it cannot block at all. */
+  guardHit(damage: number): boolean {
+    const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);
     if (block === null) return false;
     if ("reaction" in block) return this.forceState(block.reaction);
     // where he stands: the state and its clock go on
     this.ki -= block.cost;
+    this.bleed(braceToll(damage, true));
     this.shove = block.shove;
     return true;
   }
@@ -1667,6 +1668,18 @@ export class Entity {
     // the reaction is entered before this (`landBlow`), so it is the one this blow put him in
     this.combo.hit(dealt, again, !this.sm?.def.keepsScaling);
     return dealt;
+  }
+
+  /**
+   * Health his brace costs him (`braceToll`): less his defence, as a blow,
+   * but no blow — no combo counts it, no reaction comes of it. Fatigue counts
+   * it as damage taken, yet it is never the hit that spends a full gauge,
+   * which waits for a blow. Floors at zero; the round decides what that means.
+   */
+  bleed(amount: number): void {
+    const taken = afterDefence(amount, this.defence);
+    this.hp = Math.max(0, this.hp - taken);
+    if (!this.fatigue.full) this.tire(taken);
   }
 
   gotHit(blow: Blow): boolean {

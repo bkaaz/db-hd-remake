@@ -39,11 +39,11 @@ describe("afterStep", () => {
 
 describe("bracedStep", () => {
   it("takes a point off the shot for KI_A_POINT of his ki", () => {
-    expect(bracedStep(10, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 4 });
+    expect(bracedStep(10, 5)).toEqual({ ki: 10 - KI_A_POINT, left: 4, bleeds: false });
   });
 
-  it("is nothing once he cannot pay: the shot lands for what is left", () => {
-    expect(bracedStep(KI_A_POINT - 1, 3)).toBeNull();
+  it("takes it for his health once he cannot pay: his ki untouched, the point gone all the same", () => {
+    expect(bracedStep(KI_A_POINT - 1, 3)).toEqual({ ki: KI_A_POINT - 1, left: 2, bleeds: true });
   });
 });
 

@@ -23,7 +23,7 @@ hold for every fighter, not only one.
    counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
    direction.
 3. **The hit types:** one set (the original's beside our five), `stun`, a type
-   for ki blasts; chip damage and a guard break.
+   for ki blasts; chip damage on the guard (a brace has its own, `braceToll`) and a guard break.
 4. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
    2026-11-28: one item, taken together): take what is left of it to
    `combat.md`, `inspiration.md` and this file, then delete it. Left to decide

@@ -45,9 +45,14 @@ export function afterStep(first: number, second: number): [number, number] {
 /** Ki a point of a shot costs one who braces, or meets shots in a move — and what a blocked blow costs a brace (`combat/smashCharge.ts`): one price (owner, 2026-12-06; rejected: 2 a point beside 5 a blow, and 5 for both). */
 export const KI_A_POINT = 3;
 
-/** A shot grinding on one who braces, a step: a point off it for `KI_A_POINT` of his ki. Null when he cannot pay, and it lands for what is left. */
-export function bracedStep(ki: number, left: number): { ki: number; left: number } | null {
-  return ki >= KI_A_POINT ? { ki: ki - KI_A_POINT, left: left - 1 } : null;
+/**
+ * A shot grinding on one who braces, a step: a point off it for `KI_A_POINT`
+ * of his ki — or, once he cannot pay, `bleeds`: the health it costs him is
+ * the point's whole damage, not half (`entity/block.ts`'s `braceToll`; owner,
+ * 2026-12-06; rejected: the shot let go to land for what is left, ending his move).
+ */
+export function bracedStep(ki: number, left: number): { ki: number; left: number; bleeds: boolean } {
+  return ki >= KI_A_POINT ? { ki: ki - KI_A_POINT, left: left - 1, bleeds: false } : { ki, left: left - 1, bleeds: true };
 }
 
 /**

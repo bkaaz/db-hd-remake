@@ -323,8 +323,6 @@ export interface StateDef {
    * lands once he has less: a charged S3 holding (owner, 2026-11-26).
    */
   braces?: number;
-  /** Braces only its first this many frames: a charged blow let go, until it is out (owner, 2026-12-06). */
-  bracesFor?: number;
   /**
    * The move meets shots: each grinds on him for ki, as on a brace, his
    * move slowed meanwhile, and none stops him — the ultimates of Freeza,
@@ -2059,9 +2057,6 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
     }
     if (def.braces !== undefined && (typeof def.braces !== "number" || def.braces < 0)) {
       errors.push(`${where}: "braces" must be ki a blow, 0 or more`);
-    }
-    if (def.bracesFor !== undefined && (def.braces === undefined || !Number.isInteger(def.bracesFor) || def.bracesFor < 1)) {
-      errors.push(`${where}: "bracesFor" must be a whole number of frames, on a state that "braces"`);
     }
     // What makes a combo a combo: a fighter a blow already holds cannot answer
     // the next one. All three scalings exist to end a sequence the victim cannot

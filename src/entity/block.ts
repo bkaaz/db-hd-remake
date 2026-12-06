@@ -8,9 +8,9 @@ import { guardStateFor, type StateDef, type StatesFile } from "./states";
  */
 export type Block = { reaction: string } | { cost: number; shove: number } | null;
 
-export function blockOf(current: StateDef | undefined, file: StatesFile | null | undefined, ki: number, airborne: boolean, frames = 0): Block {
+export function blockOf(current: StateDef | undefined, file: StatesFile | null | undefined, ki: number, airborne: boolean): Block {
   if (airborne) return null;
-  const braces = bracesNow(current, frames) ? current?.braces : undefined;
+  const braces = current?.braces;
   if (braces !== undefined) {
     if (ki < braces) return null;
     const stance = guardStateFor(undefined, file);
@@ -20,7 +20,10 @@ export function blockOf(current: StateDef | undefined, file: StatesFile | null |
   return current?.guarding && reaction !== undefined ? { reaction } : null;
 }
 
-/** Whether a state braces `frames` into it: a charged blow let go only until it is out (`bracesFor`). */
-export function bracesNow(current: StateDef | undefined, frames: number): boolean {
-  return current?.braces !== undefined && (current.bracesFor === undefined || frames < current.bracesFor);
+/** Of what a blow or a shot's point would have dealt, the share a brace takes in health: half while he pays ki, all once he cannot (owner, 2026-12-06: the brace was a free shield). */
+export const BRACE_TOLL = 0.5;
+
+/** Health a brace costs for `damage` held off: `BRACE_TOLL` of it where he paid ki for it, all of it where he had none. */
+export function braceToll(damage: number, paidKi: boolean): number {
+  return Math.round(paidKi ? damage * BRACE_TOLL : damage);
 }

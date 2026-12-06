@@ -6816,7 +6816,6 @@
         "to": 16
       },
       "braces": 3,
-      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -6900,7 +6899,6 @@
         "to": 18
       },
       "braces": 3,
-      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -6985,7 +6983,6 @@
         "to": 20
       },
       "braces": 3,
-      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7071,7 +7068,6 @@
       },
       "hitFlash": 8,
       "braces": 3,
-      "bracesFor": 10,
       "transitions": [
         {
           "when": [
@@ -7580,7 +7576,6 @@
         ]
       },
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": [
@@ -7647,7 +7642,6 @@
         ]
       },
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": [
@@ -7715,7 +7709,6 @@
         ]
       },
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": [
@@ -7784,7 +7777,6 @@
       },
       "hitFlash": 8,
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": [
@@ -8001,7 +7993,6 @@
         "to": 6
       },
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": "animEnd",
@@ -8042,7 +8033,6 @@
       },
       "pushes": 0,
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": "animEnd",
@@ -8090,7 +8080,6 @@
       },
       "pushes": 0,
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": "animEnd",
@@ -8139,7 +8128,6 @@
       "breaksGuard": true,
       "pushes": 0,
       "braces": 3,
-      "bracesFor": 4,
       "transitions": [
         {
           "when": "animEnd",
