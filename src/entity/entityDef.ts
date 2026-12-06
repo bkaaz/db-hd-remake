@@ -4,6 +4,7 @@ import type { StatesFile } from "./states";
 import type { CommandDef } from "../input/command";
 import { cartridge } from "../cartridge/romFile";
 import { readEntity } from "../data/files";
+import { onceByName } from "../data/once";
 import { drawFighter, drawSpawnLook, type Drawn } from "../cartridge/romSheets";
 import { toCanvas } from "../cartridge/canvas";
 import type { Rgba } from "../sprites/png";
@@ -56,8 +57,10 @@ export interface EntityDef {
   variants: Map<string, Map<string, Texture>>;
 }
 
-/** Read an entity, draw its sheet from the ROM, and build per-frame textures. */
-export async function loadEntityDef(name: string): Promise<EntityDef> {
+/** An entity read, its sheet drawn from the ROM and cut into textures — once a page, shared by every scene (`data/once.ts`). */
+export const loadEntityDef = onceByName(drawEntityDef);
+
+async function drawEntityDef(name: string): Promise<EntityDef> {
   const data = await readEntity(name);
   if (!data) throw new Error(`no entity "${name}" in data/`);
 

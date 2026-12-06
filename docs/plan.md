@@ -12,19 +12,12 @@ when*; later ones are a line.
 The order is provisional; `combat.md` says what each is. `npm run chains` has to
 hold for every fighter, not only one.
 
-1. **A scene started again stalls longer each time** (owner, 2026-12-06): a
-   few fights in a row with the KO switch on, each restarting the scene, and
-   the next one's canvas stays empty for a while before it plays — longer
-   with every fight, until the browser is reloaded. Look for a leak (what a
-   scene leaves behind: textures, workers, audio nodes, listeners) or
-   anything else that grows. Done when ten restarts in a row start as fast
-   as the first.
-2. **The aura**, with the teleport behind him and no strike that left the
+1. **The aura**, with the teleport behind him and no strike that left the
    counter (owner, 2026-11-28): Burst Limit's Aura Spark has it, LB with a
    direction.
-3. **The hit types:** one set (the original's beside our five), `stun`, a type
+2. **The hit types:** one set (the original's beside our five), `stun`, a type
    for ki blasts; chip damage on the guard (a brace has its own, `braceToll`) and a guard break.
-4. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
+3. **Finish the Burst Limit audit** (`audit-2026-11-28-burst-limit.md`, owner
    2026-11-28: one item, taken together): take what is left of it to
    `combat.md`, `inspiration.md` and this file, then delete it. Left to decide
    or do: a sound and a flash for a counter landed; more damage for each link
