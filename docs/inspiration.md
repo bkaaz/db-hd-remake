@@ -91,6 +91,28 @@ and position read every frame). Numbers are BL's own units.
 - `?` A shot against a melee blow: the code checks blows and shots apart, so
   probably they never meet; not tested.
 
+**The mega crush, BL's combo break** (RT + B; the owner's session, 2026-12-06:
+measured live in Training, both fighters' action, ki, fatigue and position
+every frame, against a CPU attacking and one standing still).
+- **When**: standing, and **out of the reaction to a blow**, in the middle of
+  the opponent's string; also out of the dizzy state of a full fatigue gauge,
+  and while getting up.
+- **Cost**: one bar (1000 of 3000), taken on frame 4; no fatigue. Hit before
+  frame 4, it is cut short and costs nothing.
+- **Timing** (60 fps): frames 0–15 a charge, crouching a little; **the blast on
+  frame 16** (0.27–0.31 s), a flash and a wave all round him; the move ends on
+  frame 46 (0.76 s) — about 30 frames after the blast to be punished in, and a
+  missed one was (blows landed 0.42–0.57 s in, five times).
+- **Not untouchable while charging**: a blow on frame 3 cut it short, a
+  special went through it at 0.24 s. A string still coming at him before
+  frame 16 runs into the blast.
+- **The opponent attacking**: knocked flying (136–187 damage, +40 fatigue),
+  fast and far; the one who blasts gains ki as for a blow (+78).
+- **The opponent guarding**: no damage, +8 fatigue, slid back ~54 units over
+  0.32 s, slowing; standing again 0.6 s after the blast.
+- **Reach**: always hit from ~10 units; nothing from ~63 (the edge not
+  measured). `?` In the air: not tried.
+
 ## Budokai 3 (PS2, 2004)
 
 Four buttons: punch (□ ?), kick (△ ?), ki (○ ?) and guard (✕). Only guard on ✕

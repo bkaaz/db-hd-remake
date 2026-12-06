@@ -65,10 +65,14 @@ hold for every fighter, not only one.
 - **A fighter's character as parameters** of the common states (walk, dash,
   jump, gravity, the get-up frame) in place of the same number overridden in
   several states — when tuning them gets in the way.
-- **The combo break against Burst Limit's** (owner, 2026-12-06; the owner
-  reads it in his Burst Limit repo): how its animation plays out, and which
-  buttons it takes and when — then ours (`combat.md` §5) changed where it
-  should be.
+- **The combo break against Burst Limit's** (owner, 2026-12-06): BL's mega
+  crush is in `inspiration.md` (measured 2026-12-06) — ours (`combat.md` §5)
+  to be changed where it should be. Proposed, the owner decides: a short
+  charge (6–10 frames) in the ki charge's pose, a one-frame white flash with
+  the arms flung out and the rings (`fx/rings.ts`), a small screen shake, then
+  the end; a guarding opponent slid back unhurt, as BL's. Still to measure in
+  BL: the blast's reach between 10 and 63 units, the move in the air, and in
+  the code whether the charge is untouchable at all.
 - **The combo break against shots** (owner, 2026-12-06): its rings wipe out
   the shots in their reach — how many points of grinding it takes off each,
   and whether it works so at all (`combat.md` §5).
