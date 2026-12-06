@@ -19,8 +19,3 @@ Severity in plain words — *cosmetic*, *annoying*, *breaks play*, *loses work* 
 because a number would only need translating back.
 
 ---
-
-- **Final Flash has no light at his hands once it is fired** — *cosmetic*.
-  Vegeta's Final Flash let go: the beam flies, but nothing is drawn at his
-  hands, where the Kamehameha has its base (`kame_base`). Any level, from
-  the dummy's "ultimate" on Vegeta.

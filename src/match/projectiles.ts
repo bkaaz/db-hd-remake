@@ -200,7 +200,8 @@ export class Projectiles {
       companions,
       kept,
       onHands,
-      firedIn: movesHeld(true, owner.animation),
+      // the base on his hands lives through every move its bolt does: Final Flash's hold (b5) as well as its shot (ac)
+      firedIn: movesHeld(bolt.endsWithMove ?? true, owner.animation),
       beam: from.beam,
       ride,
       thrownIn: bolt.endsWithMove ? movesHeld(bolt.endsWithMove, owner.animation) : null,
