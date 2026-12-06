@@ -1,6 +1,6 @@
 {
   "ball": {
-    "grow": 6,
+    "grow": 0,
     "from": 0.25,
     "frames": 16,
     "alpha": 0,

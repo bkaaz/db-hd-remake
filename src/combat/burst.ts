@@ -54,12 +54,13 @@ export interface BlastCircle {
 }
 
 /**
- * Fitted round the drawing he bursts in and centred on it, then grown by
- * `grow` (owner, 2026-12-06): a tall fighter's blast is bigger. The ball drawn
- * is that circle, and its reach is what hits.
+ * Round the drawing he bursts in, centred on it — the whole drawing inside
+ * it, its corners on it (owner, 2026-12-06) — then grown by `grow`: a tall
+ * fighter's blast is bigger. The ball drawn is that circle, and its reach is
+ * what hits.
  */
 export function blastCircle({ w, h, anchor }: { w: number; h: number; anchor: [number, number] }, grow: number): BlastCircle {
-  const start = Math.max(w, h) / 2;
+  const start = Math.hypot(w, h) / 2;
   return { dx: w / 2 - anchor[0], dy: h / 2 - anchor[1], start, reach: start + grow };
 }
 

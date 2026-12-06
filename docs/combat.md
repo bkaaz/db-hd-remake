@@ -661,8 +661,8 @@ the whole move; `StateMachine.inUltimate`), nor panting.
 
 It plays as Burst Limit's, shorter: **curled up** 8 frames in his ki charge's
 first pose and its cry, untouchable; then **flung open** — a small shake, the
-sound `burst_0a` once (not the charge's loop), **a white ring fitted round
-the drawing he bursts in** — the rim of a ball whose middle is not drawn,
+sound `burst_0a` once (not the charge's loop), **a white ring coming out from
+behind him until the whole drawing he bursts in is inside it** — the rim of a ball whose middle is not drawn,
 after Burst Limit's sphere (owner, 2026-12-06), drawn in whole px as
 Vegeta's charge draws its ring: thick and white, then one px in his aura's
 colour as it goes — centred on it, swelling from

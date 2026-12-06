@@ -127,10 +127,10 @@ describe("shoveToClear", () => {
 });
 
 describe("blastCircle", () => {
-  it("is centred on the drawing, fits round it, and reaches `grow` further", () => {
-    // 64 wide, 100 tall, his feet at 38, 95 of it
-    expect(blastCircle({ w: 64, h: 100, anchor: [38, 95] }, 32)).toEqual({ dx: -6, dy: -45, start: 50, reach: 82 });
-    expect(blastCircle({ w: 120, h: 80, anchor: [60, 80] }, 0)).toEqual({ dx: 0, dy: -40, start: 60, reach: 60 });
+  it("is centred on the drawing, the whole of it inside, and reaches `grow` further", () => {
+    // 60 wide, 80 tall, his feet at 30, 80 of it: corners 50 px from its middle
+    expect(blastCircle({ w: 60, h: 80, anchor: [30, 80] }, 0)).toEqual({ dx: 0, dy: -40, start: 50, reach: 50 });
+    expect(blastCircle({ w: 60, h: 80, anchor: [36, 75] }, 10)).toEqual({ dx: -6, dy: -35, start: 50, reach: 60 });
   });
 });
 
