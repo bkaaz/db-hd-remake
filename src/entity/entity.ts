@@ -30,7 +30,7 @@ import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { BLAST_GUARD_FATIGUE, BLAST_MIDDLE, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
-import { ringsAt, RINGS_LAST } from "../fx/rings";
+import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
 import { shoveAfter } from "../combat/knockback";
@@ -548,8 +548,8 @@ export class Entity {
   private dimmedByCounter = false;
   /** RB with Ki, waiting out a hit pause till he may burst (`combat/burst.ts`). */
   private readonly burstAsk = new BurstAsk();
-  /** The combo break's rings: where its blast went off, how long ago, how far it reaches (`fx/rings.ts`). */
-  private rings: { x: number; y: number; frame: number; reach: number } | null = null;
+  /** The combo break's look: its curl and its blast (`fx/shockView.ts`). */
+  private readonly breakLook = new ShockView();
   /** His combo break began this frame, for the match to draw a vanish out into it (`takeBurstBegan`). */
   private burstBegan = false;
 
@@ -578,7 +578,7 @@ export class Entity {
     this.sprite.scale.set(scale);
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
-    this.view.addChild(this.shadow, this.sprite, this.bandG, this.ballG, this.boxG);
+    this.view.addChild(this.shadow, this.sprite, this.bandG, this.ballG, this.breakLook.view, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -2184,12 +2184,16 @@ export class Entity {
     if (out) this.forceState(out);
   }
 
-  /** The rings run on, and a blast going off sends new ones out from his middle. */
-  private ringsOn(): void {
-    if (this.rings && ++this.rings.frame >= RINGS_LAST) this.rings = null;
-    const blast = this.sm?.def.blast;
-    if (blast && this.stateFrames === blast.from) {
-      this.rings = { x: this.x, y: this.y - BLAST_MIDDLE * this.scale * this.size, frame: 0, reach: blast.reach * this.scale * this.size };
+  /** The combo break's look begins: a curl on its state's first frame, the blast on its `from`, at his middle. */
+  private shockOn(): void {
+    const def = this.sm?.def;
+    const k = this.scale * this.size;
+    const middle = BLAST_MIDDLE * k;
+    if (def?.gathers && this.stateFrames === 0) {
+      this.breakLook.gather(this.x, this.y - middle, this.airborne ? null : this.groundY - this.y + middle);
+    }
+    if (def?.blast && this.stateFrames === def.blast.from) {
+      this.breakLook.burst(this.x, this.y - middle, def.blast.reach * k);
     }
   }
 
@@ -2273,6 +2277,7 @@ export class Entity {
     this.tapDashHeld = tap.held;
     this.airFrames = this.airborne ? this.airFrames + 1 : 0;
 
+    this.breakLook.step();
     // A hit pause freezes the whole entity, animation included — the pose the
     // blow landed on is exactly what should be held still. The buffer is not
     // ticked below either, so the pause cannot age a press out of existence.
@@ -2295,7 +2300,6 @@ export class Entity {
       this.slowClock -= 1;
     } else this.slowClock = 0;
     if (this.burstAsk.asked) this.burstIfFree(opponent);
-    this.ringsOn();
     this.attackRest.tick();
     if (this.burning) this.burnFrame++;
     // an object's palette run, every 4 frames of its life ($01:84EF)
@@ -2495,6 +2499,7 @@ export class Entity {
     this.ballRadius = nextRadius(this.ballRadius, ball, this.stateFrames);
     this.bandFrames = this.sm.def.band && this.beamHead !== null ? this.bandFrames + 1 : 0;
     for (const [at, c] of this.sm.def.screen ?? []) if (at === this.stateFrames) this.screenCues.push(c);
+    this.shockOn();
     const pillar = this.sm.def.pillar;
     if (this.pillarRun && !this.clockHeld) this.pillarRun.t++;
     if (pillar && !this.clockHeld && this.stateFrames === (pillar.from ?? 0)) this.pillarRun = { def: pillar, t: 0 };
@@ -2549,11 +2554,7 @@ export class Entity {
       const k = this.scale * this.size;
       this.ballG.circle(this.x + this.facing * dx * k, this.y + dy * k, this.ballRadius * k).fill(BALL_COLOUR);
     }
-    if (this.rings) {
-      const { x, y, frame, reach } = this.rings;
-      const k = this.scale * this.size;
-      for (const ring of ringsAt(frame, reach)) this.ballG.circle(x, y, ring.radius).stroke({ width: ring.width * k, color: 0xffffff, alpha: ring.alpha });
-    }
+    this.breakLook.draw(this.scale * this.size);
     const band = this.sm?.def.band;
     if (band && this.beamHead !== null) this.drawBand(band, this.bandFrames, 0, this.beamHead);
     else if (this.fading) this.drawBand(this.fading.band, this.fading.frames, this.fading.gone, this.fading.head);
@@ -2685,7 +2686,7 @@ export class Entity {
 
   /** What its state asked of the screen since the last ask — taken once. */
   takeScreen(): ScreenCue[] {
-    return this.screenCues.splice(0);
+    return [...this.screenCues.splice(0), ...this.breakLook.takeCues()];
   }
 
   /** The effects the animation's steps put out since the last ask (`Step.spawns`), in world px — taken once. */

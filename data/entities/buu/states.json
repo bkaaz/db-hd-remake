@@ -2303,6 +2303,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": []
@@ -2323,6 +2324,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": []
@@ -5880,10 +5882,8 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
+      "sound": "burst_0a",
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "invulnerable": true,
       "type": "knockback",
       "damage": 10,
@@ -5900,16 +5900,6 @@
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "screen": [
-        [
-          0,
-          "white"
-        ],
-        [
-          2,
-          "restore"
-        ]
-      ],
       "shake": {
         "pattern": 1,
         "frames": 8
@@ -5930,13 +5920,10 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "transitions": [
         {
-          "when": "frames:30",
+          "when": "frames:15",
           "to": "idle"
         }
       ]
@@ -5956,10 +5943,8 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
+      "sound": "burst_0a",
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "invulnerable": true,
       "type": "knockback",
       "damage": 10,
@@ -5976,16 +5961,6 @@
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "screen": [
-        [
-          0,
-          "white"
-        ],
-        [
-          2,
-          "restore"
-        ]
-      ],
       "shake": {
         "pattern": 1,
         "frames": 8
@@ -6002,10 +5977,7 @@
       "airborne": true,
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "transitions": [
         {
           "when": "landed",

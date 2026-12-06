@@ -2431,6 +2431,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": [
@@ -2441,7 +2442,7 @@
       ]
     },
     "burst_blast": {
-      "_comment": "Flung open: the arena white two frames, a small shake, the rings out to the blast's reach; who it meets is thrown far, a guard slid back (guard_shoved).",
+      "_comment": "Flung open: a small shake, its look (the arena's flash too) data/fx/combo-break.json, out to the blast's reach; who it meets is thrown far, a guard slid back (guard_shoved).",
       "anim": "m0c_2",
       "vel": [
         0,
@@ -2449,10 +2450,8 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
+      "sound": "burst_0a",
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "invulnerable": true,
       "type": "knockback",
       "damage": 10,
@@ -2469,16 +2468,6 @@
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "screen": [
-        [
-          0,
-          "white"
-        ],
-        [
-          2,
-          "restore"
-        ]
-      ],
       "shake": {
         "pattern": 1,
         "frames": 8
@@ -2498,13 +2487,10 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "transitions": [
         {
-          "when": "frames:30",
+          "when": "frames:15",
           "to": "idle"
         }
       ]
@@ -2525,6 +2511,7 @@
       ],
       "turn": false,
       "comboBreak": true,
+      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": [
@@ -2549,10 +2536,8 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
+      "sound": "burst_0a",
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "invulnerable": true,
       "type": "knockback",
       "damage": 10,
@@ -2569,16 +2554,6 @@
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
-      "screen": [
-        [
-          0,
-          "white"
-        ],
-        [
-          2,
-          "restore"
-        ]
-      ],
       "shake": {
         "pattern": 1,
         "frames": 8
@@ -2595,10 +2570,7 @@
       "airborne": true,
       "turn": false,
       "comboBreak": true,
-      "animLoops": true,
       "glow": 0,
-      "loopSound": "charge_19",
-      "loopEvery": 8,
       "transitions": [
         {
           "when": "landed",

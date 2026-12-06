@@ -1,0 +1,19 @@
+{
+  "length": 200,
+  "body": 16,
+  "head": 26,
+  "style": "dash",
+  "density": 22,
+  "slen": 12,
+  "speed": 25,
+  "dim": 32,
+  "edge": 10,
+  "every": 4,
+  "flare": true,
+  "fhalf": 20,
+  "fback": 30,
+  "ffwd": 40,
+  "frays": 24,
+  "fspeed": 15,
+  "launch": 30
+}

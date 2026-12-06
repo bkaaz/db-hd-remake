@@ -50,6 +50,9 @@ only reads.
 Not entities, and written whole by the export: an arena's
 `data/arenas/<name>/arena.json` (`src/arena/arenaFile.ts`). By hand:
 `data/hud/faces.json` (where each face sits in its portrait, `src/hud/hud.ts`),
+`data/fx/<effect>.json` (an effect's look, set and saved in the FX lab:
+`combo-break.json` the game reads, `fx/shock.ts`; `wave.json` and `shot.json`
+only the lab, until a move draws them),
 `data/hit-types.json`, `data/rules.json` (the rules of the game,
 `match/rules.ts`), `data/template/states.json` (the states every fighter
 shares, ADR 0038) and `groups.json` beside it (the lists an entry's `from`

@@ -17,6 +17,8 @@ const SPAWNS_DIR = path.join("data", "spawns");
 /** Where a gameplay recording lands. Gitignored; dev-only. */
 const LOG_FILE = path.join("logs", "session.log");
 const SOUND_BANK = path.join("data", "audio", "sounds.json");
+/** An effect's look, as the FX lab saves it (`data/fx/`). */
+const FX_DIR = path.join("data", "fx");
 
 function sanitizeName(name: string): string {
   return name.replace(/[^a-z0-9_-]/gi, "").slice(0, 64);
@@ -188,6 +190,24 @@ export function entityEditorServer(): Plugin {
           await fs.mkdir(path.dirname(file), { recursive: true });
           if (body.reset) await fs.writeFile(file, text);
           else await fs.appendFile(file, text);
+          sendJson(res, 200, { ok: true });
+        } catch (err) {
+          sendJson(res, 500, { error: String(err) });
+        }
+      });
+
+      // An effect's look from the FX lab: data/fx/<name>.json, only one that is there already.
+      server.middlewares.use("/api/fx", async (req, res) => {
+        if (req.method !== "POST") return sendJson(res, 405, { error: "method not allowed" });
+        try {
+          const body = JSON.parse(await readBody(req)) as { name?: string; data?: unknown };
+          const name = sanitizeName(body.name ?? "");
+          const file = path.join(root, FX_DIR, `${name}.json`);
+          const there = await fs.stat(file).then((st) => st.isFile()).catch(() => false);
+          if (!name || !there || typeof body.data !== "object" || body.data === null) {
+            return sendJson(res, 400, { error: "an existing data/fx name and its data required" });
+          }
+          await fs.writeFile(file, JSON.stringify(body.data, null, 2) + "\n");
           sendJson(res, 200, { ok: true });
         } catch (err) {
           sendJson(res, 500, { error: String(err) });

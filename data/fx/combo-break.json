@@ -1,0 +1,51 @@
+{
+  "flash": {
+    "frames": 7,
+    "radius": 6,
+    "grow": 3,
+    "ring": 10,
+    "ringGrow": 5,
+    "alpha": 0.9
+  },
+  "rays": {
+    "count": 0,
+    "frames": 6,
+    "spread": 112,
+    "rise": 58,
+    "speed": 6,
+    "width": 5
+  },
+  "gathering": {
+    "from": 3,
+    "radius": 30,
+    "shrink": 4,
+    "alpha": 0.75
+  },
+  "sphere": {
+    "start": 12,
+    "swell": 9,
+    "fade": 15,
+    "fill": 0.46,
+    "rim": 8,
+    "dark": 7.5
+  },
+  "streaks": {
+    "count": 10,
+    "length": 16,
+    "width": 2.5
+  },
+  "core": {
+    "frames": 4,
+    "radius": 25
+  },
+  "rings": {
+    "after": 0
+  },
+  "white": {
+    "frames": 0
+  },
+  "colours": {
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  }
+}

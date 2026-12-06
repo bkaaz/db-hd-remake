@@ -65,11 +65,10 @@ hold for every fighter, not only one.
 - **A fighter's character as parameters** of the common states (walk, dash,
   jump, gravity, the get-up frame) in place of the same number overridden in
   several states — when tuning them gets in the way.
-- **The combo break, how it looks** (owner, 2026-12-06): only the flash
-  reads — the rings are hardly seen behind it. Burst Limit's look is in
-  `inspiration.md` (a sphere with a dark rim, black streaks, a first small
-  flash as it starts, the dying aura); ours (`fx/rings.ts`, the template's
-  `burst_blast`) taken towards it.
+- **The aura cut out of the ki charge's drawings** (owner, 2026-12-06): drawn
+  from the ROM, laid as a layer over any pose (the combo break's end first),
+  switched on in the FX lab. Goku's charge (18–20) splits by its two colours
+  and what the body encloses; Vegeta, Freeza and both Buus to look at first.
 - **The combo break against shots** (owner, 2026-12-06): its rings wipe out
   the shots in their reach — how many points of grinding it takes off each,
   and whether it works so at all (`combat.md` §5).

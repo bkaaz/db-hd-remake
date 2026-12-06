@@ -560,9 +560,11 @@ export interface StateDef {
    * A blow all round him, from no drawing's box: the combo break's blast, its
    * reach in px each way from his middle, on the state's frames `from` to `to`
    * (`combat/burst.ts`). A guard that holds it slides out past the reach, and
-   * the rings drawn are that reach (`fx/rings.ts`).
+   * the blast drawn swells out to that reach (`fx/shock.ts`).
    */
   blast?: { from: number; to: number; reach: number };
+  /** The combo break's curl: its gathering light drawn from the state's first frame (`fx/shock.ts`). */
+  gathers?: true;
   /** A state of the combo break: no counter meets its blast, and a spent gauge pants once it is over, not in it. */
   comboBreak?: true;
   /** An effect put on the floor at a beat while the state plays (`entity/trail.ts`). */

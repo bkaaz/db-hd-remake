@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; }
 
-header, #sliders, #motion, #flare-sliders {
+header, #controls {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -23,10 +23,14 @@ header, #sliders, #motion, #flare-sliders {
 
 button, input, select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; }
 button.active { border-color: var(--accent); color: var(--accent); }
-input[type="number"] { width: 56px; }
-input[type="range"] { width: 140px; vertical-align: middle; }
-#sliders output, #motion output, #flare-sliders output { display: inline-block; width: 2.5em; text-align: right; color: var(--muted); }
+input[type="number"] { width: 64px; }
+input[type="range"] { width: 120px; vertical-align: middle; }
+#controls { flex-direction: column; align-items: stretch; gap: 4px; }
+#controls .group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#controls .group b { width: 130px; color: var(--muted); font-weight: normal; }
+#controls output { display: inline-block; width: 2.5em; text-align: right; color: var(--muted); }
 
 #stage { padding: 12px; overflow: auto; }
-#screen { image-rendering: pixelated; display: block; }
-.muted { color: var(--muted); padding: 0 12px; }
+#screen { display: block; cursor: crosshair; }
+.muted { color: var(--muted); }
+p.muted { padding: 0 12px; }

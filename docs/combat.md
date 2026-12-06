@@ -660,11 +660,17 @@ getting up, nor while held, nor against a throw or an ultimate** (down + Ki,
 the whole move; `StateMachine.inUltimate`), nor panting.
 
 It plays as Burst Limit's, shorter: **curled up** 8 frames in his ki charge's
-first pose and its cry, untouchable; then **flung open** — the arena white two
-frames, a small shake, white hollow rings out to the blast's reach
-(`fx/rings.ts`: what is seen is what hits), **72 px** each way from his
-middle, for 5 frames; then 30 frames of its end, the aura dying, where he can
-be hit. In the air he hangs while it goes out, then falls (move 71). The blast
+first pose and its cry, untouchable — a small flash, rays off the floor, a
+pale sphere gathering; then **flung open** — the arena white a frame, a
+small shake, the sound `burst_0a` once (not the charge's loop), a white
+flash at his middle, a clear sphere swelling out to the
+blast's reach with streaks shot past it, then hollow rings (`fx/shock.ts`,
+its numbers `data/fx/combo-break.json`, set in the FX lab: what is seen is
+what hits; light marks with dark lines beside, read on any arena; the look
+runs on through the hit pause the blast lands with), **72 px** each way from his middle, for 5 frames; then 15 frames of its end, where he can
+be hit (owner, 2026-12-06; it was 30) — his charge's animation played once from the blast, its last pose
+held (owner, 2026-12-06; rejected: the charge looping, and Goku's
+sprite 142). In the air he hangs while it goes out, then falls (move 71). The blast
 **throws far** (`knockback`, `blown`) for 10 and no chase after it, and pays
 him ki as a blow of the rush; **no counter meets it**. A guard holds it, takes
 8 fatigue and **slides back** in a reaction of its own (`guard_shoved`),

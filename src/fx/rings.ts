@@ -1,6 +1,6 @@
 /**
- * The combo break's shock: white rings, hollow, running out from the body to
- * the blast's reach and fading as they go — one after another, so the reach
+ * The rings that close the combo break's blast (`shock.ts`): white, hollow,
+ * running out from the body to the blast's reach and fading as they go — one after another, so the reach
  * reads as a wave rather than a flash (owner, 2026-12-06). What is drawn is
  * the reach the blast strikes in (`StateDef.blast`), so what is seen is what
  * hits. Pure: the rings of a frame.

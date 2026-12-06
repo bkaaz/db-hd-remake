@@ -7,21 +7,28 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <header id="effects"></header>
     <header>
-      <button data-kind="wave">Wave</button>
-      <button data-kind="shot">Shot with a tail</button>
-      <button id="play">pause</button>
-      <button id="fire" title="Grow it out from the hands, as when thrown">fire</button>
-      <label>zoom <input id="zoom" type="number" min="1" max="8" value="3" /></label>
-      <label>bg <input id="bg" type="color" value="#0c0e1e" /></label>
-      <label><input id="figure" type="checkbox" checked /> fighter's size</label>
-      <label><input id="flare" type="checkbox" checked /> flare at the hands</label>
+      <label>arena <select id="arena"></select> <select id="time"></select></label>
+      <label>1 <select id="f1"></select> drawing <select id="d1"></select> x <input id="x1" type="number" /> <select id="r1"></select></label>
+      <label>2 <select id="f2"></select> drawing <select id="d2"></select> x <input id="x2" type="number" /> <select id="r2"></select></label>
+      <label>zoom <select id="zoom"></select></label>
     </header>
-    <section id="sliders"></section>
-    <section id="motion"></section>
-    <section id="flare-sliders"></section>
+    <header>
+      <button id="fire" title="F">fire</button>
+      <button id="play" title="Space">pause</button>
+      <button id="step" title="→">step a frame</button>
+      <label>speed <select id="speed"></select></label>
+      <label><input id="loop" type="checkbox" checked /> again and again</label>
+      <span id="frame" class="muted"></span>
+      <button id="home" title="Where the effect puts itself by fighter 1">back to the fighter</button>
+      <button id="revert">back to the file</button>
+      <button id="save">save</button>
+      <span id="said" class="muted"></span>
+    </header>
+    <section id="controls"></section>
     <div id="stage"><canvas id="screen"></canvas></div>
-    <p class="muted">Drawn at the game's own resolution (256 px wide screen) and enlarged; the grey box is a fighter's height, about 64 px.</p>
+    <p class="muted">Drag on the picture to move where the effect goes off. The scene is in the address; the look is in <code>data/fx/</code> once saved.</p>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
