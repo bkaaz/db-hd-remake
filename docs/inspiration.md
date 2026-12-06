@@ -132,6 +132,28 @@ every frame, against a CPU attacking and one standing still).
     and a bright middle, gone in ~10 frames; the dying aura shows the end to
     be punished in.
 
+**How the Kamehameha's beam looks** (the owner's session, 2026-12-06: the
+screen captured at 30 fps from the move's first frame, Goku's fully charged
+one fired at Vegeta, 8 hits; ~2.3 s in all).
+- **The charge** (0–1.2 s, held): a cyan-white ball of light in the hands
+  cupped at the hip, a soft glow round him, growing.
+- **The release** (~1.23–1.30 s, a few frames): a white star at the hands —
+  a blinding core and long thin rays of light shooting out every way, down
+  to the ground too.
+- **The beam comes out** (~1.4 s): a fat, rounded head pushed out of the
+  hands, wider than his body; a pure white core, cyan edges, a soft glow.
+- **The beam at full** (~1.5–2.1 s): a thick column from the hands to him:
+  white inside, cyan edges **spiky like flame** all along it, darker blue
+  streaks behind; where it meets him, **a big spiky starburst** (white middle,
+  cyan spikes) swallowing him. The hits come about every 0.1 s, the counter
+  climbing; the column hardly moves, it flickers.
+- **The end** (~2.2–2.3 s): the beam **thins from the hands' end**: a thinner
+  tube with a round glowing ball still on him, then a thin line, then gone;
+  the last hit throws him off.
+- What carries it: a long charge with a growing ball, one blinding flash, then
+  a beam that is white inside and spiky cyan outside, a starburst where it
+  hits, and an end that narrows to a thread rather than stopping dead.
+
 ## Budokai 3 (PS2, 2004)
 
 Four buttons: punch (□ ?), kick (△ ?), ki (○ ?) and guard (✕). Only guard on ✕
