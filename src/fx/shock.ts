@@ -12,14 +12,16 @@
 
 export interface ShockLook {
   /**
-   * Px of his drawing the ball grows past the drawing it starts fitted round —
-   * the blast's reach — and the frames it takes; how bright its middle is,
+   * Px of his drawing the ball grows past the drawing it is fitted round —
+   * the blast's reach; `from`, the share of that fitted size it starts at
+   * (owner, 2026-12-06: small, coming out from behind him); the frames it
+   * takes to its reach; how bright its middle is,
    * 0..1 (0: only its rim shows, owner 2026-12-06); px it
    * flickers by while held, every other frame; frames it holds once grown;
    * then px it spreads out by as it fades, over `fade` frames (owner,
    * 2026-12-06: it does not shrink).
    */
-  ball: { grow: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number };
+  ball: { grow: number; from: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number };
   /** How white he starts, 0..1: back to his colours by the time his charge ends (owner, 2026-12-06). */
   body: { alpha: number };
   /** `#rrggbb`. */
@@ -42,7 +44,8 @@ export interface ShockLook {
  */
 export function ballAt({ ball }: ShockLook, frame: number, start: number, reach: number, released: number | null): { radius: number; shown: number } | null {
   if (frame < 0) return null;
-  const grownAt = (f: number) => start + (reach - start) * Math.min(1, ball.frames > 1 ? f / (ball.frames - 1) : 1);
+  const first = start * ball.from;
+  const grownAt = (f: number) => first + (reach - first) * Math.min(1, ball.frames > 1 ? f / (ball.frames - 1) : 1);
   const goes = Math.min(ball.frames + ball.hold, released ?? Infinity);
   if (frame >= goes) {
     const t = (frame - goes) / Math.max(1, ball.fade);

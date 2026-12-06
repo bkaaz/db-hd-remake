@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ballAt, ballLast, rimAt, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
-const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
+const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
 const radius = (frame: number, released: number | null = null) => ballAt(look, frame, 50, 80, released)?.radius;
 
 describe("ballAt", () => {
@@ -26,6 +26,12 @@ describe("ballAt", () => {
     expect(fading[1].radius).toBeGreaterThan(80);
     expect(radius(ballLast(look) - 1)).toBeDefined();
     expect(radius(ballLast(look))).toBeUndefined();
+  });
+
+  it("starts at `from` of the size fitted round him, out of sight behind him", () => {
+    const small = { ...look, ball: { ...look.ball, from: 0.2 } };
+    expect(ballAt(small, 0, 50, 80, null)!.radius).toBe(10);
+    expect(ballAt(small, 15, 50, 80, null)!.radius).toBe(80);
   });
 
   it("goes as soon as he leaves his charge, grown or not", () => {
