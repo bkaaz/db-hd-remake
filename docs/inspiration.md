@@ -112,6 +112,25 @@ every frame, against a CPU attacking and one standing still).
   0.32 s, slowing; standing again 0.6 s after the blast.
 - **Reach**: always hit from ~10 units; nothing from ~63 (the edge not
   measured). `?` In the air: not tried.
+- **How it looks** (screen captured at 30 fps, three takes; frames at 60 fps):
+  - 0–4: the fighting stance.
+  - ~6 (the bar paid): a jolt — the body twists and leans back, starting to
+    curl up; **a first flash**, white rays shooting up from the ground, the
+    screen washed pale.
+  - 10–15: **curled up in a deep crouch** — knees wide and bent hard, the
+    body folded forward, arms pulled in and crossed before the chest, head
+    down; a pale glow thickens round him, the outline of a clear sphere.
+  - **16–19, the blast**: he **snaps open** — legs wide, arms flung out and
+    back, chest forward, head up; **a clear sphere with a dark rim** grows from
+    him, black streaks shoot outward, a white flash at his middle.
+  - 20–28: **a power pose** — upright, legs wide, elbows out, fists clenched
+    at the hips; the sphere still growing and fading, white rays.
+  - 29–46: the pose slowly eases back into the stance while **a fiery yellow
+    aura** flares round him and dies out.
+  - What carries it: curled small, then flung wide at once; two flashes (a
+    small one as it starts, a big one at the blast); a ring with a dark rim
+    and a bright middle, gone in ~10 frames; the dying aura shows the end to
+    be punished in.
 
 ## Budokai 3 (PS2, 2004)
 
