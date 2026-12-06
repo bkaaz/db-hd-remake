@@ -163,6 +163,16 @@ describe("landBlow", () => {
     expect(defender.hurtBy).not.toHaveBeenCalled();
   });
 
+  it("tanks a blow that breaks guard in an ultimate, and turns him neither way", () => {
+    const breaker = body("hit", { attackBreaksGuard: true, placement: { x: 8, y: 0, facing: -1, scale: 1 } } as Partial<Entity>);
+    const ultimate = body("hurt", { guarding: true, meetsShots: true } as Partial<Entity>);
+    const result = landBlow(breaker, ultimate, context());
+    expect(result?.blocked).toBe(true);
+    expect(ultimate.gotHit).not.toHaveBeenCalled();
+    expect(ultimate.turnToward).not.toHaveBeenCalled();
+    expect(ultimate.turnFrom).not.toHaveBeenCalled();
+  });
+
   it("turns the defender to face whoever landed the blow", () => {
     // The bug this stops: knockback is facing-relative and no airborne state
     // recomputes facing, so a fighter hit after crossing the opponent used to

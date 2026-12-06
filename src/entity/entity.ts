@@ -1652,14 +1652,14 @@ export class Entity {
     return this.sm?.def.meetsShots;
   }
 
-  /** Enter this entity's block reaction, or pay to block where he stands (`braces`), ki and a share of the blow's `damage`. False when it cannot block at all. */
+  /** Enter this entity's block reaction, or pay to block where he stands (`braces`, `meetsShots`), ki and a share of the blow's `damage`, or all of it with no ki. False when it cannot block at all. */
   guardHit(damage: number): boolean {
     const block = blockOf(this.sm?.def, this.def.states, this.ki, this.airborne);
     if (block === null) return false;
     if ("reaction" in block) return this.forceState(block.reaction);
     // where he stands: the state and its clock go on
     this.ki -= block.cost;
-    this.bleed(braceToll(damage, true));
+    this.bleed(braceToll(damage, block.paid));
     this.shove = block.shove;
     return true;
   }

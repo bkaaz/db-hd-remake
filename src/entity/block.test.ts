@@ -10,6 +10,7 @@ const file: StatesFile = {
     guard: { anim: "a", guarding: true, transitions: [] },
     guard_hit: { anim: "a", guarding: true, shove: -2, transitions: [] },
     holding: { anim: "a", braces: 5, transitions: [] },
+    ultimate: { anim: "a", meetsShots: true, transitions: [] },
   },
 };
 
@@ -20,12 +21,17 @@ describe("blockOf", () => {
   });
 
   it("blocks where he stands in a state that braces, for its ki, pushed as the stance's block is", () => {
-    expect(blockOf(file.states.holding, file, 5, false)).toEqual({ cost: 5, shove: -2 });
+    expect(blockOf(file.states.holding, file, 5, false)).toEqual({ cost: 5, shove: -2, paid: true });
   });
 
   it("lets the blow land once he has too little ki to brace, and in the air", () => {
     expect(blockOf(file.states.holding, file, 4, false)).toBeNull();
     expect(blockOf(file.states.holding, file, 60, true)).toBeNull();
+  });
+
+  it("tanks in an ultimate for 3 ki, unpushed and in the air too, and on his health alone once he has none", () => {
+    expect(blockOf(file.states.ultimate, file, 3, true)).toEqual({ cost: 3, shove: 0, paid: true });
+    expect(blockOf(file.states.ultimate, file, 2, false)).toEqual({ cost: 0, shove: 0, paid: false });
   });
 });
 

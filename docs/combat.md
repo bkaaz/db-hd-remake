@@ -364,13 +364,22 @@ shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
 2026-12-05), though it hurts for nothing. **The ultimates meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush and Tri
 Eruption, Gohan's Suki Combo, Vegetto's Galactic Juggle
 (not its tired pose once it misses),
-Buu's Putty Uppercut, Mr. Buu's Buu Breath (owner, 2026-12-05/06; `meetsShots` on their states, the whole
+Buu's Putty Uppercut, Mr. Buu's Buu Breath, Goku's Saiyan Meteor (owner, 2026-12-05/06; `meetsShots` on their states, the whole
 move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
 whole move at a quarter meanwhile — its clock too, or the flight ran out
 short of the opponent — his health once he has no ki, as on a charge; none stops him
 (rejected, owner 2026-12-06: the move as a shot of 5, one as strong gone at
 once and him stopped). Freeza flies with no body to hit, so a shot meets all
-of his boxes; a melee blow lands as ever.
+of his boxes. **A melee blow is tanked the same** (owner, 2026-12-06;
+`entity/block.ts`): 3 ki and half its damage, unpushed, in the air too and
+through a blow that breaks guard; with no ki — an ultimate's 30 often leaves
+none — its whole damage, and on he goes (rejected: the blow landing once he
+has no ki, as on a Smash's charge). A blow he tanks does not turn him: a
+counter's from behind, or one from a body that jumped over him, turned
+Gohan's and Cell's runs back onto whoever dodged them (owner, 2026-12-06:
+too strong). Goku's Meteor goes on to its scene only
+when the blow after the teleport lands open: blocked, it ends there
+(owner, 2026-12-06). Piccolo's has none of this: it is a grab.
 A point comes off both on the frame they touch and every 10 frames after
 (Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,

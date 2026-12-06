@@ -89,13 +89,20 @@ export function landBlow(
   // victim's anchor when it connects, so reading its x turned the defender away
   // from the shooter and threw them *into* the shot (owner's recording,
   // 2026-08-25). What travels pushes the way it travels.
-  if (attacker.travels) defender.turnFrom(attacker.facing);
-  else defender.turnToward(attacker.placement.x);
+  //
+  // Not an ultimate tanking it: a counter's blow from behind, or one from a
+  // body that jumped over him, turned Gohan's and Cell's runs back onto the
+  // one who dodged them (owner, 2026-12-06: too strong).
+  if (!defender.meetsShots) {
+    if (attacker.travels) defender.turnFrom(attacker.facing);
+    else defender.turnToward(attacker.placement.x);
+  }
   // A blow blocked in the guard costs nothing and only moves you; chip damage
-  // there is a decision still open (`plan.md`). One a brace holds off costs
-  // ki and half its damage (`braceToll`). A blow that breaks guard lands as on
-  // an open body.
-  const blocked = defender.guarding && !attacker.attackBreaksGuard && defender.guardHit(attacker.attackDamage);
+  // there is a decision still open (`plan.md`). One a brace or an ultimate
+  // holds off costs ki and half its damage, all of it with no ki (`braceToll`).
+  // A blow that breaks guard lands as on an open body, but on an ultimate.
+  // and an ultimate tanks even a blow that breaks guard: nothing stops it (owner, 2026-12-06)
+  const blocked = defender.guarding && (!attacker.attackBreaksGuard || !!defender.meetsShots) && defender.guardHit(attacker.attackDamage);
   if (blocked) attacker.markBlocked();
   if (blocked) defender.wearGuard();
   // a shot that opens a scene takes him whole: no blow, no spark, no pause ($0F:C2FC)

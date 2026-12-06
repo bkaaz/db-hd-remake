@@ -845,6 +845,7 @@
       ]
     },
     "meteor": {
+      "meetsShots": true,
       "anim": "mad",
       "cost": 30,
       "vel": [
@@ -872,6 +873,7 @@
       ]
     },
     "meteor_2": {
+      "meetsShots": true,
       "anim": "mad_2",
       "vel": [
         0,
@@ -884,7 +886,10 @@
       "damage": 0,
       "transitions": [
         {
-          "when": "connected",
+          "when": [
+            "connected",
+            "!blocked"
+          ],
           "to": "meteor_scene"
         },
         {
