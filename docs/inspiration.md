@@ -154,6 +154,29 @@ one fired at Vegeta, 8 hits; ~2.3 s in all).
   a beam that is white inside and spiky cyan outside, a starburst where it
   hits, and an end that narrows to a thread rather than stopping dead.
 
+**Aura Spark** (LB with the whole gauge full; the owner's session,
+2026-12-06: BL's code read, measured live 2026-11-28, the screen captured as
+it began; the drain is the owner's to set in ours).
+- **What it gives** (measured, manual, code): the gauge drains by itself,
+  ~300–350 ki/s, a full one in ~9 s; pursuit links cost nothing (still three
+  at most); the ready-stance teleport costs no ki; fatigue drains fast (~45/s);
+  attack and speed up (a guide). In it LB with ← / → vanishes behind him, LB
+  alone is a vanishing attack, and LT after a launch starts the ultimate. The
+  code lets some moves only in it, with a bar left, and bars others from it.
+- **Its start** `?`: a power-up action of ~2.5 s came before the mode's flag
+  in the one take logged, ending with the screen dimmed grey, a golden ring of
+  smoke round his feet and lightning on the HUD's ki bars.
+- **How the aura looks**: tall **golden flames** licking up and out from
+  the whole body, about half as wide again as he is, see-through yellow
+  with a white-hot inner edge, flickering, a few sparks; **a strong gold-white
+  outline** round the body (rim light) the whole time. The HUD's ki orb turns
+  **cyan**, sparkling, while it lasts. A vanish in it leaves a big white-gold
+  puff where he was. The aura stays through every move until the gauge is
+  empty.
+- What carries it: the dimmed screen and the ring at the start, then flames
+  much bigger than the normal aura plus the outline, and a HUD that shows the
+  mode at a glance.
+
 ## Budokai 3 (PS2, 2004)
 
 Four buttons: punch (□ ?), kick (△ ?), ki (○ ?) and guard (✕). Only guard on ✕
