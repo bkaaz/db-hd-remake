@@ -50,7 +50,7 @@ change.
 - **Launcher** — a blow that lifts a grounded opponent into a juggle. → `combat.md` §4
 - **Link** — hitting again after your attack has played out, while the defender is still in hitstun. → `combat.md` (Chaining)
 - **Lit** (an object) — drawn in its thrower's palette, so in his colours in every lighting. → ADR 0036
-- **Meets shots** (`meetsShots`) — an ultimate that tanks every shot and blow: 3 ki a point or a blow and half the damage, all of it with no ki; nothing stops it. → `combat.md`
+- **Meets shots** (`meetsShots`) — an ultimate (and Goku's and Cell's back + Ki) that tanks every shot and blow: 3 ki a point or a blow and half the damage, all of it with no ki; nothing stops it. → `combat.md`
 - **Move id** (`m92`) — the original's number for a move, which names its animation. → ADR 0017
 - **Override** — a field of a common state a fighter has otherwise, in his `overrides.json`; an object merged, anything else replaced. → `rom/overrides.ts`
 - **Pinned** — let fall, bounced, left lying until whoever pinned him throws him. → `rom.md`

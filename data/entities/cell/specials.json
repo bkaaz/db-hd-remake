@@ -2888,6 +2888,7 @@
       ]
     },
     "ki_field": {
+      "meetsShots": true,
       "anim": "b_ki_start",
       "turn": false,
       "vel": [
@@ -2939,6 +2940,7 @@
       ]
     },
     "ki_field_2": {
+      "meetsShots": true,
       "anim": "ma5",
       "startsAt": 8,
       "turn": false,
@@ -2968,6 +2970,7 @@
       ]
     },
     "ki_field_3": {
+      "meetsShots": true,
       "anim": "b_field_hold",
       "turn": false,
       "vel": [
@@ -3153,6 +3156,7 @@
       ]
     },
     "ki_field_4": {
+      "meetsShots": true,
       "anim": "b_ki_land",
       "turn": false,
       "vel": [

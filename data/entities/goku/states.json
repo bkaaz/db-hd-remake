@@ -4928,6 +4928,7 @@
       ]
     },
     "large_ki": {
+      "meetsShots": true,
       "anim": "ma9",
       "cost": 5,
       "vel": [
@@ -4943,6 +4944,7 @@
       ]
     },
     "large_ki_fire": {
+      "meetsShots": true,
       "anim": "ma9_2",
       "vel": [
         0,

@@ -379,7 +379,9 @@ counter's from behind, or one from a body that jumped over him, turned
 Gohan's and Cell's runs back onto whoever dodged them (owner, 2026-12-06:
 too strong). Goku's Meteor goes on to its scene only
 when the blow after the teleport lands open: blocked, it ends there
-(owner, 2026-12-06). Piccolo's has none of this: it is a grab.
+(owner, 2026-12-06). **Goku's and Cell's back + Ki tank the same**, the whole
+move from its first frame to its last (owner, 2026-12-06): Goku's Large Ki
+Blast, Cell's ki field. Piccolo's has none of this: it is a grab.
 A point comes off both on the frame they touch and every 10 frames after
 (Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,
