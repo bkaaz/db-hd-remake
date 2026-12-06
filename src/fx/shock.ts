@@ -19,9 +19,10 @@ export interface ShockLook {
    * 0..1, in its colour — what is left of his aura's (owner, 2026-12-06; 0: only its rim shows); px it
    * flickers by while held, every other frame; frames it holds once grown;
    * then px it spreads out by as it fades, over `fade` frames (owner,
-   * 2026-12-06: it does not shrink).
+   * 2026-12-06: it does not shrink). `blend: "add"` adds its middle as light,
+   * as Cell's Energy Field's ball does (`combat/ball.ts`); else its colour.
    */
-  ball: { grow: number; from: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number };
+  ball: { grow: number; from: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number; blend?: string };
   /** How white he starts, 0..1: back to his colours by the time his charge ends (owner, 2026-12-06). */
   body: { alpha: number };
   /** `#rrggbb`. */

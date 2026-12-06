@@ -333,6 +333,36 @@
           ]
         }
       }
+    },
+    {
+      "name": "Cell's ball",
+      "about": "Cell's Energy Field's ball \u2014 its colour, added as light, no rim \u2014 growing and sized as ours",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.25,
+          "frames": 16,
+          "alpha": 1,
+          "flicker": 1,
+          "hold": 8,
+          "spread": 16,
+          "fade": 12,
+          "blend": "add"
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#a5a542",
+        "rim": {
+          "width": 0,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 0,
+          "apart": 4
+        }
+      }
     }
   ]
 }

@@ -49,7 +49,8 @@ export class ShockView {
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) {
-      // inside the ring, in what is left of his aura's colour (owner, 2026-12-06)
+      // inside the ring, in what is left of his aura's colour (owner, 2026-12-06), or added as light
+      this.ball.blendMode = LOOK.ball.blend === "add" ? "add" : "normal";
       if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, Math.max(0, ball.radius - rimAt(LOOK, ball.shown).width * b.k)).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
       // whole px of his drawing, inside the ball's edge, so the reach stays the ball's; then each echo
       for (const f of ringFrames(LOOK, b.frame)) {

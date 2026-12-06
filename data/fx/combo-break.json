@@ -3,18 +3,19 @@
     "grow": 0,
     "from": 0.25,
     "frames": 16,
-    "alpha": 0,
+    "alpha": 1,
     "flicker": 1,
     "hold": 8,
     "spread": 16,
-    "fade": 12
+    "fade": 12,
+    "blend": "add"
   },
   "body": {
     "alpha": 1
   },
-  "colour": "#f8e058",
+  "colour": "#a5a542",
   "rim": {
-    "width": 2,
+    "width": 0,
     "alpha": 1,
     "shade": 1
   },
