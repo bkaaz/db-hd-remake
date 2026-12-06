@@ -16,7 +16,7 @@ export interface ShockLook {
    * the blast's reach; `from`, the share of that fitted size it starts at
    * (owner, 2026-12-06: small, coming out from behind him); the frames it
    * takes to its reach; how bright its middle is,
-   * 0..1 (0: only its rim shows, owner 2026-12-06); px it
+   * 0..1, in its colour — what is left of his aura's (owner, 2026-12-06; 0: only its rim shows); px it
    * flickers by while held, every other frame; frames it holds once grown;
    * then px it spreads out by as it fades, over `fade` frames (owner,
    * 2026-12-06: it does not shrink).

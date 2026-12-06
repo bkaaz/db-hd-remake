@@ -52,14 +52,13 @@ export const BREAK: Effect = {
     const ball = ballAt(l, frame, c.start, c.reach, HELD);
     if (!ball) return;
     ctx.save();
-    // added light, as the game's layer is ("add")
-    ctx.globalCompositeOperation = "lighter";
+    // the middle inside the ring, in its own colour, as the game draws it
     ctx.globalAlpha = l.ball.alpha * ball.shown;
     ctx.fillStyle = l.colour;
     ctx.beginPath();
-    ctx.arc(x * zoom, y * zoom, ball.radius * zoom, 0, 2 * Math.PI);
+    ctx.arc(x * zoom, y * zoom, Math.max(0, ball.radius - rimAt(l, ball.shown).width) * zoom, 0, 2 * Math.PI);
     ctx.fill();
-    // its rim in whole px, drawn as it is: added light cannot darken
+    // its rim in whole px
     const rim = rimAt(l, ball.shown);
     if (rim.width > 0) {
       ctx.globalCompositeOperation = "source-over";

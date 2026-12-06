@@ -9,7 +9,7 @@ import { SHOCK_LOOK as LOOK } from "./shockLook";
  * a filter on his own sprite, so his outline is what goes white.
  */
 export class ShockView {
-  /** Behind him: the ball's light, added, and its rim over it, drawn as it is — added light cannot darken. */
+  /** Behind him: the ball's middle and its rim over it, both in their own colours — added light washed the aura's yellow out on a pale arena. */
   readonly view = new Container();
   private readonly ball = new Graphics();
   private readonly rim = new Graphics();
@@ -17,7 +17,6 @@ export class ShockView {
   private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null } | null = null;
 
   constructor() {
-    this.ball.blendMode = "add";
     this.view.addChild(this.ball, this.rim);
   }
 
@@ -43,7 +42,8 @@ export class ShockView {
     const b = this.blast;
     const ball = b && ballAt(LOOK, b.frame, b.start, b.reach, b.released);
     if (b && ball) {
-      if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, ball.radius).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
+      // inside the ring, in what is left of his aura's colour (owner, 2026-12-06)
+      if (LOOK.ball.alpha > 0) this.ball.circle(b.x, b.y, Math.max(0, ball.radius - rimAt(LOOK, ball.shown).width * b.k)).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
       // whole px of his drawing, inside the ball's edge, so the reach stays the ball's
       const rim = rimAt(LOOK, ball.shown);
       if (rim.width > 0) {

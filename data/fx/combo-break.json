@@ -3,7 +3,7 @@
     "grow": 0,
     "from": 0.25,
     "frames": 16,
-    "alpha": 0,
+    "alpha": 1,
     "flicker": 1,
     "hold": 8,
     "spread": 16,
