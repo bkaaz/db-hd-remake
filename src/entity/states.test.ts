@@ -98,16 +98,6 @@ describe("validateStates", () => {
     expect(validateStates(f, ANIMS).errors).toEqual([]);
   });
 
-  it("takes a move that meets shots as a whole strength stopping into a state of its own, nothing else", () => {
-    const f = machine();
-    f.states.idle.meetsShots = { strength: 5, stopsTo: "walk_fwd" };
-    expect(validateStates(f, ANIMS).errors).toEqual([]);
-    f.states.idle.meetsShots = { strength: 0, stopsTo: "nowhere" };
-    expect(validateStates(f, ANIMS).errors).toEqual(
-      expect.arrayContaining([expect.stringMatching(/meetsShots.strength/), expect.stringMatching(/meetsShots.stopsTo/)]),
-    );
-  });
-
   it("reports an animation that does not exist", () => {
     const f = machine();
     f.states.idle.anim = "idel";

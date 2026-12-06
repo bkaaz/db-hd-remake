@@ -350,14 +350,15 @@ field and Mr. Buu's Energy Field 5, the biggest too. Piccolo's beam 3, 4 and
 and by its damage a full one was only 3. Gotenks's ghosts 1: each
 gone at any touch, though it hurts for 50. Freeza's Jubaku Ha **eats every
 shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
-2026-12-05), though it hurts for nothing. **Freeza's Flaming Headbutt meets
-shots as a shot of 5** (owner, 2026-12-05; `meetsShots` on its states, the
-whole move): a weaker shot grinds on him as on a Smash's charge, 3 ki a
-point, his whole move at a quarter meanwhile — its clock too, or the flight
-ran out short of the opponent — and lands worn once he cannot pay;
-one of 5 is gone at once for 3 ki and he stops (`flaming_headbutt_out`). He
-flies it with no body to hit, so a shot meets his blow; a melee blow lands
-as ever.
+2026-12-05), though it hurts for nothing. **The ultimates that run at
+him meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush, Gohan's
+Suki Combo (owner, 2026-12-05/06; `meetsShots` on their states, the whole
+move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
+whole move at a quarter meanwhile — its clock too, or the flight ran out
+short of the opponent — and lands worn once he cannot pay; none stops him
+(rejected, owner 2026-12-06: the move as a shot of 5, one as strong gone at
+once and him stopped). Freeza flies with no body to hit, so a shot meets all
+of his boxes; a melee blow lands as ever.
 A point comes off both on the frame they touch and every 10 frames after
 (Burst Limit's 6 was too quick on our fewer points; owner, 2026-12-05), each
 with the hit's sound and spark between them; the one worn to nothing bursts,

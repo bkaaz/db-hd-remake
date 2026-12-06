@@ -326,12 +326,12 @@ export interface StateDef {
   /** Braces only its first this many frames: a charged blow let go, until it is out (owner, 2026-12-06). */
   bracesFor?: number;
   /**
-   * The move meets shots as a shot of this `strength` (Freeza's Flaming
-   * Headbutt, owner 2026-12-05): a weaker grinds on him for ki, as on a
-   * brace, slowing him; one as strong is gone at once and he goes into
-   * `stopsTo`, stopped. Melee blows land as ever.
+   * The move meets shots: each grinds on him for ki, as on a brace, his
+   * move slowed meanwhile, and none stops him — the ultimates of Freeza,
+   * Cell and Gohan (owner, 2026-12-06; rejected: a shot as strong as the
+   * move gone at once and him stopped). Melee blows land as ever.
    */
-  meetsShots?: { strength: number; stopsTo: string };
+  meetsShots?: true;
   /**
    * How severe a reaction this is: flinch below stagger below knockdown below
    * lying on the floor. Absent means 0, which is every state that is not a
@@ -2062,11 +2062,6 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
     }
     if (def.bracesFor !== undefined && (def.braces === undefined || !Number.isInteger(def.bracesFor) || def.bracesFor < 1)) {
       errors.push(`${where}: "bracesFor" must be a whole number of frames, on a state that "braces"`);
-    }
-    if (def.meetsShots !== undefined) {
-      const { strength, stopsTo } = def.meetsShots;
-      if (!Number.isInteger(strength) || strength < 1) errors.push(`${where}: "meetsShots.strength" must be a whole strength, 1 or more`);
-      if (!(stopsTo in states)) errors.push(`${where}: "meetsShots.stopsTo" names no state "${stopsTo}"`);
     }
     // What makes a combo a combo: a fighter a blow already holds cannot answer
     // the next one. All three scalings exist to end a sequence the victim cannot

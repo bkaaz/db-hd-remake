@@ -5,7 +5,7 @@ import { effectsNamed, spawnsNamed } from "../entity/states";
 import { loadEntityDef, type EntityDef } from "../entity/entityDef";
 import { landBlow, type BlowContext, type BlowResult } from "./blow";
 import { boxToWorld, contact, type WorldRect } from "../combat/hit";
-import { afterStep, bracedStep, Grinding, movedStep, wentThrough, KI_A_POINT, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
+import { afterStep, bracedStep, Grinding, wentThrough, KI_A_POINT, SLOWED_TO, pusher, strengthOf } from "./shotsMeet";
 import { objectGone } from "../camera/camera";
 import { logEvent } from "../log";
 import { nextRadius } from "../combat/ball";
@@ -355,7 +355,7 @@ export class Projectiles {
   /**
    * Shots on a fighter bracing in a Smash's charge, or in a move that meets
    * shots, whose box reaches his body: each held there and worn a point a
-   * step for his ki (`bracedStep`, `movedStep`), the guard's sound and spark
+   * step for his ki (`bracedStep`), the guard's sound and spark
    * at each; the move slowed meanwhile, stopped by one as strong. Once he cannot pay,
    * or lets go, it is let go and lands as any shot, for what is left.
    */
@@ -369,12 +369,10 @@ export class Projectiles {
       where.set(shot, { x: met.x + met.w / 2, y: met.y + met.h / 2 });
     }
     for (const [shot] of this.onBraces.step(touching)) {
-      const move = shot.foe.meetsShots;
-      const step = move ? movedStep(shot.foe.kiLeft, shot.bolt.strength.left, move.strength) : bracedStep(shot.foe.kiLeft, shot.bolt.strength.left);
+      const step = bracedStep(shot.foe.kiLeft, shot.bolt.strength.left);
       if (!step) continue;
       shot.foe.setKi(step.ki);
       shot.bolt.strength.left = step.left;
-      if (move && "stops" in step && step.stops) shot.foe.forceState(move.stopsTo);
       const at = where.get(shot) ?? { x: shot.bolt.x, y: shot.bolt.y };
       const noise = shot.bolt.attackSounds;
       shot.foe.sound(noise.block ?? noise.hit);

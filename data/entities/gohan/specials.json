@@ -1138,6 +1138,7 @@
       "startsAt": 96
     },
     "suki_combo": {
+      "meetsShots": true,
       "anim": "mae",
       "cost": 30,
       "vel": [
@@ -1180,6 +1181,7 @@
       "hitLight": "ball"
     },
     "suki_combo_2": {
+      "meetsShots": true,
       "anim": "mae_2",
       "vel": [
         3,
@@ -1199,6 +1201,7 @@
       "hitLight": "ball"
     },
     "suki_combo_3": {
+      "meetsShots": true,
       "anim": "mae_3",
       "vel": [
         3,
@@ -1218,6 +1221,7 @@
       "hitLight": "ball"
     },
     "suki_combo_4": {
+      "meetsShots": true,
       "anim": "mae_4",
       "vel": [
         3,
@@ -1237,6 +1241,7 @@
       "hitLight": "ball"
     },
     "suki_combo_5": {
+      "meetsShots": true,
       "anim": "mae_5",
       "vel": [
         3,
@@ -1256,6 +1261,7 @@
       "hitLight": "ball"
     },
     "suki_combo_6": {
+      "meetsShots": true,
       "anim": "mae_6",
       "vel": [
         3,
@@ -1275,6 +1281,7 @@
       "hitLight": "ball"
     },
     "suki_combo_7": {
+      "meetsShots": true,
       "anim": "mae_7",
       "vel": [
         3,
@@ -1294,6 +1301,7 @@
       "hitLight": "ball"
     },
     "suki_combo_8": {
+      "meetsShots": true,
       "anim": "mae_8",
       "vel": [
         3,
@@ -1314,6 +1322,7 @@
       "sameSwing": true
     },
     "suki_combo_9": {
+      "meetsShots": true,
       "anim": "mae_9",
       "vel": [
         3,
@@ -1343,6 +1352,7 @@
       "hitLight": "ball"
     },
     "suki_combo_10": {
+      "meetsShots": true,
       "anim": "mae_10",
       "airborne": true,
       "turn": false,

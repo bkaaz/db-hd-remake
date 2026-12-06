@@ -4409,10 +4409,7 @@
     },
     "flaming_headbutt": {
       "anim": "maf",
-      "meetsShots": {
-        "strength": 5,
-        "stopsTo": "flaming_headbutt_out"
-      },
+      "meetsShots": true,
       "cost": 30,
       "turn": false,
       "vel": [
@@ -4438,10 +4435,7 @@
     },
     "flaming_headbutt_2": {
       "anim": "maf_2",
-      "meetsShots": {
-        "strength": 5,
-        "stopsTo": "flaming_headbutt_out"
-      },
+      "meetsShots": true,
       "turn": false,
       "vel": [
         0,
@@ -4562,10 +4556,7 @@
     },
     "flaming_headbutt_3": {
       "anim": "maf_3",
-      "meetsShots": {
-        "strength": 5,
-        "stopsTo": "flaming_headbutt_out"
-      },
+      "meetsShots": true,
       "turn": false,
       "vel": [
         6,
@@ -5905,10 +5896,7 @@
     },
     "flaming_headbutt_again": {
       "anim": "maf_3",
-      "meetsShots": {
-        "strength": 5,
-        "stopsTo": "flaming_headbutt_out"
-      },
+      "meetsShots": true,
       "replays": true,
       "sameSwing": true,
       "turn": false,
@@ -5988,10 +5976,7 @@
     },
     "flaming_headbutt_out": {
       "anim": "maf_3",
-      "meetsShots": {
-        "strength": 5,
-        "stopsTo": "flaming_headbutt_out"
-      },
+      "meetsShots": true,
       "startsAt": 16,
       "turn": false,
       "vel": [

@@ -1074,6 +1074,7 @@
       ]
     },
     "bakuretsu_rush": {
+      "meetsShots": true,
       "anim": "mac",
       "cost": 30,
       "turn": false,
@@ -1112,6 +1113,7 @@
       ]
     },
     "bakuretsu_rush_2": {
+      "meetsShots": true,
       "anim": "mac_2",
       "turn": false,
       "vel": [
@@ -1140,6 +1142,7 @@
       }
     },
     "bakuretsu_rush_3": {
+      "meetsShots": true,
       "anim": "mac_3",
       "turn": false,
       "vel": [
@@ -1162,6 +1165,7 @@
       }
     },
     "bakuretsu_rush_4": {
+      "meetsShots": true,
       "anim": "mac_4",
       "turn": false,
       "vel": [
@@ -1184,6 +1188,7 @@
       }
     },
     "bakuretsu_rush_5": {
+      "meetsShots": true,
       "anim": "mac_5",
       "turn": false,
       "vel": [
@@ -1206,6 +1211,7 @@
       }
     },
     "bakuretsu_rush_6": {
+      "meetsShots": true,
       "anim": "mac_6",
       "turn": false,
       "vel": [
@@ -1228,6 +1234,7 @@
       }
     },
     "bakuretsu_rush_7": {
+      "meetsShots": true,
       "anim": "mac_7",
       "turn": false,
       "vel": [
@@ -1250,6 +1257,7 @@
       }
     },
     "bakuretsu_rush_8": {
+      "meetsShots": true,
       "anim": "mac_8",
       "turn": false,
       "vel": [
@@ -1272,6 +1280,7 @@
       }
     },
     "bakuretsu_rush_9": {
+      "meetsShots": true,
       "anim": "mac_9",
       "turn": false,
       "vel": [
@@ -1300,6 +1309,7 @@
       }
     },
     "bakuretsu_rush_10": {
+      "meetsShots": true,
       "anim": "mac_10",
       "turn": false,
       "vel": [
