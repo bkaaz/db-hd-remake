@@ -120,7 +120,7 @@
         "!held:fwd",
         "!held:back",
         "pressed:blast",
-        "!held:charge"
+        "!held:boost"
       ],
       "to": "bakuretsu_rush"
     },
@@ -133,7 +133,7 @@
         "!held:fwd",
         "!held:back",
         "pressed:blast",
-        "held:charge"
+        "held:boost"
       ],
       "to": "tri_eruption"
     },
@@ -1354,6 +1354,7 @@
       "holdFrames": 29
     },
     "tri_eruption": {
+      "meetsShots": true,
       "anim": "mad",
       "cost": 30,
       "turn": false,
@@ -1388,6 +1389,7 @@
       ]
     },
     "tri_eruption_2": {
+      "meetsShots": true,
       "anim": "mad_2",
       "turn": false,
       "vel": [
@@ -1402,6 +1404,7 @@
       ]
     },
     "tri_eruption_3": {
+      "meetsShots": true,
       "anim": "mad_3",
       "turn": false,
       "vel": [
@@ -1416,6 +1419,7 @@
       ]
     },
     "tri_eruption_4": {
+      "meetsShots": true,
       "anim": "mad_4",
       "turn": false,
       "vel": [
@@ -1464,6 +1468,7 @@
       }
     },
     "tri_eruption_5": {
+      "meetsShots": true,
       "anim": "mad_5",
       "turn": false,
       "vel": [
@@ -1512,6 +1517,7 @@
       }
     },
     "tri_eruption_6": {
+      "meetsShots": true,
       "anim": "mad_6",
       "turn": false,
       "vel": [

@@ -333,7 +333,8 @@ ours are asked for comes with the rework, one move at a time (owner,
   three blows, into a Kamehameha let go at once: the beam lands (33).
 - **Down + Ki** is the **ultimate**: the move the cartridge kept for health 80
   or less, now for any health at 30 ki. Cell has two: Bakuretsu Rush on
-  down + Ki, Tri Eruption with Charge held as well. Vegeta's Galactic
+  down + Ki, Tri Eruption with RB held as well (owner,
+  2026-12-06: LB held is his ki charge already). Vegeta's Galactic
   Gunfire keeps its 64 px and its start just off the ground.
 
 **Shots that meet grind** (owner, 2026-12-05; Burst Limit's, `inspiration.md`;
@@ -350,9 +351,8 @@ field and Mr. Buu's Energy Field 5, the biggest too. Piccolo's beam 3, 4 and
 and by its damage a full one was only 3. Gotenks's ghosts 1: each
 gone at any touch, though it hurts for 50. Freeza's Jubaku Ha **eats every
 shot** it meets, whole, and flies on untouched (`eatsShots`; owner,
-2026-12-05), though it hurts for nothing. **The ultimates that run at
-him meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush, Gohan's
-Suki Combo (owner, 2026-12-05/06; `meetsShots` on their states, the whole
+2026-12-05), though it hurts for nothing. **The ultimates meet shots** — Freeza's Flaming Headbutt, Cell's Bakuretsu Rush and Tri
+Eruption, Gohan's Suki Combo (owner, 2026-12-05/06; `meetsShots` on their states, the whole
 move): every shot grinds on him as on a Smash's charge, 3 ki a point, his
 whole move at a quarter meanwhile — its clock too, or the flight ran out
 short of the opponent — and lands worn once he cannot pay; none stops him

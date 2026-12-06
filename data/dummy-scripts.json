@@ -25,6 +25,7 @@
     {"name": "S0 tapped", "does": [20, "smash 1", 250]},
     {"name": "S0 charged twice, apart", "does": [20, "smash 60", 160, "smash 60", 250]},
     {"name": "S0 held long", "does": [10, "smash 400", 60]},
+    {"name": "RB + down + Ki (Cell's Tri Eruption)", "does": [20, "boost 10", "down boost blast 2", 250]},
     {"name": "S0 held, let go as a shot arrives", "does": [10, "smash 75", 80]},
     {"name": "S0 charged, again as soon as it may", "does": [20, "smash 60", 46, "smash 60", 250]},
     {"name": "back S, then vanish at once", "does": [20, "back smash 1", 14, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, "boost 2", 4, 200]},
