@@ -32,7 +32,7 @@ const value = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id).value;
 /** Where it goes off: moved there, or where the effect puts itself by the first fighter. */
 function point(): [number, number] {
   const one = figure(1);
-  return at ?? effect.start(one?.x ?? VIEW.width / 2, FLOOR, one?.facing ?? 1);
+  return at ?? effect.start(one?.x ?? VIEW.width / 2, FLOOR, one?.facing ?? 1, one && scene.body(one));
 }
 
 function remember(): void {
@@ -63,7 +63,8 @@ function render(): void {
   const white = shown && !!effect.white?.(look, frame);
   scene.drawBack(ctx, zoom, white ? "#ffffff" : "#0c0e1e", white);
   for (const f of [figure(1), figure(2)]) if (f) scene.drawFigure(ctx, zoom, f);
-  if (shown) effect.draw(ctx, zoom, look, frame, point(), figure(1)?.facing ?? 1);
+  const one = figure(1);
+  if (shown) effect.draw(ctx, zoom, look, frame, point(), one?.facing ?? 1, one && scene.body(one));
   const [x, y] = point();
   ctx.strokeStyle = "#ff00ff";
   ctx.strokeRect(x * zoom - 2, y * zoom - 2, 4, 4);

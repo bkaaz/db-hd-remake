@@ -2371,7 +2371,6 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": [
@@ -2403,8 +2402,7 @@
       },
       "blast": {
         "from": 0,
-        "to": 5,
-        "reach": 72
+        "to": 5
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
@@ -2420,6 +2418,7 @@
       ]
     },
     "burst_end": {
+      "_comment": "His charge played once whole (owner, 2026-12-06): the rest of its loop, then its end (burst_settle) back to his stance, 15 frames in all to be punished in.",
       "anim": "m0c_2",
       "vel": [
         0,
@@ -2430,7 +2429,26 @@
       "glow": 0,
       "transitions": [
         {
+          "when": "animEnd",
+          "to": "burst_settle"
+        },
+        {
           "when": "frames:15",
+          "to": "idle"
+        }
+      ]
+    },
+    "burst_settle": {
+      "anim": "m0c_3",
+      "vel": [
+        0,
+        0
+      ],
+      "turn": false,
+      "comboBreak": true,
+      "transitions": [
+        {
+          "when": "frames:11",
           "to": "idle"
         }
       ]
@@ -2451,7 +2469,6 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": [
@@ -2489,8 +2506,7 @@
       },
       "blast": {
         "from": 0,
-        "to": 5,
-        "reach": 72
+        "to": 5
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
@@ -2506,11 +2522,52 @@
       ]
     },
     "burst_air_end": {
+      "_comment": "Hanging a little longer once it has gone out (owner, 2026-12-06), then the somersault down.",
       "anim": "m71_2",
       "airborne": true,
       "turn": false,
       "comboBreak": true,
       "glow": 0,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "frames:6",
+          "to": "burst_air_flip"
+        }
+      ]
+    },
+    "burst_air_flip": {
+      "_comment": "Back to the floor in a somersault, as off Goku's Slash Down Kick that connects (slash_down_back): his jump back's flip, up and back a little, then down (owner, 2026-12-06); up 4 rather than the kick's 7, which from a jump's height left the screen.",
+      "anim": "m07",
+      "startsAt": 2,
+      "airborne": true,
+      "turn": false,
+      "comboBreak": true,
+      "air": [
+        [
+          2,
+          {
+            "vx": -2,
+            "vy": -4,
+            "gravity": "own"
+          }
+        ],
+        [
+          26,
+          {
+            "vx": 0
+          }
+        ]
+      ],
       "transitions": [
         {
           "when": "landed",

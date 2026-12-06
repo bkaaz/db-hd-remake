@@ -159,5 +159,8 @@
   },
   "burst_air_end": {
     "anim": "m71_3"
+  },
+  "burst_settle": {
+    "anim": "m0c_4"
   }
 }

@@ -107,8 +107,8 @@ export function landBlow(
   if (blocked) attacker.markBlocked();
   if (blocked) defender.wearGuard();
   // a guard holds the combo break's blast and slides out past its reach (owner, 2026-12-06); nothing pushes an ultimate
-  const reach = attacker.blastReach;
-  if (blocked && reach !== undefined && !defender.meetsShots) defender.shoveOut(attacker.placement.x, reach * attacker.placement.scale);
+  const blast = attacker.blastAt;
+  if (blocked && blast && !defender.meetsShots) defender.shoveOut(blast.x, blast.reach);
   // a shot that opens a scene takes him whole: no blow, no spark, no pause ($0F:C2FC)
   if (!blocked && attacker.opens) return { attack, damage: 0, blocked, took, flash: 0 };
   const noise = attacker.attackSounds;

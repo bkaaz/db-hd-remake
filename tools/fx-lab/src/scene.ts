@@ -26,6 +26,14 @@ export interface Figure {
   facing: 1 | -1;
 }
 
+/** A fighter's drawing as one shape: every pixel of it white, where he stands. */
+export interface Body {
+  shape: HTMLCanvasElement;
+  anchor: [number, number];
+  x: number;
+  facing: 1 | -1;
+}
+
 interface Sheet {
   canvas: HTMLCanvasElement;
   frames: Record<string, FrameDef>;
@@ -34,6 +42,7 @@ interface Sheet {
 export class Scene {
   private back: HTMLCanvasElement | null = null;
   private readonly sheets = new Map<string, Sheet | null>();
+  private readonly shapes = new Map<string, HTMLCanvasElement>();
 
   /** The arena in `time`, drawn once; no arena is the plain colour. */
   async setArena(name: string, time: string): Promise<void> {
@@ -84,5 +93,26 @@ export class Scene {
     ctx.scale(facing, 1);
     ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, -f.anchor[0], -f.anchor[1], f.w, f.h);
     ctx.restore();
+  }
+
+  /** The figure's drawing filled white, made once a drawing. */
+  body(figure: Figure): Body | null {
+    const sheet = this.sheets.get(figure.fighter);
+    const f = sheet?.frames[figure.frame];
+    if (!sheet || !f) return null;
+    const key = `${figure.fighter}/${figure.frame}`;
+    let shape = this.shapes.get(key);
+    if (!shape) {
+      shape = document.createElement("canvas");
+      shape.width = f.w;
+      shape.height = f.h;
+      const ctx = shape.getContext("2d")!;
+      ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, f.w, f.h);
+      this.shapes.set(key, shape);
+    }
+    return { shape, anchor: f.anchor, x: figure.x, facing: figure.facing };
   }
 }

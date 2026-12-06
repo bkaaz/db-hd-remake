@@ -29,7 +29,8 @@ import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
-import { BLAST_GUARD_FATIGUE, BLAST_MIDDLE, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { SHOCK_LOOK } from "../fx/shockLook";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -550,6 +551,8 @@ export class Entity {
   private readonly burstAsk = new BurstAsk();
   /** The combo break's look: its curl and its blast (`fx/shockView.ts`). */
   private readonly breakLook = new ShockView();
+  /** The combo break's blast fitted round the drawing he entered its state in (`blastNow`); none till asked. */
+  private blastFit: BlastCircle | null = null;
   /** His combo break began this frame, for the match to draw a vanish out into it (`takeBurstBegan`). */
   private burstBegan = false;
 
@@ -578,7 +581,7 @@ export class Entity {
     this.sprite.scale.set(scale);
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
-    this.view.addChild(this.shadow, this.sprite, this.bandG, this.ballG, this.breakLook.view, this.boxG);
+    this.view.addChild(this.shadow, this.sprite, this.bandG, this.ballG, this.breakLook.ball, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -681,8 +684,9 @@ export class Entity {
   /** Boxes of one type active on the current animation step. */
   boxes(type: Box["type"]): Box[] {
     const blast = this.sm?.def.blast;
-    if (type === "hit" && blast && this.stateFrames >= blast.from && this.stateFrames <= blast.to) {
-      return [{ type, x: -blast.reach, y: -BLAST_MIDDLE - blast.reach, w: 2 * blast.reach, h: 2 * blast.reach }];
+    const c = this.blastNow;
+    if (type === "hit" && blast && c && this.stateFrames >= blast.from && this.stateFrames <= blast.to) {
+      return [{ type, x: c.dx - c.reach, y: c.dy - c.reach, w: 2 * c.reach, h: 2 * c.reach }];
     }
     // a body drawn in a pose with no boxes of its own, a flight's, stands in another's (`boxesOf`)
     const body = this.sm?.def.boxesOf;
@@ -1677,9 +1681,19 @@ export class Entity {
     return !!this.sm?.def.comboBreak;
   }
 
-  /** His blast's reach, px of his drawing, where his state has one. */
-  get blastReach(): number | undefined {
-    return this.sm?.def.blast?.reach;
+  /** His combo break's blast: fitted round the drawing he entered its state in, so it stays as it went off. */
+  private get blastNow(): BlastCircle | null {
+    if (!this.sm?.def.blast) return null;
+    const frame = this.blastFit ? undefined : this.frameId && this.def.frames.get(this.frameId);
+    if (frame) this.blastFit = blastCircle(frame, SHOCK_LOOK.ball.grow);
+    return this.blastFit;
+  }
+
+  /** His blast's middle across and its reach, world px, where his state has one. */
+  get blastAt(): { x: number; reach: number } | undefined {
+    const c = this.blastNow;
+    const k = this.scale * this.size;
+    return c ? { x: this.x + this.facing * c.dx * k, reach: c.reach * k } : undefined;
   }
 
   /** Gone in a vanish or a counter, or out of one striking with his blow still to land: a combo break beats it. */
@@ -1694,7 +1708,7 @@ export class Entity {
 
   /**
    * Held the combo break's blast from `fromX`: slid away till his body is past
-   * its `reach` (world px), where its rings end, before the guard's reaction may be left —
+   * its `reach` (world px), where its ball ends, before the guard's reaction may be left —
    * a guard still held goes back to its stance there, and the stance's shove is none.
    */
   shoveOut(fromX: number, reach: number): void {
@@ -1951,6 +1965,7 @@ export class Entity {
     this.shove = this.sm.def.shove ?? 0;
     this.shovedAhead = 0;
     this.stateFrames = 0;
+    this.blastFit = null;
     if (!this.sm.def.ifHitAgain) this.hitsAgain = 0;
     this.air = ON_GROUND;
     if (this.sm.def.resumesFlight) [this.vx, this.vy] = this.savedFlight;
@@ -2184,18 +2199,15 @@ export class Entity {
     if (out) this.forceState(out);
   }
 
-  /** The combo break's look begins: a curl on its state's first frame, the blast on its `from`, at his middle. */
+  /** The combo break's look begins with its blast, on the blast's `from`, round the drawing he bursts in. */
   private shockOn(): void {
-    const def = this.sm?.def;
+    const blast = this.sm?.def.blast;
+    const c = this.blastNow;
     const k = this.scale * this.size;
-    const middle = BLAST_MIDDLE * k;
-    if (def?.gathers && this.stateFrames === 0) {
-      this.breakLook.gather(this.x, this.y - middle, this.airborne ? null : this.groundY - this.y + middle);
-    }
-    if (def?.blast && this.stateFrames === def.blast.from) {
-      this.breakLook.burst(this.x, this.y - middle, def.blast.reach * k);
-    }
+    if (blast && c && this.stateFrames === blast.from) this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k);
   }
+
+
 
   /** One step of his own: facing, state, movement, animation. */
   private step(input: WorldInput, opponent: Opponent | null, bounds: { min: number; max: number }): void {
@@ -2554,7 +2566,7 @@ export class Entity {
       const k = this.scale * this.size;
       this.ballG.circle(this.x + this.facing * dx * k, this.y + dy * k, this.ballRadius * k).fill(BALL_COLOUR);
     }
-    this.breakLook.draw(this.scale * this.size);
+    this.breakLook.draw(this.sprite);
     const band = this.sm?.def.band;
     if (band && this.beamHead !== null) this.drawBand(band, this.bandFrames, 0, this.beamHead);
     else if (this.fading) this.drawBand(this.fading.band, this.fading.frames, this.fading.gone, this.fading.head);
@@ -2686,7 +2698,7 @@ export class Entity {
 
   /** What its state asked of the screen since the last ask — taken once. */
   takeScreen(): ScreenCue[] {
-    return [...this.screenCues.splice(0), ...this.breakLook.takeCues()];
+    return this.screenCues.splice(0);
   }
 
   /** The effects the animation's steps put out since the last ask (`Step.spawns`), in world px — taken once. */

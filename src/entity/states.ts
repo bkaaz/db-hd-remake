@@ -557,14 +557,13 @@ export interface StateDef {
   /** On an attack: a guard it meets does not hold, the blow lands as on an open body (a charged S2's top). */
   breaksGuard?: boolean;
   /**
-   * A blow all round him, from no drawing's box: the combo break's blast, its
-   * reach in px each way from his middle, on the state's frames `from` to `to`
-   * (`combat/burst.ts`). A guard that holds it slides out past the reach, and
-   * the blast drawn swells out to that reach (`fx/shock.ts`).
+   * A blow all round him, from no drawing's box: the combo break's blast, on
+   * the state's frames `from` to `to` (`combat/burst.ts`): a circle fitted
+   * round the drawing he bursts in, grown by its look's `ball.grow`
+   * (`data/fx/combo-break.json`) — the ball drawn is what hits. A guard that
+   * holds it slides out past it.
    */
-  blast?: { from: number; to: number; reach: number };
-  /** The combo break's curl: its gathering light drawn from the state's first frame (`fx/shock.ts`). */
-  gathers?: true;
+  blast?: { from: number; to: number };
   /** A state of the combo break: no counter meets its blast, and a spent gauge pants once it is over, not in it. */
   comboBreak?: true;
   /** An effect put on the floor at a beat while the state plays (`entity/trail.ts`). */
@@ -1881,7 +1880,7 @@ export function validateStates(authored: StatesFile, anims: Record<string, AnimI
       errors.push(`${where}: unknown animation "${def.anim}"`);
     }
     if (def.fallAnim !== undefined && !anims[def.fallAnim]) errors.push(`${where}: unknown "fallAnim" "${def.fallAnim}"`);
-    if (def.blast && !(def.blast.reach > 0 && def.blast.from <= def.blast.to)) errors.push(`${where}: "blast" needs a reach above 0 and "from" no later than "to"`);
+    if (def.blast && !(def.blast.from <= def.blast.to)) errors.push(`${where}: "blast" needs "from" no later than "to"`);
     if (def.sends !== undefined && !WAYS.includes(def.sends)) errors.push(`${where}: "sends" is one of ${WAYS.join(", ")}`);
 
     // A state whose only way out is animEnd, playing a looping animation, is a

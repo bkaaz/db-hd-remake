@@ -1,100 +1,62 @@
 /**
- * The combo break as the lab's effect: the curl, then the blast, each frame's
- * marks (`src/fx/shock.ts`) drawn as the game draws them (`fx/shockView.ts`)
- * — light added, dark over — out to the blast's own reach.
+ * The combo break as the lab's effect (`src/fx/shock.ts`): the white ball,
+ * light added, fitted round fighter 1's drawing and grown as the game grows
+ * it (`combat/burst.ts`), and him whitened — his drawing laid over in white,
+ * as far as the frame says, which is what the game's filter does to his
+ * colours. Moved, it goes off where it is put, the size it would be on him.
  */
 
-import template from "../../../data/template/states.json";
-import { BLAST_MIDDLE } from "../../../src/combat/burst";
-import { gatherAt, GATHER_FRAMES, type Mark, shockAt, shockLast, type ShockLook } from "../../../src/fx/shock";
+import { blastCircle } from "../../../src/combat/burst";
+import { ballAt, shockLast, type ShockLook, whiteness } from "../../../src/fx/shock";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
-
-/** The blast's reach, the template's: what is drawn is what hits. */
-const REACH = template.states.burst_blast.blast.reach;
+import { FLOOR, type Body } from "./scene";
 
 const GROUPS: Group[] = [
-  { title: "curl: flash", controls: [{ path: "flash.frames", label: "frames", min: 0, max: 8 }, { path: "flash.radius", label: "size", min: 0, max: 30 }, { path: "flash.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }] },
-  {
-    title: "curl: rays",
-    controls: [
-      { path: "rays.count", label: "how many", min: 0, max: 20 },
-      { path: "rays.frames", label: "frames", min: 0, max: 8 },
-      { path: "rays.spread", label: "spread", min: 0, max: 120, step: 2 },
-      { path: "rays.rise", label: "height", min: 0, max: 60 },
-      { path: "rays.speed", label: "growth", min: 0, max: 40 },
-      { path: "rays.width", label: "width", min: 1, max: 6, step: 0.5 },
-    ],
-  },
-  { title: "curl: gathering", controls: [{ path: "gathering.from", label: "from frame", min: 0, max: 7 }, { path: "gathering.radius", label: "radius", min: 0, max: 60 }, { path: "gathering.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }] },
-  {
-    title: "blast: sphere",
-    controls: [
-      { path: "sphere.start", label: "starts at", min: 0, max: 40 },
-      { path: "sphere.swell", label: "frames out", min: 1, max: 30 },
-      { path: "sphere.fade", label: "frames fading", min: 1, max: 30 },
-      { path: "sphere.fill", label: "fill", min: 0, max: 1, step: 0.02 },
-      { path: "sphere.rim", label: "rim", min: 0, max: 8, step: 0.5 },
-      { path: "sphere.dark", label: "dark line", min: 0, max: 8, step: 0.5 },
-    ],
-  },
-  { title: "blast: streaks", controls: [{ path: "streaks.count", label: "how many", min: 0, max: 40 }, { path: "streaks.length", label: "length", min: 0, max: 60 }, { path: "streaks.width", label: "width", min: 0, max: 6, step: 0.5 }] },
-  {
-    title: "blast: the rest",
-    controls: [
-      { path: "core.frames", label: "white middle: frames", min: 0, max: 12 },
-      { path: "core.radius", label: "size", min: 0, max: 50 },
-      { path: "rings.after", label: "rings after", min: 0, max: 20 },
-      { path: "white.frames", label: "white arena: frames", min: 0, max: 12 },
-      { path: "colours.light", label: "light", colour: true },
-      { path: "colours.dark", label: "dark", colour: true },
-    ],
-  },
+  { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "colour", label: "colour", colour: true }] },
+  { title: "him, white", controls: [{ path: "body.frames", label: "frames back to his colours", min: 0, max: 40 }, { path: "body.alpha", label: "how white", min: 0, max: 1, step: 0.05 }] },
 ];
 
 const shock = (look: Look) => look as unknown as ShockLook;
-
-function draw(ctx: CanvasRenderingContext2D, zoom: number, look: ShockLook, marks: Mark[], [x, y]: [number, number]): void {
-  for (const tone of ["dark", "light"] as const) {
-    ctx.save();
-    // light is added, as the game's layer is ("add")
-    ctx.globalCompositeOperation = tone === "light" ? "lighter" : "source-over";
-    ctx.scale(zoom, zoom);
-    ctx.translate(x, y);
-    for (const m of marks.filter((mark) => mark.tone === tone)) {
-      ctx.globalAlpha = Math.max(0, Math.min(1, m.alpha));
-      ctx.fillStyle = ctx.strokeStyle = look.colours[tone];
-      ctx.beginPath();
-      if (m.shape === "line") {
-        ctx.lineWidth = m.width;
-        ctx.moveTo(...m.from);
-        ctx.lineTo(...m.to);
-        ctx.stroke();
-      } else {
-        ctx.arc(0, 0, Math.max(0, m.radius), 0, 2 * Math.PI);
-        if (m.shape === "disc") ctx.fill();
-        else {
-          ctx.lineWidth = m.width;
-          ctx.stroke();
-        }
-      }
-    }
-    ctx.restore();
-  }
-}
+/** His drawing's size and feet, as the game's `blastCircle` takes it. */
+const drawing = (body: Body) => ({ w: body.shape.width, h: body.shape.height, anchor: body.anchor });
 
 export const BREAK: Effect = {
   name: "combo-break",
   label: "Combo break",
   groups: GROUPS,
-  // the curl, then the blast to its last mark, and a breath
-  length: (look) => GATHER_FRAMES + shockLast(shock(look)) + 20,
-  draw(ctx, zoom, look, frame, at) {
+  length: (look) => shockLast(shock(look)) + 20,
+  draw(ctx, zoom, look, frame, [x, y], _facing, body) {
     const l = shock(look);
-    // the floor: the middle is BLAST_MIDDLE over the feet
-    const marks = frame < GATHER_FRAMES ? gatherAt(l, frame, BLAST_MIDDLE) : shockAt(l, frame - GATHER_FRAMES, REACH);
-    draw(ctx, zoom, l, marks, at);
+    const w = whiteness(l, frame);
+    if (body && w > 0) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = w;
+      ctx.scale(zoom, zoom);
+      ctx.translate(body.x, FLOOR);
+      ctx.scale(body.facing, 1);
+      ctx.drawImage(body.shape, -body.anchor[0], -body.anchor[1]);
+      ctx.restore();
+    }
+    if (!body) return;
+    const c = blastCircle(drawing(body), l.ball.grow);
+    const ball = ballAt(l, frame, c.start, c.reach);
+    if (!ball) return;
+    ctx.save();
+    // added light, as the game's layer is ("add")
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = ball.alpha;
+    ctx.fillStyle = l.colour;
+    ctx.beginPath();
+    ctx.arc(x * zoom, y * zoom, ball.radius * zoom, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
   },
-  white: (look, frame) => frame >= GATHER_FRAMES && frame - GATHER_FRAMES < shock(look).white.frames,
-  start: (x, floor) => [x, floor - BLAST_MIDDLE],
+  // centred on his drawing, as the game puts it
+  start(x, floor, facing, body) {
+    if (!body) return [x, floor - 50];
+    const c = blastCircle(drawing(body), 0);
+    return [x + facing * c.dx, floor + c.dy];
+  },
 };

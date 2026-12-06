@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StateDef } from "../entity/states";
-import { BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
+import { blastCircle, BURST_BUFFER, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
 import { PUSH_FRICTION } from "./knockback";
 
 const hands = { blastPressed: false, boostPressed: false, blastHeld: false, boostHeld: false, aimed: false };
@@ -123,5 +123,13 @@ describe("shoveToClear", () => {
   it("is nothing where he is out of reach already", () => {
     expect(shoveToClear(0, 15)).toBe(0);
     expect(shoveToClear(-5, 15)).toBe(0);
+  });
+});
+
+describe("blastCircle", () => {
+  it("is centred on the drawing, fits round it, and reaches `grow` further", () => {
+    // 64 wide, 100 tall, his feet at 38, 95 of it
+    expect(blastCircle({ w: 64, h: 100, anchor: [38, 95] }, 32)).toEqual({ dx: -6, dy: -45, start: 50, reach: 82 });
+    expect(blastCircle({ w: 120, h: 80, anchor: [60, 80] }, 0)).toEqual({ dx: 0, dy: -40, start: 60, reach: 60 });
   });
 });

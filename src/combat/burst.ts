@@ -45,8 +45,23 @@ export function burstChord({ blastPressed, boostPressed, blastHeld, boostHeld, a
   return blastPressed && !aimed;
 }
 
-/** The blast's middle, px above his feet: the box and the rings go out from it. */
-export const BLAST_MIDDLE = 36;
+/** The blast as it goes off: its middle from his feet (x facing-relative, y down), how big it starts and how far it reaches — px of his drawing. */
+export interface BlastCircle {
+  dx: number;
+  dy: number;
+  start: number;
+  reach: number;
+}
+
+/**
+ * Fitted round the drawing he bursts in and centred on it, then grown by
+ * `grow` (owner, 2026-12-06): a tall fighter's blast is bigger. The ball drawn
+ * is that circle, and its reach is what hits.
+ */
+export function blastCircle({ w, h, anchor }: { w: number; h: number; anchor: [number, number] }, grow: number): BlastCircle {
+  const start = Math.max(w, h) / 2;
+  return { dx: w / 2 - anchor[0], dy: h / 2 - anchor[1], start, reach: start + grow };
+}
 
 /** RB with Ki, kept through a hit pause and a few frames more, till he may burst. */
 export class BurstAsk {

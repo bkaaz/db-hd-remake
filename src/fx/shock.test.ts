@@ -1,65 +1,35 @@
 import { describe, expect, it } from "vitest";
-import look from "../../data/fx/combo-break.json";
-import { gatherAt as gatherWith, GATHER_FRAMES, type Mark, shockAt as shockWith, shockLast, whiteAt } from "./shock";
+import { ballAt, shockLast, whiteness, type ShockLook } from "./shock";
 
-const shockAt = (frame: number, reach: number) => shockWith(look, frame, reach);
-const gatherAt = (frame: number, floor: number | null) => gatherWith(look, frame, floor);
-const SHOCK_LAST = shockLast(look);
+/** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
+const look: ShockLook = { ball: { grow: 30, frames: 16, alpha: 0.8 }, body: { frames: 12, alpha: 1 }, colour: "#ffffff" };
 
-type Ring = Extract<Mark, { shape: "ring" }>;
-const rims = (marks: Mark[]) => marks.filter((m): m is Ring => m.shape === "ring" && m.tone === "dark");
-const far = (m: Mark) => (m.shape === "line" ? Math.hypot(...m.to) : m.radius);
-
-describe("shockAt", () => {
-  it("swells a dark-rimmed sphere out to the reach", () => {
-    const radii = Array.from({ length: SHOCK_LAST }, (_, f) => rims(shockAt(f, 72))[0]?.radius ?? 0);
-    for (let f = 1; f < 9; f++) expect(radii[f]).toBeGreaterThan(radii[f - 1]);
-    expect(Math.max(...radii)).toBeLessThanOrEqual(72 + 2.5);
-    expect(Math.max(...radii)).toBeGreaterThan(70);
+describe("ballAt", () => {
+  it("starts fitted round him and swells evenly to the reach, no further", () => {
+    const radii = Array.from({ length: 16 }, (_, f) => ballAt(look, f, 50, 80)!.radius);
+    expect(radii[0]).toBe(50);
+    for (let f = 1; f < 16; f++) expect(radii[f] - radii[f - 1]).toBeCloseTo(2);
+    expect(radii[15]).toBe(80);
   });
 
-  it("shoots streaks out past the sphere while it swells, each light with a dark one beside", () => {
-    const marks = shockAt(4, 72);
-    const streaks = (tone: string) => marks.filter((m) => m.shape === "line" && m.tone === tone);
-    expect(streaks("light").length).toBeGreaterThan(8);
-    expect(streaks("dark").length).toBe(streaks("light").length);
-    for (const s of streaks("light")) expect(far(s)).toBeGreaterThan(rims(marks)[0].radius);
-  });
-
-  it("flashes white at his middle as it goes off, then the rings follow", () => {
-    expect(shockAt(0, 72).some((m) => m.shape === "disc" && m.tone === "light" && m.alpha === 1)).toBe(true);
-    expect(shockAt(12, 72).some((m) => m.shape === "ring" && m.tone === "light")).toBe(true);
-  });
-
-  it("is nothing before it goes off, nor once its last mark is gone", () => {
-    expect(shockAt(-1, 72)).toEqual([]);
-    expect(shockAt(SHOCK_LAST, 72)).toEqual([]);
-    expect(shockAt(SHOCK_LAST - 1, 72).length).toBeGreaterThan(0);
+  it("fades as it grows, and is gone once at the reach", () => {
+    expect(ballAt(look, 0, 50, 80)!.alpha).toBe(0.8);
+    for (let f = 1; f < 16; f++) expect(ballAt(look, f, 50, 80)!.alpha).toBeLessThan(ballAt(look, f - 1, 50, 80)!.alpha);
+    expect(ballAt(look, 16, 50, 80)).toBeNull();
+    expect(ballAt(look, -1, 50, 80)).toBeNull();
   });
 });
 
-describe("gatherAt", () => {
-  it("raises rays off the floor, none in the air", () => {
-    const rays = (floor: number | null) => gatherAt(2, floor).filter((m) => m.shape === "line");
-    expect(rays(36).length).toBeGreaterThan(0);
-    for (const r of rays(36)) if (r.shape === "line") expect(r.from[1]).toBe(36);
-    expect(rays(null)).toEqual([]);
+describe("whiteness", () => {
+  it("starts white and fades back to his colours over its frames", () => {
+    expect(whiteness(look, 0)).toBe(1);
+    for (let f = 1; f < 12; f++) expect(whiteness(look, f)).toBeLessThan(whiteness(look, f - 1));
+    expect(whiteness(look, 12)).toBe(0);
+    expect(whiteness(look, -1)).toBe(0);
   });
 
-  it("gathers a sphere that brightens as he curls", () => {
-    const sphere = (f: number) => gatherAt(f, null).filter((m) => m.shape === "ring").at(-1)!;
-    expect(sphere(GATHER_FRAMES - 1).alpha).toBeGreaterThan(sphere(3).alpha);
-    expect(gatherAt(GATHER_FRAMES, 36)).toEqual([]);
-  });
-});
-
-describe("whiteAt", () => {
-  it("whitens the arena as it goes off and gives it back that many frames later", () => {
-    const cues = Array.from({ length: 6 }, (_, f) => whiteAt({ ...look, white: { frames: 3 } }, f));
-    expect(cues).toEqual(["white", null, null, "restore", null, null]);
-  });
-
-  it("does nothing to the arena at no frames", () => {
-    expect([0, 1].map((f) => whiteAt({ ...look, white: { frames: 0 } }, f))).toEqual([null, null]);
+  it("is over with whichever of the two lasts longer", () => {
+    expect(shockLast(look)).toBe(16);
+    expect(shockLast({ ...look, body: { frames: 20, alpha: 1 } })).toBe(20);
   });
 });

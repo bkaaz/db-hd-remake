@@ -2303,7 +2303,6 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": []
@@ -2324,10 +2323,39 @@
       ],
       "turn": false,
       "comboBreak": true,
-      "gathers": true,
       "invulnerable": true,
       "sound": "voice_shout",
       "transitions": []
+    },
+    "burst_air_flip": {
+      "_comment": "Back to the floor in a somersault, as off Goku's Slash Down Kick that connects (slash_down_back): his jump back's flip, up and back a little, then down (owner, 2026-12-06); up 4 rather than the kick's 7, which from a jump's height left the screen.",
+      "anim": "m07",
+      "startsAt": 2,
+      "airborne": true,
+      "turn": false,
+      "comboBreak": true,
+      "air": [
+        [
+          2,
+          {
+            "vx": -2,
+            "vy": -4,
+            "gravity": "own"
+          }
+        ],
+        [
+          26,
+          {
+            "vx": 0
+          }
+        ]
+      ],
+      "transitions": [
+        {
+          "when": "landed",
+          "to": "land"
+        }
+      ]
     },
     "guard_shoved": {
       "_comment": "A guard that held the combo break's blast, slid back slowing (Burst Limit's: ~54 units over 0.32 s), unhurt (Entity.shoveOut).",
@@ -5895,8 +5923,7 @@
       },
       "blast": {
         "from": 0,
-        "to": 5,
-        "reach": 72
+        "to": 5
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
@@ -5913,6 +5940,7 @@
       "_comment": "The common combo break's blast and end on his own charge's animation: he has no m0c_2 or m71_2, so the common ones are dropped for him."
     },
     "burst_end": {
+      "_comment": "His charge (m0c) has no end of its own: held to the end of the 15 frames.",
       "anim": "m0c",
       "vel": [
         0,
@@ -5956,8 +5984,7 @@
       },
       "blast": {
         "from": 0,
-        "to": 5,
-        "reach": 72
+        "to": 5
       },
       "hitSound": "hit_09",
       "blockSound": "block_17",
@@ -5973,15 +6000,26 @@
       ]
     },
     "burst_air_end": {
+      "_comment": "Hanging a little longer once it has gone out (owner, 2026-12-06), then the somersault down.",
       "anim": "m71",
       "airborne": true,
       "turn": false,
       "comboBreak": true,
       "glow": 0,
+      "air": [
+        [
+          0,
+          {
+            "vx": 0,
+            "vy": 0,
+            "gravity": 0
+          }
+        ]
+      ],
       "transitions": [
         {
-          "when": "landed",
-          "to": "land"
+          "when": "frames:6",
+          "to": "burst_air_flip"
         }
       ]
     },

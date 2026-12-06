@@ -110,14 +110,12 @@ describe("validateStates", () => {
     expect(validateStates(f, ANIMS).errors).toContain('state "idle": unknown "fallAnim" "idel"');
   });
 
-  it("reports a blast with no reach or its frames the wrong way round", () => {
+  it("reports a blast with its frames the wrong way round", () => {
     const f = machine();
-    f.states.idle.blast = { from: 2, to: 8, reach: 70 };
+    f.states.idle.blast = { from: 2, to: 8 };
     expect(validateStates(f, ANIMS).errors).toEqual([]);
-    f.states.idle.blast = { from: 9, to: 8, reach: 70 };
-    expect(validateStates(f, ANIMS).errors).toContain('state "idle": "blast" needs a reach above 0 and "from" no later than "to"');
-    f.states.idle.blast = { from: 2, to: 8, reach: 0 };
-    expect(validateStates(f, ANIMS).errors).toHaveLength(1);
+    f.states.idle.blast = { from: 9, to: 8 };
+    expect(validateStates(f, ANIMS).errors).toContain('state "idle": "blast" needs "from" no later than "to"');
   });
 
   it("reports a transition to a state that does not exist", () => {

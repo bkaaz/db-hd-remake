@@ -183,9 +183,9 @@ describe("landBlow", () => {
 
   it("slides a guard that holds the blast out past its reach — not an ultimate tanking it, nor for another blow", () => {
     const guarding = body("hurt", { guarding: true, shoveOut: vi.fn() } as Partial<Entity>);
-    const blast = { blastReach: 70, placement: { x: 4, y: 0, facing: 1 as const, scale: 2 } };
+    const blast = { blastAt: { x: 10, reach: 140 } };
     landBlow(body("hit", blast as Partial<Entity>), guarding, context());
-    expect(guarding.shoveOut).toHaveBeenCalledWith(4, 140);
+    expect(guarding.shoveOut).toHaveBeenCalledWith(10, 140);
 
     const other = body("hurt", { guarding: true, shoveOut: vi.fn() } as Partial<Entity>);
     landBlow(body("hit"), other, context());
