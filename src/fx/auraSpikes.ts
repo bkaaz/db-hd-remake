@@ -48,3 +48,44 @@ export function spikesInto(field: Uint8Array, W: number, H: number, roots: { x: 
     }
   }
 }
+
+/**
+ * Spikes on him (owner, 2026-12-07): inside his drawing, not at its edge —
+ * up from his px, fanning out from his middle less the more `up` is, cut to
+ * his px; each one's edge 1 and its core 2, two colours. Rooted on a lattice
+ * `every` × `size` px from `origin`, moved each phase.
+ */
+export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes, size: number, [ox, oy]: [number, number], phase: number, seed: number): Uint8Array {
+  const out = new Uint8Array(W * H);
+  let left = W, right = 0;
+  for (let i = 0; i < W * H; i++) if (body[i]) [left, right] = [Math.min(left, i % W), Math.max(right, i % W)];
+  const half = Math.max(1, (right - left) / 2);
+  const e = Math.max(1, spikes.every * size);
+  const [sx, sy] = [ox + Math.floor(roll(phase, 5, seed) * e), oy + Math.floor(roll(phase, 6, seed) * e)];
+  // a root in each cell: his px nearest its middle
+  const best = new Map<string, { x: number; y: number; cx: number; cy: number; d: number }>();
+  for (let i = 0; i < W * H; i++) {
+    if (!body[i]) continue;
+    const [x, y] = [i % W, Math.floor(i / W)];
+    const [cx, cy] = [Math.floor((x - sx) / e), Math.floor((y - sy) / e)];
+    const d = (x - sx - (cx + 0.5) * e) ** 2 + (y - sy - (cy + 0.5) * e) ** 2;
+    const key = `${cx},${cy}`;
+    if (!best.has(key) || d < best.get(key)!.d) best.set(key, { x, y, cx, cy, d });
+  }
+  for (const { x, y, cx, cy } of best.values()) {
+    const [vx, vy] = [((x - ox) / half) * (1 - spikes.up), -1];
+    const n = Math.hypot(vx, vy);
+    const [ux, uy] = [vx / n, vy / n];
+    const long = spikes.tall * size * (1 - spikes.vary * roll(cx, cy, seed + 61 * (phase + 1)));
+    const foot = spikes.width * size;
+    const reach = Math.ceil(long + foot) + 1;
+    for (let py = Math.max(0, y - reach); py <= Math.min(H - 1, y + reach); py++) {
+      for (let px = Math.max(0, x - reach); px <= Math.min(W - 1, x + reach); px++) {
+        if (body[py * W + px] && inSpike(px - x, py - y, ux, uy, long, foot)) out[py * W + px] = 1;
+      }
+    }
+  }
+  // its core: the px of it whose four neighbours are of it too
+  const core = out.map((v, i) => (v && out[i - 1] && out[i + 1] && out[i - W] && out[i + W] ? 2 : v));
+  return core;
+}

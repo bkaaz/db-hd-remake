@@ -44,6 +44,8 @@ export interface AuraPx {
   x: number;
   y: number;
   colour: string;
+  /** Drawn over him rather than behind: the spikes on him. */
+  over?: boolean;
 }
 
 const AROUND: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];

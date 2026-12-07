@@ -24,12 +24,16 @@ export class AuraView {
   private frame = 0;
   /** The px of a drawing a sweep lit, each time it showed them. */
   private readonly bands = new Map<string, Texture>();
-  private readonly pictures = new Map<string, { tex: Texture; left: number; top: number; anchor: [number, number] } | null>();
+  private readonly pictures = new Map<string, { tex: Texture; left: number; top: number; anchor: [number, number]; over: AuraPx[] } | null>();
+  /** Over him: what of the aura lies on him (the spikes on him), cut to the drawing he shows. */
+  readonly over = new Sprite();
+  private readonly overs = new Map<string, { tex: Texture; left: number; top: number } | null>();
 
   constructor() {
     this.sprite.visible = false;
     this.shine.visible = false;
     this.flash.visible = false;
+    this.over.visible = false;
   }
 
   /** One of his own frames on: its phases go round while his state has an aura, and start again with the next. */
@@ -43,15 +47,16 @@ export class AuraView {
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
     this.showFlash(style, def, shown, body);
-    if (!style || cuts.length === 0) return void (this.sprite.visible = false);
+    if (!style || cuts.length === 0) return void (this.sprite.visible = this.over.visible = false);
     const phase = auraPhase(style, this.frame);
     const key = `${def.name}/${name}/${size}/${frames.join(",")}/${phase}`;
     if (!this.pictures.has(key)) {
       const { px, anchor } = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
-      const pic = picture(px);
-      this.pictures.set(key, pic && { ...pic, anchor });
+      const pic = picture(px.filter((p) => !p.over));
+      this.pictures.set(key, pic && { ...pic, anchor, over: px.filter((p) => p.over) });
     }
     const pic = this.pictures.get(key);
+    this.showOver(pic, key, def, shown, style, body);
     if (!pic) return void (this.sprite.visible = false);
     this.sprite.texture = pic.tex;
     // their pivot, where it falls on the aura's picture
@@ -59,6 +64,26 @@ export class AuraView {
     this.sprite.position.copyFrom(body.position);
     this.sprite.scale.copyFrom(body.scale);
     this.sprite.visible = true;
+  }
+
+  /** What of the aura lies on him, over `body`: only on the px of drawing `shown`, as the drawings it was worked out round differ. */
+  private showOver(pic: { anchor: [number, number]; over: AuraPx[] } | null | undefined, key: string, def: EntityDef, shown: string | undefined, style: AuraStyle, body: Sprite): void {
+    const cut = shown ? def.drawing.cuts[shown] : undefined;
+    if (!pic || pic.over.length === 0 || !cut || !shown) return void (this.over.visible = false);
+    const k = `${key}/${shown}`;
+    if (!this.overs.has(k)) {
+      const his = shapeOf(def.drawing.sheet, cut, style);
+      // from their top left to his drawing's
+      const [dx, dy] = [pic.anchor[0] - cut.anchor[0], pic.anchor[1] - cut.anchor[1]];
+      this.overs.set(k, picture(pic.over.filter((p) => p.x - dx >= 0 && p.y - dy >= 0 && p.x - dx < cut.w && p.y - dy < cut.h && his(p.x - dx, p.y - dy))));
+    }
+    const o = this.overs.get(k);
+    if (!o) return void (this.over.visible = false);
+    this.over.texture = o.tex;
+    this.over.anchor.set((pic.anchor[0] - o.left) / o.tex.width, (pic.anchor[1] - o.top) / o.tex.height);
+    this.over.position.copyFrom(body.position);
+    this.over.scale.copyFrom(body.scale);
+    this.over.visible = true;
   }
 
   /** The flash over `body`, showing drawing `shown` of `def`: all of his px white, as its alpha says now. */

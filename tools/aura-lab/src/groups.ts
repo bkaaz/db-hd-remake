@@ -172,11 +172,12 @@ const SPIKES: Group[] = [
     ],
   },
   {
-    title: "Spikes by him",
-    about: "More spikes, off him into the field, in their own colour: on and off, and their own length, width, spacing and way. Lengths × size.",
+    title: "Spikes on him",
+    about: "More spikes, on him — inside his drawing, over him — their edges and cores two colours: on and off, and their own length, width, spacing and way. Lengths × size.",
     controls: [
       { path: "big.contour.byHim.on", label: "on", toggle: true },
-      { path: "big.contour.byHim.colour", label: "colour", colour: true },
+      { path: "big.contour.byHim.colour", label: "edges", colour: true },
+      { path: "big.contour.byHim.core", label: "cores", colour: true },
       { path: "big.contour.byHim.tall", label: "how long", min: 0, max: 5, step: 0.05 },
       { path: "big.contour.byHim.width", label: "wide at their foot", min: 0.1, max: 2, step: 0.05 },
       { path: "big.contour.byHim.every", label: "one every", min: 0.3, max: 4, step: 0.05 },

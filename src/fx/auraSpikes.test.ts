@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { byHimOf, contourField } from "./auraContour";
-import { distanceTo } from "../sprites/mask";
-import { inSpike } from "./auraSpikes";
+import { contourField } from "./auraContour";
+import { inSpike, spikesOnHim } from "./auraSpikes";
 
 describe("inSpike", () => {
   it("is a triangle along its way, wide at its foot and drawn to a point", () => {
@@ -30,19 +29,19 @@ describe("contour with spikes", () => {
   });
 });
 
-describe("spikes by him", () => {
-  const W = 40, H = 60, m = new Uint8Array(W * H);
-  for (let y = 25; y <= 45; y++) for (let x = 17; x <= 22; x++) m[y * W + x] = 1;
-  const contour = (on: boolean) => ({ size: 2, lift: 1, round: 0, flames: { tall: 0, width: 0.5, every: 1, curve: 1.5, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 }, byHim: { on, tall: 2, width: 0.5, every: 1.5, up: 0.4, vary: 0.3 } });
+describe("spikesOnHim", () => {
+  const W = 40, H = 60, body = new Uint8Array(W * H);
+  for (let y = 15; y <= 45; y++) for (let x = 12; x <= 27; x++) body[y * W + x] = 1;
+  const spikes = { tall: 4, width: 1.2, every: 3, up: 0.5, vary: 0.3 };
+  const marks = spikesOnHim(body, W, H, spikes, 2, [20, 45], 0, 1);
 
-  it("grow off him, none farther than they are long", () => {
-    const f = byHimOf(m, W, H, contour(true), 0, 1);
-    const near = distanceTo(m, W, H);
-    expect(f.some((v) => v === 1)).toBe(true);
-    expect([...f.keys()].filter((i) => f[i]).every((i) => near[i] <= 2 * 2 + 2)).toBe(true);
+  it("lies on him only, never past his px", () => {
+    expect(marks.some((v) => v > 0)).toBe(true);
+    expect([...marks.keys()].every((i) => !marks[i] || body[i])).toBe(true);
   });
 
-  it("are none when off", () => {
-    expect(byHimOf(m, W, H, contour(false), 0, 1).some((v) => v === 1)).toBe(false);
+  it("has edges and cores, two colours", () => {
+    expect(marks.some((v) => v === 1)).toBe(true);
+    expect(marks.some((v) => v === 2)).toBe(true);
   });
 });

@@ -33,7 +33,7 @@ export function auraOfAll(drawings: Drawn[], style: AuraStyle, phase: number): {
   const all = laidOver(drawings);
   const px = auraOf(all.drawn, all.w, all.h, style, phase);
   // where some drawing has him and this one may not: the field, under all of them
-  const taken = new Set(px.map((p) => `${p.x},${p.y}`));
+  const taken = new Set(px.filter((p) => !p.over).map((p) => `${p.x},${p.y}`));
   for (let y = 0; y < all.h; y++) for (let x = 0; x < all.w; x++) if (all.drawn(x, y) && !taken.has(`${x},${y}`)) px.push({ x, y, colour: style.colours[0] });
   return { px, anchor: all.anchor };
 }

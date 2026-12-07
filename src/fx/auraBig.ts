@@ -8,7 +8,8 @@
 import { distanceTo, grown, holesFilled } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
 import { columnField, inStreak, type Column } from "./auraColumn";
-import { byHimOf, contourField, inStreak as inContourStreak, originOf, type Contour } from "./auraContour";
+import { contourField, inStreak as inContourStreak, originOf, type Contour } from "./auraContour";
+import { spikesOnHim } from "./auraSpikes";
 import { fuzzAt, speckAt, type Fuzz } from "./auraFuzz";
 import type { AuraPx } from "./aura";
 
@@ -201,17 +202,21 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   const inner = big.rim > 0 ? grown(field, W, H, big.rim, 0) : field;
   const out: AuraPx[] = [];
   const [ox, oy] = big.contour ? originOf(shape, W, H) : [0, 0];
-  const byHim = big.contour ? byHimOf(shape, W, H, big.contour, phase, seed) : null;
   for (let i = 0; i < W * H; i++) {
     if (!field[i] || body[i]) continue;
     const [x, y] = [i % W, Math.floor(i / W)];
-    // the spikes off him, inside the field
-    if (byHim?.[i] && inner[i]) {
-      out.push({ x: x - pad, y: y - pad, colour: big.contour!.byHim!.colour ?? colours[1] ?? colours[0] });
-      continue;
-    }
     const streak = inner[i] && (big.contour ? inContourStreak(big.contour, x - ox, y - oy, phase, phases, seed) : big.column && inStreak(big.column, x, y, phase, seed));
     out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: streak ? (colours[2] ?? colours[1] ?? colours[0]) : inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
+  }
+  // the spikes on him, over his px: edges and cores
+  const onHim = big.contour?.byHim;
+  if (onHim?.on) {
+    const marks = spikesOnHim(body, W, H, onHim, big.contour!.size, [ox, oy], phase, seed + 211);
+    for (let i = 0; i < W * H; i++) {
+      if (!marks[i]) continue;
+      const colour = marks[i] === 2 ? (onHim.core ?? colours[0]) : (onHim.colour ?? colours[1] ?? colours[0]);
+      out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour, over: true });
+    }
   }
   // specks floating off the cloud, in the rim's colour
   if (big.fuzz) {

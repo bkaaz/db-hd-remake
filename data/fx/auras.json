@@ -308,9 +308,10 @@
           "byHim": {
             "on": true,
             "colour": "#f8e058",
-            "tall": 1.1,
-            "width": 0.35,
-            "every": 2.4,
+            "core": "#f8f8f8",
+            "tall": 3,
+            "width": 0.6,
+            "every": 3,
             "up": 0.5,
             "vary": 0.5
           }
