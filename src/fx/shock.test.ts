@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, ballPixels, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, ballPixels, holeAt, outOfGaps, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -137,5 +137,21 @@ describe("ballPixels", () => {
     const fading = ballPixels({ ...px, ball: { ...px.ball, hole: 0 } }, 26, 50, 80, null);
     expect(fading.length).toBeGreaterThan(0);
     expect(fading.length).toBeLessThan(full.length);
+  });
+});
+
+describe("outOfGaps", () => {
+  const look = { gaps: { top: 25, bottom: 30 } } as unknown as ShockLook;
+
+  it("leaves its ring out over his head and under his feet, and draws it at his sides", () => {
+    expect(outOfGaps(look, 0, -10)).toBe(false);
+    expect(outOfGaps(look, 3, -10)).toBe(false);
+    expect(outOfGaps(look, 0, 10)).toBe(false);
+    expect(outOfGaps(look, 10, 0)).toBe(true);
+    expect(outOfGaps(look, -10, -10)).toBe(true);
+  });
+
+  it("draws all of it with no gaps", () => {
+    expect(outOfGaps({} as ShockLook, 0, -10)).toBe(true);
   });
 });

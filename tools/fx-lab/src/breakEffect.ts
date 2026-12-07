@@ -10,7 +10,7 @@
 
 import { ballHeldFor, blastCircle } from "../../../src/combat/burst";
 import template from "../../../data/template/states.json";
-import { ballAt, ballLast, ballPixels, holeAt, rimAt, ringFrames, ringPixels, type ShockLook, whiteness } from "../../../src/fx/shock";
+import { ballAt, ballLast, ballPixels, holeAt, outOfGaps, rimAt, ringFrames, ringPixels, type ShockLook, whiteness } from "../../../src/fx/shock";
 import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
@@ -21,6 +21,7 @@ import { copiedAt, copiedFrames } from "../../../src/fx/copiedLook";
 const GROUPS: Group[] = [
   { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.from", label: "starts at × his size", min: 0, max: 1, step: 0.05 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "middle brightness (0: rim only)", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hole", label: "hole opens after frames (0: none)", min: 0, max: 30 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }, { path: "ball.blend", label: "middle", options: ["", "add"] }, { path: "dim", label: "arena dimmed", toggle: true }] },
   { title: "pixel", controls: [{ path: "pixel.step", label: "px: size every n frames (0: smooth)", min: 0, max: 6 }, { path: "pixel.dither", label: "fade by dropping px", toggle: true }] },
+  { title: "gaps", controls: [{ path: "gaps.top", label: "none over his head, degrees each side", min: 0, max: 90 }, { path: "gaps.bottom", label: "none under his feet, degrees each side", min: 0, max: 90 }] },
   { title: "echo", controls: [{ path: "echo.count", label: "more rings", min: 0, max: 5 }, { path: "echo.apart", label: "frames apart", min: 1, max: 12 }] },
   { title: "rim", controls: [{ path: "rim.width", label: "px wide", min: 0, max: 6 }, { path: "rim.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "rim.shade", label: "darker − / lighter +", min: -1, max: 1, step: 0.05 }] },
   { title: "him, white", controls: [{ path: "body.alpha", label: "how white at first (gone by his charge's end)", min: 0, max: 1, step: 0.05 }] },
@@ -91,7 +92,7 @@ export const BREAK: Effect = {
       if (!ring || !rim || rim.width <= 0) continue;
       ctx.globalAlpha = l.rim.alpha * ring.shown;
       ctx.fillStyle = rim.colour;
-      for (const [px, py] of ringPixels(ring.radius, rim.width)) ctx.fillRect((Math.round(x) + px) * zoom, (Math.round(y) + py) * zoom, zoom, zoom);
+      for (const [px, py] of ringPixels(ring.radius, rim.width).filter(([gx, gy]) => outOfGaps(l, gx, gy))) ctx.fillRect((Math.round(x) + px) * zoom, (Math.round(y) + py) * zoom, zoom, zoom);
     }
     ctx.restore();
   },

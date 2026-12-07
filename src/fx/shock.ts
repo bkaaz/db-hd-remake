@@ -39,6 +39,8 @@ export interface ShockLook {
    * holds, one px as it goes, in this colour throughout.
    */
   rim: { width: number; alpha: number; shade: number };
+  /** Degrees each side of straight up and straight down where its ring is not drawn — none over his hair's top, none under his feet (owner, 2026-12-07). */
+  gaps?: { top: number; bottom: number };
   /**
    * The ball drawn in whole px of his drawing, in its colour as it is (owner,
    * 2026-12-07: more pixel, more minimal): its size changing every `step`
@@ -138,13 +140,21 @@ export function holeAt(look: ShockLook, frame: number, start: number, reach: num
 }
 
 /** The ball's px `frame` frames after it went off, in px of his drawing from its middle: its ring round the hole, stepped and dithered as `pixel` says. */
+/** Whether px `x`, `y` from its middle (y down) is out of its gaps, and drawn. */
+export function outOfGaps(look: ShockLook, x: number, y: number): boolean {
+  if (!look.gaps) return true;
+  // degrees from straight up
+  const from = (Math.atan2(Math.abs(x), -y) * 180) / Math.PI;
+  return from >= look.gaps.top && from <= 180 - look.gaps.bottom;
+}
+
 export function ballPixels(look: ShockLook, frame: number, start: number, reach: number, released: number | null): [number, number][] {
   const step = Math.max(1, look.pixel?.step ?? 1);
   const at = frame - (frame % step);
   const ball = ballAt(look, at, start, reach, released);
   if (!ball) return [];
   const hole = Math.min(ball.radius, holeAt(look, at, start, reach, released));
-  const px = ringPixels(ball.radius, hole > 0 ? ball.radius - hole : ball.radius + 1);
+  const px = ringPixels(ball.radius, hole > 0 ? ball.radius - hole : ball.radius + 1).filter(([x, y]) => outOfGaps(look, x, y));
   if (!look.pixel?.dither || ball.shown >= 1) return px;
   const level = Math.round(ball.shown * DITHER_LEVELS);
   return px.filter(([x, y]) => ditherKeeps(level, x, y));

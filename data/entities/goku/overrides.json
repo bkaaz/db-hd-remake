@@ -5,10 +5,10 @@
   },
   "burst_blast": {
     "anim": "m0c_2_core",
-    "aura": "goku-ssj-fuzz"
+    "aura": "goku-ssj-vegetto"
   },
   "burst_end": {
     "anim": "m0c_2_core",
-    "aura": "goku-ssj-fuzz"
+    "aura": "goku-ssj-vegetto"
   }
 }

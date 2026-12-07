@@ -1,6 +1,6 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
 import type { ScreenCue } from "../screen";
-import { ballAt, ballPixels, holeAt, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
+import { ballAt, ballPixels, holeAt, outOfGaps, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
 import { copiedAt, copiedFrames } from "./copiedLook";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
@@ -83,7 +83,7 @@ export class ShockView {
         const ring = f === b.frame ? ball : ballAt(LOOK, f, b.start, b.reach, b.released === null ? null : b.released - (b.frame - f));
         const rim = ring && rimAt(LOOK, ring.shown);
         if (!ring || !rim || rim.width <= 0) continue;
-        for (const [x, y] of ringPixels(ring.radius / b.k, rim.width)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        for (const [x, y] of ringPixels(ring.radius / b.k, rim.width).filter(([px, py]) => outOfGaps(LOOK, px, py))) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
         this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ring.shown });
       }
     }
