@@ -17,14 +17,16 @@ import { tearInto } from "./auraCandle";
  * `round` of it. Flames `tall` and `width` of it, one every `every` of it, `curve`
  * how fast they draw to a point, swaying `sway` of it, leaning out from
  * their middle `fan` of it, the low ones shorter by `top` (0 none, 1 none at
- * his feet). Streaks in a share `share` of its columns, `len` of it long.
+ * his feet), their feet sunk `sink` of it in from its edge — so a flame that
+ * rose off it still grows out of it rather than floating apart (owner,
+ * 2026-12-07); less than 0 out past it. Streaks in a share `share` of its columns, `len` of it long.
  */
 export interface Contour {
   size: number;
   lift: number;
   legs?: number;
   round: number;
-  flames: { tall: number; width: number; every: number; curve: number; sway: number; fan: number; top: number };
+  flames: { tall: number; width: number; every: number; curve: number; sway: number; fan: number; top: number; sink?: number };
   streaks: { share: number; len: number };
 }
 
@@ -61,8 +63,8 @@ export function originOf(shape: Uint8Array, W: number, H: number): [number, numb
 }
 
 /** The px its flames grow from: on its edge, none on its underside, the one nearest the middle of each cell `every` px wide counted from `origin` — the cell its name, the same on every drawing. */
-function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every: number, [ox, oy]: [number, number]): { x: number; y: number; cell: [number, number] }[] {
-  const best = new Map<string, { x: number; y: number; cell: [number, number]; d: number }>();
+function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every: number, [ox, oy]: [number, number]): { x: number; y: number; out: [number, number]; cell: [number, number] }[] {
+  const best = new Map<string, { x: number; y: number; out: [number, number]; cell: [number, number]; d: number }>();
   for (let y = 1; y < H - 1; y++) {
     for (let x = 1; x < W - 1; x++) {
       const i = y * W + x;
@@ -73,7 +75,8 @@ function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every
       const cell: [number, number] = [Math.floor((x - ox) / every), Math.floor((y - oy) / every)];
       const d = (x - ox - (cell[0] + 0.5) * every) ** 2 + (y - oy - (cell[1] + 0.5) * every) ** 2;
       const key = `${cell[0]},${cell[1]}`;
-      if (!best.has(key) || d < best.get(key)!.d) best.set(key, { x, y, cell, d });
+      const n = Math.hypot(nx, ny) || 1;
+      if (!best.has(key) || d < best.get(key)!.d) best.set(key, { x, y, out: [nx / n, ny / n], cell, d });
     }
   }
   return [...best.values()];
@@ -96,7 +99,8 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
   for (let i = 0; i < W * H; i++) if (field[i]) [top, bottom] = [Math.min(top, Math.floor(i / W)), Math.max(bottom, Math.floor(i / W))];
   const f = c.flames;
   const flames = roots(field, far, W, H, Math.max(1, f.every * c.size), originOf(shape, W, H));
-  flames.forEach(({ x, y, cell: [cx, cy] }) => {
+  const sink = (f.sink ?? 0) * c.size;
+  flames.forEach(({ x, y, out: [nx, ny], cell: [cx, cy] }) => {
     // its life: born, grown, risen one spacing, gone — each flame at its own point of it
     const t = (phase / Math.max(1, phases) + roll(cx, cy, seed + 5)) % 1;
     const life = Math.sin(Math.PI * t);
@@ -106,7 +110,7 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
     for (const n of middles) if ((n[0] - x) ** 2 + (n[1] - y) ** 2 < (m[0] - x) ** 2 + (m[1] - y) ** 2) m = n;
     const out = (x - m[0]) / Math.max(1, Math.hypot(x - m[0], y - m[1]));
     const lean = c.size * (f.fan * out + f.sway * (2 * roll(cx * 977 + cy, phase, seed + 9) - 1));
-    tearInto(field, W, H, [x + 0.5, y + 0.5 - t * f.every * c.size], f.width * c.size * (0.5 + 0.5 * life), tall, f.curve, lean);
+    tearInto(field, W, H, [x + 0.5 - nx * sink, y + 0.5 - ny * sink - t * f.every * c.size], f.width * c.size * (0.5 + 0.5 * life), tall, f.curve, lean);
   });
   return holesFilled(field, W, H);
 }

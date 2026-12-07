@@ -235,7 +235,8 @@
             "curve": 1.9,
             "sway": 1.4,
             "fan": 1.65,
-            "top": 0.4
+            "top": 0.4,
+            "sink": 0.8
           },
           "streaks": {
             "share": 0.35,

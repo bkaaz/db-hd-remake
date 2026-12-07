@@ -143,6 +143,7 @@ const CONTOUR: Group[] = [
       { path: "big.contour.flames.tall", label: "how tall", min: 0, max: 8, step: 0.1 },
       { path: "big.contour.flames.width", label: "wide below", min: 0.1, max: 3, step: 0.05 },
       { path: "big.contour.flames.every", label: "one every", min: 0.3, max: 4, step: 0.05 },
+      { path: "big.contour.flames.sink", label: "start in from its edge", min: -1, max: 3, step: 0.05 },
       { path: "big.contour.flames.curve", label: "slimmer to their tip", min: 0.3, max: 4, step: 0.1 },
       { path: "big.contour.flames.sway", label: "tips sway", min: 0, max: 2, step: 0.05 },
       { path: "big.contour.flames.fan", label: "lean out from their middle", min: 0, max: 2, step: 0.05 },

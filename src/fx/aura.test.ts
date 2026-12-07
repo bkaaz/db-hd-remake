@@ -399,3 +399,14 @@ describe("contour, the same on every drawing", () => {
     }
   });
 });
+
+describe("contour, its flames sunk in from its edge", () => {
+  const W11 = 30, H11 = 60, m = new Uint8Array(W11 * H11);
+  for (let y = 25; y <= 45; y++) for (let x = 12; x <= 17; x++) m[y * W11 + x] = 1;
+  const field = (sink: number) => contourField(m, W11, H11, { size: 2, lift: 1, round: 0, flames: { tall: 4, width: 0.6, every: 1.5, curve: 1.5, sway: 0, fan: 0, top: 0, sink }, streaks: { share: 0, len: 1 } }, [[15, 35]], 1, 6, 1);
+  const top = (f: Uint8Array) => Math.floor(f.findIndex((v) => v === 1) / W11);
+
+  it("start lower over his head, the deeper they are sunk", () => {
+    expect(top(field(2))).toBeGreaterThan(top(field(0)));
+  });
+});
