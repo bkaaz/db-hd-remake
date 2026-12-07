@@ -54,6 +54,14 @@ function roll(a: number, b: number, c: number): number {
   return (h >>> 0) / 0x100000000;
 }
 
+/** `style` standing `by` px farther off him (less than 0, closer): a contour's size, a big aura's spread; a small one as it is. */
+export function resized(style: AuraStyle, by: number): AuraStyle {
+  const big = style.big;
+  if (!big || by === 0) return style;
+  if (big.contour) return { ...style, big: { ...big, contour: { ...big.contour, size: Math.max(1, big.contour.size + by) } } };
+  return { ...style, big: { ...big, spread: Math.max(0, big.spread + by) } };
+}
+
 /** The phase showing `frame` frames on. */
 export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor(Math.max(0, frame) / Math.max(1, style.every)) % Math.max(1, style.phases);
 

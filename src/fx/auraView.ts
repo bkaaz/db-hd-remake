@@ -1,7 +1,7 @@
 import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
-import { auraPhase, shapeOf, type AuraPx, type AuraStyle } from "./aura";
+import { auraPhase, resized, shapeOf, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
 
@@ -38,14 +38,14 @@ export class AuraView {
   }
 
   /** Behind `body`, as it stands: the aura of style `name` round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
-  show(name: string | undefined, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
-    const style = name ? STYLES[name] : undefined;
+  show(name: string | undefined, size: number, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
+    const style = name && STYLES[name] ? resized(STYLES[name], size) : undefined;
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
     this.showFlash(style, def, shown, body);
     if (!style || cuts.length === 0) return void (this.sprite.visible = false);
     const phase = auraPhase(style, this.frame);
-    const key = `${def.name}/${name}/${frames.join(",")}/${phase}`;
+    const key = `${def.name}/${name}/${size}/${frames.join(",")}/${phase}`;
     if (!this.pictures.has(key)) {
       const { px, anchor } = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
       const pic = picture(px);

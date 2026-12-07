@@ -2134,7 +2134,7 @@
     },
     "burst_blast": {
       "_comment": "Flung open: a small shake, its look (the arena's flash too) data/fx/combo-break.json, out to the blast's reach; who it meets is thrown far, a guard slid back (guard_shoved).",
-      "anim": "m0c_2_bare",
+      "anim": "m0c_2_core",
       "vel": [
         0,
         0
@@ -2168,11 +2168,13 @@
           "when": "frames:8",
           "to": "burst_end"
         }
-      ]
+      ],
+      "aura": "goku-ssj-vegetto",
+      "auraSize": -1
     },
     "burst_end": {
       "_comment": "His charge played once whole and its loop held a while (owner, 2026-12-06): the loop goes round about twice, then its end (burst_settle) back to his stance — about 31 frames in all to be punished in.",
-      "anim": "m0c_2_bare",
+      "anim": "m0c_2_core",
       "vel": [
         0,
         0
@@ -2187,7 +2189,9 @@
           "to": "burst_settle"
         }
       ],
-      "animLoops": true
+      "animLoops": true,
+      "aura": "goku-ssj-vegetto",
+      "auraSize": -1
     },
     "burst_settle": {
       "anim": "m0c_3",

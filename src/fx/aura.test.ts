@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
+import { auraCentres, auraOf, auraPhase, resized, shapeOf, type AuraStyle } from "./aura";
 import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
 import { humps } from "./auraFuzz";
@@ -419,5 +419,20 @@ describe("contour, its flames move smoothly", () => {
     const at = (p: number) => contourField(m, W12, H12, c, [[20, 35]], p, 400, 1);
     const [a, b] = [at(100), at(101)];
     expect(a.reduce((n, v, i) => n + (v !== b[i] ? 1 : 0), 0)).toBeLessThan(12);
+  });
+});
+
+describe("resized", () => {
+  const contour: AuraStyle = { ...style, big: { spread: 2, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, contour: { size: 3, lift: 1, round: 0, flames: { tall: 1, width: 0.5, every: 1, curve: 1, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 } } } };
+
+  it("brings a contour 1 px closer, and leaves the style it came from as it was", () => {
+    expect(resized(contour, -1).big!.contour!.size).toBe(2);
+    expect(contour.big!.contour!.size).toBe(3);
+  });
+
+  it("moves a big aura's spread, never below 0, and leaves a small one", () => {
+    const big: AuraStyle = { ...style, big: { ...contour.big!, contour: undefined } };
+    expect(resized(big, -5).big!.spread).toBe(0);
+    expect(resized(style, 3)).toBe(style);
   });
 });
