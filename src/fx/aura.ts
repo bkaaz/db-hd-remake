@@ -11,7 +11,7 @@
 
 import { distanceTo, grown } from "../sprites/mask";
 import type { Rgba } from "../sprites/png";
-import { bigAuraOf, type BigAura } from "./auraBig";
+import { bigAuraOf, centresOf, type BigAura } from "./auraBig";
 
 export interface AuraStyle {
   /** `#rrggbb`, from him outwards: one px of outline each. */
@@ -104,4 +104,13 @@ export function shapeOf(sheet: Rgba, frame: { x: number; y: number }, style: Aur
     const d = sheet.data;
     return d[at + 3] > 0 && !left.has((d[at] << 16) | (d[at + 1] << 8) | d[at + 2]);
   };
+}
+
+/** The middles a big aura goes out from, in px of the drawing (`centresOf`): none for a small one. */
+export function auraCentres(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle): [number, number][] {
+  if (!style.big) return [];
+  const body = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (drawn(x, y)) body[y * w + x] = 1;
+  const shape = style.big.round > 0 ? grown(grown(body, w, h, style.big.round, 1), w, h, style.big.round, 0) : body;
+  return centresOf(shape, w, style.big.centres ?? 1);
 }

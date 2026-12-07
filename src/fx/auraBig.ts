@@ -16,6 +16,13 @@ export interface BigAura {
   flames: { count: number; tall: number; wide: number; rise: number };
   /** Px of the second colour round its edge. */
   rim: number;
+  /**
+   * Middles it goes out from: his px gathered into this many heaps (his legs,
+   * arms, body, head, as they fall), each px round him going with the
+   * nearest, so their auras meet without one over another (owner,
+   * 2026-12-07: from one middle his legs and arms had few flames). 1: one.
+   */
+  centres?: number;
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -43,16 +50,43 @@ export function flameAt(big: BigAura, a: number, phase: number, seed: number): n
 }
 
 /**
+ * His px (`mask`, `W` wide) gathered into `k` heaps, their middles: the first
+ * the px nearest his middle, each next the px farthest from those chosen,
+ * then settled a few rounds, each middle moved to the middle of its heap.
+ */
+export function centresOf(mask: Uint8Array, W: number, k: number): [number, number][] {
+  const px: [number, number][] = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) px.push([i % W + 0.5, Math.floor(i / W) + 0.5]);
+  if (px.length === 0) return [];
+  const mx = px.reduce((s, p) => s + p[0], 0) / px.length, my = px.reduce((s, p) => s + p[1], 0) / px.length;
+  const d2 = (a: [number, number], b: [number, number]) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const centres: [number, number][] = [px.reduce((best, p) => (d2(p, [mx, my]) < d2(best, [mx, my]) ? p : best))];
+  while (centres.length < Math.min(Math.max(1, Math.round(k)), px.length)) {
+    centres.push(px.reduce((best, p) => (Math.min(...centres.map((c) => d2(p, c))) > Math.min(...centres.map((c) => d2(best, c))) ? p : best)));
+  }
+  for (let round = 0; round < 8; round++) {
+    const sums = centres.map(() => [0, 0, 0]);
+    for (const p of px) {
+      let near = 0;
+      for (let c = 1; c < centres.length; c++) if (d2(p, centres[c]) < d2(p, centres[near])) near = c;
+      sums[near][0] += p[0];
+      sums[near][1] += p[1];
+      sums[near][2]++;
+    }
+    sums.forEach(([x, y, n], c) => n > 0 && (centres[c] = [x / n, y / n]));
+  }
+  return centres;
+}
+
+/**
  * The big aura's px round his shape (`body`, a `W` by `H` mask, already padded
  * by `pad` round the drawing), its colours `[field, rim]`.
  */
 export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, big: BigAura, colours: string[], phase: number, seed: number): AuraPx[] {
   const shape = big.round > 0 ? grown(grown(body, W, H, big.round, 1), W, H, big.round, 0) : body;
-  let sx = 0, sy = 0, n = 0;
-  for (let i = 0; i < W * H; i++) if (shape[i]) (sx += i % W, sy += Math.floor(i / W), n++);
-  if (n === 0) return [];
-  const cx = sx / n, cy = sy / n;
-  // the field: px no farther from his shape than the spread and the flame at their angle from his middle
+  const centres = centresOf(shape, W, big.centres ?? 1);
+  if (centres.length === 0) return [];
+  // the field: px no farther from his shape than the spread and the flame at their angle from the middle nearest them, each middle its own flames
   const far = distanceTo(shape, W, H);
   const field = new Uint8Array(W * H);
   for (let y = 0; y < H; y++) {
@@ -60,8 +94,10 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
       const i = y * W + x;
       if (far[i] <= big.spread) field[i] = 1;
       else {
-        const a = Math.atan2(x - cx, cy - y);
-        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed)) field[i] = 1;
+        let c = 0;
+        for (let j = 1; j < centres.length; j++) if ((x - centres[j][0]) ** 2 + (y - centres[j][1]) ** 2 < (x - centres[c][0]) ** 2 + (y - centres[c][1]) ** 2) c = j;
+        const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
+        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c)) field[i] = 1;
       }
     }
   }

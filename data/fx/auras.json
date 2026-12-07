@@ -45,7 +45,8 @@
           "wide": 0.06,
           "rise": 1.2
         },
-        "rim": 2
+        "rim": 2,
+        "centres": 5
       },
       "ignore": [
         "#6040a8"

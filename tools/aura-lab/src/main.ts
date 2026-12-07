@@ -10,7 +10,7 @@ import { cartridge } from "../../../src/cartridge/romFile";
 import { drawFighter } from "../../../src/cartridge/romSheets";
 import { dataDirs, readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
-import { auraOf, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
+import { auraCentres, auraOf, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
 import { buildControls, type Group, type Look } from "../../fx-lab/src/controls";
@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
 /** A big style's controls: the field and its flames in place of the outline and its licks. */
 const BIG: Group[] = [
   { title: "colours", controls: [{ path: "colours.0", label: "field", colour: true }, { path: "colours.1", label: "rim", colour: true }, { path: "big.rim", label: "rim px", min: 0, max: 4 }] },
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }] },
   {
     title: "flames",
     controls: [
@@ -57,6 +57,8 @@ let frame = 0;
 let playing = true;
 /** The aura of each phase for the drawing and style shown, worked out once. */
 let phases: AuraPx[][] = [];
+/** The middles the aura goes out from, shown on him. */
+let centres: [number, number][] = [];
 
 function options(id: string, list: string[], fallback: string): void {
   const v = params.get(id) ?? fallback;
@@ -79,6 +81,7 @@ function work(): void {
   if (!sheet || !f || !s) return void (phases = []);
   const drawn = shapeOf(sheet.pixels, f, s);
   phases = Array.from({ length: Math.max(1, s.phases) }, (_, p) => auraOf(drawn, f.w, f.h, s, p));
+  centres = auraCentres(drawn, f.w, f.h, s);
 }
 
 /** Worked out again at the next screen frame, once however many inputs a dragged slider sends before it. */
@@ -131,6 +134,18 @@ function render(): void {
     ctx.fillRect((a.x + padX) * zoom, (a.y + padY) * zoom, zoom, zoom);
   }
   ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, padX * zoom, padY * zoom, f.w * zoom, f.h * zoom);
+  // the middles, marked over him
+  ctx.strokeStyle = "#ff00ff";
+  ctx.lineWidth = 2;
+  for (const [cx, cy] of centres) {
+    const x = (cx + padX) * zoom, y = (cy + padY) * zoom;
+    ctx.beginPath();
+    ctx.moveTo(x - 6, y);
+    ctx.lineTo(x + 6, y);
+    ctx.moveTo(x, y - 6);
+    ctx.lineTo(x, y + 6);
+    ctx.stroke();
+  }
   $("phase").textContent = `phase ${p + 1} / ${phases.length}`;
 }
 

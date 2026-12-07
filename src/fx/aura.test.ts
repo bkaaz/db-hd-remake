@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
+import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
+import { centresOf } from "./auraBig";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -71,5 +72,34 @@ describe("shapeOf", () => {
     const shape = shapeOf(sheet, { x: 0, y: 0 }, { ...style, ignore: ["#6040a8"] });
     expect([shape(0, 0), shape(1, 0)]).toEqual([true, false]);
     expect(shapeOf(sheet, { x: 0, y: 0 }, style)(1, 0)).toBe(true);
+  });
+});
+
+describe("centresOf", () => {
+  it("puts a middle in each heap of his px", () => {
+    // two blobs, 10 px apart
+    const W2 = 20, m = new Uint8Array(W2 * 6);
+    for (let y = 1; y < 5; y++) for (const x of [1, 2, 3, 15, 16, 17]) m[y * W2 + x] = 1;
+    const centres = centresOf(m, W2, 2).sort((a, b) => a[0] - b[0]);
+    expect(centres).toEqual([[2.5, 3], [16.5, 3]]);
+  });
+
+  it("is his one middle with one asked for", () => {
+    expect(centresOf(new Uint8Array([0, 1, 1, 0]), 4, 1)).toEqual([[2, 0.5]]);
+  });
+});
+
+describe("auraCentres", () => {
+  it("is a big aura's middles over his drawing, none for a small one", () => {
+    const big: AuraStyle = { ...style, big: { spread: 3, round: 0, flames: { count: 4, tall: 3, wide: 0.1, rise: 0 }, rim: 1, centres: 3 } };
+    const centres = auraCentres(drawn, W, H, big);
+    expect(centres).toHaveLength(3);
+    for (const [x, y] of centres) expect(drawn(Math.floor(x), Math.floor(y))).toBe(true);
+    expect(auraCentres(drawn, W, H, style)).toEqual([]);
+  });
+
+  it("goes out from each middle, its flames moving with how many there are", () => {
+    const with_ = (n: number): AuraStyle => ({ ...style, swap: false, big: { spread: 3, round: 0, flames: { count: 10, tall: 5, wide: 0.08, rise: 0 }, rim: 0, centres: n } });
+    expect(at(auraOf(drawn, W, H, with_(3), 0))).not.toEqual(at(auraOf(drawn, W, H, with_(1), 0)));
   });
 });
