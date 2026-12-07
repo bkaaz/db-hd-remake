@@ -120,3 +120,18 @@ describe("flames up only from the low middles", () => {
     expect(deepest(big(true))).toBeLessThanOrEqual(27 + 3);
   });
 });
+
+describe("flames drawn up, and the field near his feet", () => {
+  const big = (upward: number, lowSpread?: number): AuraStyle => ({ ...style, swap: false, big: { spread: 4, round: 0, flames: { count: 30, tall: 6, wide: 0.05, rise: 0, upward }, rim: 0, centres: 3, upFromLow: lowSpread !== undefined, low: 0.4, lowSpread } });
+
+  it("sends the flames up the more `upward` asks, none beside his feet at 1", () => {
+    const beside = (s: AuraStyle) => auraOf(drawn, W, H, s, 0).filter((p) => p.y > 20 && (p.x < 5 - 4 || p.x >= 15 + 4)).length;
+    expect(beside(big(1))).toBe(0);
+    expect(beside(big(0))).toBeGreaterThan(0);
+  });
+
+  it("stands the field off him by `lowSpread` by his feet, where flames go up only", () => {
+    const deepest = (s: AuraStyle) => Math.max(...auraOf(drawn, W, H, s, 0).map((p) => p.y));
+    expect(deepest(big(0, 1))).toBeLessThanOrEqual(27 + 1);
+  });
+});

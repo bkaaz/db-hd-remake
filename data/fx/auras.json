@@ -43,12 +43,14 @@
           "count": 18,
           "tall": 6,
           "wide": 0.06,
-          "rise": 1.2
+          "rise": 1.2,
+          "upward": 0.3
         },
         "rim": 2,
         "centres": 5,
         "upFromLow": true,
-        "low": 0.35
+        "low": 0.35,
+        "lowSpread": 2
       },
       "ignore": [
         "#6040a8"

@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
 /** A big style's controls: the field and its flames in place of the outline and its licks. */
 const BIG: Group[] = [
   { title: "colours", controls: [{ path: "colours.0", label: "field", colour: true }, { path: "colours.1", label: "rim", colour: true }, { path: "big.rim", label: "rim px", min: 0, max: 4 }] },
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.upFromLow", label: "flames only up near his feet", toggle: true }, { path: "big.low", label: "his lowest share counted as near them", min: 0.1, max: 0.9, step: 0.05 }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.upFromLow", label: "flames only up near his feet", toggle: true }, { path: "big.low", label: "his lowest share counted as near them", min: 0.1, max: 0.9, step: 0.05 }, { path: "big.lowSpread", label: "stands off him px near his feet", min: 0, max: 20 }] },
   {
     title: "flames",
     controls: [
@@ -42,6 +42,7 @@ const BIG: Group[] = [
       { path: "big.flames.tall", label: "how tall px", min: 0, max: 16 },
       { path: "big.flames.wide", label: "how wide", min: 0.01, max: 0.2, step: 0.01 },
       { path: "big.flames.rise", label: "taller above him", min: 0, max: 3, step: 0.1 },
+      { path: "big.flames.upward", label: "flames point up", min: 0, max: 1, step: 0.05 },
     ],
   },
   GROUPS[2],

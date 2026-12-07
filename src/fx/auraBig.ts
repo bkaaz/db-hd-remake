@@ -12,8 +12,12 @@ export interface BigAura {
   /** Px the field stands off his shape, and px its shape rounds over first. */
   spread: number;
   round: number;
-  /** The flames round its edge: how many, how tall and how wide (a share of the circle), and how much taller they stand above him, 0..2. */
-  flames: { count: number; tall: number; wide: number; rise: number };
+  /**
+   * The flames round its edge: how many, how tall and how wide (a share of
+   * the circle), how much taller they stand above him, 0..2, and how far their
+   * ways are drawn up, 0 all round him to 1 all straight up (owner, 2026-12-07).
+   */
+  flames: { count: number; tall: number; wide: number; rise: number; upward?: number };
   /** Px of the second colour round its edge. */
   rim: number;
   /**
@@ -23,9 +27,10 @@ export interface BigAura {
    * 2026-12-07: from one middle his legs and arms had few flames). 1: one.
    */
   centres?: number;
-  /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down (owner, 2026-12-07). */
+  /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
+  lowSpread?: number;
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -40,7 +45,11 @@ function roll(a: number, b: number, c: number): number {
 export function flameAt(big: BigAura, a: number, phase: number, seed: number, upOnly = false): number {
   let reach = 0;
   for (let k = 0; k < big.flames.count; k++) {
-    const at = 2 * Math.PI * roll(k, phase, seed);
+    // its way round him, drawn `upward` of the way to straight up
+    const round = 2 * Math.PI * roll(k, phase, seed);
+    const signed = round > Math.PI ? round - 2 * Math.PI : round;
+    const lifted = signed * (1 - (big.flames.upward ?? 0));
+    const at = lifted < 0 ? lifted + 2 * Math.PI : lifted;
     if (upOnly && Math.cos(at) < 0) continue;
     const tall = big.flames.tall * (0.5 + roll(phase, k, seed + 7));
     let off = Math.abs(a - at) % (2 * Math.PI);
@@ -106,12 +115,14 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (far[i] <= big.spread) field[i] = 1;
+      let c = 0;
+      for (let j = 1; j < centres.length; j++) if ((x - centres[j][0]) ** 2 + (y - centres[j][1]) ** 2 < (x - centres[c][0]) ** 2 + (y - centres[c][1]) ** 2) c = j;
+      // the field stands off him less by his feet
+      const spread = upOnly[c] ? (big.lowSpread ?? big.spread) : big.spread;
+      if (far[i] <= spread) field[i] = 1;
       else {
-        let c = 0;
-        for (let j = 1; j < centres.length; j++) if ((x - centres[j][0]) ** 2 + (y - centres[j][1]) ** 2 < (x - centres[c][0]) ** 2 + (y - centres[c][1]) ** 2) c = j;
         const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
-        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
+        if (far[i] <= spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
       }
     }
   }
