@@ -35,6 +35,8 @@ export interface ShockLook {
    * holds, one px as it goes, in this colour throughout.
    */
   rim: { width: number; alpha: number; shade: number };
+  /** The arena dimmed as it goes off and lit again as he leaves his charge (owner, 2026-12-07), as Saiyan Meteor's `$37` dims it (`screen.ts`). */
+  dim?: boolean;
   /** More rings after the first, `apart` frames after one another — its rim only, each living as the first does. */
   echo?: { count: number; apart: number };
   /**

@@ -63,6 +63,11 @@ function render(): void {
   const shown = frame < effect.length(look);
   const white = shown && !!effect.white?.(look, frame);
   scene.drawBack(ctx, zoom, white ? "#ffffff" : "#0c0e1e", white);
+  const dark = shown ? (effect.dark?.(look, frame) ?? 0) : 0;
+  if (dark > 0) {
+    ctx.fillStyle = `rgba(0, 0, 0, ${dark})`;
+    ctx.fillRect(0, 0, VIEW.width * zoom, VIEW.height * zoom);
+  }
   const one = figure(1);
   const body = one && scene.body(one);
   if (shown) effect.drawUnder?.(ctx, zoom, look, frame, point(), one?.facing ?? 1, body);

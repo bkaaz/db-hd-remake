@@ -22,5 +22,6 @@
   "echo": {
     "count": 0,
     "apart": 4
-  }
+  },
+  "dim": true
 }

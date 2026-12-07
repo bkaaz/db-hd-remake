@@ -2702,7 +2702,7 @@ export class Entity {
 
   /** What its state asked of the screen since the last ask — taken once. */
   takeScreen(): ScreenCue[] {
-    return this.screenCues.splice(0);
+    return [...this.screenCues.splice(0), ...this.breakLook.takeCues()];
   }
 
   /** The effects the animation's steps put out since the last ask (`Step.spawns`), in world px — taken once. */

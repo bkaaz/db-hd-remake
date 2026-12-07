@@ -15,10 +15,11 @@ import type { StateDef } from "../../../src/entity/states";
 import type { Group, Look } from "./controls";
 import type { Effect } from "./effect";
 import { FLOOR } from "./scene";
+import { cue, LIT, tick } from "../../../src/screen";
 import { copiedAt, copiedFrames } from "../../../src/fx/copiedLook";
 
 const GROUPS: Group[] = [
-  { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.from", label: "starts at × his size", min: 0, max: 1, step: 0.05 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "middle brightness (0: rim only)", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }, { path: "ball.blend", label: "middle", options: ["", "add"] }] },
+  { title: "ball", controls: [{ path: "ball.grow", label: "grows past him (its reach)", min: 0, max: 80 }, { path: "ball.from", label: "starts at × his size", min: 0, max: 1, step: 0.05 }, { path: "ball.frames", label: "frames to its reach", min: 1, max: 40 }, { path: "ball.alpha", label: "middle brightness (0: rim only)", min: 0, max: 1, step: 0.05 }, { path: "ball.flicker", label: "flicker px", min: 0, max: 6, step: 0.5 }, { path: "ball.hold", label: "frames held grown", min: 0, max: 40 }, { path: "ball.spread", label: "spreads out px", min: 0, max: 60 }, { path: "ball.fade", label: "frames fading", min: 1, max: 40 }, { path: "colour", label: "colour", colour: true }, { path: "ball.blend", label: "middle", options: ["", "add"] }, { path: "dim", label: "arena dimmed", toggle: true }] },
   { title: "echo", controls: [{ path: "echo.count", label: "more rings", min: 0, max: 5 }, { path: "echo.apart", label: "frames apart", min: 1, max: 12 }] },
   { title: "rim", controls: [{ path: "rim.width", label: "px wide", min: 0, max: 6 }, { path: "rim.alpha", label: "brightness", min: 0, max: 1, step: 0.05 }, { path: "rim.shade", label: "darker − / lighter +", min: -1, max: 1, step: 0.05 }] },
   { title: "him, white", controls: [{ path: "body.alpha", label: "how white at first (gone by his charge's end)", min: 0, max: 1, step: 0.05 }] },
@@ -81,6 +82,17 @@ export const BREAK: Effect = {
     ctx.restore();
   },
   // centred on his drawing, as the game puts it
+  // dimmed as it goes off, lit as his charge ends: the game's screen, stepped here frame by frame
+  dark(look, frame) {
+    if (!shock(look).dim) return 0;
+    let screen = LIT;
+    for (let f = 0; f <= frame; f++) {
+      if (f === 0) screen = cue(screen, "dim");
+      if (f === HELD) screen = cue(screen, "bright");
+      screen = tick(screen);
+    }
+    return 1 - screen.level / 16;
+  },
   start(x, floor, facing, body) {
     if (!body?.round) return [x, floor - 50];
     return [x + facing * body.round.dx, floor + body.round.dy];

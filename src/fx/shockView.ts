@@ -1,4 +1,5 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
+import type { ScreenCue } from "../screen";
 import { ballAt, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
 import { copiedAt, copiedFrames } from "./copiedLook";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
@@ -17,6 +18,8 @@ export class ShockView {
   private readonly ball = new Graphics();
   private readonly rim = new Graphics();
   private readonly white = new ColorMatrixFilter();
+  /** The arena dimmed as it goes off and lit as he leaves his charge (`ShockLook.dim`), for the screen (`takeCues`). */
+  private readonly cues: ScreenCue[] = [];
   private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null } | null = null;
 
   constructor() {
@@ -27,6 +30,7 @@ export class ShockView {
   /** The blast goes off at world x, y, from `start` out to `reach` world px, `k` of them a px of his drawing; he holds his charge `held` frames. */
   burst(x: number, y: number, start: number, reach: number, k: number, held: number): void {
     this.blast = { x, y, start, reach, k, held, frame: 0, released: null };
+    if (LOOK.dim) this.cues.push("dim");
   }
 
   /** One frame of the game on, a hit pause's too (frozen, it read as nothing but a flash), `held` while he is in a state holding the ball. */
@@ -34,11 +38,22 @@ export class ShockView {
     const b = this.blast;
     if (!b) return;
     b.frame++;
-    if (!held) b.released ??= b.frame;
+    if (!held && b.released === null) {
+      b.released = b.frame;
+      if (LOOK.dim) this.cues.push("bright");
+    }
     // over once he is back to his colours and the last ring is gone, its echoes too
     const lag = (LOOK.echo?.count ?? 0) * (LOOK.echo?.apart ?? 0);
     const released = b.released === null ? null : b.released - lag;
-    if (b.frame >= b.held && b.frame >= lag && !ballAt(LOOK, b.frame - lag, b.start, b.reach, released)) this.blast = null;
+    if (b.frame >= b.held && b.frame >= lag && !ballAt(LOOK, b.frame - lag, b.start, b.reach, released)) {
+      // never left dim: lit as it ends if he has not let go yet
+      if (b.released === null && LOOK.dim) this.cues.push("bright");
+      this.blast = null;
+    }
+  }
+
+  takeCues(): ScreenCue[] {
+    return this.cues.splice(0);
   }
 
   /** The ball drawn, and `sprite` whitened as far as the frame says. */

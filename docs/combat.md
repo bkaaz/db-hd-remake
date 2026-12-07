@@ -671,7 +671,8 @@ Vegeta's charge draws its ring: thick and white, then one px, still white,
 as it goes — centred on it, swelling from
 there by a set amount, **held behind him a while, flickering, as Cell's Energy
 Field is**, then spreading out and fading — sooner if he leaves his charge
-(`burstBall`) first;
+(`burstBall`) first; the arena dimmed meanwhile, as Saiyan Meteor dims it, lit
+again as he leaves his charge (owner, 2026-12-07);
 he goes white as it goes off and fades back to his colours over that charge (owner, 2026-12-06: kept small; `combat/burst.ts`'s
 `blastCircle`, `fx/shock.ts`, its numbers `data/fx/combo-break.json`, set in
 the FX lab). The ball is the blast's reach — what is seen is what hits, so a

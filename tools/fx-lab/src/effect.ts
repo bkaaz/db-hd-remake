@@ -17,6 +17,8 @@ export interface Effect {
   draw(ctx: CanvasRenderingContext2D, zoom: number, look: Look, frame: number, at: [number, number], facing: 1 | -1, body: Body | null): void;
   /** What of it is drawn behind the fighters, before them; the same arguments as `draw`. */
   drawUnder?(ctx: CanvasRenderingContext2D, zoom: number, look: Look, frame: number, at: [number, number], facing: 1 | -1, body: Body | null): void;
+  /** How dark the arena is on `frame`, 0..1, black laid over it as the game's stage lays it. */
+  dark?(look: Look, frame: number): number;
   /** Whether the arena is white on `frame`. */
   white?(look: Look, frame: number): boolean;
   /** Where it goes off by itself, by fighter 1 standing at `x` on `floor` in `body`: where it is moved from. */
