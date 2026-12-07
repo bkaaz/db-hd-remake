@@ -75,6 +75,13 @@ export function resized(style: AuraStyle, by: number): AuraStyle {
   return { ...style, big: { ...big, spread: Math.max(0, big.spread + by) } };
 }
 
+/** `px` with its rim — the px of `style`'s second colour — left out, clear: only its field by him (owner, 2026-12-07: the combo break's, no yellow). */
+export function withoutRim(px: AuraPx[], style: AuraStyle): AuraPx[] {
+  const [field, rim] = style.colours;
+  if (!rim || rim === field) return px;
+  return px.filter((p) => p.over || p.colour !== rim);
+}
+
 /** The phase showing `frame` frames on. */
 export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor(Math.max(0, frame) / Math.max(1, style.every)) % Math.max(1, style.phases);
 

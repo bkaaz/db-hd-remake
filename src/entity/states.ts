@@ -566,6 +566,8 @@ export interface StateDef {
   blast?: { from: number; to: number };
   /** His aura in this state: a style of `data/fx/auras.json`, worked out round the drawing he shows (`fx/auraView.ts`). */
   aura?: string;
+  /** False: that aura's rim left out, clear, only its field by him (`fx/aura.ts` withoutRim): the combo break's. */
+  auraRim?: boolean;
   /** Px added to that aura's size here, less than 0 closer to him (`fx/aura.ts` resized): the combo break's, 1 closer than his charge's. */
   auraSize?: number;
   /** The combo break's ball stays up while he is in this state, as Cell's Energy Field's does (`fx/shock.ts`); it shrinks once he leaves. */

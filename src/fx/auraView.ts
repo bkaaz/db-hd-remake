@@ -1,7 +1,7 @@
 import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
-import { auraPhase, boundsOf, resized, shapeOf, type AuraPx, type AuraStyle } from "./aura";
+import { auraPhase, boundsOf, resized, shapeOf, withoutRim, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
 
@@ -41,17 +41,18 @@ export class AuraView {
     this.frame = on ? this.frame + 1 : 0;
   }
 
-  /** Behind `body`, as it stands: the aura of style `name` round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
-  show(name: string | undefined, size: number, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
+  /** Behind `body`, as it stands: the aura of style `name`, with its rim or not, round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
+  show(name: string | undefined, size: number, rim: boolean, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
     const style = name && STYLES[name] ? resized(STYLES[name], size) : undefined;
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
     this.showFlash(style, def, shown, body);
     if (!style || cuts.length === 0) return void (this.sprite.visible = this.over.visible = false);
     const phase = auraPhase(style, this.frame);
-    const key = `${def.name}/${name}/${size}/${frames.join(",")}/${phase}`;
+    const key = `${def.name}/${name}/${size}/${rim}/${frames.join(",")}/${phase}`;
     if (!this.pictures.has(key)) {
-      const { px, anchor } = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
+      const all = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
+      const [px, anchor] = [rim ? all.px : withoutRim(all.px, style), all.anchor];
       const pic = picture(px.filter((p) => !p.over));
       this.pictures.set(key, pic && { ...pic, anchor, over: px.filter((p) => p.over) });
     }

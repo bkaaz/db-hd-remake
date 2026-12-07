@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auraCentres, auraOf, auraPhase, boundsOf, resized, shapeOf, type AuraStyle } from "./aura";
+import { auraCentres, auraOf, auraPhase, boundsOf, resized, withoutRim, shapeOf, type AuraStyle } from "./aura";
 import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
 import { humps } from "./auraFuzz";
@@ -468,5 +468,14 @@ describe("boundsOf", () => {
     const px = Array.from({ length: 300000 }, (_, i) => ({ x: i % 600, y: Math.floor(i / 600) }));
     expect(boundsOf(px)).toEqual([0, 0, 600, 500]);
     expect(boundsOf([{ x: 5, y: 5 }], [0, 0, 64, 64])).toEqual([0, 0, 64, 64]);
+  });
+});
+
+describe("withoutRim", () => {
+  it("leaves out the px of its second colour, keeping its field and what lies on him", () => {
+    const s = { ...style, colours: ["#ffffff", "#ffff00"] };
+    const px = [{ x: 0, y: 0, colour: "#ffffff" }, { x: 1, y: 0, colour: "#ffff00" }, { x: 2, y: 0, colour: "#ffff00", over: true }];
+    expect(withoutRim(px, s).map((p) => p.x)).toEqual([0, 2]);
+    expect(withoutRim(px, { ...s, colours: ["#ffffff"] })).toBe(px);
   });
 });
