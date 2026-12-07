@@ -25,7 +25,8 @@ export function read(look: Look, path: string): unknown {
 export function write(look: Look, path: string, value: unknown): void {
   const keys = path.split(".");
   const last = keys.pop()!;
-  (keys.reduce<unknown>((at, key) => (at as Look)[key], look) as Look)[last] = value;
+  // a group a preset lacks is made as it is set
+  (keys.reduce<Look>((at, key) => ((at[key] ??= {}) as Look), look))[last] = value;
 }
 
 /** The controls into `box`, each changing `look` and calling `changed`. */

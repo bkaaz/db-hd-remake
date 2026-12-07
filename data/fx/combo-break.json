@@ -24,5 +24,9 @@
     "count": 0,
     "apart": 4
   },
-  "dim": true
+  "dim": true,
+  "pixel": {
+    "step": 2,
+    "dither": true
+  }
 }

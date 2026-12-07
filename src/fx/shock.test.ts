@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, ballPixels, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -110,5 +110,32 @@ describe("holeAt", () => {
 
   it("is none without `hole`", () => {
     expect(holeAt(look, 20, 50, 80, null)).toBe(0);
+  });
+});
+
+describe("ballPixels", () => {
+  const px = { ...look, ball: { ...look.ball, hole: 3 }, pixel: { step: 2, dither: true } };
+
+  it("is the ring round the hole in whole px", () => {
+    const ring = ballPixels(px, 8, 50, 80, null);
+    const outer = ballAt(px, 8, 50, 80, null)!.radius, hole = holeAt(px, 8, 50, 80, null);
+    expect(ring.length).toBeGreaterThan(0);
+    for (const [x, y] of ring) {
+      expect(Number.isInteger(x) && Number.isInteger(y)).toBe(true);
+      expect(Math.hypot(x, y)).toBeLessThanOrEqual(outer);
+      expect(Math.hypot(x, y)).toBeGreaterThan(hole);
+    }
+  });
+
+  it("changes size every `step` frames only", () => {
+    expect(ballPixels(px, 5, 50, 80, null)).toEqual(ballPixels(px, 4, 50, 80, null));
+    expect(ballPixels(px, 6, 50, 80, null)).not.toEqual(ballPixels(px, 5, 50, 80, null));
+  });
+
+  it("fades by dropping px, not by going see-through", () => {
+    const full = ballPixels({ ...px, ball: { ...px.ball, hole: 0 } }, 24, 50, 80, null);
+    const fading = ballPixels({ ...px, ball: { ...px.ball, hole: 0 } }, 26, 50, 80, null);
+    expect(fading.length).toBeGreaterThan(0);
+    expect(fading.length).toBeLessThan(full.length);
   });
 });

@@ -1,6 +1,6 @@
 import { ColorMatrixFilter, Container, Graphics, type Sprite } from "pixi.js";
 import type { ScreenCue } from "../screen";
-import { ballAt, holeAt, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
+import { ballAt, ballPixels, holeAt, rimAt, ringFrames, ringPixels, whiteness } from "./shock";
 import { copiedAt, copiedFrames } from "./copiedLook";
 import { SHOCK_LOOK as LOOK } from "./shockLook";
 
@@ -69,7 +69,12 @@ export class ShockView {
       const outer = Math.max(0, ball.radius - rimAt(LOOK, ball.shown).width * b.k);
       // the hole growing in its middle, the arena seen through it
       const hole = holeAt(LOOK, b.frame, b.start, b.reach, b.released);
-      if (LOOK.ball.alpha > 0 && hole < outer) {
+      if ((LOOK.pixel?.step ?? 0) > 0 && LOOK.ball.alpha > 0) {
+        // whole px of his drawing, its colour as it is
+        this.ball.blendMode = "normal";
+        for (const [x, y] of ballPixels(LOOK, b.frame, b.start / b.k, b.reach / b.k, b.released)) this.ball.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        this.ball.fill({ color: LOOK.colour, alpha: LOOK.ball.alpha });
+      } else if (LOOK.ball.alpha > 0 && hole < outer) {
         this.ball.circle(b.x, b.y, outer).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
         if (hole > 0) this.ball.circle(b.x, b.y, hole).cut();
       }

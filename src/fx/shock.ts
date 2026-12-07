@@ -1,3 +1,4 @@
+import { DITHER_LEVELS, ditherKeeps } from "./dither";
 /**
  * The combo break's look, kept small (owner, 2026-12-06): a white ball fitted
  * round the drawing he bursts in and centred on it (`combat/burst.ts`),
@@ -38,6 +39,13 @@ export interface ShockLook {
    * holds, one px as it goes, in this colour throughout.
    */
   rim: { width: number; alpha: number; shade: number };
+  /**
+   * The ball drawn in whole px of his drawing, in its colour as it is (owner,
+   * 2026-12-07: more pixel, more minimal): its size changing every `step`
+   * frames, as the SNES's moves seldom go at 60, and fading by `dither`ing
+   * its px away (`dither.ts`) rather than through. `step` 0: drawn smooth.
+   */
+  pixel?: { step: number; dither: boolean };
   /** The arena dimmed as it goes off and lit again as he leaves his charge (owner, 2026-12-07), as Saiyan Meteor's `$37` dims it (`screen.ts`). */
   dim?: boolean;
   /** More rings after the first, `apart` frames after one another — its rim only, each living as the first does. */
@@ -127,4 +135,17 @@ export function holeAt(look: ShockLook, frame: number, start: number, reach: num
   if (late <= 0 || frame < late) return 0;
   const was = ballAt(look, frame - late, start, reach, released === null ? null : released - late);
   return was ? was.radius : Infinity;
+}
+
+/** The ball's px `frame` frames after it went off, in px of his drawing from its middle: its ring round the hole, stepped and dithered as `pixel` says. */
+export function ballPixels(look: ShockLook, frame: number, start: number, reach: number, released: number | null): [number, number][] {
+  const step = Math.max(1, look.pixel?.step ?? 1);
+  const at = frame - (frame % step);
+  const ball = ballAt(look, at, start, reach, released);
+  if (!ball) return [];
+  const hole = Math.min(ball.radius, holeAt(look, at, start, reach, released));
+  const px = ringPixels(ball.radius, hole > 0 ? ball.radius - hole : ball.radius + 1);
+  if (!look.pixel?.dither || ball.shown >= 1) return px;
+  const level = Math.round(ball.shown * DITHER_LEVELS);
+  return px.filter(([x, y]) => ditherKeeps(level, x, y));
 }
