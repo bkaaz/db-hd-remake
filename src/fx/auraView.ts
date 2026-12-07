@@ -1,8 +1,8 @@
-import { Rectangle, Sprite, Texture } from "pixi.js";
+import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
 import { auraPhase, shapeOf, type AuraPx, type AuraStyle } from "./aura";
-import { sweepOf, sweepRows } from "./auraSweep";
+import { sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
 
 /** The aura styles, as the Aura lab saves them. */
@@ -20,8 +20,7 @@ export class AuraView {
   /** Over him: the rows of his drawing the sweep lights, all white. */
   readonly shine = new Sprite();
   private frame = 0;
-  /** Each drawing as a white shape of its px, and the rows of it a sweep showed. */
-  private readonly whites = new Map<string, Texture>();
+  /** The px of a drawing a sweep lit, each time it showed them. */
   private readonly bands = new Map<string, Texture>();
   private readonly pictures = new Map<string, { tex: Texture; left: number; top: number; anchor: [number, number] } | null>();
 
@@ -63,12 +62,10 @@ export class AuraView {
     const sweep = sweepOf(style?.sweep);
     const cut = shown ? def.drawing.cuts[shown] : undefined;
     if (!sweep || !cut || !shown || !body.visible) return void (this.shine.visible = false);
-    const [top, bottom] = sweepRows(sweep, this.frame, cut.h);
+    const [top, bottom] = sweepReach(sweep, this.frame, cut.h);
     if (bottom <= top) return void (this.shine.visible = false);
-    const name = `${def.name}/${shown}`;
-    if (!this.whites.has(name)) this.whites.set(name, white(def, cut, style!));
-    const key = `${name}/${top}/${bottom}`;
-    if (!this.bands.has(key)) this.bands.set(key, new Texture({ source: this.whites.get(name)!.source, frame: new Rectangle(0, top, cut.w, bottom - top) }));
+    const key = `${def.name}/${shown}/${this.frame % Math.max(1, sweep.every)}`;
+    if (!this.bands.has(key)) this.bands.set(key, lit(def, cut, style!, sweep, this.frame, top, bottom));
     this.shine.texture = this.bands.get(key)!;
     // its rows, where they are on him: his pivot, moved up by the rows above them
     this.shine.pivot.set(cut.anchor[0], cut.anchor[1] - top);
@@ -79,14 +76,14 @@ export class AuraView {
   }
 }
 
-/** A drawing of `def` as a white shape of his px (`shapeOf`: not the shadow under his feet): the clear ones round him stay clear. */
-function white(def: EntityDef, cut: { x: number; y: number; w: number; h: number }, style: AuraStyle): Texture {
+/** Rows `top` to `bottom` of a drawing of `def`, white where the sweep lights his px (`shapeOf`: not the shadow under his feet), clear elsewhere. */
+function lit(def: EntityDef, cut: { x: number; y: number; w: number; h: number }, style: AuraStyle, sweep: Sweep, frame: number, top: number, bottom: number): Texture {
   const canvas = document.createElement("canvas");
-  [canvas.width, canvas.height] = [cut.w, cut.h];
+  [canvas.width, canvas.height] = [cut.w, bottom - top];
   const ctx = canvas.getContext("2d")!;
-  const img = ctx.createImageData(cut.w, cut.h);
+  const img = ctx.createImageData(cut.w, bottom - top);
   const his = shapeOf(def.drawing.sheet, cut, style);
-  for (let y = 0; y < cut.h; y++) for (let x = 0; x < cut.w; x++) if (his(x, y)) img.data.set([255, 255, 255, 255], (y * cut.w + x) * 4);
+  for (let y = top; y < bottom; y++) for (let x = 0; x < cut.w; x++) if (his(x, y) && sweepLights(sweep, frame, cut.h, x, y)) img.data.set([255, 255, 255, 255], ((y - top) * cut.w + x) * 4);
   ctx.putImageData(img, 0, 0);
   const tex = Texture.from(canvas);
   tex.source.scaleMode = "nearest";

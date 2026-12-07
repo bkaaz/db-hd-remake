@@ -179,7 +179,7 @@ const SPIKES: Group[] = [
 const SWEEP: Group = {
   title: "Sweep",
   about: "A white band sweeping up through him, from his feet to over his head, again and again: frames a sweep, px tall, how white.",
-  controls: [{ path: "sweep.every", label: "frames a sweep", min: 4, max: 120 }, { path: "sweep.tall", label: "px tall", min: 1, max: 30 }, { path: "sweep.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
+  controls: [{ path: "sweep.every", label: "frames a sweep", min: 4, max: 120 }, { path: "sweep.tall", label: "px tall", min: 0, max: 30 }, { path: "sweep.soft", label: "px thinning out above and below", min: 0, max: 16 }, { path: "sweep.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
 };
 
 /** The sections for a style, by its mode: the sweep before its motion, in every one. */

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { sweepOf, sweepRows } from "./auraSweep";
+import { sweepLights, sweepOf, sweepRows } from "./auraSweep";
 
 describe("sweepRows", () => {
-  const sweep = { every: 10, tall: 4, alpha: 1 };
+  const sweep = { every: 10, tall: 4, soft: 0, alpha: 1 };
 
   it("comes in under his feet and goes up through him", () => {
     expect(sweepRows(sweep, 0, 36)).toEqual([36, 36]);
@@ -18,7 +18,30 @@ describe("sweepRows", () => {
 
 describe("sweepOf", () => {
   it("fills in what a style's sweep leaves out, and gives none without one", () => {
-    expect(sweepOf({ tall: 9 })).toEqual({ every: 40, tall: 9, alpha: 0.7 });
+    expect(sweepOf({ tall: 9 })).toEqual({ every: 40, tall: 9, soft: 3, alpha: 0.7 });
     expect(sweepOf(undefined)).toBeUndefined();
+  });
+});
+
+describe("sweepLights", () => {
+  // halfway up a drawing 40 tall: 4 whole rows, 3 thinning out each side
+  const sweep = { every: 10, tall: 4, soft: 3, alpha: 1 };
+  const row = (y: number) => Array.from({ length: 16 }, (_, x) => sweepLights(sweep, 5, 40, x, y)).filter(Boolean).length;
+  const whole = Array.from({ length: 40 }, (_, y) => y).filter((y) => row(y) === 16);
+
+  it("lights every px of its whole rows", () => {
+    expect(whole).toHaveLength(4);
+  });
+
+  it("lights fewer and fewer px the farther its soft rows are from them, none past them", () => {
+    const [first, last] = [whole[0], whole[whole.length - 1]];
+    const above = [1, 2, 3, 4].map((d) => row(first - d));
+    const below = [1, 2, 3, 4].map((d) => row(last + d));
+    for (const side of [above, below]) {
+      expect(side[0]).toBeGreaterThan(side[1]);
+      expect(side[1]).toBeGreaterThan(side[2]);
+      expect(side[2]).toBeGreaterThan(0);
+      expect(side[3]).toBe(0);
+    }
   });
 });
