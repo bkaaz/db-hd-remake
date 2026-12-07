@@ -41,14 +41,16 @@ export class AuraView {
     this.frame = on ? this.frame + 1 : 0;
   }
 
-  /** Behind `body`, as it stands: the aura of style `name`, with its rim or not, round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
-  show(name: string | undefined, size: number, rim: boolean, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
+  /** Behind `body`, as it stands: the aura of style `name`, with its rim or not, held still or not, round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
+  show(name: string | undefined, size: number, rim: boolean, still: boolean, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
     const style = name && STYLES[name] ? resized(STYLES[name], size) : undefined;
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
-    this.showSweep(style, def, shown, body);
-    this.showFlash(style, def, shown, body);
+    // held still: none of its life moves
+    const lights = still ? undefined : style;
+    this.showSweep(lights, def, shown, body);
+    this.showFlash(lights, def, shown, body);
     if (!style || cuts.length === 0) return void (this.sprite.visible = this.over.visible = false);
-    const phase = auraPhase(style, this.frame);
+    const phase = still ? 0 : auraPhase(style, this.frame);
     const key = `${def.name}/${name}/${size}/${rim}/${frames.join(",")}/${phase}`;
     if (!this.pictures.has(key)) {
       const all = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);

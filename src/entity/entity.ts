@@ -2562,7 +2562,7 @@ export class Entity {
     this.renderShadow();
     // the aura round every drawing his animation plays, so it does not jump as they change
     const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
-    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.sm?.def.auraRim !== false, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
+    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.sm?.def.auraRim !== false, !!this.sm?.def.auraStill, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();
