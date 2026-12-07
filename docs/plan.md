@@ -69,6 +69,9 @@ hold for every fighter, not only one.
   from the ROM, laid as a layer over any pose (the combo break's end first),
   switched on in the FX lab. Goku's charge (18–20) splits by its two colours
   and what the body encloses; Vegeta, Freeza and both Buus to look at first.
+- **The combo break's fatigue back** (owner, 2026-12-07): it costs none
+  while its look is tried (`BURST_FATIGUE`); it was 25 — decide again at the
+  end.
 - **The combo break against shots** (owner, 2026-12-06): its rings wipe out
   the shots in their reach — how many points of grinding it takes off each,
   and whether it works so at all (`combat.md` §5).

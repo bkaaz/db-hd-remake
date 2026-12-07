@@ -16,8 +16,8 @@ import { PUSH_FRICTION } from "./knockback";
 
 /** Ki it costs: two bars. */
 export const BURST_COST = 20;
-/** Fatigue it costs: more than a counter out of a combo (15), an escape that needs no timing. */
-export const BURST_FATIGUE = 25;
+/** Fatigue it costs: none while its look is tried (owner, 2026-12-07); it was 25, more than a counter out of a combo (15) — `plan.md`. */
+export const BURST_FATIGUE = 0;
 /** Frames a press waits through a hit pause, so one made as the blow lands is not lost. */
 export const BURST_BUFFER = 8;
 /** Fatigue a guard that holds the blast takes: Burst Limit's 8. */

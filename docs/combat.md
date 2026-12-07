@@ -651,7 +651,8 @@ for each (`armFor`).
 charge, and a direction with them a special (Tri Eruption, the dash's
 Kamehameha) — but reeling, or with his blow countered, any order and any
 direction breaks: nothing is charged or aimed there. The sure way out beside
-the counter's timed one — no timing, **dear**: 20 ki and 25 fatigue. A gauge
+the counter's timed one — no timing, **dear**: 20 ki, and 25 fatigue (none for now, owner 2026-12-07,
+while its look is tried). A gauge
 it fills, or full already, spends him: he pants as soon as it is over, not in
 it. It comes wherever a counter may be armed — on his feet, guarding,
 reeling, juggled, from a blow of his countered — and needs no blow coming:
