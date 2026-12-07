@@ -1,6 +1,7 @@
 {
   "charge": {
-    "anim": "m0c_2_bare"
+    "anim": "m0c_2_core",
+    "aura": "goku-ssj-candle"
   },
   "burst_blast": {
     "anim": "m0c_2_bare"

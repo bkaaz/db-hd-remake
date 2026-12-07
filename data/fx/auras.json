@@ -70,12 +70,12 @@
         "high": 4,
         "up": 0.8
       },
-      "phases": 3,
-      "every": 4,
+      "phases": 5,
+      "every": 6,
       "swap": false,
-      "seed": 5,
+      "seed": 21,
       "big": {
-        "spread": 3,
+        "spread": 4,
         "round": 4,
         "flames": {
           "count": 18,
@@ -85,18 +85,18 @@
           "upward": 0.3
         },
         "rim": 2,
-        "centres": 5,
-        "upFromLow": false,
-        "low": 0.35,
-        "lowSpread": 2,
-        "cover": 18,
-        "tips": 14,
+        "centres": 4,
+        "upFromLow": true,
+        "low": 0.1,
+        "lowSpread": 4,
+        "cover": 14,
+        "tips": 12,
         "candle": {
-          "width": 10,
-          "tall": 30,
-          "curve": 1.6,
-          "sway": 3,
-          "whole": 0.9
+          "width": 6,
+          "tall": 27,
+          "curve": 1.9,
+          "sway": 11,
+          "whole": 0
         }
       },
       "ignore": [

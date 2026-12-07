@@ -31,6 +31,7 @@ import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
+import { AuraView } from "../fx/auraView";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -551,6 +552,8 @@ export class Entity {
   private readonly burstAsk = new BurstAsk();
   /** The combo break's look: its curl and its blast (`fx/shockView.ts`). */
   private readonly breakLook = new ShockView();
+  /** His aura, in the style his state names (`StateDef.aura`). */
+  private readonly aura = new AuraView();
   /** The combo break's blast fitted round the drawing he entered its state in (`blastNow`); none till asked. */
   private blastFit: BlastCircle | null = null;
   /** His combo break began this frame, for the match to draw a vanish out into it (`takeBurstBegan`). */
@@ -582,7 +585,7 @@ export class Entity {
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
     // the combo break's ball behind him: it does not cover him (owner, 2026-12-06)
-    this.view.addChild(this.shadow, this.breakLook.view, this.sprite, this.bandG, this.ballG, this.boxG);
+    this.view.addChild(this.shadow, this.breakLook.view, this.aura.sprite, this.sprite, this.bandG, this.ballG, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -2517,6 +2520,7 @@ export class Entity {
     // the combo break's look counts his own frames: held still in the hit pause its blast lands with, as he is,
     // so a blast that lands looks as one that misses, a pause in it (owner, 2026-12-07)
     this.breakLook.step(!!this.sm.def.burstBall);
+    this.aura.step(!!this.sm.def.aura);
     this.shockOn();
     const pillar = this.sm.def.pillar;
     if (this.pillarRun && !this.clockHeld) this.pillarRun.t++;
@@ -2547,6 +2551,7 @@ export class Entity {
     const flip = this.heldFlipped ? -1 : 1;
     this.sprite.scale.set(flip * this.facing * this.scale * this.size, flip * this.scale * this.size);
     this.renderShadow();
+    this.aura.show(this.sm?.def.aura, this.def, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();

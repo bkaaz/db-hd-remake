@@ -2066,7 +2066,7 @@
       ]
     },
     "charge": {
-      "anim": "m0c_2_bare",
+      "anim": "m0c_2_core",
       "vel": [
         0,
         0
@@ -2111,7 +2111,8 @@
           "when": "animEnd",
           "to": "charge_end"
         }
-      ]
+      ],
+      "aura": "goku-ssj-candle"
     },
     "burst": {
       "_comment": "The combo break (owner, 2026-12-06; combat.md §5, combat/burst.ts), after Burst Limit's mega crush (inspiration.md): curled up in his ki charge's first pose, untouchable, then flung open in the blast (burst_blast), then its end, where a whiff is punished.",

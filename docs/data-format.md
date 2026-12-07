@@ -51,8 +51,9 @@ only reads.
 Not entities, and written whole by the export: an arena's
 `data/arenas/<name>/arena.json` (`src/arena/arenaFile.ts`). By hand:
 `data/hud/faces.json` (where each face sits in its portrait, `src/hud/hud.ts`),
-`data/fx/auras.json` (styles of the small aura worked out round a drawing,
-`fx/aura.ts`, set in the Aura lab), `data/fx/<effect>-presets.json` (looks of it to switch between in the FX lab,
+`data/fx/auras.json` (styles of the aura worked out round a drawing,
+`fx/aura.ts`, set in the Aura lab; a state names one in `aura`, drawn behind
+him by `fx/auraView.ts`), `data/fx/<effect>-presets.json` (looks of it to switch between in the FX lab,
 the game reads none), `data/fx/<effect>.json` (an effect's look, set and saved in the FX lab:
 `combo-break.json` the game reads, `fx/shock.ts`; `wave.json` and `shot.json`
 only the lab, until a move draws them),
