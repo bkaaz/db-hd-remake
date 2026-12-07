@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, ballPixels, holeAt, outOfGaps, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
+import { arcsOf, outOfGaps, ringKeeps } from "./shockPieces";
+import { ballAt, ballLast, ballPixels, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -153,5 +154,30 @@ describe("outOfGaps", () => {
 
   it("draws all of it with no gaps", () => {
     expect(outOfGaps({} as ShockLook, 0, -10)).toBe(true);
+  });
+});
+
+describe("ring pieces", () => {
+  const pieces = { count: 5, gaps: 0.3, taper: 20, seed: 3 };
+  const look = { pieces } as unknown as ShockLook;
+
+  it("are arcs of rolled lengths, together 1 − gaps of the round", () => {
+    const arcs = arcsOf(pieces);
+    expect(arcs).toHaveLength(5);
+    expect(arcs.reduce((s, [a, b]) => s + (b - a), 0)).toBeCloseTo(360 * 0.7);
+    expect(new Set(arcs.map(([a, b]) => Math.round(b - a))).size).toBeGreaterThan(1);
+  });
+
+  it("keep the whole thickness inside an arc, thin out toward its end, none between", () => {
+    const [from, to] = arcsOf(pieces)[0];
+    const at = (deg: number, r: number): [number, number] => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
+    const mid = (from + to) / 2;
+    // its middle: deep px kept
+    expect(ringKeeps(look, ...at(mid, 16), 4, 6)).toBe(true);
+    // 12 degrees from its end, 0.6 of its thickness left: the outside kept, not the deep px
+    expect(ringKeeps(look, ...at(from + 12, 16), 4, 6)).toBe(false);
+    expect(ringKeeps(look, ...at(from + 12, 19.5), 0.5, 6)).toBe(true);
+    // just past its end
+    expect(ringKeeps(look, ...at(from - 2, 19.5), 0.5, 6)).toBe(false);
   });
 });
