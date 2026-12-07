@@ -176,8 +176,19 @@ const SPIKES: Group[] = [
   MOTION,
 ];
 
-/** The sections for a style, by its mode. */
+const SWEEP: Group = {
+  title: "Sweep",
+  about: "A white band sweeping up through him, from his feet to over his head, again and again: frames a sweep, px tall, how white.",
+  controls: [{ path: "sweep.every", label: "frames a sweep", min: 4, max: 120 }, { path: "sweep.tall", label: "px tall", min: 1, max: 30 }, { path: "sweep.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
+};
+
+/** The sections for a style, by its mode: the sweep before its motion, in every one. */
 export function groupsFor(style: AuraStyle | undefined): Group[] {
+  const set = modeGroups(style);
+  return [...set.slice(0, -1), SWEEP, set[set.length - 1]];
+}
+
+function modeGroups(style: AuraStyle | undefined): Group[] {
   const big = style?.big;
   if (!big) return SMALL;
   return big.contour?.spikes ? SPIKES : big.contour ? CONTOUR : big.column ? COLUMN : big.fuzz ? FUZZ : big.candle ? CANDLE : BIG;

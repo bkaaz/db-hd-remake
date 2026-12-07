@@ -264,7 +264,7 @@
         "high": 4,
         "up": 0.8
       },
-      "phases": 3,
+      "phases": 15,
       "every": 4,
       "swap": false,
       "seed": 33,
@@ -311,7 +311,12 @@
       },
       "ignore": [
         "#6040a8"
-      ]
+      ],
+      "sweep": {
+        "every": 40,
+        "tall": 6,
+        "alpha": 0.7
+      }
     }
   }
 }

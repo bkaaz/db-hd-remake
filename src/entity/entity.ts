@@ -585,7 +585,7 @@ export class Entity {
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
     // the combo break's ball behind him: it does not cover him (owner, 2026-12-06)
-    this.view.addChild(this.shadow, this.breakLook.view, this.aura.sprite, this.sprite, this.bandG, this.ballG, this.boxG);
+    this.view.addChild(this.shadow, this.breakLook.view, this.aura.sprite, this.sprite, this.aura.shine, this.bandG, this.ballG, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -2553,7 +2553,7 @@ export class Entity {
     this.renderShadow();
     // the aura round every drawing his animation plays, so it does not jump as they change
     const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
-    this.aura.show(this.sm?.def.aura, this.def, drawings, this.sprite);
+    this.aura.show(this.sm?.def.aura, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();
