@@ -161,3 +161,22 @@ describe("middlesOf", () => {
     expect(middlesOf(m, W3, big(0)).every((c) => !c.added)).toBe(true);
   });
 });
+
+describe("middlesOf, far ends", () => {
+  // a body 8 by 8 and a short fist 4 px out to its right
+  const W4 = 20, m = new Uint8Array(W4 * 10);
+  for (let y = 1; y < 9; y++) for (let x = 1; x < 9; x++) m[y * W4 + x] = 1;
+  for (let y = 4; y < 6; y++) for (let x = 9; x < 13; x++) m[y * W4 + x] = 1;
+  const big = (tips: number) => ({ spread: 3, round: 0, flames: { count: 4, tall: 3, wide: 0.1, rise: 0 }, rim: 0, centres: 1, tips });
+
+  it("gives his far end a middle of its own, toward the fist", () => {
+    const added = middlesOf(m, W4, big(6)).filter((c) => c.added);
+    expect(added).toHaveLength(1);
+    expect(added[0].at[0]).toBeGreaterThan(8);
+  });
+
+  it("gives none where no end is farther than `tips`, nor without it", () => {
+    expect(middlesOf(m, W4, big(20)).filter((c) => c.added)).toEqual([]);
+    expect(middlesOf(m, W4, big(0)).filter((c) => c.added)).toEqual([]);
+  });
+});

@@ -33,6 +33,12 @@ export interface BigAura {
    * miss (owner, 2026-12-07: a dead stretch with no flames by them). 0: none.
    */
   cover?: number;
+  /**
+   * His far ends — his fists, his feet — get a middle each: in each middle's
+   * share of him, the px farthest from it, where farther than this, a middle
+   * of its own (owner, 2026-12-07). 0: none.
+   */
+  tips?: number;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -56,7 +62,8 @@ export function flameAt(big: BigAura, a: number, phase: number, seed: number, up
     const signed = round > Math.PI ? round - 2 * Math.PI : round;
     const lifted = signed * (1 - (big.flames.upward ?? 0));
     const at = lifted < 0 ? lifted + 2 * Math.PI : lifted;
-    if (upOnly && Math.cos(at) < 0) continue;
+    // up only: within 60° of straight up — sideways from a middle by the floor ran along it
+    if (upOnly && Math.cos(at) < 0.5) continue;
     const tall = big.flames.tall * (0.5 + roll(phase, k, seed + 7));
     let off = Math.abs(a - at) % (2 * Math.PI);
     if (off > Math.PI) off = 2 * Math.PI - off;
@@ -106,11 +113,11 @@ export function centresOf(mask: Uint8Array, W: number, k: number): [number, numb
 export function middlesOf(mask: Uint8Array, W: number, big: BigAura): { at: [number, number]; added: boolean }[] {
   const out = centresOf(mask, W, big.centres ?? 1).map((at) => ({ at, added: false }));
   const cover = big.cover ?? 0;
-  if (cover <= 0 || out.length === 0) return out;
+  if (out.length === 0) return out;
   const px: [number, number][] = [];
   for (let i = 0; i < mask.length; i++) if (mask[i]) px.push([(i % W) + 0.5, Math.floor(i / W) + 0.5]);
   const near = (p: [number, number]) => Math.min(...out.map(({ at }) => Math.hypot(p[0] - at[0], p[1] - at[1])));
-  for (let added = 0; added < 12; added++) {
+  for (let added = 0; added < 12 && cover > 0; added++) {
     let far = px[0], d = -1;
     for (const p of px) {
       const n = near(p);
@@ -120,7 +127,21 @@ export function middlesOf(mask: Uint8Array, W: number, big: BigAura): { at: [num
     const round = px.filter((p) => Math.hypot(p[0] - far[0], p[1] - far[1]) <= cover / 2);
     out.push({ at: [round.reduce((s, p) => s + p[0], 0) / round.length, round.reduce((s, p) => s + p[1], 0) / round.length], added: true });
   }
-  return out;
+  return withTips(px, out, big.tips ?? 0);
+}
+
+/** `middles` and one at each far end of his px: in each middle's share of them, the farthest, where farther than `tips` — moved a third of the way in. */
+function withTips(px: [number, number][], middles: { at: [number, number]; added: boolean }[], tips: number): { at: [number, number]; added: boolean }[] {
+  if (tips <= 0) return middles;
+  const ends = middles.map(() => ({ p: null as [number, number] | null, d: tips }));
+  for (const p of px) {
+    let c = 0;
+    for (let j = 1; j < middles.length; j++) if (Math.hypot(p[0] - middles[j].at[0], p[1] - middles[j].at[1]) < Math.hypot(p[0] - middles[c].at[0], p[1] - middles[c].at[1])) c = j;
+    const d = Math.hypot(p[0] - middles[c].at[0], p[1] - middles[c].at[1]);
+    if (d > ends[c].d) ends[c] = { p, d };
+  }
+  const added = ends.flatMap(({ p }, c) => (p ? [{ at: [p[0] + (middles[c].at[0] - p[0]) / 3, p[1] + (middles[c].at[1] - p[1]) / 3] as [number, number], added: true }] : []));
+  return [...middles, ...added];
 }
 
 /** Which of `centres` are low on his shape (`mask`, `W` wide), in its lowest `big.low` — those that send flames up only — where `big.upFromLow` asks. */
