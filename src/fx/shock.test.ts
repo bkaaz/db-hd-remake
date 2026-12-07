@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arcsOf, outOfGaps, ringKeeps } from "./shockPieces";
+import { arcsOf, outOfGaps, ringPiecesPx } from "./shockPieces";
 import { ballAt, ballLast, ballPixels, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
@@ -160,24 +160,33 @@ describe("outOfGaps", () => {
 describe("ring pieces", () => {
   const pieces = { count: 5, gaps: 0.3, taper: 20, seed: 3 };
   const look = { pieces } as unknown as ShockLook;
+  const at = (deg: number, r: number): string => `${Math.round(r * Math.sin((deg * Math.PI) / 180))},${Math.round(-r * Math.cos((deg * Math.PI) / 180))}`;
 
   it("are arcs of rolled lengths, together 1 − gaps of the round", () => {
     const arcs = arcsOf(pieces);
     expect(arcs).toHaveLength(5);
-    expect(arcs.reduce((s, [a, b]) => s + (b - a), 0)).toBeCloseTo(360 * 0.7);
-    expect(new Set(arcs.map(([a, b]) => Math.round(b - a))).size).toBeGreaterThan(1);
+    expect(arcs.reduce((s, a) => s + (a.to - a.from), 0)).toBeCloseTo(360 * 0.7);
+    expect(new Set(arcs.map((a) => Math.round(a.to - a.from))).size).toBeGreaterThan(1);
   });
 
   it("keep the whole thickness inside an arc, thin out toward its end, none between", () => {
-    const [from, to] = arcsOf(pieces)[0];
-    const at = (deg: number, r: number): [number, number] => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
-    const mid = (from + to) / 2;
-    // its middle: deep px kept
-    expect(ringKeeps(look, ...at(mid, 16), 4, 6)).toBe(true);
+    const { from, to } = arcsOf(pieces)[0];
+    const px = new Set(ringPiecesPx(look, 20, 6, ringPixels).map(([x, y]) => `${x},${y}`));
+    expect(px.has(at((from + to) / 2, 15.5))).toBe(true);
     // 12 degrees from its end, 0.6 of its thickness left: the outside kept, not the deep px
-    expect(ringKeeps(look, ...at(from + 12, 16), 4, 6)).toBe(false);
-    expect(ringKeeps(look, ...at(from + 12, 19.5), 0.5, 6)).toBe(true);
-    // just past its end
-    expect(ringKeeps(look, ...at(from - 2, 19.5), 0.5, 6)).toBe(false);
+    expect(px.has(at(from + 12, 15.5))).toBe(false);
+    expect(px.has(at(from + 12, 19.5))).toBe(true);
+    // well past its end, in the gap before it
+    expect(px.has(at(from - 6, 18))).toBe(false);
+  });
+
+  it("lay extra arcs nearer him or farther off than the ring", () => {
+    const extra = { ...pieces, extra: { count: 6, apart: 10 } };
+    const offs = arcsOf(extra).slice(5).map((a) => a.off);
+    expect(offs).toHaveLength(6);
+    expect(offs.every((o) => Math.abs(o) >= 3.5 && Math.abs(o) <= 10)).toBe(true);
+    const radii = ringPiecesPx({ pieces: extra } as unknown as ShockLook, 20, 2, ringPixels).map(([x, y]) => Math.hypot(x, y));
+    expect(Math.max(...radii)).toBeGreaterThan(22);
+    expect(Math.min(...radii)).toBeLessThan(17);
   });
 });

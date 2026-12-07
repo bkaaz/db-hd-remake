@@ -1,5 +1,5 @@
 import { DITHER_LEVELS, ditherKeeps } from "./dither";
-import { ringKeeps, type Pieces } from "./shockPieces";
+import { ringPiecesPx, type Pieces } from "./shockPieces";
 /**
  * The combo break's look, kept small (owner, 2026-12-06): a white ball fitted
  * round the drawing he bursts in and centred on it (`combat/burst.ts`),
@@ -150,8 +150,7 @@ export function ballPixels(look: ShockLook, frame: number, start: number, reach:
   const ball = ballAt(look, at, start, reach, released);
   if (!ball) return [];
   const hole = Math.min(ball.radius, holeAt(look, at, start, reach, released));
-  const width = hole > 0 ? ball.radius - hole : ball.radius + 1;
-  const px = ringPixels(ball.radius, width).filter(([x, y]) => ringKeeps(look, x, y, ball.radius - Math.hypot(x, y), width));
+  const px = ringPiecesPx(look, ball.radius, hole > 0 ? ball.radius - hole : ball.radius + 1, ringPixels);
   if (!look.pixel?.dither || ball.shown >= 1) return px;
   const level = Math.round(ball.shown * DITHER_LEVELS);
   return px.filter(([x, y]) => ditherKeeps(level, x, y));

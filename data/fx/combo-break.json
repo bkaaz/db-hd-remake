@@ -37,6 +37,10 @@
     "count": 6,
     "gaps": 0.3,
     "taper": 20,
-    "seed": 4
+    "seed": 4,
+    "extra": {
+      "count": 4,
+      "apart": 10
+    }
   }
 }
