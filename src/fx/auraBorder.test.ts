@@ -20,6 +20,15 @@ describe("borderOf", () => {
     expect(at(borderOf(body, W, H, 0, border({}))).has("6,6")).toBe(true);
   });
 
+  it("lays a second band of its own colour round the first", () => {
+    const px = borderOf(body, W, H, 0, { ...border({ width: 2 }), outer: { width: 1, colour: "#ffff00" } });
+    const at = (x: number, y: number) => px.find((p) => p.x === x && p.y === y)?.colour;
+    expect(at(3, 6)).toBe("#ffffff");
+    expect(at(2, 6)).toBe("#ffffff");
+    expect(at(1, 6)).toBe("#ffff00");
+    expect(at(0, 6)).toBeUndefined();
+  });
+
   it("is nothing when off", () => {
     expect(borderOf(body, W, H, 0, border({ on: false }))).toEqual([]);
   });

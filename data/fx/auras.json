@@ -472,6 +472,46 @@
         "frames": 6,
         "alpha": 0.3
       }
+    },
+    "goku-border-vegetto": {
+      "colours": [
+        "#f8f8f8",
+        "#f8e058"
+      ],
+      "smooth": 0,
+      "licks": {
+        "density": 0,
+        "low": 0,
+        "high": 0,
+        "up": 0
+      },
+      "phases": 1,
+      "every": 1,
+      "swap": false,
+      "seed": 1,
+      "ignore": [
+        "#6040a8"
+      ],
+      "border": {
+        "on": true,
+        "width": 2,
+        "colour": "#f8f8f8",
+        "round": 2,
+        "outer": {
+          "width": 1,
+          "colour": "#f8e058"
+        }
+      },
+      "sweep": {
+        "every": 67,
+        "tall": 6,
+        "soft": 5,
+        "alpha": 0.3
+      },
+      "flash": {
+        "every": 58,
+        "frames": 5
+      }
     }
   }
 }

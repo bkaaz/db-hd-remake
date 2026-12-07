@@ -223,6 +223,8 @@ const BORDER: Group[] = [
       { path: "border.width", label: "px wide", min: 0, max: 8 },
       { path: "border.colour", label: "colour", colour: true },
       { path: "border.round", label: "rounds over his notches px", min: 0, max: 6 },
+      { path: "border.outer.width", label: "a second band outside, px", min: 0, max: 6 },
+      { path: "border.outer.colour", label: "its colour", colour: true },
     ],
   },
   MOTION,
