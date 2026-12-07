@@ -2551,7 +2551,9 @@ export class Entity {
     const flip = this.heldFlipped ? -1 : 1;
     this.sprite.scale.set(flip * this.facing * this.scale * this.size, flip * this.scale * this.size);
     this.renderShadow();
-    this.aura.show(this.sm?.def.aura, this.def, this.heldDrawing ?? this.frameId, this.sprite);
+    // the aura round every drawing his animation plays, so it does not jump as they change
+    const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
+    this.aura.show(this.sm?.def.aura, this.def, drawings, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();

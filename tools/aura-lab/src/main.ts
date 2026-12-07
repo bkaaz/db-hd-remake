@@ -1,8 +1,9 @@
 /**
- * The Aura lab: one fighter's drawing, enlarged, with the aura worked out
- * from it (`src/fx/aura.ts`) drawn behind him, going through its phases; a
- * style of `data/fx/auras.json` set by the controls and saved back. The
- * picks are kept in the address.
+ * The Aura lab: one fighter's drawing — or an animation of his played whole,
+ * as the game plays it — enlarged, with the aura worked out round them
+ * (`src/fx/aura.ts`, `auraUnion.ts`) drawn behind him, going through its
+ * phases; a style of `data/fx/auras.json` set by the controls and saved
+ * back. The picks are kept in the address.
  */
 
 import { toCanvas } from "../../../src/cartridge/canvas";
@@ -10,11 +11,13 @@ import { cartridge } from "../../../src/cartridge/romFile";
 import { drawFighter } from "../../../src/cartridge/romSheets";
 import { dataDirs, readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
-import { auraCentres, auraOf, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
+import { auraCentres, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
+import { auraOfAll, laidOver } from "../../../src/fx/auraUnion";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
 import { buildPanel, type Group, type Look } from "../../fx-lab/src/controls";
 import { groupsFor } from "./groups";
+import { markMiddles } from "./marks";
 
 const FILE = "/data/fx/auras.json";
 const SAID = "aura-lab.said";
@@ -22,13 +25,19 @@ const FOLDED = "aura-lab.folded";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const value = (id: string) => $<HTMLSelectElement>(id).value;
 const params = new URLSearchParams(location.search);
+const ONE = "— one drawing —";
 
 let styles: Record<string, AuraStyle> = {};
 let sheet: { canvas: HTMLCanvasElement; pixels: Rgba; frames: Record<string, FrameDef> } | null = null;
 let frame = 0;
 let playing = true;
-/** The aura of each phase for the drawing and style shown, worked out once. */
+/** His animations: the drawings each plays and for how many frames. */
+let anims: Record<string, { steps: { frame: string; dur: number }[] }> = {};
+/** What is played: the drawing picked alone, or the animation's steps. */
+let steps: { frame: string; dur: number }[] = [];
+/** The aura of each phase round all the drawings played, worked out once, and their pivot in it. */
 let phases: AuraPx[][] = [];
+let pivot: [number, number] = [0, 0];
 /** The middles the aura goes out from, shown on him. */
 let centres: { at: [number, number]; upOnly: boolean; added: boolean }[] = [];
 
@@ -38,7 +47,7 @@ function options(id: string, list: string[], fallback: string): void {
 }
 
 function remember(): void {
-  const p = new URLSearchParams(["fighter", "drawing", "style", "zoom"].map((id) => [id, value(id)]));
+  const p = new URLSearchParams(["fighter", "drawing", "anim", "style", "zoom"].map((id) => [id, value(id)]));
   history.replaceState(null, "", `?${p}`);
 }
 
@@ -46,14 +55,26 @@ const style = (): AuraStyle => styles[value("style")];
 /** The sections for the style picked, by its mode. */
 const groups = (): Group[] => groupsFor(style());
 
-/** Every phase's aura for the drawing picked, again. */
+/** Every phase's aura for what is played, again: round all its drawings laid at their pivots, as in the game. */
 function work(): void {
-  const f = sheet?.frames[value("drawing")];
+  const anim = anims[value("anim")];
+  steps = anim ? anim.steps.filter((st) => sheet?.frames[st.frame]) : [{ frame: value("drawing"), dur: 1 }];
   const s = style();
-  if (!sheet || !f || !s) return void (phases = []);
-  const drawn = shapeOf(sheet.pixels, f, s);
-  phases = Array.from({ length: Math.max(1, s.phases) }, (_, p) => auraOf(drawn, f.w, f.h, s, p));
-  centres = auraCentres(drawn, f.w, f.h, s);
+  const cuts = [...new Set(steps.map((st) => st.frame))].map((id) => sheet?.frames[id]).filter((f): f is FrameDef => !!f);
+  if (!sheet || cuts.length === 0 || !s) return void (phases = []);
+  const drawings = cuts.map((f) => ({ drawn: shapeOf(sheet!.pixels, f, s), w: f.w, h: f.h, anchor: f.anchor }));
+  phases = Array.from({ length: Math.max(1, s.phases) }, (_, p) => auraOfAll(drawings, s, p).px);
+  const all = laidOver(drawings);
+  pivot = all.anchor;
+  centres = auraCentres(all.drawn, all.w, all.h, s);
+}
+
+/** The step showing `at` frames on, the animation going round. */
+function stepAt(at: number): { frame: string; dur: number } | undefined {
+  const total = steps.reduce((sum, st) => sum + Math.max(1, st.dur), 0);
+  let t = at % Math.max(1, total);
+  for (const st of steps) if ((t -= Math.max(1, st.dur)) < 0) return st;
+  return steps[0];
 }
 
 /** Worked out again at the next screen frame, once however many inputs a dragged slider sends before it. */
@@ -74,6 +95,8 @@ async function loadFighter(): Promise<void> {
   sheet = drawn && { canvas: toCanvas(drawn.sheet), pixels: drawn.sheet, frames: drawn.frames };
   const ids = Object.keys(sheet?.frames ?? {}).filter((id) => !id.startsWith("shadow"));
   options("drawing", ids, ids.includes("18_core") ? "18_core" : (ids[0] ?? ""));
+  anims = (await readData<typeof anims>(`entities/${name}/animations.json`)) ?? {};
+  options("anim", [ONE, ...Object.keys(anims)], ONE);
 }
 
 async function loadStyles(): Promise<void> {
@@ -84,13 +107,13 @@ async function loadStyles(): Promise<void> {
 }
 
 function render(): void {
-  const f = sheet?.frames[value("drawing")];
+  const f = sheet?.frames[stepAt(frame)?.frame ?? ""];
   const zoom = Number(value("zoom")) || 4;
   const canvas = $<HTMLCanvasElement>("screen");
   // the picture cut to him and every phase of his aura, a few px round: nothing to scroll down to
   const all = phases.flat();
   const left = Math.min(0, ...all.map((a) => a.x)) - 4, top = Math.min(0, ...all.map((a) => a.y)) - 4;
-  const right = Math.max(f?.w ?? 64, ...all.map((a) => a.x + 1)) + 4, bottom = Math.max(f?.h ?? 64, ...all.map((a) => a.y + 1)) + 4;
+  const right = Math.max(64, ...all.map((a) => a.x + 1)) + 4, bottom = Math.max(64, ...all.map((a) => a.y + 1)) + 4;
   const [padX, padY] = [-left, -top];
   canvas.width = (right - left) * zoom;
   canvas.height = (bottom - top) * zoom;
@@ -105,24 +128,10 @@ function render(): void {
     ctx.fillStyle = a.colour;
     ctx.fillRect((a.x + padX) * zoom, (a.y + padY) * zoom, zoom, zoom);
   }
-  ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, padX * zoom, padY * zoom, f.w * zoom, f.h * zoom);
-  // the middles, marked over him: a dark disc each, to be seen on his px, ringed in its kind's colour
-  for (const { at: [cx, cy], upOnly, added } of centres) {
-    // up only, near his feet: cyan; added for a thin part or a far end of him: orange
-    const colour = upOnly ? "#00e0ff" : added ? "#ff9000" : "#ff00ff";
-    const x = (cx + padX) * zoom, y = (cy + padY) * zoom;
-    ctx.beginPath();
-    ctx.arc(x, y, 7, 0, 2 * Math.PI);
-    ctx.fillStyle = "rgba(10, 10, 20, 0.75)";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = colour;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(x, y, 2, 0, 2 * Math.PI);
-    ctx.fillStyle = colour;
-    ctx.fill();
-  }
+  // the drawing shown, its pivot on theirs
+  const [bx, by] = [padX + pivot[0] - f.anchor[0], padY + pivot[1] - f.anchor[1]];
+  ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, bx * zoom, by * zoom, f.w * zoom, f.h * zoom);
+  markMiddles(ctx, centres, padX, padY, zoom);
   $("phase").textContent = `phase ${p + 1} / ${phases.length}`;
 }
 
@@ -133,7 +142,7 @@ async function start(): Promise<void> {
   await Promise.all([loadFighter(), loadStyles()]);
   work();
   $("fighter").addEventListener("change", () => void loadFighter().then(() => (work(), remember())));
-  for (const id of ["drawing", "style"]) $(id).addEventListener("change", () => {
+  for (const id of ["drawing", "anim", "style"]) $(id).addEventListener("change", () => {
     if (id === "style") buildPanel($("controls"), groups(), style() as unknown as Look, later, FOLDED);
     work();
     remember();
