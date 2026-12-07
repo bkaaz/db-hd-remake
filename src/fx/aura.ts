@@ -56,7 +56,7 @@ export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor
 export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle, phase: number): AuraPx[] {
   const L = style.colours.length;
   const big = style.big;
-  const pad = big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0)) + 2 : L + style.licks.high + 1;
+  const pad = big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0, big.column ? 80 + big.column.crown + big.column.teeth : 0)) + 2 : L + style.licks.high + 1;
   // the drawing in a frame with room round it for the aura
   const W = w + 2 * pad, H = h + 2 * pad;
   const body = new Uint8Array(W * H);

@@ -91,7 +91,7 @@ const CANDLE: Group[] = [
 /** A fuzz's controls: its fraying cloud and specks, Gotenks's charge. */
 const FUZZ: Group[] = [
   BIG[0],
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.tips", label: "a middle at his far ends past px (0: off)", min: 0, max: 40 }] },
   {
     title: "fuzz",
     controls: [
@@ -104,8 +104,29 @@ const FUZZ: Group[] = [
   },
   GROUPS[2],
 ];
-/** The controls for the style picked: fuzz, candle, big or small. */
-const groups = (): Group[] => (style()?.big?.fuzz ? FUZZ : style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
+/** A column's controls: Goku's own charge. */
+const COLUMN: Group[] = [
+  { title: "colours", controls: [...BIG[0].controls, { path: "colours.2", label: "streaks", colour: true }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.tips", label: "a middle at his far ends past px (0: off)", min: 0, max: 40 }] },
+  {
+    title: "column",
+    controls: [
+      { path: "big.column.rise", label: "narrows going up (less: taller)", min: 0.1, max: 2, step: 0.05 },
+      { path: "big.column.fall", label: "narrows going down to his feet", min: 0.1, max: 4, step: 0.05 },
+      { path: "big.column.teeth", label: "side teeth deep px", min: 0, max: 12 },
+      { path: "big.column.period", label: "side teeth every px", min: 2, max: 20 },
+      { path: "big.column.crown", label: "crown spikes tall px", min: 0, max: 40 },
+      { path: "big.column.spikes", label: "crown spikes", min: 1, max: 12 },
+      { path: "big.column.streaks", label: "streaks inside", min: 0, max: 1, step: 0.05 },
+      { path: "big.column.streakLen", label: "streaks broken every px", min: 1, max: 30 },
+      { path: "big.column.legs", label: "his lowest share only outlined (legs)", min: 0, max: 0.8, step: 0.05 },
+      { path: "big.column.hug", label: "outline round him px", min: 0, max: 10 },
+    ],
+  },
+  GROUPS[2],
+];
+/** The controls for the style picked: column, fuzz, candle, big or small. */
+const groups = (): Group[] => (style()?.big?.column ? COLUMN : style()?.big?.fuzz ? FUZZ : style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
 
 /** Every phase's aura for the drawing picked, again. */
 function work(): void {

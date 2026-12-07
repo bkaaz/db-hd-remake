@@ -2,8 +2,9 @@
  * The fuzz aura, after Gotenks's ki charge (owner, 2026-12-07): no flames, a
  * cloud close round him whose edge frays — humps a few px across and a fine
  * fringe over them, somewhere else each phase — and stray specks floating
- * off it. A mode of the big aura (`auraBig.ts`): its spread, rounding and rim
- * are the big aura's. Pure.
+ * off it. Its fray runs round the middle nearest each px, so its fringe
+ * points out from each part of him. A mode of the big aura (`auraBig.ts`):
+ * its middles, spread, rounding and rim are the big aura's. Pure.
  */
 
 /** How far the edge stands out past the spread (`out` px at most), how wide its humps are (`grain` px), how much of it is fine fringe (`rough`, 0–1); how many specks float off it (`specks`, a share of the px in reach) and how far (`reach` px). */
@@ -35,10 +36,11 @@ export function humps(x: number, y: number, grain: number, seed: number): number
   return top + (bottom - top) * fy;
 }
 
-/** How far past the spread px `x`, `y` may lie and still be the cloud, in phase `phase`. */
-export function fuzzAt(fuzz: Fuzz, x: number, y: number, phase: number, seed: number): number {
-  const coarse = humps(x, y, Math.max(1, fuzz.grain), seed + 31 * phase);
-  const fine = roll(x, y, seed + 977 * (phase + 1));
+/** How far past the spread a px may lie and still be the cloud, at angle `a` (radians) round its nearest middle, in phase `phase`: humps along the round, fine rays out. */
+export function fuzzAt(fuzz: Fuzz, a: number, phase: number, seed: number): number {
+  // a radian of the round as long as 30 px
+  const coarse = humps(a * 30, 0, Math.max(1, fuzz.grain), seed + 31 * phase);
+  const fine = roll(Math.floor(a * 40), phase, seed + 977);
   return fuzz.out * ((1 - fuzz.rough) * coarse + fuzz.rough * fine);
 }
 

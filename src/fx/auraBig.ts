@@ -7,6 +7,7 @@
 
 import { distanceTo, grown } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
+import { columnField, inStreak, type Column } from "./auraColumn";
 import { fuzzAt, speckAt, type Fuzz } from "./auraFuzz";
 import type { AuraPx } from "./aura";
 
@@ -45,6 +46,8 @@ export interface BigAura {
   candle?: Candle;
   /** A fraying cloud instead of flames, its specks floating off it, as Gotenks's charge (`auraFuzz.ts`). */
   fuzz?: Fuzz;
+  /** One column behind him, a crown of spikes on it and streaks up inside, as Goku's own charge (`auraColumn.ts`). */
+  column?: Column;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -170,8 +173,8 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   const upOnly = lowCentres(shape, W, centres, big);
   // the field: px no farther from his shape than the spread and the flame at their angle from the middle nearest them, each middle its own flames
   const far = distanceTo(shape, W, H);
-  const field = new Uint8Array(W * H);
-  for (let y = 0; y < H; y++) {
+  const field = big.column ? columnField(shape, W, H, big.column, big.spread, centres, phase, seed) : new Uint8Array(W * H);
+  for (let y = 0; y < H && !big.column; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       let c = 0;
@@ -180,7 +183,8 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
       const spread = upOnly[c] ? (big.lowSpread ?? big.spread) : big.spread;
       if (far[i] <= spread) field[i] = 1;
       else if (big.fuzz) {
-        if (far[i] <= spread + fuzzAt(big.fuzz, x, y, phase, seed)) field[i] = 1;
+        const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
+        if (far[i] <= spread + fuzzAt(big.fuzz, a + Math.PI, phase, seed + 101 * c)) field[i] = 1;
       } else if (!big.candle) {
         const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
         if (far[i] <= spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
@@ -193,7 +197,8 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   const out: AuraPx[] = [];
   for (let i = 0; i < W * H; i++) {
     if (!field[i] || body[i]) continue;
-    out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
+    const streak = big.column && inner[i] && inStreak(big.column, i % W, Math.floor(i / W), phase, seed);
+    out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: streak ? (colours[2] ?? colours[1] ?? colours[0]) : inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
   }
   // specks floating off the cloud, in the rim's colour
   if (big.fuzz) {

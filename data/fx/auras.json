@@ -116,12 +116,12 @@
         "up": 0.8
       },
       "phases": 4,
-      "every": 4,
+      "every": 5,
       "swap": false,
-      "seed": 7,
+      "seed": 34,
       "big": {
-        "spread": 6,
-        "round": 6,
+        "spread": 4,
+        "round": 3,
         "flames": {
           "count": 0,
           "tall": 0,
@@ -131,11 +131,56 @@
         "rim": 1,
         "centres": 1,
         "fuzz": {
-          "out": 5,
-          "grain": 4,
+          "out": 4,
+          "grain": 5,
           "rough": 0.5,
-          "specks": 0.01,
-          "reach": 3
+          "specks": 0.02,
+          "reach": 4
+        }
+      },
+      "ignore": [
+        "#6040a8"
+      ]
+    },
+    "goku-ssj-column": {
+      "colours": [
+        "#ffffff",
+        "#f8e058",
+        "#f8f0a0"
+      ],
+      "smooth": 3,
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
+      "phases": 3,
+      "every": 4,
+      "swap": false,
+      "seed": 11,
+      "big": {
+        "spread": 7,
+        "round": 0,
+        "flames": {
+          "count": 0,
+          "tall": 0,
+          "wide": 0.1,
+          "rise": 0
+        },
+        "rim": 2,
+        "centres": 1,
+        "column": {
+          "rise": 0.5,
+          "fall": 0.45,
+          "teeth": 6,
+          "period": 9,
+          "crown": 14,
+          "spikes": 4,
+          "streaks": 0.35,
+          "streakLen": 8,
+          "legs": 0.3,
+          "hug": 2
         }
       },
       "ignore": [

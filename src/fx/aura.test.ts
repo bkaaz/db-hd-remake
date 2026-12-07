@@ -3,6 +3,7 @@ import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura"
 import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
 import { humps } from "./auraFuzz";
+import { columnField, columnSpans } from "./auraColumn";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -240,5 +241,65 @@ describe("auraOf, fuzz", () => {
 describe("humps", () => {
   it("is smooth: neighbours a px apart differ little, a lattice apart may differ much", () => {
     for (let x = 0; x < 20; x++) expect(Math.abs(humps(x + 0.1, 3, 8, 1) - humps(x, 3, 8, 1))).toBeLessThan(0.1);
+  });
+});
+
+describe("columnSpans", () => {
+  // a head 2 wide on rows 2..3, fists 10 wide on row 6, feet 4 wide on row 9
+  const W5 = 20, H5 = 12, m = new Uint8Array(W5 * H5);
+  for (const [y, l, r] of [[2, 9, 10], [3, 9, 10], [6, 5, 14], [9, 8, 11]]) for (let x = l; x <= r; x++) m[y * W5 + x] = 1;
+  const col = { rise: 1, fall: 3, teeth: 0, period: 4, crown: 0, spikes: 1, streaks: 0, streakLen: 4 };
+  const spans = columnSpans(m, W5, H5, col, 0);
+
+  it("narrows by `rise` a px up from his widest, to a tip above his head", () => {
+    expect(spans[6]).toEqual([5, 14]);
+    expect(spans[4]).toEqual([7, 12]);
+    expect(spans[2]).toEqual([9, 10]);
+    expect(spans[1][0]).toBeGreaterThan(spans[1][1]);
+  });
+
+  it("is not widened by his legs: it closes in above them", () => {
+    const legs = columnSpans(m, W5, H5, { ...col, legs: 0.4 }, 0);
+    expect(legs[9][0]).toBeGreaterThan(legs[9][1]);
+    expect(legs[6]).toEqual([5, 14]);
+  });
+
+  it("closes in to his feet by `fall` a px down", () => {
+    expect(spans[7]).toEqual([8, 11]);
+    expect(spans[9]).toEqual([8, 11]);
+    expect(spans[11][0]).toBeGreaterThan(spans[11][1]);
+  });
+});
+
+describe("auraOf, column", () => {
+  const column = (crown: number, streaks: number): AuraStyle => ({ ...style, colours: ["#ffffff", "#ffff00", "#00ff00"], swap: false, big: { spread: 2, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, centres: 1, column: { rise: 1.5, fall: 2, teeth: 2, period: 4, crown, spikes: 3, streaks, streakLen: 4 } } });
+
+  it("rises over his head, the more with a crown", () => {
+    const top = (s: AuraStyle) => Math.min(...auraOf(drawn, W, H, s, 0).map((p) => p.y));
+    expect(top(column(0, 0))).toBeLessThan(8);
+    expect(top(column(8, 0))).toBeLessThan(top(column(0, 0)));
+  });
+
+  it("runs streaks up inside it, none without them", () => {
+    expect(auraOf(drawn, W, H, column(4, 0), 0).some((p) => p.colour === "#00ff00")).toBe(false);
+    expect(auraOf(drawn, W, H, column(4, 1), 0).some((p) => p.colour === "#00ff00")).toBe(true);
+  });
+});
+
+describe("columnField, a column for each middle", () => {
+  // his body 8 wide and a fist far off to his right
+  const W6 = 40, H6 = 40, m = new Uint8Array(W6 * H6);
+  for (let y = 10; y <= 30; y++) for (let x = 5; x <= 12; x++) m[y * W6 + x] = 1;
+  for (let y = 20; y <= 22; y++) for (let x = 28; x <= 31; x++) m[y * W6 + x] = 1;
+  const col = { rise: 0.5, fall: 3, teeth: 0, period: 4, crown: 0, spikes: 1, streaks: 0, streakLen: 4 };
+
+  it("with one middle, one column bridging his body and his fist", () => {
+    expect(columnField(m, W6, H6, col, 0, [[8.5, 20]], 0, 1)[15 * W6 + 20]).toBe(1);
+  });
+
+  it("with a middle in his fist, its own column rising from it, and none between", () => {
+    const field = columnField(m, W6, H6, col, 0, [[8.5, 20], [29.5, 21]], 0, 1);
+    expect(field[15 * W6 + 20]).toBe(0);
+    expect(field[19 * W6 + 29]).toBe(1);
   });
 });
