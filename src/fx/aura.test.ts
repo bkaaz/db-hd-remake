@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
 import { centresOf, middlesOf } from "./auraBig";
+import { inTear } from "./auraCandle";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -178,5 +179,40 @@ describe("middlesOf, far ends", () => {
   it("gives none where no end is farther than `tips`, nor without it", () => {
     expect(middlesOf(m, W4, big(20)).filter((c) => c.added)).toEqual([]);
     expect(middlesOf(m, W4, big(0)).filter((c) => c.added)).toEqual([]);
+  });
+});
+
+describe("inTear", () => {
+  it("is round below its middle and drawn to a point above", () => {
+    expect(inTear(4, -4 + 1, 5, 20, 1, 0)).toBe(true);
+    expect(inTear(5, -4, 5, 20, 1, 0)).toBe(false);
+    expect(inTear(4, 2, 5, 20, 1, 0)).toBe(true);
+    expect(inTear(4, 15, 5, 20, 1, 0)).toBe(false);
+    expect(inTear(0, 19, 5, 20, 1, 0)).toBe(true);
+    expect(inTear(0, 21, 5, 20, 1, 0)).toBe(false);
+  });
+
+  it("sways its tip aside, not its foot", () => {
+    expect(inTear(3, 18, 5, 20, 1, 3)).toBe(true);
+    expect(inTear(-3, 18, 5, 20, 1, 3)).toBe(false);
+    expect(inTear(4, -2, 5, 20, 1, 3)).toBe(true);
+  });
+});
+
+describe("auraOf, candle", () => {
+  const candle: AuraStyle = { ...style, swap: false, big: { spread: 2, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, centres: 3, candle: { width: 6, tall: 20, curve: 1.5, sway: 2 } } };
+  const aura = auraOf(drawn, W, H, candle, 0);
+
+  it("is one flame pointing up: far above his head, close by his sides and feet", () => {
+    const top = Math.min(...aura.map((p) => p.y)), bottom = Math.max(...aura.map((p) => p.y));
+    expect(8 - top).toBeGreaterThan(10);
+    expect(bottom - 27).toBeLessThanOrEqual(2 + 6);
+    // narrower towards its tip than at his body
+    const across = (y: number) => aura.filter((p) => p.y === y).length;
+    expect(across(top + 2)).toBeLessThan(across(14));
+  });
+
+  it("is a tall flame or a short one from one phase to the next", () => {
+    expect(at(auraOf(drawn, W, H, candle, 1))).not.toEqual(at(aura));
   });
 });

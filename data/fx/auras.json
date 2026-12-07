@@ -57,6 +57,51 @@
       "ignore": [
         "#6040a8"
       ]
+    },
+    "goku-ssj-candle": {
+      "colours": [
+        "#ffffff",
+        "#f8e058"
+      ],
+      "smooth": 3,
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
+      "phases": 3,
+      "every": 4,
+      "swap": false,
+      "seed": 5,
+      "big": {
+        "spread": 3,
+        "round": 4,
+        "flames": {
+          "count": 18,
+          "tall": 6,
+          "wide": 0.06,
+          "rise": 1.2,
+          "upward": 0.3
+        },
+        "rim": 2,
+        "centres": 5,
+        "upFromLow": false,
+        "low": 0.35,
+        "lowSpread": 2,
+        "cover": 18,
+        "tips": 14,
+        "candle": {
+          "width": 10,
+          "tall": 30,
+          "curve": 1.6,
+          "sway": 3,
+          "whole": 0.9
+        }
+      },
+      "ignore": [
+        "#6040a8"
+      ]
     }
   }
 }

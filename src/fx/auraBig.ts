@@ -6,6 +6,7 @@
  */
 
 import { distanceTo, grown } from "../sprites/mask";
+import { candleInto, type Candle } from "./auraCandle";
 import type { AuraPx } from "./aura";
 
 export interface BigAura {
@@ -39,6 +40,8 @@ export interface BigAura {
    * of its own (owner, 2026-12-07). 0: none.
    */
   tips?: number;
+  /** A candle instead of flames round its edge: a tear from each middle, all one flame pointing up (`auraCandle.ts`). */
+  candle?: Candle;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -173,12 +176,13 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
       // the field stands off him less by his feet
       const spread = upOnly[c] ? (big.lowSpread ?? big.spread) : big.spread;
       if (far[i] <= spread) field[i] = 1;
-      else {
+      else if (!big.candle) {
         const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
         if (far[i] <= spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
       }
     }
   }
+  if (big.candle) candleInto(field, shape, W, H, centres, big.candle, phase, seed);
   // its rim: the field's px within `rim` of its outside
   const inner = big.rim > 0 ? grown(field, W, H, big.rim, 0) : field;
   const out: AuraPx[] = [];

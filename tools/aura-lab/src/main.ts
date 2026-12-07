@@ -72,8 +72,24 @@ function remember(): void {
 }
 
 const style = (): AuraStyle => styles[value("style")];
-/** The controls for the style picked: big or small. */
-const groups = (): Group[] => (style()?.big ? BIG : GROUPS);
+/** A candle's controls: its tears in place of the flames round the field. */
+const CANDLE: Group[] = [
+  BIG[0],
+  BIG[1],
+  {
+    title: "candle",
+    controls: [
+      { path: "big.candle.width", label: "flames wide below px", min: 1, max: 24 },
+      { path: "big.candle.tall", label: "how tall px", min: 0, max: 60 },
+      { path: "big.candle.curve", label: "slimmer to their tip", min: 0.3, max: 4, step: 0.1 },
+      { path: "big.candle.sway", label: "tips sway px", min: 0, max: 12 },
+      { path: "big.candle.whole", label: "one big flame round him (0: none)", min: 0, max: 1.5, step: 0.05 },
+    ],
+  },
+  GROUPS[2],
+];
+/** The controls for the style picked: candle, big or small. */
+const groups = (): Group[] => (style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
 
 /** Every phase's aura for the drawing picked, again. */
 function work(): void {
