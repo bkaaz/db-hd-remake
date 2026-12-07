@@ -12,7 +12,8 @@
       "at": 24,
       "frames": 8,
       "spread": 14
-    }
+    },
+    "auraAlso": "goku-border-ball"
   },
   "burst_end": {
     "anim": "m0c_2_core",
@@ -23,6 +24,7 @@
       "at": 24,
       "frames": 8,
       "spread": 14
-    }
+    },
+    "auraAlso": "goku-border-ball"
   }
 }

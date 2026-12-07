@@ -573,6 +573,8 @@ export interface StateDef {
   /** That aura as far as it goes from the start — its ball whole (`fx/aura.ts` wholeStyle) — shown from `auraAfter` frames into it: the combo break's, a white flash of him and then the ball (owner, 2026-12-07). */
   auraWhole?: boolean;
   auraAfter?: number;
+  /** Another aura style drawn too, as it is, between that one and him: the combo break's border in its ball's colour. */
+  auraAlso?: string;
   /** That aura spreading out round its middle and fading at its end (`fx/auraBall.ts` spreadOut): the combo break's ball. */
   auraOut?: { at: number; frames: number; spread: number };
   /** The combo break's ball stays up while he is in this state, as Cell's Energy Field's does (`fx/shock.ts`); it shrinks once he leaves. */

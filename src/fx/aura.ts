@@ -91,10 +91,15 @@ export function grownStyle(style: AuraStyle, grow: { from: number; frames: numbe
   return resized(style, size - sizeOf(style));
 }
 
-/** `style` as far as it goes from the start: its ball whole, else as it is. */
+/**
+ * `style` as far as it goes from the start: its ball whole, reaching just
+ * his farthest px — as the combo break's old ball did (owner, 2026-12-07:
+ * with the px off him of its outline as well it was too big) — else as it is.
+ */
 export function wholeStyle(style: AuraStyle): AuraStyle {
-  const most = style.big?.contour?.ball?.full;
-  return most === undefined ? style : resized(style, most - sizeOf(style));
+  const contour = style.big?.contour;
+  if (!contour?.ball) return style;
+  return { ...style, big: { ...style.big!, contour: { ...contour, size: 1, ball: { from: 0, full: 0 } } } };
 }
 
 /** The phase showing `frame` frames on. */
