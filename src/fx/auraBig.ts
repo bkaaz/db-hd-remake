@@ -7,6 +7,7 @@
 
 import { distanceTo, grown } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
+import { fuzzAt, speckAt, type Fuzz } from "./auraFuzz";
 import type { AuraPx } from "./aura";
 
 export interface BigAura {
@@ -42,6 +43,8 @@ export interface BigAura {
   tips?: number;
   /** A candle instead of flames round its edge: a tear from each middle, all one flame pointing up (`auraCandle.ts`). */
   candle?: Candle;
+  /** A fraying cloud instead of flames, its specks floating off it, as Gotenks's charge (`auraFuzz.ts`). */
+  fuzz?: Fuzz;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -176,7 +179,9 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
       // the field stands off him less by his feet
       const spread = upOnly[c] ? (big.lowSpread ?? big.spread) : big.spread;
       if (far[i] <= spread) field[i] = 1;
-      else if (!big.candle) {
+      else if (big.fuzz) {
+        if (far[i] <= spread + fuzzAt(big.fuzz, x, y, phase, seed)) field[i] = 1;
+      } else if (!big.candle) {
         const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
         if (far[i] <= spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
       }
@@ -189,6 +194,13 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   for (let i = 0; i < W * H; i++) {
     if (!field[i] || body[i]) continue;
     out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
+  }
+  // specks floating off the cloud, in the rim's colour
+  if (big.fuzz) {
+    for (let i = 0; i < W * H; i++) {
+      const [x, y] = [i % W, Math.floor(i / W)];
+      if (!field[i] && speckAt(big.fuzz, big.spread, x, y, far[i], phase, seed)) out.push({ x: x - pad, y: y - pad, colour: colours[1] ?? colours[0] });
+    }
   }
   return out;
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
 import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
+import { humps } from "./auraFuzz";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -214,5 +215,30 @@ describe("auraOf, candle", () => {
 
   it("is a tall flame or a short one from one phase to the next", () => {
     expect(at(auraOf(drawn, W, H, candle, 1))).not.toEqual(at(aura));
+  });
+});
+
+describe("auraOf, fuzz", () => {
+  const fuzz = (out: number, specks: number): AuraStyle => ({ ...style, swap: false, big: { spread: 2, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, centres: 1, fuzz: { out, grain: 3, rough: 0.4, specks, reach: 4 } } });
+
+  it("frays its edge out to `out` past the spread, never farther, and somewhere else each phase", () => {
+    const plain = auraOf(drawn, W, H, fuzz(0, 0), 0).length;
+    const frayed = auraOf(drawn, W, H, fuzz(5, 0), 0);
+    expect(frayed.length).toBeGreaterThan(plain);
+    // the body runs 8..27 down: nothing past 2 + 5 below him
+    expect(Math.max(...frayed.map((p) => p.y))).toBeLessThanOrEqual(27 + 7);
+    expect(at(auraOf(drawn, W, H, fuzz(5, 0), 1))).not.toEqual(at(frayed));
+  });
+
+  it("floats specks off it in the rim's colour, none without `specks`", () => {
+    const without = auraOf(drawn, W, H, fuzz(3, 0), 0);
+    const withSpecks = auraOf(drawn, W, H, fuzz(3, 0.5), 0);
+    expect(withSpecks.length).toBeGreaterThan(without.length);
+  });
+});
+
+describe("humps", () => {
+  it("is smooth: neighbours a px apart differ little, a lattice apart may differ much", () => {
+    for (let x = 0; x < 20; x++) expect(Math.abs(humps(x + 0.1, 3, 8, 1) - humps(x, 3, 8, 1))).toBeLessThan(0.1);
   });
 });

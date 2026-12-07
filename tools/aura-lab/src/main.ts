@@ -88,8 +88,24 @@ const CANDLE: Group[] = [
   },
   GROUPS[2],
 ];
-/** The controls for the style picked: candle, big or small. */
-const groups = (): Group[] => (style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
+/** A fuzz's controls: its fraying cloud and specks, Gotenks's charge. */
+const FUZZ: Group[] = [
+  BIG[0],
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }] },
+  {
+    title: "fuzz",
+    controls: [
+      { path: "big.fuzz.out", label: "edge frays out px", min: 0, max: 16 },
+      { path: "big.fuzz.grain", label: "humps wide px", min: 1, max: 20 },
+      { path: "big.fuzz.rough", label: "fine fringe", min: 0, max: 1, step: 0.05 },
+      { path: "big.fuzz.specks", label: "specks", min: 0, max: 0.3, step: 0.01 },
+      { path: "big.fuzz.reach", label: "specks float out px", min: 0, max: 16 },
+    ],
+  },
+  GROUPS[2],
+];
+/** The controls for the style picked: fuzz, candle, big or small. */
+const groups = (): Group[] => (style()?.big?.fuzz ? FUZZ : style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
 
 /** Every phase's aura for the drawing picked, again. */
 function work(): void {

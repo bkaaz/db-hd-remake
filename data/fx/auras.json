@@ -70,13 +70,13 @@
         "high": 4,
         "up": 0.8
       },
-      "phases": 5,
-      "every": 6,
+      "phases": 6,
+      "every": 4,
       "swap": false,
-      "seed": 21,
+      "seed": 49,
       "big": {
-        "spread": 4,
-        "round": 4,
+        "spread": 6,
+        "round": 2,
         "flames": {
           "count": 18,
           "tall": 6,
@@ -84,19 +84,58 @@
           "rise": 1.2,
           "upward": 0.3
         },
-        "rim": 2,
+        "rim": 3,
         "centres": 4,
         "upFromLow": true,
-        "low": 0.1,
-        "lowSpread": 4,
-        "cover": 14,
-        "tips": 12,
+        "low": 0.2,
+        "lowSpread": 0,
+        "cover": 3,
+        "tips": 21,
         "candle": {
-          "width": 6,
-          "tall": 27,
-          "curve": 1.9,
-          "sway": 11,
-          "whole": 0
+          "width": 7,
+          "tall": 23,
+          "curve": 0.8,
+          "sway": 5,
+          "whole": 0.8
+        }
+      },
+      "ignore": [
+        "#6040a8"
+      ]
+    },
+    "goku-ssj-fuzz": {
+      "colours": [
+        "#ffffff",
+        "#f8e058"
+      ],
+      "smooth": 3,
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
+      "phases": 4,
+      "every": 4,
+      "swap": false,
+      "seed": 7,
+      "big": {
+        "spread": 6,
+        "round": 6,
+        "flames": {
+          "count": 0,
+          "tall": 0,
+          "wide": 0.1,
+          "rise": 0
+        },
+        "rim": 1,
+        "centres": 1,
+        "fuzz": {
+          "out": 5,
+          "grain": 4,
+          "rough": 0.5,
+          "specks": 0.01,
+          "reach": 3
         }
       },
       "ignore": [
