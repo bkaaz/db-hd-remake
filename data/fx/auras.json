@@ -225,7 +225,7 @@
         "rim": 2,
         "centres": 1,
         "contour": {
-          "size": 4,
+          "size": 2,
           "lift": 3,
           "round": 0.5,
           "flames": {
