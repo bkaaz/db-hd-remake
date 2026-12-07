@@ -1,6 +1,6 @@
 /**
  * Where the combo break's ring is drawn round its middle (owner, 2026-12-07):
- * none over his head nor under his feet (`gaps`), and the rest in `pieces` —
+ * none over his head nor under his feet where `gaps` says, and in `pieces` —
  * arcs of rolled lengths with rolled gaps between, each thinning out to
  * nothing at its ends rather than cut off square — and `extra` arcs nearer
  * him, rolled the same (owner: nearer only, not farther off). Pure.

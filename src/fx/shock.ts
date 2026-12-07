@@ -42,7 +42,7 @@ export interface ShockLook {
   rim: { width: number; alpha: number; shade: number };
   /** Degrees each side of straight up and straight down where its ring is not drawn — none over his hair's top, none under his feet (owner, 2026-12-07). */
   gaps?: { top: number; bottom: number };
-  /** The rest of its ring in arcs of rolled lengths, their ends thinning out (`shockPieces.ts`). */
+  /** The rest of its ring in arcs of rolled lengths, their ends thinning out (`shockPieces.ts`); its seed the lab's, the game rolling its own each time it goes off. */
   pieces?: Pieces;
   /**
    * The ball drawn in whole px of his drawing, in its colour as it is (owner,

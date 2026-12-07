@@ -21,7 +21,7 @@ export class ShockView {
   private readonly white = new ColorMatrixFilter();
   /** The arena dimmed as it goes off and lit as he leaves his charge (`ShockLook.dim`), for the screen (`takeCues`). */
   private readonly cues: ScreenCue[] = [];
-  private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null } | null = null;
+  private blast: { x: number; y: number; start: number; reach: number; k: number; held: number; frame: number; released: number | null; look: typeof LOOK } | null = null;
 
   constructor() {
     this.view.addChild(this.ball, this.rim, this.copy);
@@ -30,7 +30,9 @@ export class ShockView {
 
   /** The blast goes off at world x, y, from `start` out to `reach` world px, `k` of them a px of his drawing; he holds his charge `held` frames. */
   burst(x: number, y: number, start: number, reach: number, k: number, held: number): void {
-    this.blast = { x, y, start, reach, k, held, frame: 0, released: null };
+    // its ring's pieces rolled afresh each time it goes off (owner, 2026-12-07)
+    const look = LOOK.pieces ? { ...LOOK, pieces: { ...LOOK.pieces, seed: Math.floor(Math.random() * 1e6) } } : LOOK;
+    this.blast = { x, y, start, reach, k, held, frame: 0, released: null, look };
     if (LOOK.dim) this.cues.push("dim");
   }
 
@@ -73,7 +75,7 @@ export class ShockView {
       if ((LOOK.pixel?.step ?? 0) > 0 && LOOK.ball.alpha > 0) {
         // whole px of his drawing, its colour as it is
         this.ball.blendMode = "normal";
-        for (const [x, y] of ballPixels(LOOK, b.frame, b.start / b.k, b.reach / b.k, b.released)) this.ball.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        for (const [x, y] of ballPixels(b.look, b.frame, b.start / b.k, b.reach / b.k, b.released)) this.ball.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
         this.ball.fill({ color: LOOK.colour, alpha: LOOK.ball.alpha });
       } else if (LOOK.ball.alpha > 0 && hole < outer) {
         this.ball.circle(b.x, b.y, outer).fill({ color: LOOK.colour, alpha: LOOK.ball.alpha * ball.shown });
@@ -84,7 +86,7 @@ export class ShockView {
         const ring = f === b.frame ? ball : ballAt(LOOK, f, b.start, b.reach, b.released === null ? null : b.released - (b.frame - f));
         const rim = ring && rimAt(LOOK, ring.shown);
         if (!ring || !rim || rim.width <= 0) continue;
-        for (const [x, y] of ringPiecesPx(LOOK, ring.radius / b.k, rim.width, ringPixels)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
+        for (const [x, y] of ringPiecesPx(b.look, ring.radius / b.k, rim.width, ringPixels)) this.rim.rect(b.x + x * b.k, b.y + y * b.k, b.k, b.k);
         this.rim.fill({ color: rim.colour, alpha: LOOK.rim.alpha * ring.shown });
       }
     }

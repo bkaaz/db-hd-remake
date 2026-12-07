@@ -30,8 +30,8 @@
     "dither": true
   },
   "gaps": {
-    "top": 25,
-    "bottom": 30
+    "top": 0,
+    "bottom": 0
   },
   "pieces": {
     "count": 6,
