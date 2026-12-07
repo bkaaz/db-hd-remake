@@ -71,3 +71,23 @@ export function grown(mask: Uint8Array, w: number, h: number, r: number, to: 0 |
   for (let i = 0; i < w * h; i++) out[i] = near[i] <= r ? 1 : 0;
   return out;
 }
+
+/** `field` with every hole in it filled: what its outside cannot reach. */
+export function holesFilled(field: Uint8Array, W: number, H: number): Uint8Array {
+  const outside = new Uint8Array(W * H);
+  const queue: number[] = [];
+  const reach = (i: number) => {
+    if (!field[i] && !outside[i]) [outside[i]] = [1, queue.push(i)];
+  };
+  for (let x = 0; x < W; x++) [reach(x), reach((H - 1) * W + x)];
+  for (let y = 0; y < H; y++) [reach(y * W), reach(y * W + W - 1)];
+  while (queue.length) {
+    const i = queue.pop()!;
+    const [x, y] = [i % W, Math.floor(i / W)];
+    if (x > 0) reach(i - 1);
+    if (x < W - 1) reach(i + 1);
+    if (y > 0) reach(i - W);
+    if (y < H - 1) reach(i + W);
+  }
+  return outside.map((o) => (o ? 0 : 1));
+}

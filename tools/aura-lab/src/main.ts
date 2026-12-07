@@ -13,41 +13,12 @@ import type { FrameDef } from "../../../src/entity/entityFile";
 import { auraCentres, auraOf, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
-import { buildControls, type Group, type Look } from "../../fx-lab/src/controls";
+import { buildPanel, type Group, type Look } from "../../fx-lab/src/controls";
+import { groupsFor } from "./groups";
 
 const FILE = "/data/fx/auras.json";
 const SAID = "aura-lab.said";
-const GROUPS: Group[] = [
-  { title: "outline", controls: [{ path: "colours.0", label: "by him", colour: true }, { path: "colours.1", label: "outside", colour: true }, { path: "smooth", label: "rounds over px", min: 0, max: 6 }] },
-  {
-    title: "licks",
-    controls: [
-      { path: "licks.density", label: "how many", min: 0, max: 1, step: 0.05 },
-      { path: "licks.low", label: "shortest px", min: 0, max: 10 },
-      { path: "licks.high", label: "tallest px", min: 0, max: 14 },
-      { path: "licks.up", label: "keep to his top", min: 0, max: 1, step: 0.05 },
-    ],
-  },
-  { title: "life", controls: [{ path: "phases", label: "phases", min: 1, max: 6 }, { path: "every", label: "frames each", min: 1, max: 12 }, { path: "swap", label: "colours swap", toggle: true }, { path: "seed", label: "seed", min: 1, max: 50 }] },
-];
-
-/** A big style's controls: the field and its flames in place of the outline and its licks. */
-const BIG: Group[] = [
-  { title: "colours", controls: [{ path: "colours.0", label: "field", colour: true }, { path: "colours.1", label: "rim", colour: true }, { path: "big.rim", label: "rim px", min: 0, max: 4 }] },
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.tips", label: "a middle at his far ends past px (0: off)", min: 0, max: 40 }, { path: "big.upFromLow", label: "flames only up near his feet", toggle: true }, { path: "big.low", label: "his lowest share counted as near them", min: 0.1, max: 0.9, step: 0.05 }, { path: "big.lowSpread", label: "stands off him px near his feet", min: 0, max: 20 }] },
-  {
-    title: "flames",
-    controls: [
-      { path: "big.flames.count", label: "how many", min: 0, max: 40 },
-      { path: "big.flames.tall", label: "how tall px", min: 0, max: 16 },
-      { path: "big.flames.wide", label: "how wide", min: 0.01, max: 0.2, step: 0.01 },
-      { path: "big.flames.rise", label: "taller above him", min: 0, max: 3, step: 0.1 },
-      { path: "big.flames.upward", label: "flames point up", min: 0, max: 1, step: 0.05 },
-    ],
-  },
-  GROUPS[2],
-];
-
+const FOLDED = "aura-lab.folded";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const value = (id: string) => $<HTMLSelectElement>(id).value;
 const params = new URLSearchParams(location.search);
@@ -72,71 +43,8 @@ function remember(): void {
 }
 
 const style = (): AuraStyle => styles[value("style")];
-/** A candle's controls: its tears in place of the flames round the field. */
-const CANDLE: Group[] = [
-  BIG[0],
-  BIG[1],
-  {
-    title: "candle",
-    controls: [
-      { path: "big.candle.width", label: "flames wide below px", min: 1, max: 24 },
-      { path: "big.candle.tall", label: "how tall px", min: 0, max: 60 },
-      { path: "big.candle.curve", label: "slimmer to their tip", min: 0.3, max: 4, step: 0.1 },
-      { path: "big.candle.sway", label: "tips sway px", min: 0, max: 12 },
-      { path: "big.candle.whole", label: "one big flame round him (0: none)", min: 0, max: 1.5, step: 0.05 },
-    ],
-  },
-  GROUPS[2],
-];
-/** A fuzz's controls: its fraying cloud and specks, Gotenks's charge. */
-const FUZZ: Group[] = [
-  BIG[0],
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.tips", label: "a middle at his far ends past px (0: off)", min: 0, max: 40 }] },
-  {
-    title: "fuzz",
-    controls: [
-      { path: "big.fuzz.out", label: "edge frays out px", min: 0, max: 16 },
-      { path: "big.fuzz.grain", label: "humps wide px", min: 1, max: 20 },
-      { path: "big.fuzz.rough", label: "fine fringe", min: 0, max: 1, step: 0.05 },
-      { path: "big.fuzz.specks", label: "specks", min: 0, max: 0.3, step: 0.01 },
-      { path: "big.fuzz.reach", label: "specks float out px", min: 0, max: 16 },
-    ],
-  },
-  GROUPS[2],
-];
-/** A column's controls: Goku's own charge. */
-const COLUMN: Group[] = [
-  { title: "colours", controls: [...BIG[0].controls, { path: "colours.2", label: "streaks", colour: true }] },
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 0, max: 20 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.tips", label: "a middle at his far ends past px (0: off)", min: 0, max: 40 }] },
-  {
-    title: "column",
-    controls: [
-      { path: "big.column.rise", label: "narrows going up (less: taller)", min: 0.1, max: 2, step: 0.05 },
-      { path: "big.column.fall", label: "narrows going down to his feet", min: 0.1, max: 4, step: 0.05 },
-      { path: "big.column.teeth", label: "side teeth deep px", min: 0, max: 12 },
-      { path: "big.column.period", label: "side teeth every px", min: 2, max: 20 },
-      { path: "big.column.crown", label: "crown spikes tall px", min: 0, max: 40 },
-      { path: "big.column.spikes", label: "crown spikes", min: 1, max: 12 },
-      { path: "big.column.streaks", label: "streaks inside", min: 0, max: 1, step: 0.05 },
-      { path: "big.column.streakLen", label: "streaks broken every px", min: 1, max: 30 },
-      { path: "big.column.legs", label: "his lowest share only outlined (legs)", min: 0, max: 0.8, step: 0.05 },
-      { path: "big.column.hug", label: "outline round him px", min: 0, max: 10 },
-    ],
-  },
-  {
-    title: "flames",
-    controls: [
-      { path: "big.column.tears.width", label: "flames wide below px (candle's)", min: 1, max: 16 },
-      { path: "big.column.tears.tall", label: "how tall px", min: 0, max: 50 },
-      { path: "big.column.tears.curve", label: "slimmer to their tip", min: 0.3, max: 4, step: 0.1 },
-      { path: "big.column.tears.sway", label: "tips sway px", min: 0, max: 12 },
-      { path: "big.column.tears.every", label: "one every px", min: 2, max: 20 },
-    ],
-  },
-  GROUPS[2],
-];
-/** The controls for the style picked: column, fuzz, candle, big or small. */
-const groups = (): Group[] => (style()?.big?.column ? COLUMN : style()?.big?.fuzz ? FUZZ : style()?.big?.candle ? CANDLE : style()?.big ? BIG : GROUPS);
+/** The sections for the style picked, by its mode. */
+const groups = (): Group[] => groupsFor(style());
 
 /** Every phase's aura for the drawing picked, again. */
 function work(): void {
@@ -171,7 +79,7 @@ async function loadFighter(): Promise<void> {
 async function loadStyles(): Promise<void> {
   styles = ((await (await fetch(FILE, { cache: "no-store" })).json()) as { styles: Record<string, AuraStyle> }).styles;
   options("style", Object.keys(styles), Object.keys(styles)[0]);
-  buildControls($("controls"), groups(), style() as unknown as Look, later);
+  buildPanel($("controls"), groups(), style() as unknown as Look, later, FOLDED);
   work();
 }
 
@@ -198,18 +106,22 @@ function render(): void {
     ctx.fillRect((a.x + padX) * zoom, (a.y + padY) * zoom, zoom, zoom);
   }
   ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, padX * zoom, padY * zoom, f.w * zoom, f.h * zoom);
-  // the middles, marked over him
-  ctx.lineWidth = 2;
+  // the middles, marked over him: a dark disc each, to be seen on his px, ringed in its kind's colour
   for (const { at: [cx, cy], upOnly, added } of centres) {
     // up only, near his feet: cyan; added for a thin part or a far end of him: orange
-    ctx.strokeStyle = upOnly ? "#00e0ff" : added ? "#ff9000" : "#ff00ff";
+    const colour = upOnly ? "#00e0ff" : added ? "#ff9000" : "#ff00ff";
     const x = (cx + padX) * zoom, y = (cy + padY) * zoom;
     ctx.beginPath();
-    ctx.moveTo(x - 6, y);
-    ctx.lineTo(x + 6, y);
-    ctx.moveTo(x, y - 6);
-    ctx.lineTo(x, y + 6);
+    ctx.arc(x, y, 7, 0, 2 * Math.PI);
+    ctx.fillStyle = "rgba(10, 10, 20, 0.75)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = colour;
     ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, 2 * Math.PI);
+    ctx.fillStyle = colour;
+    ctx.fill();
   }
   $("phase").textContent = `phase ${p + 1} / ${phases.length}`;
 }
@@ -222,7 +134,7 @@ async function start(): Promise<void> {
   work();
   $("fighter").addEventListener("change", () => void loadFighter().then(() => (work(), remember())));
   for (const id of ["drawing", "style"]) $(id).addEventListener("change", () => {
-    if (id === "style") buildControls($("controls"), groups(), style() as unknown as Look, later);
+    if (id === "style") buildPanel($("controls"), groups(), style() as unknown as Look, later, FOLDED);
     work();
     remember();
   });

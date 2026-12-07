@@ -8,6 +8,7 @@
 import { distanceTo, grown } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
 import { columnField, inStreak, type Column } from "./auraColumn";
+import { contourField, inStreak as inContourStreak, type Contour } from "./auraContour";
 import { fuzzAt, speckAt, type Fuzz } from "./auraFuzz";
 import type { AuraPx } from "./aura";
 
@@ -48,6 +49,8 @@ export interface BigAura {
   fuzz?: Fuzz;
   /** One column behind him, a crown of spikes on it and streaks up inside, as Goku's own charge (`auraColumn.ts`). */
   column?: Column;
+  /** A band round his outline drawn up, the candle's tears running up it, all one size (`auraContour.ts`). */
+  contour?: Contour;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -166,15 +169,15 @@ export function lowCentres(mask: Uint8Array, W: number, centres: [number, number
  * The big aura's px round his shape (`body`, a `W` by `H` mask, already padded
  * by `pad` round the drawing), its colours `[field, rim]`.
  */
-export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, big: BigAura, colours: string[], phase: number, seed: number): AuraPx[] {
+export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, big: BigAura, colours: string[], phase: number, seed: number, phases = 1): AuraPx[] {
   const shape = big.round > 0 ? grown(grown(body, W, H, big.round, 1), W, H, big.round, 0) : body;
   const centres = middlesOf(shape, W, big).map(({ at }) => at);
   if (centres.length === 0) return [];
   const upOnly = lowCentres(shape, W, centres, big);
   // the field: px no farther from his shape than the spread and the flame at their angle from the middle nearest them, each middle its own flames
   const far = distanceTo(shape, W, H);
-  const field = big.column ? columnField(shape, W, H, big.column, big.spread, centres, phase, seed) : new Uint8Array(W * H);
-  for (let y = 0; y < H && !big.column; y++) {
+  const field = big.contour ? contourField(shape, W, H, big.contour, centres, phase, phases, seed) : big.column ? columnField(shape, W, H, big.column, big.spread, centres, phase, seed) : new Uint8Array(W * H);
+  for (let y = 0; y < H && !big.column && !big.contour; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       let c = 0;
@@ -197,7 +200,8 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   const out: AuraPx[] = [];
   for (let i = 0; i < W * H; i++) {
     if (!field[i] || body[i]) continue;
-    const streak = big.column && inner[i] && inStreak(big.column, i % W, Math.floor(i / W), phase, seed);
+    const [x, y] = [i % W, Math.floor(i / W)];
+    const streak = inner[i] && (big.contour ? inContourStreak(big.contour, x, y, phase, phases, seed) : big.column && inStreak(big.column, x, y, phase, seed));
     out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: streak ? (colours[2] ?? colours[1] ?? colours[0]) : inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
   }
   // specks floating off the cloud, in the rim's colour

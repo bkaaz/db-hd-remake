@@ -1,0 +1,11 @@
+/* The Aura lab: its sections in a panel down the left, the picture beside it. */
+main { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 46px); }
+#controls { display: block; overflow-y: auto; padding: 0; border-right: 1px solid var(--line); border-bottom: none; }
+#controls details { border-bottom: 1px solid var(--line); padding: 6px 12px 10px; }
+#controls summary { cursor: pointer; font-weight: 600; padding: 4px 0; color: var(--accent); }
+#controls .about { margin: 2px 0 8px; color: var(--muted); font-size: 12px; }
+#controls label { display: grid; grid-template-columns: 1fr 110px 3em; gap: 6px; align-items: center; margin: 3px 0; }
+#controls label:has(input[type="checkbox"]), #controls label:has(input[type="color"]) { grid-template-columns: auto 1fr; }
+#controls input[type="range"] { width: 110px; }
+#stage { overflow: auto; }
+#stage p { max-width: 720px; }

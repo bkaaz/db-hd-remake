@@ -31,7 +31,7 @@ export interface Column {
   tears?: Candle & { every: number };
 }
 
-import { distanceTo } from "../sprites/mask";
+import { distanceTo, holesFilled } from "../sprites/mask";
 import { tearInto, type Candle } from "./auraCandle";
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -103,28 +103,10 @@ export function columnField(shape: Uint8Array, W: number, H: number, column: Col
     shares[c][i] = 1;
   }
   shares.forEach((share, c) => drawColumn(field, W, columnSpans(share, W, H, column, spread, legs), column, phase, seed + 101 * c));
-  return filled(field, W, H);
+  // where a flame met its column's side it left a speck between
+  return holesFilled(field, W, H);
 }
 
-/** `field` with every hole in it filled — what its outside cannot reach — where a flame met its column's side and left a speck between. */
-function filled(field: Uint8Array, W: number, H: number): Uint8Array {
-  const outside = new Uint8Array(W * H);
-  const queue: number[] = [];
-  const reach = (i: number) => {
-    if (!field[i] && !outside[i]) [outside[i]] = [1, queue.push(i)];
-  };
-  for (let x = 0; x < W; x++) [reach(x), reach((H - 1) * W + x)];
-  for (let y = 0; y < H; y++) [reach(y * W), reach(y * W + W - 1)];
-  while (queue.length) {
-    const i = queue.pop()!;
-    const [x, y] = [i % W, Math.floor(i / W)];
-    if (x > 0) reach(i - 1);
-    if (x < W - 1) reach(i + 1);
-    if (y > 0) reach(i - W);
-    if (y < H - 1) reach(i + W);
-  }
-  return outside.map((o) => (o ? 0 : 1));
-}
 
 /** One column of `spans` set into `field`: its sides toothed, a crown on it. */
 function drawColumn(field: Uint8Array, W: number, spans: [number, number][], column: Column, phase: number, seed: number): void {

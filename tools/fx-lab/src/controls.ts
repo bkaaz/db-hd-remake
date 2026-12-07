@@ -12,9 +12,10 @@ export type Control =
   | { path: string; label: string; toggle: true }
   | { path: string; label: string; colour: true };
 
-/** A group of controls under one heading. */
+/** A group of controls under one heading; `about`, what it owns, said under it in a panel. */
 export interface Group {
   title: string;
+  about?: string;
   controls: Control[];
 }
 
@@ -38,6 +39,23 @@ export function buildControls(box: HTMLElement, groups: Group[], look: Look, cha
     row.innerHTML = `<b>${title}</b>`;
     for (const c of controls) row.append(control(c, look, changed));
     box.append(row);
+  }
+}
+
+/** The controls into `box` as a panel: each group a section that folds, its `about` under its heading, its controls one to a line; which are folded is kept across pages. */
+export function buildPanel(box: HTMLElement, groups: Group[], look: Look, changed: () => void, keep: string): void {
+  box.replaceChildren();
+  const folded = new Set<string>(JSON.parse(localStorage.getItem(keep) ?? "[]"));
+  for (const { title, about, controls } of groups) {
+    const section = document.createElement("details");
+    section.open = !folded.has(title);
+    section.innerHTML = `<summary>${title}</summary>${about ? `<p class="about">${about}</p>` : ""}`;
+    for (const c of controls) section.append(control(c, look, changed));
+    section.addEventListener("toggle", () => {
+      section.open ? folded.delete(title) : folded.add(title);
+      localStorage.setItem(keep, JSON.stringify([...folded]));
+    });
+    box.append(section);
   }
 }
 

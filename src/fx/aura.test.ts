@@ -4,6 +4,7 @@ import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
 import { humps } from "./auraFuzz";
 import { columnField, columnSpans } from "./auraColumn";
+import { contourField, drawnUp, inStreak as inContourStreak } from "./auraContour";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -327,5 +328,59 @@ describe("columnField, no holes", () => {
     for (let y = 5; y <= 14; y++) for (let x = 5; x <= 14; x++) if (x === 5 || x === 14 || y === 5 || y === 14) m[y * W8 + x] = 1;
     const col = { rise: 9, fall: 9, teeth: 0, period: 4, crown: 0, spikes: 1, streaks: 0, streakLen: 4, legs: 1, hug: 1 };
     expect(columnField(m, W8, H8, col, 0, [[10, 10]], 0, 1)[10 * W8 + 10]).toBe(1);
+  });
+});
+
+describe("drawnUp", () => {
+  it("draws each px up `by` px, never down", () => {
+    const m = new Uint8Array(1 * 10);
+    m[6] = 1;
+    expect([...drawnUp(m, 1, 10, 3)]).toEqual([0, 0, 0, 1, 1, 1, 1, 0, 0, 0]);
+  });
+});
+
+describe("contourField", () => {
+  // a body 6 wide on rows 30..39, two legs 2 wide on rows 40..49, 4 px apart, his left foot pointing in
+  const W9 = 40, H9 = 70, m = new Uint8Array(W9 * H9);
+  for (let y = 30; y <= 39; y++) for (let x = 17; x <= 22; x++) m[y * W9 + x] = 1;
+  for (let y = 40; y <= 49; y++) for (const x of [15, 16, 23, 24]) m[y * W9 + x] = 1;
+  for (const x of [17, 18]) m[49 * W9 + x] = 1;
+  const contour = (size: number, legs = 0.4, width = 0.5) => ({ size, lift: 2, legs, round: 0, flames: { tall: 0, width, every: 1, curve: 1.5, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 } });
+  const field = (size: number, legs?: number, width?: number) => contourField(m, W9, H9, contour(size, legs, width), [[20, 38]], 0, 1, 1);
+
+  it("stands `size` off him at his side, drawn up over his head, never down past his feet", () => {
+    const f = field(2);
+    expect(f[32 * W9 + 15]).toBe(1);
+    expect(f[32 * W9 + 14]).toBe(0);
+    expect(f[(30 - 4 - 2) * W9 + 20]).toBe(1);
+    expect(f[(49 + 3) * W9 + 15]).toBe(0);
+  });
+
+  it("leaves the gap between his legs: his foot pointing into it is not drawn up", () => {
+    expect(field(1)[46 * W9 + 18]).toBe(0);
+    expect(field(1, 0)[46 * W9 + 18]).toBe(1);
+  });
+
+  it("is one size: twice the size, every length twice", () => {
+    const top = (f: Uint8Array) => Math.floor(f.findIndex((v) => v === 1) / W9);
+    expect(30 - top(field(4, 0.4, 0))).toBe(2 * (30 - top(field(2, 0.4, 0))));
+  });
+});
+
+describe("contour, its flames and streaks run up", () => {
+  const W10 = 30, H10 = 50, m = new Uint8Array(W10 * H10);
+  for (let y = 20; y <= 40; y++) for (let x = 12; x <= 17; x++) m[y * W10 + x] = 1;
+  const c = { size: 2, lift: 1, round: 0, flames: { tall: 3, width: 0.6, every: 1.5, curve: 1.5, sway: 0, fan: 0, top: 0 }, streaks: { share: 1, len: 2 } };
+
+  it("its flames are somewhere else from one phase to the next", () => {
+    const at = (p: number) => [...contourField(m, W10, H10, c, [[15, 30]], p, 6, 1)].join("");
+    expect(at(1)).not.toEqual(at(0));
+  });
+
+  it("a streak's dashes move up a step each phase, and come round after all of them", () => {
+    const column = (p: number) => Array.from({ length: 16 }, (_, y) => inContourStreak(c, 5, y, p, 4, 1));
+    // period 2 × len × size = 8 px, 2 px a phase: phase 1 is phase 0 two px higher
+    expect(column(1).slice(0, 14)).toEqual(column(0).slice(2, 16));
+    expect(column(4)).toEqual(column(0));
   });
 });

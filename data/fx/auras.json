@@ -195,6 +195,58 @@
       "ignore": [
         "#6040a8"
       ]
+    },
+    "goku-ssj-contour": {
+      "colours": [
+        "#ffffff",
+        "#f8e058",
+        "#f8f0a0"
+      ],
+      "smooth": 3,
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
+      "phases": 6,
+      "every": 3,
+      "swap": false,
+      "seed": 11,
+      "big": {
+        "spread": 0,
+        "round": 0,
+        "flames": {
+          "count": 0,
+          "tall": 0,
+          "wide": 0.1,
+          "rise": 0
+        },
+        "rim": 2,
+        "centres": 1,
+        "contour": {
+          "size": 4,
+          "lift": 3,
+          "round": 0.5,
+          "flames": {
+            "tall": 3,
+            "width": 0.7,
+            "every": 1,
+            "curve": 1.6,
+            "sway": 0.3,
+            "fan": 0.4,
+            "top": 0.4
+          },
+          "streaks": {
+            "share": 0.35,
+            "len": 1.2
+          },
+          "legs": 0.35
+        }
+      },
+      "ignore": [
+        "#6040a8"
+      ]
     }
   }
 }

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aura Lab — DBZ:HD Remake</title>
     <link rel="stylesheet" href="../fx-lab/style.css" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header>
@@ -19,9 +20,13 @@
       <button id="save">save</button>
       <span id="said" class="muted"></span>
     </header>
-    <section id="controls"></section>
-    <div id="stage"><canvas id="screen"></canvas></div>
-    <p class="muted">The aura worked out from the drawing (<code>src/fx/aura.ts</code>), drawn behind him; <b>save</b> writes the styles to <code>data/fx/auras.json</code>. Pick a <code>_core</code> drawing to see it with no outline of his own.</p>
+    <main>
+      <aside id="controls"></aside>
+      <div id="stage">
+        <canvas id="screen"></canvas>
+        <p class="muted">The aura worked out from the drawing (<code>src/fx/aura.ts</code>), drawn behind him; <b>save</b> writes the styles to <code>data/fx/auras.json</code>. Middles: <span style="color:#ff00ff">●</span> a heap of his px, <span style="color:#ff9000">●</span> added for a thin part or a far end, <span style="color:#00e0ff">●</span> by his feet, its flames up only.</p>
+      </div>
+    </main>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
