@@ -33,7 +33,7 @@ export class ShockView {
     if (LOOK.dim) this.cues.push("dim");
   }
 
-  /** One frame of the game on, a hit pause's too (frozen, it read as nothing but a flash), `held` while he is in a state holding the ball. */
+  /** One of his own frames on — none in a hit pause, so it keeps with his animation — `held` while he is in a state holding the ball. */
   step(held: boolean): void {
     const b = this.blast;
     if (!b) return;

@@ -676,8 +676,9 @@ again as he leaves his charge (owner, 2026-12-07);
 he goes white as it goes off and fades back to his colours over that charge (owner, 2026-12-06: kept small; `combat/burst.ts`'s
 `blastCircle`, `fx/shock.ts`, its numbers `data/fx/combo-break.json`, set in
 the FX lab). The ball is the blast's reach — what is seen is what hits, so a
-bigger fighter's reaches further — for 5 frames, and runs on through the hit
-pause the blast lands with. Rejected: a ball out of a fixed middle, the size
+bigger fighter's reaches further — for 5 frames, and keeps with his own
+frames — held still in the hit pause the blast lands with, as he is, so a blast
+that lands looks as one that misses (owner, 2026-12-07; it ran on through it). Rejected: a ball out of a fixed middle, the size
 of Cell's Energy Field (64 px); a ball fading as it grows, gone with the blast;
 a ball shrinking away; BL's black rim; a filled ball, in white or in his aura's yellow; a smooth line; rays, a gathering sphere, streaks and rings
 round a dark-rimmed sphere, the arena white; a burst of his own outline. Then about 31 frames of its end, where he

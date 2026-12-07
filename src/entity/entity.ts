@@ -2293,7 +2293,6 @@ export class Entity {
     this.tapDashHeld = tap.held;
     this.airFrames = this.airborne ? this.airFrames + 1 : 0;
 
-    this.breakLook.step(!!this.sm?.def.burstBall);
     // A hit pause freezes the whole entity, animation included — the pose the
     // blow landed on is exactly what should be held still. The buffer is not
     // ticked below either, so the pause cannot age a press out of existence.
@@ -2515,6 +2514,9 @@ export class Entity {
     this.ballRadius = nextRadius(this.ballRadius, ball, this.stateFrames);
     this.bandFrames = this.sm.def.band && this.beamHead !== null ? this.bandFrames + 1 : 0;
     for (const [at, c] of this.sm.def.screen ?? []) if (at === this.stateFrames) this.screenCues.push(c);
+    // the combo break's look counts his own frames: held still in the hit pause its blast lands with, as he is,
+    // so a blast that lands looks as one that misses, a pause in it (owner, 2026-12-07)
+    this.breakLook.step(!!this.sm.def.burstBall);
     this.shockOn();
     const pillar = this.sm.def.pillar;
     if (this.pillarRun && !this.clockHeld) this.pillarRun.t++;
