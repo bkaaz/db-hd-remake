@@ -50,7 +50,8 @@
         "centres": 5,
         "upFromLow": true,
         "low": 0.35,
-        "lowSpread": 2
+        "lowSpread": 2,
+        "cover": 18
       },
       "ignore": [
         "#6040a8"

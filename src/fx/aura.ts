@@ -11,7 +11,7 @@
 
 import { distanceTo, grown } from "../sprites/mask";
 import type { Rgba } from "../sprites/png";
-import { bigAuraOf, centresOf, lowCentres, type BigAura } from "./auraBig";
+import { bigAuraOf, lowCentres, middlesOf, type BigAura } from "./auraBig";
 
 export interface AuraStyle {
   /** `#rrggbb`, from him outwards: one px of outline each. */
@@ -107,12 +107,12 @@ export function shapeOf(sheet: Rgba, frame: { x: number; y: number }, style: Aur
 }
 
 /** The middles a big aura goes out from, in px of the drawing (`centresOf`), each with whether it sends flames up only (`lowCentres`): none for a small one. */
-export function auraCentres(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle): { at: [number, number]; upOnly: boolean }[] {
+export function auraCentres(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle): { at: [number, number]; upOnly: boolean; added: boolean }[] {
   if (!style.big) return [];
   const body = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (drawn(x, y)) body[y * w + x] = 1;
   const shape = style.big.round > 0 ? grown(grown(body, w, h, style.big.round, 1), w, h, style.big.round, 0) : body;
-  const centres = centresOf(shape, w, style.big.centres ?? 1);
-  const up = lowCentres(shape, w, centres, style.big);
-  return centres.map((at, i) => ({ at, upOnly: up[i] }));
+  const middles = middlesOf(shape, w, style.big);
+  const up = lowCentres(shape, w, middles.map(({ at }) => at), style.big);
+  return middles.map(({ at, added }, i) => ({ at, added, upOnly: up[i] }));
 }

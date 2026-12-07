@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { auraCentres, auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
-import { centresOf } from "./auraBig";
+import { centresOf, middlesOf } from "./auraBig";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -133,5 +133,31 @@ describe("flames drawn up, and the field near his feet", () => {
   it("stands the field off him by `lowSpread` by his feet, where flames go up only", () => {
     const deepest = (s: AuraStyle) => Math.max(...auraOf(drawn, W, H, s, 0).map((p) => p.y));
     expect(deepest(big(0, 1))).toBeLessThanOrEqual(27 + 1);
+  });
+});
+
+describe("middlesOf", () => {
+  // a body 8 by 8 with a thin arm, 2 px thick, reaching 20 px out to its right
+  const W3 = 32, m = new Uint8Array(W3 * 10);
+  for (let y = 1; y < 9; y++) for (let x = 1; x < 9; x++) m[y * W3 + x] = 1;
+  for (let y = 3; y < 5; y++) for (let x = 9; x < 29; x++) m[y * W3 + x] = 1;
+  const big = (cover: number) => ({ spread: 3, round: 0, flames: { count: 4, tall: 3, wide: 0.1, rise: 0 }, rim: 0, centres: 1, cover });
+
+  it("adds a middle in his thin arm, which the heaps missed, so no px of him is farther than `cover`", () => {
+    const middles = middlesOf(m, W3, big(8));
+    expect(middles.filter((c) => c.added).length).toBeGreaterThan(0);
+    for (let i = 0; i < m.length; i++) {
+      if (!m[i]) continue;
+      const [x, y] = [(i % W3) + 0.5, Math.floor(i / W3) + 0.5];
+      expect(Math.min(...middles.map(({ at }) => Math.hypot(x - at[0], y - at[1])))).toBeLessThanOrEqual(8);
+    }
+    // in the arm, not at its tip
+    const added = middles.find((c) => c.added)!.at;
+    expect(added[1]).toBeGreaterThan(3);
+    expect(added[1]).toBeLessThan(5);
+  });
+
+  it("adds none without `cover`", () => {
+    expect(middlesOf(m, W3, big(0)).every((c) => !c.added)).toBe(true);
   });
 });

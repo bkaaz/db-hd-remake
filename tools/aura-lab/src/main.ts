@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
 /** A big style's controls: the field and its flames in place of the outline and its licks. */
 const BIG: Group[] = [
   { title: "colours", controls: [{ path: "colours.0", label: "field", colour: true }, { path: "colours.1", label: "rim", colour: true }, { path: "big.rim", label: "rim px", min: 0, max: 4 }] },
-  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.upFromLow", label: "flames only up near his feet", toggle: true }, { path: "big.low", label: "his lowest share counted as near them", min: 0.1, max: 0.9, step: 0.05 }, { path: "big.lowSpread", label: "stands off him px near his feet", min: 0, max: 20 }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }, { path: "big.centres", label: "middles it goes out from", min: 1, max: 8 }, { path: "big.cover", label: "a middle within px of all of him (0: off)", min: 0, max: 40 }, { path: "big.upFromLow", label: "flames only up near his feet", toggle: true }, { path: "big.low", label: "his lowest share counted as near them", min: 0.1, max: 0.9, step: 0.05 }, { path: "big.lowSpread", label: "stands off him px near his feet", min: 0, max: 20 }] },
   {
     title: "flames",
     controls: [
@@ -59,7 +59,7 @@ let playing = true;
 /** The aura of each phase for the drawing and style shown, worked out once. */
 let phases: AuraPx[][] = [];
 /** The middles the aura goes out from, shown on him. */
-let centres: { at: [number, number]; upOnly: boolean }[] = [];
+let centres: { at: [number, number]; upOnly: boolean; added: boolean }[] = [];
 
 function options(id: string, list: string[], fallback: string): void {
   const v = params.get(id) ?? fallback;
@@ -137,9 +137,9 @@ function render(): void {
   ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, padX * zoom, padY * zoom, f.w * zoom, f.h * zoom);
   // the middles, marked over him
   ctx.lineWidth = 2;
-  for (const { at: [cx, cy], upOnly } of centres) {
-    // up only, near his feet: another colour
-    ctx.strokeStyle = upOnly ? "#00e0ff" : "#ff00ff";
+  for (const { at: [cx, cy], upOnly, added } of centres) {
+    // up only, near his feet: cyan; added to cover a thin part of him: orange
+    ctx.strokeStyle = upOnly ? "#00e0ff" : added ? "#ff9000" : "#ff00ff";
     const x = (cx + padX) * zoom, y = (cy + padY) * zoom;
     ctx.beginPath();
     ctx.moveTo(x - 6, y);

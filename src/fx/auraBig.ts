@@ -27,6 +27,12 @@ export interface BigAura {
    * 2026-12-07: from one middle his legs and arms had few flames). 1: one.
    */
   centres?: number;
+  /**
+   * No px of him farther than this from a middle: where one is, a middle is
+   * added there — at the ends of his thin parts, his arms, which the heaps
+   * miss (owner, 2026-12-07: a dead stretch with no flames by them). 0: none.
+   */
+  cover?: number;
   /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down, and stand their field `lowSpread` px off him (owner, 2026-12-07). */
   upFromLow?: boolean;
   low?: number;
@@ -91,6 +97,32 @@ export function centresOf(mask: Uint8Array, W: number, k: number): [number, numb
   return centres;
 }
 
+/**
+ * The middles of his shape (`mask`, `W` wide) the aura goes out from: its
+ * heaps' (`centresOf`), then, while a px of him is farther than `big.cover`
+ * from them all, a middle added where the farthest is — moved in to the
+ * middle of his px round it, so it sits in the thin part, not at its tip.
+ */
+export function middlesOf(mask: Uint8Array, W: number, big: BigAura): { at: [number, number]; added: boolean }[] {
+  const out = centresOf(mask, W, big.centres ?? 1).map((at) => ({ at, added: false }));
+  const cover = big.cover ?? 0;
+  if (cover <= 0 || out.length === 0) return out;
+  const px: [number, number][] = [];
+  for (let i = 0; i < mask.length; i++) if (mask[i]) px.push([(i % W) + 0.5, Math.floor(i / W) + 0.5]);
+  const near = (p: [number, number]) => Math.min(...out.map(({ at }) => Math.hypot(p[0] - at[0], p[1] - at[1])));
+  for (let added = 0; added < 12; added++) {
+    let far = px[0], d = -1;
+    for (const p of px) {
+      const n = near(p);
+      if (n > d) [far, d] = [p, n];
+    }
+    if (d <= cover) break;
+    const round = px.filter((p) => Math.hypot(p[0] - far[0], p[1] - far[1]) <= cover / 2);
+    out.push({ at: [round.reduce((s, p) => s + p[0], 0) / round.length, round.reduce((s, p) => s + p[1], 0) / round.length], added: true });
+  }
+  return out;
+}
+
 /** Which of `centres` are low on his shape (`mask`, `W` wide), in its lowest `big.low` — those that send flames up only — where `big.upFromLow` asks. */
 export function lowCentres(mask: Uint8Array, W: number, centres: [number, number][], big: BigAura): boolean[] {
   if (!big.upFromLow) return centres.map(() => false);
@@ -106,7 +138,7 @@ export function lowCentres(mask: Uint8Array, W: number, centres: [number, number
  */
 export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, big: BigAura, colours: string[], phase: number, seed: number): AuraPx[] {
   const shape = big.round > 0 ? grown(grown(body, W, H, big.round, 1), W, H, big.round, 0) : body;
-  const centres = centresOf(shape, W, big.centres ?? 1);
+  const centres = middlesOf(shape, W, big).map(({ at }) => at);
   if (centres.length === 0) return [];
   const upOnly = lowCentres(shape, W, centres, big);
   // the field: px no farther from his shape than the spread and the flame at their angle from the middle nearest them, each middle its own flames
