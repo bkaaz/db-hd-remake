@@ -173,14 +173,21 @@
         "column": {
           "rise": 0.5,
           "fall": 0.45,
-          "teeth": 6,
+          "teeth": 0,
           "period": 9,
-          "crown": 14,
+          "crown": 0,
           "spikes": 4,
           "streaks": 0.35,
           "streakLen": 8,
           "legs": 0.3,
-          "hug": 2
+          "hug": 2,
+          "tears": {
+            "width": 4,
+            "tall": 16,
+            "curve": 1.6,
+            "sway": 3,
+            "every": 7
+          }
         }
       },
       "ignore": [

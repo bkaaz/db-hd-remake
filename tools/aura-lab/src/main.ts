@@ -123,6 +123,16 @@ const COLUMN: Group[] = [
       { path: "big.column.hug", label: "outline round him px", min: 0, max: 10 },
     ],
   },
+  {
+    title: "flames",
+    controls: [
+      { path: "big.column.tears.width", label: "flames wide below px (candle's)", min: 1, max: 16 },
+      { path: "big.column.tears.tall", label: "how tall px", min: 0, max: 50 },
+      { path: "big.column.tears.curve", label: "slimmer to their tip", min: 0.3, max: 4, step: 0.1 },
+      { path: "big.column.tears.sway", label: "tips sway px", min: 0, max: 12 },
+      { path: "big.column.tears.every", label: "one every px", min: 2, max: 20 },
+    ],
+  },
   GROUPS[2],
 ];
 /** The controls for the style picked: column, fuzz, candle, big or small. */

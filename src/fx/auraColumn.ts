@@ -27,9 +27,12 @@ export interface Column {
   streakLen: number;
   legs?: number;
   hug?: number;
+  /** Flames as the candle's tears (owner, 2026-12-07) up from its sides every `every` px and across its top, taller the higher: in place of its teeth and crown where those are 0. */
+  tears?: Candle & { every: number };
 }
 
 import { distanceTo } from "../sprites/mask";
+import { tearInto, type Candle } from "./auraCandle";
 
 /** A repeatable roll in [0, 1) from whole numbers. */
 function roll(a: number, b: number, c: number): number {
@@ -100,7 +103,27 @@ export function columnField(shape: Uint8Array, W: number, H: number, column: Col
     shares[c][i] = 1;
   }
   shares.forEach((share, c) => drawColumn(field, W, columnSpans(share, W, H, column, spread, legs), column, phase, seed + 101 * c));
-  return field;
+  return filled(field, W, H);
+}
+
+/** `field` with every hole in it filled — what its outside cannot reach — where a flame met its column's side and left a speck between. */
+function filled(field: Uint8Array, W: number, H: number): Uint8Array {
+  const outside = new Uint8Array(W * H);
+  const queue: number[] = [];
+  const reach = (i: number) => {
+    if (!field[i] && !outside[i]) [outside[i]] = [1, queue.push(i)];
+  };
+  for (let x = 0; x < W; x++) [reach(x), reach((H - 1) * W + x)];
+  for (let y = 0; y < H; y++) [reach(y * W), reach(y * W + W - 1)];
+  while (queue.length) {
+    const i = queue.pop()!;
+    const [x, y] = [i % W, Math.floor(i / W)];
+    if (x > 0) reach(i - 1);
+    if (x < W - 1) reach(i + 1);
+    if (y > 0) reach(i - W);
+    if (y < H - 1) reach(i + W);
+  }
+  return outside.map((o) => (o ? 0 : 1));
 }
 
 /** One column of `spans` set into `field`: its sides toothed, a crown on it. */
@@ -114,6 +137,7 @@ function drawColumn(field: Uint8Array, W: number, spans: [number, number][], col
     const [tl, tr] = [tooth(0), tooth(1)];
     for (let x = Math.max(0, Math.floor(l - tl)); x <= Math.min(W - 1, Math.ceil(r + tr)); x++) field[y * W + x] = 1;
   });
+  if (column.tears) tearsOn(field, W, spans, column.tears, phase, seed);
   // the crown: spikes up from the highest row half as wide as its widest — on its tip they would be one needle
   const widest = Math.max(0, ...spans.map(([l, r]) => (l <= r ? r - l : 0)));
   const top = spans.findIndex(([l, r]) => l <= r && r - l >= widest / 2);
@@ -128,6 +152,24 @@ function drawColumn(field: Uint8Array, W: number, spans: [number, number][], col
     const tall = column.crown * middle * (0.4 + 0.6 * roll(s, phase, seed + 3)) * (1 - Math.abs(2 * t - 1));
     for (let y = top - 1; y >= Math.max(0, top - tall); y--) field[y * W + x] = 1;
   }
+}
+
+/** The candle's tears on a column of `spans`: at its sides every `tears.every` px down and across its top row, each its height and sway rolled each phase, taller the higher up it. */
+function tearsOn(field: Uint8Array, W: number, spans: [number, number][], tears: Candle & { every: number }, phase: number, seed: number): void {
+  const H = field.length / W;
+  const rows = spans.map(([l, r], y) => ({ l, r, y })).filter(({ l, r }) => l <= r);
+  if (rows.length === 0) return;
+  const [top, bottom] = [rows[0].y, rows[rows.length - 1].y];
+  const every = Math.max(1, tears.every);
+  const roots: [number, number][] = [];
+  for (const { l, r, y } of rows) if ((y - top) % every === 0) roots.push([l, y], [r + 1, y]);
+  for (let x = rows[0].l + every / 2; x < rows[0].r; x += every) roots.push([x, top]);
+  roots.forEach((at, k) => {
+    const high = 1 - (at[1] - top) / Math.max(1, bottom - top);
+    const tall = tears.tall * (0.3 + 0.7 * high) * (0.6 + 0.8 * roll(k, phase, seed + 41));
+    const lean = tears.sway * (2 * roll(phase, k, seed + 43) - 1);
+    tearInto(field, W, H, at, tears.width * (0.7 + 0.3 * roll(k, 7, seed)), tall, tears.curve, lean);
+  });
 }
 
 /** Whether px `x`, `y` inside the column is in one of its streaks, in phase `phase`. */

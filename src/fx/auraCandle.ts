@@ -54,12 +54,15 @@ export function candleInto(field: Uint8Array, shape: Uint8Array, W: number, H: n
     const my = bottom - r;
     tears.push({ at: [(left + right) / 2, my], r, tall: my - top + candle.tall, lean: candle.sway * (2 * roll(phase, 99, seed + 13) - 1) });
   }
-  tears.forEach(({ at: [mx, my], r, tall, lean }) => {
-    for (let y = Math.floor(my - tall - 1); y <= my + r + 1; y++) {
-      for (let x = Math.floor(mx - r - Math.abs(lean) - 1); x <= mx + r + Math.abs(lean) + 1; x++) {
-        if (x < 0 || y < 0 || x >= W || y >= H) continue;
-        if (inTear(x + 0.5 - mx, my - (y + 0.5), r, tall, candle.curve, lean)) field[y * W + x] = 1;
-      }
+  tears.forEach(({ at, r, tall, lean }) => tearInto(field, W, H, at, r, tall, candle.curve, lean));
+}
+
+/** A tear set into `field` (`W` by `H`), its round foot's middle at `at`. */
+export function tearInto(field: Uint8Array, W: number, H: number, [mx, my]: [number, number], r: number, tall: number, curve: number, lean: number): void {
+  for (let y = Math.floor(my - tall - 1); y <= my + r + 1; y++) {
+    for (let x = Math.floor(mx - r - Math.abs(lean) - 1); x <= mx + r + Math.abs(lean) + 1; x++) {
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      if (inTear(x + 0.5 - mx, my - (y + 0.5), r, tall, curve, lean)) field[y * W + x] = 1;
     }
-  });
+  }
 }

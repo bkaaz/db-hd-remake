@@ -303,3 +303,29 @@ describe("columnField, a column for each middle", () => {
     expect(field[19 * W6 + 29]).toBe(1);
   });
 });
+
+describe("columnField, the candle's flames", () => {
+  // a body 8 wide, rows 10..30
+  const W7 = 40, H7 = 60, m = new Uint8Array(W7 * H7);
+  for (let y = 20; y <= 50; y++) for (let x = 16; x <= 23; x++) m[y * W7 + x] = 1;
+  const col = { rise: 0.5, fall: 3, teeth: 0, period: 4, crown: 0, spikes: 1, streaks: 0, streakLen: 4 };
+  const count = (f: Uint8Array) => f.reduce((s, v) => s + v, 0);
+
+  it("rise from its sides and top, pointing up, taller than the column alone", () => {
+    const plain = columnField(m, W7, H7, col, 0, [[19.5, 35]], 0, 1);
+    const flames = columnField(m, W7, H7, { ...col, tears: { width: 3, tall: 12, curve: 1.5, sway: 0, every: 5 } }, 0, [[19.5, 35]], 0, 1);
+    expect(count(flames)).toBeGreaterThan(count(plain));
+    const top = (f: Uint8Array) => Math.floor(f.findIndex((v) => v === 1) / W7);
+    expect(top(flames)).toBeLessThan(top(plain));
+  });
+});
+
+describe("columnField, no holes", () => {
+  it("fills a hole its outside cannot reach", () => {
+    // a ring of a body: its middle is a hole the column covers anyway, but the outline alone leaves it
+    const W8 = 20, H8 = 20, m = new Uint8Array(W8 * H8);
+    for (let y = 5; y <= 14; y++) for (let x = 5; x <= 14; x++) if (x === 5 || x === 14 || y === 5 || y === 14) m[y * W8 + x] = 1;
+    const col = { rise: 9, fall: 9, teeth: 0, period: 4, crown: 0, spikes: 1, streaks: 0, streakLen: 4, legs: 1, hug: 1 };
+    expect(columnField(m, W8, H8, col, 0, [[10, 10]], 0, 1)[10 * W8 + 10]).toBe(1);
+  });
+});
