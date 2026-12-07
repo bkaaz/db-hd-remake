@@ -1,9 +1,20 @@
 import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
-import { auraPhase, boundsOf, grownStyle, resized, shapeOf, sizeOf, type AuraPx, type AuraStyle } from "./aura";
+import { auraPhase, boundsOf, grownStyle, resized, shapeOf, sizeOf, wholeStyle, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
+
+/** How a state shapes its aura (`StateDef`): `size` px farther off, grown, or whole from `after` frames in. */
+export interface Grown {
+  size?: number;
+  grow?: { from: number; frames: number };
+  whole?: boolean;
+  after?: number;
+}
+
+/** What of `st` shapes its aura. */
+export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean; auraAfter?: number } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter });
 
 /** The aura styles, as the Aura lab saves them. */
 const STYLES = file.styles as unknown as Record<string, AuraStyle>;
@@ -41,9 +52,10 @@ export class AuraView {
     this.frame = on ? this.frame + 1 : 0;
   }
 
-  /** Behind `body`, as it stands: the aura of style `name` — `size` px farther off, or grown by `grow` — round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
-  show(name: string | undefined, size: number, grow: { from: number; frames: number } | undefined, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
-    const style = this.styleAt(name, size, grow, this.frame);
+  /** Behind `body`, as it stands: the aura of style `name` — as `how` says its state shapes it — round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
+  show(name: string | undefined, how: Grown, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
+    // not yet: his flash before it
+    const style = this.frame < (how.after ?? 0) ? undefined : this.styleAt(name, how, this.frame);
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
     this.showFlash(style, def, shown, body);
@@ -61,10 +73,11 @@ export class AuraView {
   }
 
   /** Style `name` as it stands `frame` frames into its aura. */
-  private styleAt(name: string | undefined, size: number, grow: { from: number; frames: number } | undefined, frame: number): AuraStyle | undefined {
+  private styleAt(name: string | undefined, how: Grown, frame: number): AuraStyle | undefined {
     const style = name ? STYLES[name] : undefined;
     if (!style) return undefined;
-    return grow ? grownStyle(style, grow, frame) : resized(style, size);
+    if (how.whole) return wholeStyle(style);
+    return how.grow ? grownStyle(style, how.grow, frame) : resized(style, how.size ?? 0);
   }
 
   /** The aura of `style` round drawings `frames` of `def` in phase `phase`, worked out once and kept: its key. */
@@ -80,19 +93,20 @@ export class AuraView {
 
   /**
    * Work out, a piece at a time while the game idles, every picture a growing
-   * aura of `def`'s states will show (`StateDef.auraGrow`): each size takes
-   * tens of ms, too long for the frame it first shows in (owner's combo
-   * break: a ball from 2 px).
+   * or whole aura of `def`'s states will show (`StateDef.auraGrow`,
+   * `auraWhole`): a ball's take tens of ms each, too long for the frame they
+   * first show in (owner's combo break).
    */
   warm(def: EntityDef): void {
     if (typeof document === "undefined") return;
     const due: (() => void)[] = [];
     for (const st of Object.values(def.states?.states ?? {})) {
-      if (!st.aura || !st.auraGrow) continue;
+      if (!st.aura || !(st.auraGrow || st.auraWhole)) continue;
+      const how = grownBy(st);
       const frames = [...new Set(def.animations[st.anim]?.steps.map((s) => s.frame) ?? [])];
-      const last = st.auraGrow.frames + (STYLES[st.aura]?.phases ?? 1) * (STYLES[st.aura]?.every ?? 1);
+      const last = (st.auraGrow?.frames ?? 0) + (STYLES[st.aura]?.phases ?? 1) * (STYLES[st.aura]?.every ?? 1);
       for (let f = 0; f <= last; f++) {
-        const style = this.styleAt(st.aura, 0, st.auraGrow, f)!;
+        const style = this.styleAt(st.aura, how, f)!;
         if (style) due.push(() => void this.work(def, st.aura!, style, frames, auraPhase(style, f)));
       }
     }

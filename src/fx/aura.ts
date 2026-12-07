@@ -91,6 +91,12 @@ export function grownStyle(style: AuraStyle, grow: { from: number; frames: numbe
   return resized(style, size - sizeOf(style));
 }
 
+/** `style` as far as it goes from the start: its ball whole, else as it is. */
+export function wholeStyle(style: AuraStyle): AuraStyle {
+  const most = style.big?.contour?.ball?.full;
+  return most === undefined ? style : resized(style, most - sizeOf(style));
+}
+
 /** The phase showing `frame` frames on. */
 export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor(Math.max(0, frame) / Math.max(1, style.every)) % Math.max(1, style.phases);
 

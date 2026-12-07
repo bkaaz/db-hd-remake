@@ -31,7 +31,7 @@ import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
-import { AuraView } from "../fx/auraView";
+import { AuraView, grownBy } from "../fx/auraView";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -2564,7 +2564,7 @@ export class Entity {
     this.renderShadow();
     // the aura round every drawing his animation plays, so it does not jump as they change
     const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
-    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.sm?.def.auraGrow, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
+    this.aura.show(this.sm?.def.aura, grownBy(this.sm?.def), this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();

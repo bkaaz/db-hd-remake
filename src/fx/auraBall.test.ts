@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { grownStyle, sizeOf, type AuraStyle } from "./aura";
+import { grownStyle, sizeOf, wholeStyle, type AuraStyle } from "./aura";
 import { ballShare } from "./auraBall";
 import { contourField } from "./auraContour";
 
@@ -59,5 +59,14 @@ describe("grownStyle", () => {
   it("leaves the style it grows from as it was", () => {
     grownStyle(style, grow, 26);
     expect(sizeOf(style)).toBe(3);
+  });
+});
+
+describe("wholeStyle", () => {
+  it("is its ball whole from the start, and a style with none as it is", () => {
+    const style = { colours: ["#ffffff"], smooth: 0, licks: { density: 0, low: 0, high: 0, up: 0 }, phases: 1, every: 1, swap: false, seed: 1, big: { spread: 0, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, contour: { size: 3, lift: 0, round: 0, flames: { tall: 0, width: 0, every: 1, curve: 1, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 }, ball: { from: 3, full: 15 } } } } as AuraStyle;
+    expect(sizeOf(wholeStyle(style))).toBe(15);
+    const plain = { ...style, big: { ...style.big!, contour: { ...style.big!.contour!, ball: undefined } } };
+    expect(wholeStyle(plain)).toBe(plain);
   });
 });
