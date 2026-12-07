@@ -313,7 +313,8 @@
             "width": 0.6,
             "every": 3,
             "up": 0.5,
-            "vary": 0.5
+            "vary": 0.5,
+            "density": 1.2
           }
         },
         "tips": 24,

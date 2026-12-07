@@ -52,27 +52,21 @@ export function spikesInto(field: Uint8Array, W: number, H: number, roots: { x: 
 /**
  * Spikes on him (owner, 2026-12-07): inside his drawing, not at its edge —
  * up from his px, fanning out from his middle less the more `up` is, cut to
- * his px; each one's edge 1 and its core 2, two colours. Rooted on a lattice
- * `every` × `size` px from `origin`, moved each phase.
+ * his px; each one's edge 1 and its core 2, two colours. Where they stand is
+ * rolled afresh each phase, `density` of them to 100 of his px: on a lattice
+ * they stood in rows and columns.
  */
-export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes, size: number, [ox, oy]: [number, number], phase: number, seed: number): Uint8Array {
+export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes & { density: number }, size: number, [ox]: [number, number], phase: number, seed: number): Uint8Array {
   const out = new Uint8Array(W * H);
   let left = W, right = 0;
   for (let i = 0; i < W * H; i++) if (body[i]) [left, right] = [Math.min(left, i % W), Math.max(right, i % W)];
   const half = Math.max(1, (right - left) / 2);
-  const e = Math.max(1, spikes.every * size);
-  const [sx, sy] = [ox + Math.floor(roll(phase, 5, seed) * e), oy + Math.floor(roll(phase, 6, seed) * e)];
-  // a root in each cell: his px nearest its middle
-  const best = new Map<string, { x: number; y: number; cx: number; cy: number; d: number }>();
+  const roots: { x: number; y: number; cx: number; cy: number }[] = [];
   for (let i = 0; i < W * H; i++) {
-    if (!body[i]) continue;
     const [x, y] = [i % W, Math.floor(i / W)];
-    const [cx, cy] = [Math.floor((x - sx) / e), Math.floor((y - sy) / e)];
-    const d = (x - sx - (cx + 0.5) * e) ** 2 + (y - sy - (cy + 0.5) * e) ** 2;
-    const key = `${cx},${cy}`;
-    if (!best.has(key) || d < best.get(key)!.d) best.set(key, { x, y, cx, cy, d });
+    if (body[i] && roll(x, y, seed + 7919 * (phase + 1)) < spikes.density / 100) roots.push({ x, y, cx: x, cy: y });
   }
-  for (const { x, y, cx, cy } of best.values()) {
+  for (const { x, y, cx, cy } of roots) {
     const [vx, vy] = [((x - ox) / half) * (1 - spikes.up), -1];
     const n = Math.hypot(vx, vy);
     const [ux, uy] = [vx / n, vy / n];

@@ -32,7 +32,7 @@ export interface Contour {
   /** Sharp spikes in place of its tears, as Vegetto's charge (`auraSpikes.ts`). */
   spikes?: Spikes;
   /** More spikes, on him — inside his drawing, drawn over him — their edges in `colour` and their cores in `core` (`auraSpikes.ts` spikesOnHim); on when `on`. */
-  byHim?: Spikes & { on: boolean; colour?: string; core?: string };
+  byHim?: Spikes & { on: boolean; colour?: string; core?: string; density: number };
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */

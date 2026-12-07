@@ -32,7 +32,7 @@ describe("contour with spikes", () => {
 describe("spikesOnHim", () => {
   const W = 40, H = 60, body = new Uint8Array(W * H);
   for (let y = 15; y <= 45; y++) for (let x = 12; x <= 27; x++) body[y * W + x] = 1;
-  const spikes = { tall: 4, width: 1.2, every: 3, up: 0.5, vary: 0.3 };
+  const spikes = { tall: 4, width: 1.2, every: 3, up: 0.5, vary: 0.3, density: 3 };
   const marks = spikesOnHim(body, W, H, spikes, 2, [20, 45], 0, 1);
 
   it("lies on him only, never past his px", () => {
@@ -43,5 +43,25 @@ describe("spikesOnHim", () => {
   it("has edges and cores, two colours", () => {
     expect(marks.some((v) => v === 1)).toBe(true);
     expect(marks.some((v) => v === 2)).toBe(true);
+  });
+});
+
+describe("spikesOnHim, where they stand", () => {
+  const W = 60, H = 80, body = new Uint8Array(W * H);
+  for (let y = 10; y < 70; y++) for (let x = 10; x < 50; x++) body[y * W + x] = 1;
+  const at = (density: number) => spikesOnHim(body, W, H, { tall: 2, width: 0.3, every: 3, up: 1, vary: 0, density }, 1, [30, 69], 0, 1);
+  const count = (m: Uint8Array) => m.reduce((n, v) => n + (v ? 1 : 0), 0);
+
+  it("more of them the denser", () => {
+    expect(count(at(6))).toBeGreaterThan(count(at(2)));
+    expect(count(at(0))).toBe(0);
+  });
+
+  it("stand anywhere, not in rows and columns: their roots' columns many and uneven", () => {
+    // straight up, 1 px wide: each spike's column is its root's
+    const m = at(3);
+    const columns = new Set<number>();
+    for (let i = 0; i < W * H; i++) if (m[i]) columns.add(i % W);
+    expect(columns.size).toBeGreaterThan(20);
   });
 });
