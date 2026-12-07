@@ -8,7 +8,8 @@
     "hold": 8,
     "spread": 16,
     "fade": 12,
-    "blend": "add"
+    "blend": "add",
+    "hole": 6
   },
   "body": {
     "alpha": 1

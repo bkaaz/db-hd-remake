@@ -21,8 +21,11 @@ export interface ShockLook {
    * then px it spreads out by as it fades, over `fade` frames (owner,
    * 2026-12-06: it does not shrink). `blend: "add"` adds its middle as light,
    * as Cell's Energy Field's ball does (`combat/ball.ts`); else its colour.
+   * `hole`: frames after it a hole opens in its middle, the arena showing
+   * through, growing as the ball does — the ball a ring that thins and goes
+   * (owner, 2026-12-07); 0 or none, no hole.
    */
-  ball: { grow: number; from: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number; blend?: string };
+  ball: { grow: number; from: number; frames: number; alpha: number; flicker: number; hold: number; spread: number; fade: number; blend?: string; hole?: number };
   /** How white he starts, 0..1: back to his colours by the time his charge ends (owner, 2026-12-06). */
   body: { alpha: number };
   /** `#rrggbb`. */
@@ -112,4 +115,16 @@ export function ringFrames(look: ShockLook, frame: number): number[] {
   const out = [frame];
   for (let i = 1; i <= (look.echo?.count ?? 0); i++) if (frame - i * look.echo!.apart >= 0) out.push(frame - i * look.echo!.apart);
   return out;
+}
+
+/**
+ * The hole in the ball's middle `frame` frames after it went off: the radius
+ * the ball had `hole` frames before, all of it once that ball has gone;
+ * 0 before the hole opens, or with none.
+ */
+export function holeAt(look: ShockLook, frame: number, start: number, reach: number, released: number | null): number {
+  const late = look.ball.hole ?? 0;
+  if (late <= 0 || frame < late) return 0;
+  const was = ballAt(look, frame - late, start, reach, released === null ? null : released - late);
+  return was ? was.radius : Infinity;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ballAt, ballLast, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
+import { ballAt, ballLast, holeAt, rimAt, ringFrames, ringPixels, shaded, whiteness, type ShockLook } from "./shock";
 
 /** A look of the test's own: the file's is tuned in the FX lab, and a test must not follow it. */
 const look: ShockLook = { ball: { grow: 30, from: 1, frames: 16, alpha: 0.6, flicker: 1, hold: 8, spread: 10, fade: 5 }, body: { alpha: 1 }, colour: "#ffffff", rim: { width: 2, alpha: 1, shade: -0.3 } };
@@ -91,5 +91,24 @@ describe("ringFrames", () => {
     expect(ringFrames(echoed, 3)).toEqual([3]);
     expect(ringFrames(echoed, 5)).toEqual([5, 1]);
     expect(ringFrames(echoed, 10)).toEqual([10, 6, 2]);
+  });
+});
+
+describe("holeAt", () => {
+  const holed = { ...look, ball: { ...look.ball, hole: 5 } };
+
+  it("opens `hole` frames after the ball, growing as it grew", () => {
+    expect(holeAt(holed, 4, 50, 80, null)).toBe(0);
+    for (const f of [5, 9, 14]) expect(holeAt(holed, f, 50, 80, null)).toBe(ballAt(holed, f - 5, 50, 80, null)!.radius);
+    expect(holeAt(holed, 9, 50, 80, null)).toBeLessThan(ballAt(holed, 9, 50, 80, null)!.radius);
+  });
+
+  it("catches the ball up once it holds its size, and is all of it once that ball is gone", () => {
+    expect(holeAt(holed, 21, 50, 80, null)).toBe(80);
+    expect(holeAt(holed, ballLast(holed) + 5, 50, 80, null)).toBe(Infinity);
+  });
+
+  it("is none without `hole`", () => {
+    expect(holeAt(look, 20, 50, 80, null)).toBe(0);
   });
 });
