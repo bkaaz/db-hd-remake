@@ -568,15 +568,6 @@ export interface StateDef {
   aura?: string;
   /** Px added to that aura's size here, less than 0 closer to him (`fx/aura.ts` resized): the combo break's, 1 closer than his charge's. */
   auraSize?: number;
-  /** That aura grown over its first `frames` frames from `from` px off him to as far as it goes (`fx/aura.ts` grownStyle): the combo break's to a ball. */
-  auraGrow?: { from: number; frames: number };
-  /** That aura as far as it goes from the start — its ball whole, a number how much of the way to his farthest px it reaches (`fx/aura.ts` wholeStyle) — shown from `auraAfter` frames into it: the combo break's, a white flash of him and then the ball (owner, 2026-12-07). */
-  auraWhole?: boolean | number;
-  auraAfter?: number;
-  /** Another aura style drawn too, as it is, between that one and him: the combo break's border in its ball's colour. */
-  auraAlso?: string;
-  /** That aura spreading out round its middle and fading at its end (`fx/auraBall.ts` spreadOut): the combo break's ball. */
-  auraOut?: { at: number; frames: number; spread: number };
   /** The combo break's ball stays up while he is in this state, as Cell's Energy Field's does (`fx/shock.ts`); it shrinks once he leaves. */
   burstBall?: true;
   /** A state of the combo break: no counter meets its blast, and a spent gauge pants once it is over, not in it. */

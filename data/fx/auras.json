@@ -449,31 +449,6 @@
         "frames": 6,
         "alpha": 0.3
       }
-    },
-    "goku-border-ball": {
-      "colours": [
-        "#f8f8f8"
-      ],
-      "smooth": 0,
-      "licks": {
-        "density": 0,
-        "low": 0,
-        "high": 0,
-        "up": 0
-      },
-      "phases": 1,
-      "every": 1,
-      "swap": false,
-      "seed": 1,
-      "ignore": [
-        "#6040a8"
-      ],
-      "border": {
-        "on": true,
-        "width": 1,
-        "colour": "#f8f8f8",
-        "round": 2
-      }
     }
   }
 }

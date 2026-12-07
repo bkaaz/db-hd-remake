@@ -31,7 +31,7 @@ import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
 import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
-import { AuraView, grownBy } from "../fx/auraView";
+import { AuraView } from "../fx/auraView";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
 import { Swing } from "../combat/swing";
@@ -557,8 +557,6 @@ export class Entity {
   private readonly breakLook = new ShockView();
   /** His aura, in the style his state names (`StateDef.aura`). */
   private readonly aura = new AuraView();
-  /** A second aura his state names (`StateDef.auraAlso`), between the first and him. */
-  private readonly auraAlso = new AuraView();
   /** The combo break's blast fitted round the drawing he entered its state in (`blastNow`); none till asked. */
   private blastFit: BlastCircle | null = null;
   /** His combo break began this frame, for the match to draw a vanish out into it (`takeBurstBegan`). */
@@ -572,8 +570,6 @@ export class Entity {
     comboLimits = true,
   ) {
     this.gravity = def.attributes.gravity;
-    // a growing aura's pictures, worked out ahead while the game idles
-    this.aura.warm(def);
     this.jumpPeak = jumpPeak(def.states?.states.jump_up?.air?.[0]?.[1].vy ?? 0, this.gravity);
     this.landCue = def.attributes.landCue;
     this.closeRange = def.attributes.closeRange;
@@ -592,7 +588,7 @@ export class Entity {
     this.ballG.blendMode = "add";
     this.bandG.blendMode = "add";
     // the combo break's ball behind him: it does not cover him (owner, 2026-12-06)
-    this.view.addChild(this.shadow, this.breakLook.view, this.aura.sprite, this.auraAlso.sprite, this.sprite, this.aura.over, this.aura.flash, this.aura.shine, this.bandG, this.ballG, this.boxG);
+    this.view.addChild(this.shadow, this.breakLook.view, this.aura.sprite, this.sprite, this.aura.over, this.aura.flash, this.aura.shine, this.bandG, this.ballG, this.boxG);
     this.sm = def.states ? new StateMachine(withHitTypes(def.states), def.animations) : null;
     if (this.sm) this.setAnim(this.sm.def.anim);
     else this.setAnim(Object.keys(def.animations)[0] ?? "");
@@ -2534,7 +2530,6 @@ export class Entity {
     // so a blast that lands looks as one that misses, a pause in it (owner, 2026-12-07)
     this.breakLook.step(!!this.sm.def.burstBall);
     this.aura.step(!!this.sm.def.aura);
-    this.auraAlso.step(!!this.sm.def.auraAlso);
     this.shockOn();
     const pillar = this.sm.def.pillar;
     if (this.pillarRun && !this.clockHeld) this.pillarRun.t++;
@@ -2567,8 +2562,7 @@ export class Entity {
     this.renderShadow();
     // the aura round every drawing his animation plays, so it does not jump as they change
     const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
-    this.auraAlso.show(this.sm?.def.auraAlso, {}, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
-    this.aura.show(this.sm?.def.aura, grownBy(this.sm?.def), this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
+    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();

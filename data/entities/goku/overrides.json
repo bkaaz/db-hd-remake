@@ -5,26 +5,10 @@
   },
   "burst_blast": {
     "anim": "m0c_2_core",
-    "aura": "goku-ssj-ball",
-    "auraWhole": 0.85,
-    "auraAfter": 3,
-    "auraOut": {
-      "at": 24,
-      "frames": 8,
-      "spread": 14
-    },
-    "auraAlso": "goku-border-ball"
+    "aura": "goku-border"
   },
   "burst_end": {
     "anim": "m0c_2_core",
-    "aura": "goku-ssj-ball",
-    "auraWhole": 0.85,
-    "auraAfter": 3,
-    "auraOut": {
-      "at": 24,
-      "frames": 8,
-      "spread": 14
-    },
-    "auraAlso": "goku-border-ball"
+    "aura": "goku-border"
   }
 }

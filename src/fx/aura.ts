@@ -75,33 +75,6 @@ export function resized(style: AuraStyle, by: number): AuraStyle {
   return { ...style, big: { ...big, spread: Math.max(0, big.spread + by) } };
 }
 
-/** How far off him `style` stands: a border's width, a contour's size, a big aura's spread. */
-export function sizeOf(style: AuraStyle): number {
-  return style.border?.width ?? style.big?.contour?.size ?? style.big?.spread ?? 0;
-}
-
-/**
- * `style` grown, `frame` frames into its aura, from `grow.from` px off him to
- * as far as it goes — its ball whole, else its own size — over `grow.frames`
- * (owner, 2026-12-07: the combo break's, 2 px off him to a ball).
- */
-export function grownStyle(style: AuraStyle, grow: { from: number; frames: number }, frame: number): AuraStyle {
-  const most = style.big?.contour?.ball?.full ?? sizeOf(style);
-  const size = Math.round(grow.from + (most - grow.from) * Math.min(1, Math.max(0, frame) / Math.max(1, grow.frames)));
-  return resized(style, size - sizeOf(style));
-}
-
-/**
- * `style` as far as it goes from the start: its ball whole, reaching `reach`
- * of the way to his farthest px — as the combo break's old ball did (owner, 2026-12-07:
- * with the px off him of its outline as well it was too big) — else as it is.
- */
-export function wholeStyle(style: AuraStyle, reach = 1): AuraStyle {
-  const contour = style.big?.contour;
-  if (!contour?.ball) return style;
-  return { ...style, big: { ...style.big!, contour: { ...contour, size: 1, ball: { from: 0, full: 0, reach } } } };
-}
-
 /** The phase showing `frame` frames on. */
 export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor(Math.max(0, frame) / Math.max(1, style.every)) % Math.max(1, style.phases);
 

@@ -1,22 +1,9 @@
 import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
-import { auraPhase, boundsOf, grownStyle, resized, shapeOf, sizeOf, wholeStyle, type AuraPx, type AuraStyle } from "./aura";
+import { auraPhase, boundsOf, resized, shapeOf, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
-import { spreadOut, type SpreadOut } from "./auraBall";
-
-/** How a state shapes its aura (`StateDef`): `size` px farther off, grown, or whole from `after` frames in. */
-export interface Grown {
-  size?: number;
-  grow?: { from: number; frames: number };
-  whole?: boolean | number;
-  after?: number;
-  out?: SpreadOut;
-}
-
-/** What of `st` shapes its aura. */
-export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean | number; auraAfter?: number; auraOut?: SpreadOut } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter, out: st?.auraOut });
 
 /** The aura styles, as the Aura lab saves them. */
 const STYLES = file.styles as unknown as Record<string, AuraStyle>;
@@ -54,15 +41,20 @@ export class AuraView {
     this.frame = on ? this.frame + 1 : 0;
   }
 
-  /** Behind `body`, as it stands: the aura of style `name` — as `how` says its state shapes it — round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
-  show(name: string | undefined, how: Grown, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
-    // not yet: his flash before it
-    const style = this.frame < (how.after ?? 0) ? undefined : this.styleAt(name, how, this.frame);
+  /** Behind `body`, as it stands: the aura of style `name` round drawings `frames` of `def` (his animation's), or none; its sweep over drawing `shown`. */
+  show(name: string | undefined, size: number, def: EntityDef, frames: string[], shown: string | undefined, body: Sprite): void {
+    const style = name && STYLES[name] ? resized(STYLES[name], size) : undefined;
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
     this.showFlash(style, def, shown, body);
-    if (!style || !name || cuts.length === 0) return void (this.sprite.visible = this.over.visible = false);
-    const key = this.work(def, name, style, frames, auraPhase(style, this.frame));
+    if (!style || cuts.length === 0) return void (this.sprite.visible = this.over.visible = false);
+    const phase = auraPhase(style, this.frame);
+    const key = `${def.name}/${name}/${size}/${frames.join(",")}/${phase}`;
+    if (!this.pictures.has(key)) {
+      const { px, anchor } = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
+      const pic = picture(px.filter((p) => !p.over));
+      this.pictures.set(key, pic && { ...pic, anchor, over: px.filter((p) => p.over) });
+    }
     const pic = this.pictures.get(key);
     this.showOver(pic, key, def, shown, body);
     if (!pic) return void (this.sprite.visible = false);
@@ -71,65 +63,7 @@ export class AuraView {
     this.sprite.anchor.set((pic.anchor[0] - pic.left) / pic.tex.width, (pic.anchor[1] - pic.top) / pic.tex.height);
     this.sprite.position.copyFrom(body.position);
     this.sprite.scale.copyFrom(body.scale);
-    this.sprite.alpha = 1;
     this.sprite.visible = true;
-    const out = spreadOut(how.out, this.frame);
-    if (!out) return;
-    if (out.left <= 0) return void (this.sprite.visible = this.over.visible = false);
-    // spread round its middle: the picture's middle, where it is on him
-    const [w, h] = [pic.tex.width, pic.tex.height];
-    const grow = 1 + (2 * out.by) / Math.max(w, h);
-    this.sprite.anchor.set(0.5, 0.5);
-    this.sprite.position.set(body.position.x + (pic.left + w / 2 - pic.anchor[0]) * body.scale.x, body.position.y + (pic.top + h / 2 - pic.anchor[1]) * body.scale.y);
-    this.sprite.scale.set(body.scale.x * grow, body.scale.y * grow);
-    this.sprite.alpha = out.left;
-  }
-
-  /** Style `name` as it stands `frame` frames into its aura. */
-  private styleAt(name: string | undefined, how: Grown, frame: number): AuraStyle | undefined {
-    const style = name ? STYLES[name] : undefined;
-    if (!style) return undefined;
-    if (how.whole) return wholeStyle(style, typeof how.whole === "number" ? how.whole : 1);
-    return how.grow ? grownStyle(style, how.grow, frame) : resized(style, how.size ?? 0);
-  }
-
-  /** The aura of `style` round drawings `frames` of `def` in phase `phase`, worked out once and kept: its key. */
-  private work(def: EntityDef, name: string, style: AuraStyle, frames: string[], phase: number): string {
-    const key = `${def.name}/${name}/${sizeOf(style)}/${frames.join(",")}/${phase}`;
-    if (this.pictures.has(key)) return key;
-    const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
-    const { px, anchor } = auraOfAll(cuts.map((cut) => ({ drawn: shapeOf(def.drawing.sheet, cut, style), w: cut.w, h: cut.h, anchor: cut.anchor })), style, phase);
-    const pic = picture(px.filter((p) => !p.over));
-    this.pictures.set(key, pic && { ...pic, anchor, over: px.filter((p) => p.over) });
-    return key;
-  }
-
-  /**
-   * Work out, a piece at a time while the game idles, every picture a growing
-   * or whole aura of `def`'s states will show (`StateDef.auraGrow`,
-   * `auraWhole`): a ball's take tens of ms each, too long for the frame they
-   * first show in (owner's combo break).
-   */
-  warm(def: EntityDef): void {
-    if (typeof document === "undefined") return;
-    const due: (() => void)[] = [];
-    for (const st of Object.values(def.states?.states ?? {})) {
-      if (!st.aura || !(st.auraGrow || st.auraWhole)) continue;
-      const how = grownBy(st);
-      const frames = [...new Set(def.animations[st.anim]?.steps.map((s) => s.frame) ?? [])];
-      const last = (st.auraGrow?.frames ?? 0) + (STYLES[st.aura]?.phases ?? 1) * (STYLES[st.aura]?.every ?? 1);
-      for (let f = 0; f <= last; f++) {
-        const style = this.styleAt(st.aura, how, f)!;
-        if (style) due.push(() => void this.work(def, st.aura!, style, frames, auraPhase(style, f)));
-      }
-    }
-    const next = () => {
-      const job = due.shift();
-      if (!job) return;
-      job();
-      setTimeout(next, 0);
-    };
-    setTimeout(next, 0);
   }
 
   /** What of the aura lies on him (the spikes on him), over `body`, free to reach past him. */

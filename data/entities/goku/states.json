@@ -2169,15 +2169,7 @@
           "to": "burst_end"
         }
       ],
-      "aura": "goku-ssj-ball",
-      "auraWhole": 0.85,
-      "auraAfter": 3,
-      "auraOut": {
-        "at": 24,
-        "frames": 8,
-        "spread": 14
-      },
-      "auraAlso": "goku-border-ball"
+      "aura": "goku-border"
     },
     "burst_end": {
       "_comment": "His charge played once whole and its loop held a while (owner, 2026-12-06): the loop goes round about twice, then its end (burst_settle) back to his stance — about 31 frames in all to be punished in.",
@@ -2197,15 +2189,7 @@
         }
       ],
       "animLoops": true,
-      "aura": "goku-ssj-ball",
-      "auraWhole": 0.85,
-      "auraAfter": 3,
-      "auraOut": {
-        "at": 24,
-        "frames": 8,
-        "spread": 14
-      },
-      "auraAlso": "goku-border-ball"
+      "aura": "goku-border"
     },
     "burst_settle": {
       "anim": "m0c_3",
