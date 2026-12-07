@@ -156,8 +156,19 @@ const CONTOUR: Group[] = [
   MOTION,
 ];
 
+const BALL: Group = {
+  title: "Ball",
+  about: "Farther off him it rounds out into a ball round all of him: from how many px off him it starts, by how many it is a ball; the buttons move both.",
+  controls: [
+    { path: "big.contour.ball.from", label: "starts at px off him", min: 0, max: 30 },
+    { path: "big.contour.ball.full", label: "a ball at px off him", min: 0, max: 40 },
+    { label: "both", shift: ["big.contour.ball.from", "big.contour.ball.full"] },
+  ],
+};
+
 const SPIKES: Group[] = [
   CONTOUR[0],
+  BALL,
   CONTOUR[1],
   {
     title: "Spikes",

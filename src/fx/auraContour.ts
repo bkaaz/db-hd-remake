@@ -9,6 +9,7 @@
  */
 
 import { distanceTo, grown, holesFilled } from "../sprites/mask";
+import { ballShare, towardBall, type Ball } from "./auraBall";
 import { tearInto } from "./auraCandle";
 import { spikesInto, type Spikes } from "./auraSpikes";
 
@@ -29,6 +30,8 @@ export interface Contour {
   round: number;
   flames: { tall: number; width: number; every: number; curve: number; sway: number; fan: number; top: number; sink?: number };
   streaks: { share: number; len: number };
+  /** Drawn toward a ball round him the farther off it stands (`auraBall.ts`). */
+  ball?: Ball;
   /** Sharp spikes in place of its tears, as Vegetto's charge (`auraSpikes.ts`). */
   spikes?: Spikes;
   /** More spikes, on him — inside his drawing, drawn over him — their edges in `colour` and their cores in `core` (`auraSpikes.ts` spikesOnHim); on when `on`. */
@@ -97,7 +100,7 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
   const knees = feet - (feet - head) * (c.legs ?? 0);
   const upper = closed.map((v, i) => (v && Math.floor(i / W) <= knees ? 1 : 0));
   const up = drawnUp(upper, W, H, Math.round(c.lift * c.size)).map((v, i) => v | closed[i]);
-  const far = distanceTo(up, W, H);
+  const far = towardBall(distanceTo(up, W, H), closed, W, H, ballShare(c.ball, c.size));
   const field = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) if (far[i] <= c.size) field[i] = 1;
   let top = H, bottom = 0;

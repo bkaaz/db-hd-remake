@@ -59,6 +59,13 @@ function roll(a: number, b: number, c: number): number {
   return (h >>> 0) / 0x100000000;
 }
 
+/** The box `[left, top, right, bottom)` round `px`, with `[left, top, right, bottom]` as the least it holds; walked, as a ball's px are too many to spread into Math.min. */
+export function boundsOf(px: readonly { x: number; y: number }[], least: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity]): [number, number, number, number] {
+  let [left, top, right, bottom] = least;
+  for (const p of px) [left, top, right, bottom] = [Math.min(left, p.x), Math.min(top, p.y), Math.max(right, p.x + 1), Math.max(bottom, p.y + 1)];
+  return [left, top, right, bottom];
+}
+
 /** `style` standing `by` px farther off him (less than 0, closer): a contour's size, a big aura's spread; a small one as it is. */
 export function resized(style: AuraStyle, by: number): AuraStyle {
   const big = style.big;
@@ -75,7 +82,8 @@ export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor
 export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle, phase: number): AuraPx[] {
   const L = style.colours.length;
   const big = style.big;
-  const pad = style.border ? Math.ceil(style.border.width + style.border.round) + 2 : big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0, big.contour ? big.contour.size * (1 + big.contour.lift + Math.max(big.contour.flames.tall * 1.2 + big.contour.flames.width + big.contour.flames.every, big.contour.spikes ? big.contour.spikes.tall + big.contour.spikes.width : 0)) : 0, big.column ? 80 + big.column.crown + big.column.teeth + (big.column.tears ? big.column.tears.tall * 1.4 + big.column.tears.width : 0) : 0)) + 2 : L + style.licks.high + 1;
+  // a ball round him reaches out past his corners: half his length more
+  const pad = (big?.contour?.ball ? Math.ceil(Math.max(w, h) / 2) : 0) + (style.border ? Math.ceil(style.border.width + style.border.round) + 2 : big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0, big.contour ? big.contour.size * (1 + big.contour.lift + Math.max(big.contour.flames.tall * 1.2 + big.contour.flames.width + big.contour.flames.every, big.contour.spikes ? big.contour.spikes.tall + big.contour.spikes.width : 0)) : 0, big.column ? 80 + big.column.crown + big.column.teeth + (big.column.tears ? big.column.tears.tall * 1.4 + big.column.tears.width : 0) : 0)) + 2 : L + style.licks.high + 1);
   // the drawing in a frame with room round it for the aura
   const W = w + 2 * pad, H = h + 2 * pad;
   const body = new Uint8Array(W * H);

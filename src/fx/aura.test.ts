@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auraCentres, auraOf, auraPhase, resized, shapeOf, type AuraStyle } from "./aura";
+import { auraCentres, auraOf, auraPhase, boundsOf, resized, shapeOf, type AuraStyle } from "./aura";
 import { centresOf, middlesOf } from "./auraBig";
 import { inTear } from "./auraCandle";
 import { humps } from "./auraFuzz";
@@ -460,5 +460,13 @@ describe("big aura, no holes", () => {
       }
       expect(taken.every((v, i) => v || seen[i])).toBe(true);
     }
+  });
+});
+
+describe("boundsOf", () => {
+  it("walks any number of px for their box, a ball's too many to spread", () => {
+    const px = Array.from({ length: 300000 }, (_, i) => ({ x: i % 600, y: Math.floor(i / 600) }));
+    expect(boundsOf(px)).toEqual([0, 0, 600, 500]);
+    expect(boundsOf([{ x: 5, y: 5 }], [0, 0, 64, 64])).toEqual([0, 0, 64, 64]);
   });
 });

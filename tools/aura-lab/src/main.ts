@@ -11,7 +11,7 @@ import { cartridge } from "../../../src/cartridge/romFile";
 import { drawFighter } from "../../../src/cartridge/romSheets";
 import { dataDirs, readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
-import { auraCentres, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
+import { auraCentres, auraPhase, boundsOf, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
 import { auraOfAll, laidOver } from "../../../src/fx/auraUnion";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
@@ -113,8 +113,8 @@ function render(): void {
   const canvas = $<HTMLCanvasElement>("screen");
   // the picture cut to him and every phase of his aura, a few px round: nothing to scroll down to
   const all = phases.flat();
-  const left = Math.min(0, ...all.map((a) => a.x)) - 4, top = Math.min(0, ...all.map((a) => a.y)) - 4;
-  const right = Math.max(64, ...all.map((a) => a.x + 1)) + 4, bottom = Math.max(64, ...all.map((a) => a.y + 1)) + 4;
+  const [l, t, r, b] = boundsOf(all, [0, 0, 64, 64]);
+  const [left, top, right, bottom] = [l - 4, t - 4, r + 4, b + 4];
   const [padX, padY] = [-left, -top];
   canvas.width = (right - left) * zoom;
   canvas.height = (bottom - top) * zoom;

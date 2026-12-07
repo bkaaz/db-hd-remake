@@ -10,7 +10,9 @@ export type Control =
   | { path: string; label: string; min: number; max: number; step?: number }
   | { path: string; label: string; options: string[] }
   | { path: string; label: string; toggle: true }
-  | { path: string; label: string; colour: true };
+  | { path: string; label: string; colour: true }
+  /** Buttons moving every slider of `shift` by 1 at once, the gap between them kept. */
+  | { label: string; shift: string[] };
 
 /** A group of controls under one heading; `about`, what it owns, said under it in a panel. */
 export interface Group {
@@ -61,6 +63,26 @@ export function buildPanel(box: HTMLElement, groups: Group[], look: Look, change
 
 function control(c: Control, look: Look, changed: () => void): HTMLElement {
   const el = document.createElement("label");
+  if ("shift" in c) {
+    el.innerHTML = `${c.label} <button type="button">−1</button> <button type="button">+1</button>`;
+    el.querySelectorAll("button").forEach((b, k) =>
+      b.addEventListener("click", (e) => {
+        e.preventDefault();
+        for (const path of c.shift) {
+          write(look, path, Number(read(look, path) ?? 0) + (k === 0 ? -1 : 1));
+          // the sliders of these fields show it
+          const box = el.parentElement?.querySelector<HTMLLabelElement>(`label[data-path="${path}"]`);
+          const v = String(read(look, path));
+          box?.querySelector("input")?.setAttribute("value", v);
+          if (box?.querySelector("input")) box.querySelector("input")!.value = v;
+          if (box?.querySelector("output")) box.querySelector("output")!.textContent = v;
+        }
+        changed();
+      }),
+    );
+    return el;
+  }
+  el.dataset.path = c.path;
   const value = read(look, c.path);
   const set = (v: unknown) => {
     write(look, c.path, v);

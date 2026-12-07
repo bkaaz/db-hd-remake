@@ -1,7 +1,7 @@
 import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
-import { auraPhase, resized, shapeOf, type AuraPx, type AuraStyle } from "./aura";
+import { auraPhase, boundsOf, resized, shapeOf, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
 
@@ -134,10 +134,10 @@ function lit(def: EntityDef, cut: { x: number; y: number; w: number; h: number }
 /** The aura's px as a picture, and where its top left is from theirs. */
 function picture(px: AuraPx[]): { tex: Texture; left: number; top: number } | null {
   if (px.length === 0) return null;
-  const left = Math.min(...px.map((p) => p.x)), top = Math.min(...px.map((p) => p.y));
+  const [left, top, right, bottom] = boundsOf(px);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(...px.map((p) => p.x)) - left + 1;
-  canvas.height = Math.max(...px.map((p) => p.y)) - top + 1;
+  canvas.width = right - left;
+  canvas.height = bottom - top;
   const ctx = canvas.getContext("2d")!;
   for (const p of px) {
     ctx.fillStyle = p.colour;
