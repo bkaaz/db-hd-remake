@@ -46,7 +46,9 @@
           "rise": 1.2
         },
         "rim": 2,
-        "centres": 5
+        "centres": 5,
+        "upFromLow": true,
+        "low": 0.35
       },
       "ignore": [
         "#6040a8"

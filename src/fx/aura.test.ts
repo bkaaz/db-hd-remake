@@ -94,12 +94,29 @@ describe("auraCentres", () => {
     const big: AuraStyle = { ...style, big: { spread: 3, round: 0, flames: { count: 4, tall: 3, wide: 0.1, rise: 0 }, rim: 1, centres: 3 } };
     const centres = auraCentres(drawn, W, H, big);
     expect(centres).toHaveLength(3);
-    for (const [x, y] of centres) expect(drawn(Math.floor(x), Math.floor(y))).toBe(true);
+    for (const { at: [x, y] } of centres) expect(drawn(Math.floor(x), Math.floor(y))).toBe(true);
     expect(auraCentres(drawn, W, H, style)).toEqual([]);
   });
 
   it("goes out from each middle, its flames moving with how many there are", () => {
     const with_ = (n: number): AuraStyle => ({ ...style, swap: false, big: { spread: 3, round: 0, flames: { count: 10, tall: 5, wide: 0.08, rise: 0 }, rim: 0, centres: n } });
     expect(at(auraOf(drawn, W, H, with_(3), 0))).not.toEqual(at(auraOf(drawn, W, H, with_(1), 0)));
+  });
+});
+
+describe("flames up only from the low middles", () => {
+  const big = (upFromLow: boolean): AuraStyle => ({ ...style, swap: false, big: { spread: 3, round: 0, flames: { count: 30, tall: 6, wide: 0.05, rise: 0 }, rim: 0, centres: 3, upFromLow, low: 0.4 } });
+
+  it("marks only the middles in his lowest share as up only, and none without the switch", () => {
+    const marks = auraCentres(drawn, W, H, big(true));
+    expect(marks.some((c) => c.upOnly)).toBe(true);
+    for (const c of marks) expect(c.upOnly).toBe(c.at[1] >= 28 - 20 * 0.4);
+    expect(auraCentres(drawn, W, H, big(false)).every((c) => !c.upOnly)).toBe(true);
+  });
+
+  it("sends no flame down from them: nothing reaches as far below his feet", () => {
+    const deepest = (s: AuraStyle) => Math.max(...auraOf(drawn, W, H, s, 0).map((p) => p.y));
+    expect(deepest(big(true))).toBeLessThan(deepest(big(false)));
+    expect(deepest(big(true))).toBeLessThanOrEqual(27 + 3);
   });
 });

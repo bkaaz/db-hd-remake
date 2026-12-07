@@ -23,6 +23,9 @@ export interface BigAura {
    * 2026-12-07: from one middle his legs and arms had few flames). 1: one.
    */
   centres?: number;
+  /** The middles low on him — in the lowest `low` of his height — send their flames up only, none sideways down nor down (owner, 2026-12-07). */
+  upFromLow?: boolean;
+  low?: number;
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -33,11 +36,12 @@ function roll(a: number, b: number, c: number): number {
   return (h >>> 0) / 0x100000000;
 }
 
-/** How far past `spread` its edge reaches at angle `a` (0 up, clockwise, radians), in phase `phase`. */
-export function flameAt(big: BigAura, a: number, phase: number, seed: number): number {
+/** How far past `spread` its edge reaches at angle `a` (0 up, clockwise, radians), in phase `phase`; with `upOnly`, no flame that points down. */
+export function flameAt(big: BigAura, a: number, phase: number, seed: number, upOnly = false): number {
   let reach = 0;
   for (let k = 0; k < big.flames.count; k++) {
     const at = 2 * Math.PI * roll(k, phase, seed);
+    if (upOnly && Math.cos(at) < 0) continue;
     const tall = big.flames.tall * (0.5 + roll(phase, k, seed + 7));
     let off = Math.abs(a - at) % (2 * Math.PI);
     if (off > Math.PI) off = 2 * Math.PI - off;
@@ -78,6 +82,15 @@ export function centresOf(mask: Uint8Array, W: number, k: number): [number, numb
   return centres;
 }
 
+/** Which of `centres` are low on his shape (`mask`, `W` wide), in its lowest `big.low` — those that send flames up only — where `big.upFromLow` asks. */
+export function lowCentres(mask: Uint8Array, W: number, centres: [number, number][], big: BigAura): boolean[] {
+  if (!big.upFromLow) return centres.map(() => false);
+  let top = Infinity, bottom = -Infinity;
+  for (let i = 0; i < mask.length; i++) if (mask[i]) [top, bottom] = [Math.min(top, Math.floor(i / W)), Math.max(bottom, Math.floor(i / W) + 1)];
+  const line = bottom - (bottom - top) * (big.low ?? 0.35);
+  return centres.map(([, y]) => y >= line);
+}
+
 /**
  * The big aura's px round his shape (`body`, a `W` by `H` mask, already padded
  * by `pad` round the drawing), its colours `[field, rim]`.
@@ -86,6 +99,7 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   const shape = big.round > 0 ? grown(grown(body, W, H, big.round, 1), W, H, big.round, 0) : body;
   const centres = centresOf(shape, W, big.centres ?? 1);
   if (centres.length === 0) return [];
+  const upOnly = lowCentres(shape, W, centres, big);
   // the field: px no farther from his shape than the spread and the flame at their angle from the middle nearest them, each middle its own flames
   const far = distanceTo(shape, W, H);
   const field = new Uint8Array(W * H);
@@ -97,7 +111,7 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
         let c = 0;
         for (let j = 1; j < centres.length; j++) if ((x - centres[j][0]) ** 2 + (y - centres[j][1]) ** 2 < (x - centres[c][0]) ** 2 + (y - centres[c][1]) ** 2) c = j;
         const a = Math.atan2(x + 0.5 - centres[c][0], centres[c][1] - y - 0.5);
-        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c)) field[i] = 1;
+        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed + 101 * c, upOnly[c])) field[i] = 1;
       }
     }
   }
