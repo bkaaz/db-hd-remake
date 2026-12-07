@@ -9,7 +9,7 @@
     "spread": 16,
     "fade": 12,
     "blend": "add",
-    "hole": 6
+    "hole": 3
   },
   "body": {
     "alpha": 1
