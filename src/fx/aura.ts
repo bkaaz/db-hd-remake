@@ -10,6 +10,7 @@
  */
 
 import { grown } from "../sprites/mask";
+import { bigAuraOf, type BigAura } from "./auraBig";
 
 export interface AuraStyle {
   /** `#rrggbb`, from him outwards: one px of outline each. */
@@ -23,6 +24,8 @@ export interface AuraStyle {
   every: number;
   swap: boolean;
   seed: number;
+  /** A big aura instead, standing off him with flames round it, as Vegetto's charge (`auraBig.ts`). */
+  big?: BigAura;
 }
 
 /** A px of the aura: where, from the drawing's top left (it may stand above or beside it), and its colour. */
@@ -49,13 +52,15 @@ export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor
 /** The aura's px round a drawing `w` by `h` whose drawn px `drawn` says, in phase `phase`. */
 export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle, phase: number): AuraPx[] {
   const L = style.colours.length;
-  const pad = L + style.licks.high + 1;
+  const big = style.big;
+  const pad = big ? Math.ceil(big.spread + big.flames.tall * 1.5 * (1 + big.flames.rise)) + 2 : L + style.licks.high + 1;
   // the drawing in a frame with room round it for the aura
   const W = w + 2 * pad, H = h + 2 * pad;
   const body = new Uint8Array(W * H);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (drawn(x, y)) body[(y + pad) * W + x + pad] = 1;
-  const shape = style.smooth > 0 ? grown(grown(body, W, H, style.smooth, 1), W, H, style.smooth, 0) : body;
   const colours = style.swap && phase % 2 === 1 ? [...style.colours].reverse() : style.colours;
+  if (big) return bigAuraOf(body, W, H, pad, big, colours, phase, style.seed);
+  const shape = style.smooth > 0 ? grown(grown(body, W, H, style.smooth, 1), W, H, style.smooth, 0) : body;
   const out = new Map<number, string>();
   const put = (x: number, y: number, colour: string) => {
     if (x >= 0 && y >= 0 && x < W && y < H && !body[y * W + x]) out.set(y * W + x, colour);

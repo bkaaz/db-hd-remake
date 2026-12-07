@@ -40,3 +40,26 @@ describe("auraPhase", () => {
     expect([0, 3, 4, 7, 8].map((f) => auraPhase(style, f))).toEqual([0, 0, 1, 1, 0]);
   });
 });
+
+describe("auraOf, big", () => {
+  const big: AuraStyle = { ...style, swap: false, big: { spread: 4, round: 2, flames: { count: 12, tall: 4, wide: 0.08, rise: 1 }, rim: 1 } };
+  const aura = auraOf(drawn, W, H, big, 0);
+
+  it("stands off him a field of light, rimmed in the second colour, never on him", () => {
+    for (const p of aura) expect(drawn(p.x, p.y)).toBe(false);
+    // beside him, within the spread: the field's colour
+    expect(aura.find((p) => p.x === 2 && p.y === 18)?.colour).toBe("#ffffff");
+    expect(aura.some((p) => p.colour === "#00ffff")).toBe(true);
+  });
+
+  it("tears its edge into flames reaching past the spread, tallest above him", () => {
+    const above = Math.min(...aura.map((p) => p.y));
+    const below = Math.max(...aura.map((p) => p.y));
+    expect(8 - above).toBeGreaterThan(4);
+    expect(8 - above).toBeGreaterThan(below - 27);
+  });
+
+  it("moves its flames from one phase to the next", () => {
+    expect(at(auraOf(drawn, W, H, big, 1))).not.toEqual(at(aura));
+  });
+});

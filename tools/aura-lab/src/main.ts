@@ -31,6 +31,22 @@ const GROUPS: Group[] = [
   { title: "life", controls: [{ path: "phases", label: "phases", min: 1, max: 6 }, { path: "every", label: "frames each", min: 1, max: 12 }, { path: "swap", label: "colours swap", toggle: true }, { path: "seed", label: "seed", min: 1, max: 50 }] },
 ];
 
+/** A big style's controls: the field and its flames in place of the outline and its licks. */
+const BIG: Group[] = [
+  { title: "colours", controls: [{ path: "colours.0", label: "field", colour: true }, { path: "colours.1", label: "rim", colour: true }, { path: "big.rim", label: "rim px", min: 0, max: 4 }] },
+  { title: "field", controls: [{ path: "big.spread", label: "stands off him px", min: 1, max: 20 }, { path: "big.round", label: "rounds over px", min: 0, max: 10 }] },
+  {
+    title: "flames",
+    controls: [
+      { path: "big.flames.count", label: "how many", min: 0, max: 40 },
+      { path: "big.flames.tall", label: "how tall px", min: 0, max: 16 },
+      { path: "big.flames.wide", label: "how wide", min: 0.01, max: 0.2, step: 0.01 },
+      { path: "big.flames.rise", label: "taller above him", min: 0, max: 3, step: 0.1 },
+    ],
+  },
+  GROUPS[2],
+];
+
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const value = (id: string) => $<HTMLSelectElement>(id).value;
 const params = new URLSearchParams(location.search);
@@ -53,6 +69,8 @@ function remember(): void {
 }
 
 const style = (): AuraStyle => styles[value("style")];
+/** The controls for the style picked: big or small. */
+const groups = (): Group[] => (style()?.big ? BIG : GROUPS);
 
 /** Every phase's aura for the drawing picked, again. */
 function work(): void {
@@ -76,7 +94,7 @@ async function loadFighter(): Promise<void> {
 async function loadStyles(): Promise<void> {
   styles = ((await (await fetch(FILE, { cache: "no-store" })).json()) as { styles: Record<string, AuraStyle> }).styles;
   options("style", Object.keys(styles), Object.keys(styles)[0]);
-  buildControls($("controls"), GROUPS, style() as unknown as Look, work);
+  buildControls($("controls"), groups(), style() as unknown as Look, work);
   work();
 }
 
@@ -84,7 +102,7 @@ function render(): void {
   const f = sheet?.frames[value("drawing")];
   const zoom = Number(value("zoom")) || 6;
   const canvas = $<HTMLCanvasElement>("screen");
-  const pad = 24;
+  const pad = 40;
   canvas.width = ((f?.w ?? 64) + 2 * pad) * zoom;
   canvas.height = ((f?.h ?? 64) + 2 * pad) * zoom;
   const ctx = canvas.getContext("2d")!;
@@ -110,7 +128,7 @@ async function start(): Promise<void> {
   work();
   $("fighter").addEventListener("change", () => void loadFighter().then(() => (work(), remember())));
   for (const id of ["drawing", "style"]) $(id).addEventListener("change", () => {
-    if (id === "style") buildControls($("controls"), GROUPS, style() as unknown as Look, work);
+    if (id === "style") buildControls($("controls"), groups(), style() as unknown as Look, work);
     work();
     remember();
   });

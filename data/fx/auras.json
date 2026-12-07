@@ -1,13 +1,49 @@
 {
   "styles": {
     "goku-ssj": {
-      "colours": ["#ffffff", "#f8e058"],
+      "colours": [
+        "#ffffff",
+        "#f8e058"
+      ],
       "smooth": 3,
-      "licks": { "density": 0.35, "low": 1, "high": 4, "up": 0.8 },
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
       "phases": 2,
       "every": 4,
       "swap": true,
       "seed": 1
+    },
+    "goku-ssj-big": {
+      "colours": [
+        "#ffffff",
+        "#f8e058"
+      ],
+      "smooth": 3,
+      "licks": {
+        "density": 0.35,
+        "low": 1,
+        "high": 4,
+        "up": 0.8
+      },
+      "phases": 3,
+      "every": 4,
+      "swap": false,
+      "seed": 3,
+      "big": {
+        "spread": 8,
+        "round": 4,
+        "flames": {
+          "count": 18,
+          "tall": 6,
+          "wide": 0.06,
+          "rise": 1.2
+        },
+        "rim": 2
+      }
     }
   }
 }
