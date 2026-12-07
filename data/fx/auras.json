@@ -225,18 +225,18 @@
         "rim": 2,
         "centres": 8,
         "contour": {
-          "size": 4,
-          "lift": 1.5,
+          "size": 2,
+          "lift": 0,
           "round": 1.1,
           "flames": {
-            "tall": 2.6,
-            "width": 1.15,
-            "every": 1.95,
+            "tall": 6.4,
+            "width": 1.9,
+            "every": 2.25,
             "curve": 1.9,
-            "sway": 1.4,
-            "fan": 1.65,
+            "sway": 1.75,
+            "fan": 0.9,
             "top": 0.4,
-            "sink": 0.8
+            "sink": 0.95
           },
           "streaks": {
             "share": 0.35,
