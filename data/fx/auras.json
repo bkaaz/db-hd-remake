@@ -209,10 +209,10 @@
         "high": 4,
         "up": 0.8
       },
-      "phases": 6,
-      "every": 3,
+      "phases": 9,
+      "every": 5,
       "swap": false,
-      "seed": 11,
+      "seed": 17,
       "big": {
         "spread": 0,
         "round": 0,
@@ -225,8 +225,8 @@
         "rim": 2,
         "centres": 1,
         "contour": {
-          "size": 2,
-          "lift": 3,
+          "size": 4,
+          "lift": 0,
           "round": 0.5,
           "flames": {
             "tall": 3,

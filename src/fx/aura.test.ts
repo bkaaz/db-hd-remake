@@ -384,3 +384,18 @@ describe("contour, its flames and streaks run up", () => {
     expect(column(4)).toEqual(column(0));
   });
 });
+
+describe("contour, the same on every drawing", () => {
+  it("draws him moved in his picture with the same aura, moved: its flames and streaks counted from him, not the corner", () => {
+    const style: AuraStyle = { colours: ["#ffffff", "#ffff00", "#00ff00"], smooth: 0, licks: { density: 0, low: 0, high: 0, up: 0 }, phases: 6, every: 1, swap: false, seed: 3,
+      big: { spread: 0, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, centres: 1, contour: { size: 2, lift: 2, round: 0, flames: { tall: 3, width: 0.6, every: 2, curve: 1.5, sway: 0.3, fan: 0.4, top: 0.3 }, streaks: { share: 0.5, len: 1.5 } } } };
+    const body = (x: number, y: number) => x >= 8 && x <= 15 && y >= 10 && y <= 37;
+    const [dx, dy] = [5, 3];
+    const moved = (x: number, y: number) => body(x - dx, y - dy);
+    for (const phase of [0, 2]) {
+      const a = auraOf(body, 40, 50, style, phase).map((p) => `${p.x},${p.y},${p.colour}`).sort();
+      const b = auraOf(moved, 40, 50, style, phase).map((p) => `${p.x - dx},${p.y - dy},${p.colour}`).sort();
+      expect(b).toEqual(a);
+    }
+  });
+});

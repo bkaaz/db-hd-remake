@@ -49,9 +49,20 @@ export function drawnUp(mask: Uint8Array, W: number, H: number, by: number): Uin
   return out;
 }
 
-/** The px its flames grow from: its edge, every `every` px, none on its underside. */
-function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every: number, seed: number): { x: number; y: number }[] {
-  const edge: { x: number; y: number; order: number }[] = [];
+/**
+ * Where its flames and streaks are counted from: the middle of his width, at
+ * his feet. A move plays several drawings of him; counted from the picture's
+ * corner its flames would be other ones on each, and jump.
+ */
+export function originOf(shape: Uint8Array, W: number, H: number): [number, number] {
+  let left = W, right = 0, feet = 0;
+  for (let i = 0; i < W * H; i++) if (shape[i]) [left, right, feet] = [Math.min(left, i % W), Math.max(right, i % W), Math.max(feet, Math.floor(i / W))];
+  return [Math.round((left + right) / 2), feet];
+}
+
+/** The px its flames grow from: on its edge, none on its underside, the one nearest the middle of each cell `every` px wide counted from `origin` — the cell its name, the same on every drawing. */
+function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every: number, [ox, oy]: [number, number]): { x: number; y: number; cell: [number, number] }[] {
+  const best = new Map<string, { x: number; y: number; cell: [number, number]; d: number }>();
   for (let y = 1; y < H - 1; y++) {
     for (let x = 1; x < W - 1; x++) {
       const i = y * W + x;
@@ -59,13 +70,13 @@ function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every
       // which way is out: up the distance from him
       const [nx, ny] = [far[i + 1] - far[i - 1], far[i + W] - far[i - W]];
       if (ny > 0.7 * Math.hypot(nx, ny)) continue;
-      edge.push({ x, y, order: roll(x, y, seed) });
+      const cell: [number, number] = [Math.floor((x - ox) / every), Math.floor((y - oy) / every)];
+      const d = (x - ox - (cell[0] + 0.5) * every) ** 2 + (y - oy - (cell[1] + 0.5) * every) ** 2;
+      const key = `${cell[0]},${cell[1]}`;
+      if (!best.has(key) || d < best.get(key)!.d) best.set(key, { x, y, cell, d });
     }
   }
-  edge.sort((a, b) => a.order - b.order);
-  const kept: { x: number; y: number }[] = [];
-  for (const p of edge) if (kept.every((k) => (k.x - p.x) ** 2 + (k.y - p.y) ** 2 >= every * every)) kept.push(p);
-  return kept;
+  return [...best.values()];
 }
 
 /** The aura's field round `shape` (`W` by `H`) in phase `phase` of `phases`. */
@@ -84,23 +95,23 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
   let top = H, bottom = 0;
   for (let i = 0; i < W * H; i++) if (field[i]) [top, bottom] = [Math.min(top, Math.floor(i / W)), Math.max(bottom, Math.floor(i / W))];
   const f = c.flames;
-  const flames = roots(field, far, W, H, Math.max(1, f.every * c.size), seed);
-  flames.forEach(({ x, y }, k) => {
+  const flames = roots(field, far, W, H, Math.max(1, f.every * c.size), originOf(shape, W, H));
+  flames.forEach(({ x, y, cell: [cx, cy] }) => {
     // its life: born, grown, risen one spacing, gone — each flame at its own point of it
-    const t = (phase / Math.max(1, phases) + roll(k, 0, seed + 5)) % 1;
+    const t = (phase / Math.max(1, phases) + roll(cx, cy, seed + 5)) % 1;
     const life = Math.sin(Math.PI * t);
     const high = 1 - (y - top) / Math.max(1, bottom - top);
     const tall = f.tall * c.size * life * (1 - f.top + f.top * high);
     let m = middles[0] ?? [x, y];
     for (const n of middles) if ((n[0] - x) ** 2 + (n[1] - y) ** 2 < (m[0] - x) ** 2 + (m[1] - y) ** 2) m = n;
     const out = (x - m[0]) / Math.max(1, Math.hypot(x - m[0], y - m[1]));
-    const lean = c.size * (f.fan * out + f.sway * (2 * roll(k, phase, seed + 9) - 1));
+    const lean = c.size * (f.fan * out + f.sway * (2 * roll(cx * 977 + cy, phase, seed + 9) - 1));
     tearInto(field, W, H, [x + 0.5, y + 0.5 - t * f.every * c.size], f.width * c.size * (0.5 + 0.5 * life), tall, f.curve, lean);
   });
   return holesFilled(field, W, H);
 }
 
-/** Whether px `x`, `y` inside it is in a streak in phase `phase` of `phases`: dashes on and off that run up a whole period each round of the phases. */
+/** Whether px `x`, `y` inside it, counted from `originOf`, is in a streak in phase `phase` of `phases`: dashes on and off that run up a whole period each round of the phases. */
 export function inStreak(c: Contour, x: number, y: number, phase: number, phases: number, seed: number): boolean {
   if (roll(x, 1, seed + 17) >= c.streaks.share) return false;
   const period = Math.max(2, Math.round(2 * c.streaks.len * c.size));

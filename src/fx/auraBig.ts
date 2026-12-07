@@ -8,7 +8,7 @@
 import { distanceTo, grown } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
 import { columnField, inStreak, type Column } from "./auraColumn";
-import { contourField, inStreak as inContourStreak, type Contour } from "./auraContour";
+import { contourField, inStreak as inContourStreak, originOf, type Contour } from "./auraContour";
 import { fuzzAt, speckAt, type Fuzz } from "./auraFuzz";
 import type { AuraPx } from "./aura";
 
@@ -198,10 +198,11 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   // its rim: the field's px within `rim` of its outside
   const inner = big.rim > 0 ? grown(field, W, H, big.rim, 0) : field;
   const out: AuraPx[] = [];
+  const [ox, oy] = big.contour ? originOf(shape, W, H) : [0, 0];
   for (let i = 0; i < W * H; i++) {
     if (!field[i] || body[i]) continue;
     const [x, y] = [i % W, Math.floor(i / W)];
-    const streak = inner[i] && (big.contour ? inContourStreak(big.contour, x, y, phase, phases, seed) : big.column && inStreak(big.column, x, y, phase, seed));
+    const streak = inner[i] && (big.contour ? inContourStreak(big.contour, x - ox, y - oy, phase, phases, seed) : big.column && inStreak(big.column, x, y, phase, seed));
     out.push({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour: streak ? (colours[2] ?? colours[1] ?? colours[0]) : inner[i] ? colours[0] : (colours[1] ?? colours[0]) });
   }
   // specks floating off the cloud, in the rim's colour
