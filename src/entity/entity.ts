@@ -29,7 +29,7 @@ import { isCounter } from "../combat/counter";
 import { isRushBlow } from "../combat/rushSlots";
 import { KI_PER_RUSH, KI_REGEN, rushKi } from "../combat/kiGain";
 import { armFor, attacks, counterFatigue, counterFrom, CounterWindow, type CounterTuning } from "../combat/counterWindow";
-import { ballHeldFor, BLAST_GUARD_FATIGUE, blastAhead, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
+import { ballHeldFor, BLAST_GUARD_FATIGUE, blastCircle, type BlastCircle, BURST_COST, roundOf, BURST_FATIGUE, BurstAsk, holds, mayBurst, nearestEdge, shoveToClear } from "../combat/burst";
 import { SHOCK_LOOK } from "../fx/shockLook";
 import { ShockView } from "../fx/shockView";
 import { withHitTypes } from "../combat/hitTypes";
@@ -1682,20 +1682,6 @@ export class Entity {
     return !!this.sm?.def.comboBreak;
   }
 
-  /** As he curls up for a combo break, its ring begins, round the drawing his blast will go off in (`blastAhead`). */
-  private gatherOn(k: number): void {
-    const states = this.def.states?.states;
-    if (!this.sm || !states || !this.sm.def.comboBreak || this.stateFrames !== 0) return;
-    const ahead = blastAhead(states, this.sm.current);
-    const def = ahead && states[ahead.name];
-    const step = def && this.def.animations[def.anim]?.steps[def.startsAt ?? 0];
-    const cut = step && this.def.drawing.cuts[step.frame];
-    const round = cut && roundOf(this.def.drawing.sheet, cut);
-    if (!ahead || !round) return;
-    const c = blastCircle(round, SHOCK_LOOK.ball.grow);
-    this.breakLook.gather(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k, k, ahead.after);
-  }
-
   /** His combo break's blast: round what is drawn in the drawing he entered its state in, so it stays as it went off. */
   private get blastNow(): BlastCircle | null {
     if (!this.sm?.def.blast) return null;
@@ -2217,10 +2203,9 @@ export class Entity {
 
   /** The combo break's look begins with its blast, on the blast's `from`, round the drawing he bursts in. */
   private shockOn(): void {
-    const k = this.scale * this.size;
-    this.gatherOn(k);
     const blast = this.sm?.def.blast;
     const c = this.blastNow;
+    const k = this.scale * this.size;
     if (!blast || !c || this.stateFrames !== blast.from || !this.sm) return;
     const held = ballHeldFor(this.def.states?.states ?? {}, this.sm.current);
     this.breakLook.burst(this.x + this.facing * c.dx * k, this.y + c.dy * k, c.start * k, c.reach * k, k, held);
