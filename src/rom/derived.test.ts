@@ -20,9 +20,20 @@ describe("madeOver", () => {
     expect(rows(madeOver(s, frame(s), { from: "a", drop: [1] }))).toEqual([".......", "..555..", "..515..", "..555..", "......."]);
   });
 
-  it("lays an even outline round him, its colours from him outwards, where the aura was or nothing was", () => {
+  it("lays an even outline round him, its colours from him outwards, its corners round, where the aura was or nothing was", () => {
     const s = sheet([".......", ".1.....", "...5...", "...5...", "......."]);
-    expect(rows(madeOver(s, frame(s), { from: "a", drop: [1], outline: [7, 8] }))).toEqual([".88888.", ".87778.", ".87578.", ".87578.", ".87778."]);
+    expect(rows(madeOver(s, frame(s), { from: "a", drop: [1], outline: [7, 8] }))).toEqual(["..888..", ".87778.", ".87578.", ".87578.", ".87778."]);
+  });
+
+  it("rounds over a notch in his shape narrower than `smooth`, filling it with the outline's first colour", () => {
+    // two spikes of hair, 3 px apart, on his head
+    const s = sheet([".............", "...5...5.....", "...5...5.....", "...5...5.....", "...55555.....", "...55555.....", "............."]);
+    const ragged = rows(madeOver(s, frame(s), { from: "a", drop: [], outline: [7] }));
+    const smooth = rows(madeOver(s, frame(s), { from: "a", drop: [], outline: [7], smooth: 2 }));
+    expect(ragged[2][5]).toBe(".");
+    expect(smooth[2][5]).toBe("7");
+    // him as he was
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 13; x++) if (s.data[(y * 13 + x) * 4 + 3]) expect(smooth[y][x]).toBe("5");
   });
 
   it("leaves every colour not dropped as it was", () => {

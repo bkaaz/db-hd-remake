@@ -20,6 +20,13 @@ export interface DerivedDrawing {
   from: string;
   drop: number[];
   outline?: number[];
+  /**
+   * Px the outline rounds over: notches in his shape narrower than this —
+   * between his hair's spikes — filled with the outline's first colour and
+   * the outline laid round the shape so closed, as Vegeta's drawings are
+   * (owner, 2026-12-07: ours traced each spike, ragged). 0: every px.
+   */
+  smooth?: number;
 }
 
 /** Section file `drawings.json`: our drawings by id. */
@@ -28,7 +35,6 @@ export type DrawingsFile = Record<string, DerivedDrawing>;
 /** Px between drawings on the added row. */
 const GAP = 2;
 const AROUND: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const NEAR: [number, number][] = [...AROUND, [1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 /**
  * `frame` of an indexed sheet made over by `recipe`. His body is every pixel
@@ -36,7 +42,7 @@ const NEAR: [number, number][] = [...AROUND, [1, 1], [1, -1], [-1, 1], [-1, -1]]
  * drawing reaches it but through him — aura drawn on him — and is gone
  * elsewhere, the outline laid round his body instead, transparent px too.
  */
-export function madeOver(sheet: Rgba, frame: FrameDef, { drop, outline = [] }: DerivedDrawing): Rgba {
+export function madeOver(sheet: Rgba, frame: FrameDef, { drop, outline = [], smooth = 0 }: DerivedDrawing): Rgba {
   const { w, h } = frame;
   const gone = new Set(drop);
   const index = new Int16Array(w * h);
@@ -46,42 +52,70 @@ export function madeOver(sheet: Rgba, frame: FrameDef, { drop, outline = [] }: D
       index[y * w + x] = sheet.data[at + 3] ? sheet.data[at] : -1;
     }
   }
-  const body = (i: number) => index[i] >= 0 && !gone.has(index[i]);
-  // what the outside reaches without crossing him, from the drawing's edge
+  const body = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) body[i] = index[i] >= 0 && !gone.has(index[i]) ? 1 : 0;
+  // his shape closed over notches narrower than `smooth`: grown by it, then shrunk back
+  const shape = smooth > 0 ? grown(grown(body, w, h, smooth, 1), w, h, smooth, 0) : body;
+  // what the outside reaches without crossing his shape, from the drawing's edge
   const outside = new Uint8Array(w * h);
   const queue: number[] = [];
   const reach = (x: number, y: number) => {
     const i = y * w + x;
-    if (x < 0 || y < 0 || x >= w || y >= h || outside[i] || body(i)) return;
+    if (x < 0 || y < 0 || x >= w || y >= h || outside[i] || shape[i]) return;
     outside[i] = 1;
     queue.push(i);
   };
   for (let x = 0; x < w; x++) (reach(x, 0), reach(x, h - 1));
   for (let y = 0; y < h; y++) (reach(0, y), reach(w - 1, y));
   for (let q = 0; q < queue.length; q++) for (const [dx, dy] of AROUND) reach((queue[q] % w) + dx, Math.floor(queue[q] / w) + dy);
-  // how far each px outside is from him, as far as the outline goes
-  const far = new Int16Array(w * h).fill(-1);
-  let ring: number[] = [];
-  for (let i = 0; i < w * h; i++) if (body(i)) (far[i] = 0, ring.push(i));
-  for (let d = 1; d <= outline.length; d++) {
-    const next: number[] = [];
-    for (const i of ring) {
-      for (const [dx, dy] of NEAR) {
-        const x = (i % w) + dx, y = Math.floor(i / w) + dy;
-        const j = y * w + x;
-        if (x < 0 || y < 0 || x >= w || y >= h || far[j] >= 0 || !outside[j]) continue;
-        far[j] = d;
-        next.push(j);
-      }
-    }
-    ring = next;
-  }
   const data = new Uint8Array(w * h * 4);
-  for (let i = 0; i < w * h; i++) {
-    const colour = outside[i] ? (far[i] > 0 ? outline[far[i] - 1] : -1) : index[i];
-    if (colour >= 0) data.set([colour, 0, 0, 255], i * 4);
+  const L = outline.length;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      let colour: number;
+      if (body[i] || (!outside[i] && !shape[i])) colour = index[i];
+      // a notch his shape closes over: the outline's first colour
+      else if (shape[i]) colour = L > 0 ? outline[0] : index[i];
+      else {
+        // how far from his shape, round: the outline's ring it falls in, its corners rounded
+        let d = Infinity;
+        for (let dy = -L - 1; dy <= L + 1; dy++) {
+          for (let dx = -L - 1; dx <= L + 1; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx >= 0 && yy >= 0 && xx < w && yy < h && shape[yy * w + xx]) d = Math.min(d, Math.hypot(dx, dy));
+          }
+        }
+        const ring = Math.round(d);
+        colour = ring >= 1 && ring <= L ? outline[ring - 1] : -1;
+      }
+      if (colour >= 0) data.set([colour, 0, 0, 255], i * 4);
+    }
   }
   return { width: w, height: h, data };
+}
+
+/** `mask` grown (`to` 1) or shrunk (`to` 0) by a round brush of `r` px. */
+function grown(mask: Uint8Array, w: number, h: number, r: number, to: 0 | 1): Uint8Array {
+  const out = mask.slice();
+  const R = Math.ceil(r);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (mask[y * w + x] === to) continue;
+      search: for (let dy = -R; dy <= R; dy++) {
+        for (let dx = -R; dx <= R; dx++) {
+          if (Math.hypot(dx, dy) > r) continue;
+          const xx = x + dx, yy = y + dy;
+          const v = xx >= 0 && yy >= 0 && xx < w && yy < h ? mask[yy * w + xx] : 0;
+          if (v === to) {
+            out[y * w + x] = to;
+            break search;
+          }
+        }
+      }
+    }
+  }
+  return out;
 }
 
 /** The sheet with our drawings laid on a row below it, and where each is. */
