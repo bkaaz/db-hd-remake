@@ -22,14 +22,19 @@ export function followedFrame(drawing: string | undefined): string | null {
  * How a follower rides: by its owner's pose, on his body with its own
  * animation, or by the step of his move's script — the frame his step less
  * `step`, for as long as he is in the move, whatever part of it plays, and
- * gone from his step `to` when there is one.
+ * gone from his step `to` when there is one. `"state"` is ours: on his body
+ * until he leaves the state that put it out, however often it starts its
+ * animation again — his charge restarts it every cycle, and idle's lightning
+ * put out there was gone before it showed (owner, 2026-12-07).
  */
-export type FollowBy = "pose" | "body" | { step: number; to?: number };
+export type FollowBy = "pose" | "body" | "state" | { step: number; to?: number };
 
 /** What a follower reads of its owner each frame. */
 export interface Owner {
   /** Which start of an animation this is. */
   play: number;
+  /** Which stay in a state this is: another state counts up, the same one started again does not. */
+  stint: number;
   drawing: string | undefined;
   /** His move, read off the animation's name; null for one of ours. */
   move: number | null;
@@ -45,7 +50,8 @@ export interface Owner {
  * new one comes with the new start; and the move, which one riding by step
  * outlives its parts in ($0F:B8D9).
  */
-export function riding(by: FollowBy, since: { play: number; move: number | null }, owner: Owner): string | "own" | null {
+export function riding(by: FollowBy, since: { play: number; stint: number; move: number | null }, owner: Owner): string | "own" | null {
+  if (by === "state") return owner.stint === since.stint ? "own" : null;
   if (typeof by === "object") {
     const frame = owner.step - by.step;
     const within = frame >= 0 && (by.to === undefined || owner.step < by.to);

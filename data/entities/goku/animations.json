@@ -50247,6 +50247,16 @@
             "w": 49,
             "h": 65
           }
+        ],
+        "spawns": [
+          {
+            "name": "goku_crackle",
+            "at": [
+              0,
+              0
+            ],
+            "rides": "state"
+          }
         ]
       },
       {

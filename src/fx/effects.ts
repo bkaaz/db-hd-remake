@@ -23,7 +23,7 @@ interface Live {
   copiesLeft: number;
   copied: boolean;
   /** For one that `follows`: whom, from where, how, and what he was playing as it went out — it goes when he leaves it. */
-  owner?: { entity: Entity; at: [number, number]; by: FollowBy; since: { play: number; move: number | null } };
+  owner?: { entity: Entity; at: [number, number]; by: FollowBy; since: { play: number; stint: number; move: number | null } };
 }
 
 export class Effects {
@@ -57,9 +57,12 @@ export class Effects {
    * printed over and over. The mirror doubles that for free and, unlike a
    * rotation, is exact — it moves whole pixels, so nothing is resampled.
    */
-  spawn(name: string, x: number, y: number, copiesLeft?: number, facing?: 1 | -1, owner?: { entity: Entity; at: [number, number] }): Entity | null {
+  spawn(name: string, x: number, y: number, copiesLeft?: number, facing?: 1 | -1, owner?: { entity: Entity; at: [number, number]; rides?: "state" }): Entity | null {
     const def = this.defs.get(name);
     if (!def) return null;
+    // riding him for the whole state: one, however often the state starts its animation again
+    const already = owner?.rides && this.live.find((l) => l.name === name && l.owner?.entity === owner.entity && l.owner.by === "state");
+    if (already) return already.fx;
     const variants = Object.keys(def.animations);
     if (variants.length === 0) return null;
     const fx = new Entity(def, this.scale);
@@ -72,8 +75,8 @@ export class Effects {
     // drawn in its owner's OBJ palette, so in his colours (Gohan's intro: palette 0 or 1)
     if (owner) fx.dressAs(owner.entity);
     this.world.addChild(fx.view);
-    const by = def.attributes.follows;
-    const rides = by && owner ? { ...owner, by, since: { play: owner.entity.animationPlay, move: moveOf(owner.entity.animation) } } : undefined;
+    const by = owner?.rides ?? def.attributes.follows;
+    const rides = by && owner ? { entity: owner.entity, at: owner.at, by, since: { play: owner.entity.animationPlay, stint: owner.entity.stateStint, move: moveOf(owner.entity.animation) } } : undefined;
     this.live.push({ fx, fresh: true, name, copiesLeft: copiesLeft ?? def.attributes.copies.count, copied: false, owner: rides });
     return fx;
   }
@@ -120,6 +123,7 @@ export class Effects {
     const { entity, at } = owner;
     const frame = riding(owner.by, owner.since, {
       play: entity.animationPlay,
+      stint: entity.stateStint,
       drawing: entity.frameId,
       move: moveOf(entity.animation),
       step: entity.moveStep,

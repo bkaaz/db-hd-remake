@@ -64,8 +64,10 @@ export interface Step {
    * Effects its script puts out as this step begins (`b0`), at `at` sprite px
    * from the entity, x toward its facing — written by the export only for a
    * move no part of which a state fires from (Saiyan Meteor's `ae`, ADR 0017).
+   * `rides: "state"`, ours: it rides him until he leaves the state, and no
+   * second comes while it does (`fx/follow.ts`).
    */
-  spawns?: { name: string; at: [number, number] }[];
+  spawns?: { name: string; at: [number, number]; rides?: "state" }[];
 }
 
 export interface Anim {

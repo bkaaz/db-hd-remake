@@ -361,7 +361,10 @@ export class Entity {
   /** What its state asked of the screen this frame (`StateDef.screen`), until the fighters take it. */
   private screenCues: ScreenCue[] = [];
   /** Effects the animation's steps put out, until the fighters take them. */
-  private readonly stepSpawns: { name: string; x: number; y: number; facing: 1 | -1; at: [number, number] }[] = [];
+  /** Stays in a state, counted, and the state of this one. */
+  private stints = 0;
+  private stintOf = "";
+  private readonly stepSpawns: { name: string; x: number; y: number; facing: 1 | -1; at: [number, number]; rides?: "state" }[] = [];
   /**
    * The steps that have put out their spawns since the animation started —
    * once per start, not per loop: a b0 fires on a counter the move's start
@@ -1026,6 +1029,11 @@ export class Entity {
   /** Which start of an animation this is — a new one, or the same one again, counts up. */
   get animationPlay(): number {
     return this.plays;
+  }
+
+  /** Which stay in a state this is — another state counts up, the same one entered again does not (`fx/follow.ts`, `"state"`). */
+  get stateStint(): number {
+    return this.stints;
   }
 
   /**
@@ -1904,6 +1912,7 @@ export class Entity {
   /** `restart` plays its animation from the top even when the state names the one already playing. */
   private enterState(restart = false): void {
     if (!this.sm) return;
+    if (this.sm.current !== this.stintOf) [this.stints, this.stintOf] = [this.stints + 1, this.sm.current];
     if ((this.sm.def.rank ?? 0) > 0) this.dropMoveLight();
     this.attackRest.enter(this.sm.def);
     this.flashOn(this.sm.def);
@@ -2705,8 +2714,8 @@ export class Entity {
     // placed now, while the facing is the step's; the fighters spawn them
     if (this.spawnedSteps.has(this.stepIndex)) return;
     this.spawnedSteps.add(this.stepIndex);
-    for (const { name, at: [dx, dy] } of step?.spawns ?? [])
-      this.stepSpawns.push({ name, x: this.x + this.facing * dx * this.scale, y: this.y + dy * this.scale, facing: this.facing, at: [dx, dy] });
+    for (const { name, at: [dx, dy], rides } of step?.spawns ?? [])
+      this.stepSpawns.push({ name, x: this.x + this.facing * dx * this.scale, y: this.y + dy * this.scale, facing: this.facing, at: [dx, dy], rides });
   }
 
   /** What its state asked of the screen since the last ask — taken once. */
@@ -2715,7 +2724,7 @@ export class Entity {
   }
 
   /** The effects the animation's steps put out since the last ask (`Step.spawns`), in world px — taken once. */
-  takeStepSpawns(): { name: string; x: number; y: number; facing: 1 | -1; at: [number, number] }[] {
+  takeStepSpawns(): { name: string; x: number; y: number; facing: 1 | -1; at: [number, number]; rides?: "state" }[] {
     return this.stepSpawns.splice(0);
   }
 }

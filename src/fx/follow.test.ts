@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { followedFrame, moveStep, riding, type Owner } from "./follow";
 
-const owner = (o: Partial<Owner>): Owner => ({ play: 3, drawing: "0", move: 0x3e, step: 0, ...o });
-const since = { play: 3, move: 0x3e };
+const owner = (o: Partial<Owner>): Owner => ({ play: 3, stint: 1, drawing: "0", move: 0x3e, step: 0, ...o });
+const since = { play: 3, stint: 1, move: 0x3e };
 
 describe("riding", () => {
+  it("by state, rides through his state started again, and is gone once he leaves it", () => {
+    expect(riding("state", since, owner({ play: 9 }))).toBe("own");
+    expect(riding("state", since, owner({ stint: 2 }))).toBeNull();
+    // by body, the same start again ends it
+    expect(riding("body", since, owner({ play: 9 }))).toBeNull();
+  });
+
   it("plays its own animation on the body while the owner's animation is the one that put it out", () => {
     expect(riding("body", since, owner({}))).toBe("own");
   });

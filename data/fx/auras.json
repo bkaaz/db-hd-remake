@@ -254,7 +254,7 @@
     "goku-ssj-vegetto": {
       "colours": [
         "#f8f8f8",
-        "#f8e058",
+        "#f9e780",
         "#f8f0a0"
       ],
       "smooth": 3,
@@ -313,14 +313,14 @@
         "#6040a8"
       ],
       "sweep": {
-        "every": 40,
-        "tall": 6,
-        "alpha": 0.7,
+        "every": 120,
+        "tall": 9,
+        "alpha": 0.15,
         "soft": 3
       },
       "flash": {
-        "every": 30,
-        "frames": 3,
+        "every": 120,
+        "frames": 6,
         "alpha": 0.3
       }
     }
