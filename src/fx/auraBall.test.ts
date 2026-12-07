@@ -72,6 +72,10 @@ describe("wholeStyle", () => {
     expect(f[(50 - 15) * W + 50]).toBe(1);
     expect(f[50 * W + 50 - 18]).toBe(0);
     expect(f[(50 - 18) * W + 50]).toBe(0);
+    // the ring's start, 0.85 of the way: 12.8 px and 1 more
+    const ring = contourField(m, W, H, wholeStyle(style, 0.85).big!.contour!, [[50, 50]], 0, 1, 1);
+    expect(ring[50 * W + 50 - 13]).toBe(1);
+    expect(ring[50 * W + 50 - 15]).toBe(0);
     const plain = { ...style, big: { ...style.big!, contour: { ...style.big!.contour!, ball: undefined } } };
     expect(wholeStyle(plain)).toBe(plain);
   });

@@ -105,7 +105,7 @@ export function contourField(shape: Uint8Array, W: number, H: number, contour: C
   const knees = feet - (feet - head) * (c.legs ?? 0);
   const upper = closed.map((v, i) => (v && Math.floor(i / W) <= knees ? 1 : 0));
   const up = drawnUp(upper, W, H, Math.round(c.lift * c.size)).map((v, i) => v | closed[i]);
-  const far = towardBall(distanceTo(up, W, H), closed, W, H, share);
+  const far = towardBall(distanceTo(up, W, H), closed, W, H, share, contour.ball?.reach);
   const field = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) if (far[i] <= c.size) field[i] = 1;
   let top = H, bottom = 0;

@@ -2170,7 +2170,7 @@
         }
       ],
       "aura": "goku-ssj-ball",
-      "auraWhole": true,
+      "auraWhole": 0.85,
       "auraAfter": 3,
       "auraOut": {
         "at": 24,
@@ -2198,7 +2198,7 @@
       ],
       "animLoops": true,
       "aura": "goku-ssj-ball",
-      "auraWhole": true,
+      "auraWhole": 0.85,
       "auraAfter": 3,
       "auraOut": {
         "at": 24,

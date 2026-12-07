@@ -10,13 +10,13 @@ import { spreadOut, type SpreadOut } from "./auraBall";
 export interface Grown {
   size?: number;
   grow?: { from: number; frames: number };
-  whole?: boolean;
+  whole?: boolean | number;
   after?: number;
   out?: SpreadOut;
 }
 
 /** What of `st` shapes its aura. */
-export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean; auraAfter?: number; auraOut?: SpreadOut } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter, out: st?.auraOut });
+export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean | number; auraAfter?: number; auraOut?: SpreadOut } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter, out: st?.auraOut });
 
 /** The aura styles, as the Aura lab saves them. */
 const STYLES = file.styles as unknown as Record<string, AuraStyle>;
@@ -89,7 +89,7 @@ export class AuraView {
   private styleAt(name: string | undefined, how: Grown, frame: number): AuraStyle | undefined {
     const style = name ? STYLES[name] : undefined;
     if (!style) return undefined;
-    if (how.whole) return wholeStyle(style);
+    if (how.whole) return wholeStyle(style, typeof how.whole === "number" ? how.whole : 1);
     return how.grow ? grownStyle(style, how.grow, frame) : resized(style, how.size ?? 0);
   }
 

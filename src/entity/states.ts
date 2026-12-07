@@ -570,8 +570,8 @@ export interface StateDef {
   auraSize?: number;
   /** That aura grown over its first `frames` frames from `from` px off him to as far as it goes (`fx/aura.ts` grownStyle): the combo break's to a ball. */
   auraGrow?: { from: number; frames: number };
-  /** That aura as far as it goes from the start — its ball whole (`fx/aura.ts` wholeStyle) — shown from `auraAfter` frames into it: the combo break's, a white flash of him and then the ball (owner, 2026-12-07). */
-  auraWhole?: boolean;
+  /** That aura as far as it goes from the start — its ball whole, a number how much of the way to his farthest px it reaches (`fx/aura.ts` wholeStyle) — shown from `auraAfter` frames into it: the combo break's, a white flash of him and then the ball (owner, 2026-12-07). */
+  auraWhole?: boolean | number;
   auraAfter?: number;
   /** Another aura style drawn too, as it is, between that one and him: the combo break's border in its ball's colour. */
   auraAlso?: string;
