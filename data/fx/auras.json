@@ -317,6 +317,11 @@
         "tall": 6,
         "alpha": 0.7,
         "soft": 3
+      },
+      "flash": {
+        "every": 30,
+        "frames": 3,
+        "alpha": 0.3
       }
     }
   }

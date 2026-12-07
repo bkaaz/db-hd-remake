@@ -12,12 +12,12 @@ import { drawFighter } from "../../../src/cartridge/romSheets";
 import { dataDirs, readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
 import { auraCentres, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
-import { sweepLights, sweepOf, sweepReach } from "../../../src/fx/auraSweep";
 import { auraOfAll, laidOver } from "../../../src/fx/auraUnion";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
 import { buildPanel, type Group, type Look } from "../../fx-lab/src/controls";
 import { groupsFor } from "./groups";
+import { drawLights } from "./lights";
 import { markMiddles } from "./marks";
 
 const FILE = "/data/fx/auras.json";
@@ -132,16 +132,7 @@ function render(): void {
   // the drawing shown, its pivot on theirs
   const [bx, by] = [padX + pivot[0] - f.anchor[0], padY + pivot[1] - f.anchor[1]];
   ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, bx * zoom, by * zoom, f.w * zoom, f.h * zoom);
-  // the sweep: his px in its rows, white, as the game lays them
-  const sweep = s && sweepOf(s.sweep);
-  if (sweep) {
-    const [r0, r1] = sweepReach(sweep, frame, f.h);
-    const his = shapeOf(sheet.pixels, f, s);
-    ctx.globalAlpha = sweep.alpha;
-    ctx.fillStyle = "#ffffff";
-    for (let y = r0; y < r1; y++) for (let x = 0; x < f.w; x++) if (his(x, y) && sweepLights(sweep, frame, f.h, x, y)) ctx.fillRect((bx + x) * zoom, (by + y) * zoom, zoom, zoom);
-    ctx.globalAlpha = 1;
-  }
+  if (s) drawLights(ctx, shapeOf(sheet.pixels, f, s), f, s, frame, bx, by, zoom);
   markMiddles(ctx, centres, padX, padY, zoom);
   $("phase").textContent = `phase ${p + 1} / ${phases.length}`;
 }

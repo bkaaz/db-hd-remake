@@ -3,7 +3,7 @@
  * to the top of his head and again (owner, 2026-12-07): it lights his own px,
  * not what is round him. Its top and bottom thin out in a lattice of px, as
  * Gohan's charge lights him — the cartridge's dither, not a blur. Which px
- * it lights, frame by frame. Pure.
+ * it lights, frame by frame; and a flash of all of him. Pure.
  */
 
 /** A sweep: `every` frames from his feet to past his head, `tall` px of rows whole and `soft` thinning out above and below them, as white as `alpha` (0–1). */
@@ -49,4 +49,19 @@ export function sweepReach(sweep: Sweep, frame: number, h: number): [number, num
 /** A style's sweep with what it leaves out filled in — a slider moved in the lab makes it with only that one — or none. */
 export function sweepOf(sweep: Partial<Sweep> | undefined): Sweep | undefined {
   return sweep && { every: 40, tall: 6, soft: 3, alpha: 0.7, ...sweep };
+}
+
+/** A flash: all of him white as `alpha`, for `frames` of every `every` frames (owner, 2026-12-07: he flickers white, faintly). */
+export interface Flash {
+  every: number;
+  frames: number;
+  alpha: number;
+}
+
+/** How white all of him is `frame` frames on: the flash's alpha while it is on, 0 between. */
+export function flashAlpha(flash: Partial<Flash> | undefined, frame: number): number {
+  if (!flash) return 0;
+  const { every, frames, alpha } = { every: 30, frames: 3, alpha: 0.3, ...flash };
+  const n = Math.max(1, every);
+  return ((frame % n) + n) % n < frames ? alpha : 0;
 }

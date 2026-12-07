@@ -9,7 +9,7 @@
  * Pure: the px of a drawing's aura.
  */
 
-import type { Sweep } from "./auraSweep";
+import type { Flash, Sweep } from "./auraSweep";
 import { distanceTo, grown } from "../sprites/mask";
 import type { Rgba } from "../sprites/png";
 import { bigAuraOf, lowCentres, middlesOf, type BigAura } from "./auraBig";
@@ -32,6 +32,8 @@ export interface AuraStyle {
   big?: BigAura;
   /** A white band sweeping up through him (`auraSweep.ts`). */
   sweep?: Sweep;
+  /** All of him flashing white now and then (`auraSweep.ts`). */
+  flash?: Flash;
 }
 
 /** A px of the aura: where, from the drawing's top left (it may stand above or beside it), and its colour. */

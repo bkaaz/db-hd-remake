@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sweepLights, sweepOf, sweepRows } from "./auraSweep";
+import { flashAlpha, sweepLights, sweepOf, sweepRows } from "./auraSweep";
 
 describe("sweepRows", () => {
   const sweep = { every: 10, tall: 4, soft: 0, alpha: 1 };
@@ -43,5 +43,16 @@ describe("sweepLights", () => {
       expect(side[2]).toBeGreaterThan(0);
       expect(side[3]).toBe(0);
     }
+  });
+});
+
+describe("flashAlpha", () => {
+  it("is white for its frames at the start of each round, and clear between", () => {
+    const flash = { every: 10, frames: 2, alpha: 0.4 };
+    expect([0, 1, 2, 9, 10, 11, 12].map((f) => flashAlpha(flash, f))).toEqual([0.4, 0.4, 0, 0, 0.4, 0.4, 0]);
+  });
+
+  it("is never on without a flash", () => {
+    expect(flashAlpha(undefined, 0)).toBe(0);
   });
 });

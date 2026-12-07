@@ -2,7 +2,7 @@ import { Sprite, Texture } from "pixi.js";
 import file from "../../data/fx/auras.json";
 import type { EntityDef } from "../entity/entityDef";
 import { auraPhase, shapeOf, type AuraPx, type AuraStyle } from "./aura";
-import { sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
+import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
 
 /** The aura styles, as the Aura lab saves them. */
@@ -19,6 +19,8 @@ export class AuraView {
   readonly sprite = new Sprite();
   /** Over him: the rows of his drawing the sweep lights, all white. */
   readonly shine = new Sprite();
+  /** Over him: all of his drawing white, while the flash is on. */
+  readonly flash = new Sprite();
   private frame = 0;
   /** The px of a drawing a sweep lit, each time it showed them. */
   private readonly bands = new Map<string, Texture>();
@@ -27,6 +29,7 @@ export class AuraView {
   constructor() {
     this.sprite.visible = false;
     this.shine.visible = false;
+    this.flash.visible = false;
   }
 
   /** One of his own frames on: its phases go round while his state has an aura, and start again with the next. */
@@ -39,6 +42,7 @@ export class AuraView {
     const style = name ? STYLES[name] : undefined;
     const cuts = frames.map((id) => def.drawing.cuts[id]).filter((c) => c);
     this.showSweep(style, def, shown, body);
+    this.showFlash(style, def, shown, body);
     if (!style || cuts.length === 0) return void (this.sprite.visible = false);
     const phase = auraPhase(style, this.frame);
     const key = `${def.name}/${name}/${frames.join(",")}/${phase}`;
@@ -55,6 +59,21 @@ export class AuraView {
     this.sprite.position.copyFrom(body.position);
     this.sprite.scale.copyFrom(body.scale);
     this.sprite.visible = true;
+  }
+
+  /** The flash over `body`, showing drawing `shown` of `def`: all of his px white, as its alpha says now. */
+  private showFlash(style: AuraStyle | undefined, def: EntityDef, shown: string | undefined, body: Sprite): void {
+    const alpha = flashAlpha(style?.flash, this.frame);
+    const cut = shown ? def.drawing.cuts[shown] : undefined;
+    if (alpha <= 0 || !cut || !shown || !body.visible) return void (this.flash.visible = false);
+    const key = `${def.name}/${shown}/all`;
+    if (!this.bands.has(key)) this.bands.set(key, lit(def, cut, style!, null, 0, 0, cut.h));
+    this.flash.texture = this.bands.get(key)!;
+    this.flash.pivot.set(cut.anchor[0], cut.anchor[1]);
+    this.flash.position.copyFrom(body.position);
+    this.flash.scale.copyFrom(body.scale);
+    this.flash.alpha = alpha;
+    this.flash.visible = true;
   }
 
   /** The sweep over `body`, showing drawing `shown` of `def`: the rows of it it covers, white, laid where they are on him. */
@@ -76,14 +95,14 @@ export class AuraView {
   }
 }
 
-/** Rows `top` to `bottom` of a drawing of `def`, white where the sweep lights his px (`shapeOf`: not the shadow under his feet), clear elsewhere. */
-function lit(def: EntityDef, cut: { x: number; y: number; w: number; h: number }, style: AuraStyle, sweep: Sweep, frame: number, top: number, bottom: number): Texture {
+/** Rows `top` to `bottom` of a drawing of `def`, white where the sweep lights his px (`shapeOf`: not the shadow under his feet) — all of them with no sweep — clear elsewhere. */
+function lit(def: EntityDef, cut: { x: number; y: number; w: number; h: number }, style: AuraStyle, sweep: Sweep | null, frame: number, top: number, bottom: number): Texture {
   const canvas = document.createElement("canvas");
   [canvas.width, canvas.height] = [cut.w, bottom - top];
   const ctx = canvas.getContext("2d")!;
   const img = ctx.createImageData(cut.w, bottom - top);
   const his = shapeOf(def.drawing.sheet, cut, style);
-  for (let y = top; y < bottom; y++) for (let x = 0; x < cut.w; x++) if (his(x, y) && sweepLights(sweep, frame, cut.h, x, y)) img.data.set([255, 255, 255, 255], ((y - top) * cut.w + x) * 4);
+  for (let y = top; y < bottom; y++) for (let x = 0; x < cut.w; x++) if (his(x, y) && (!sweep || sweepLights(sweep, frame, cut.h, x, y))) img.data.set([255, 255, 255, 255], ((y - top) * cut.w + x) * 4);
   ctx.putImageData(img, 0, 0);
   const tex = Texture.from(canvas);
   tex.source.scaleMode = "nearest";

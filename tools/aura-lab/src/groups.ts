@@ -182,10 +182,16 @@ const SWEEP: Group = {
   controls: [{ path: "sweep.every", label: "frames a sweep", min: 4, max: 120 }, { path: "sweep.tall", label: "px tall", min: 0, max: 30 }, { path: "sweep.soft", label: "px thinning out above and below", min: 0, max: 16 }, { path: "sweep.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
 };
 
-/** The sections for a style, by its mode: the sweep before its motion, in every one. */
+const FLASH: Group = {
+  title: "Flash",
+  about: "All of him flashing white now and then: frames between flashes, frames each lasts, how white.",
+  controls: [{ path: "flash.every", label: "frames from one to the next", min: 2, max: 120 }, { path: "flash.frames", label: "frames it lasts", min: 0, max: 20 }, { path: "flash.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
+};
+
+/** The sections for a style, by its mode: the sweep and the flash before its motion, in every one. */
 export function groupsFor(style: AuraStyle | undefined): Group[] {
   const set = modeGroups(style);
-  return [...set.slice(0, -1), SWEEP, set[set.length - 1]];
+  return [...set.slice(0, -1), SWEEP, FLASH, set[set.length - 1]];
 }
 
 function modeGroups(style: AuraStyle | undefined): Group[] {
