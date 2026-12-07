@@ -106,6 +106,7 @@ browser through a published port. The game and the editor share one server:
 | Entity editor | http://localhost:5173/tools/entity-editor/ |
 | Open assets (candidates, `docs/open-assets.md`) | http://localhost:5173/tools/open-assets/ |
 | FX lab (an effect of `src/fx/` over an arena and fighters' drawings, its look saved to `data/fx/`) | http://localhost:5173/tools/fx-lab/ |
+| Aura lab (a fighter's small aura worked out from his drawing, `src/fx/aura.ts`; styles in `data/fx/auras.json`) | http://localhost:5173/tools/aura-lab/ |
 
 - **Look for a running server first**: `localhost:5173` in the sandbox, then
   the owner's at `host.docker.internal:5173`. Use whichever answers.

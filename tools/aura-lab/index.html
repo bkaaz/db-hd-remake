@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Lab — DBZ:HD Remake</title>
+    <link rel="stylesheet" href="../fx-lab/style.css" />
+  </head>
+  <body>
+    <header>
+      <label>fighter <select id="fighter"></select></label>
+      <label>drawing <select id="drawing"></select></label>
+      <label>style <select id="style"></select></label>
+      <label>zoom <select id="zoom"></select></label>
+      <label>bg <input id="bg" type="color" value="#1a1c2c" /></label>
+      <button id="play" title="Space">pause</button>
+      <span id="phase" class="muted"></span>
+      <button id="revert">back to the file</button>
+      <button id="save">save</button>
+      <span id="said" class="muted"></span>
+    </header>
+    <section id="controls"></section>
+    <div id="stage"><canvas id="screen"></canvas></div>
+    <p class="muted">The aura worked out from the drawing (<code>src/fx/aura.ts</code>), drawn behind him; <b>save</b> writes the styles to <code>data/fx/auras.json</code>. Pick a <code>_core</code> drawing to see it with no outline of his own.</p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

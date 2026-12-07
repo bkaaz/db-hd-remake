@@ -1,0 +1,13 @@
+{
+  "styles": {
+    "goku-ssj": {
+      "colours": ["#ffffff", "#f8e058"],
+      "smooth": 3,
+      "licks": { "density": 0.35, "low": 1, "high": 4, "up": 0.8 },
+      "phases": 2,
+      "every": 4,
+      "swap": true,
+      "seed": 1
+    }
+  }
+}

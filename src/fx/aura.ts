@@ -1,0 +1,99 @@
+/**
+ * A fighter's small aura, worked out from whatever drawing he shows rather
+ * than drawn into it (owner, 2026-12-07): an outline round his shape, its
+ * colours from him outwards, and small licks of flame rising from it — on
+ * his upward sides most — as Vegeta's drawings have them (147, 166, 167).
+ * It changes from one phase to the next, the licks moving and the colours
+ * swapping, so it lives as his does. One style serves every fighter and
+ * every move; its numbers are `data/fx/auras.json`, set in the Aura lab.
+ * Pure: the px of a drawing's aura.
+ */
+
+import { grown } from "../sprites/mask";
+
+export interface AuraStyle {
+  /** `#rrggbb`, from him outwards: one px of outline each. */
+  colours: string[];
+  /** Px the outline rounds over notches in his shape (his hair's spikes). */
+  smooth: number;
+  /** The licks: a share of his outline's edge they rise from, how tall, px, and how much they keep to his upward sides, 0..1. */
+  licks: { density: number; low: number; high: number; up: number };
+  /** Phases it goes through, frames each, and whether its colours swap from one to the next. */
+  phases: number;
+  every: number;
+  swap: boolean;
+  seed: number;
+}
+
+/** A px of the aura: where, from the drawing's top left (it may stand above or beside it), and its colour. */
+export interface AuraPx {
+  x: number;
+  y: number;
+  colour: string;
+}
+
+const AROUND: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const NEAR: [number, number][] = [...AROUND, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+/** A repeatable roll in [0, 1) from whole numbers. */
+function roll(a: number, b: number, c: number): number {
+  let h = Math.imul(a | 0, 0x27d4eb2d) ^ Math.imul(b | 0, 0x165667b1) ^ Math.imul(c | 0, 0x9e3779b1);
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+  h ^= h >>> 13;
+  return (h >>> 0) / 0x100000000;
+}
+
+/** The phase showing `frame` frames on. */
+export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor(Math.max(0, frame) / Math.max(1, style.every)) % Math.max(1, style.phases);
+
+/** The aura's px round a drawing `w` by `h` whose drawn px `drawn` says, in phase `phase`. */
+export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle, phase: number): AuraPx[] {
+  const L = style.colours.length;
+  const pad = L + style.licks.high + 1;
+  // the drawing in a frame with room round it for the aura
+  const W = w + 2 * pad, H = h + 2 * pad;
+  const body = new Uint8Array(W * H);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (drawn(x, y)) body[(y + pad) * W + x + pad] = 1;
+  const shape = style.smooth > 0 ? grown(grown(body, W, H, style.smooth, 1), W, H, style.smooth, 0) : body;
+  const colours = style.swap && phase % 2 === 1 ? [...style.colours].reverse() : style.colours;
+  const out = new Map<number, string>();
+  const put = (x: number, y: number, colour: string) => {
+    if (x >= 0 && y >= 0 && x < W && y < H && !body[y * W + x]) out.set(y * W + x, colour);
+  };
+  // the outline: each px out of his shape by how far it is, round; his shape's closed notches its first colour
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (body[i]) continue;
+      if (shape[i]) {
+        put(x, y, colours[0]);
+        continue;
+      }
+      let d = Infinity;
+      for (let dy = -L - 1; dy <= L + 1; dy++) {
+        for (let dx = -L - 1; dx <= L + 1; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx >= 0 && yy >= 0 && xx < W && yy < H && shape[yy * W + xx]) d = Math.min(d, Math.hypot(dx, dy));
+        }
+      }
+      const ring = Math.round(d);
+      if (ring >= 1 && ring <= L) put(x, y, colours[ring - 1]);
+    }
+  }
+  // the licks: from the outline's outer px, more where it faces up, rising straight up and thinning to their tip
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      if (out.get(i) !== colours[L - 1] || out.has(i - W)) continue;
+      // which way his shape lies from here: the lick rises away from it
+      let ny = 0;
+      for (const [dx, dy] of NEAR) if (shape[(y + dy) * W + x + dx]) ny += dy;
+      const facesUp = ny > 0 ? 1 : ny === 0 ? 0.4 : 0;
+      const chance = style.licks.density * (1 - style.licks.up + style.licks.up * facesUp);
+      if (roll(x, y, style.seed * 31 + phase) >= chance) continue;
+      const tall = Math.round(style.licks.low + (style.licks.high - style.licks.low) * roll(y, x, style.seed * 17 + phase));
+      for (let k = 1; k <= tall; k++) put(x, y - k, k < tall * 0.5 && L > 1 ? colours[L - 2] : colours[L - 1]);
+    }
+  }
+  return [...out].map(([i, colour]) => ({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour }));
+}
