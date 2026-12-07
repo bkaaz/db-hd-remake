@@ -42,6 +42,8 @@ const BIG: Group[] = [
       { path: "big.flames.tall", label: "how tall px", min: 0, max: 16 },
       { path: "big.flames.wide", label: "how wide", min: 0.01, max: 0.2, step: 0.01 },
       { path: "big.flames.rise", label: "taller above him", min: 0, max: 3, step: 0.1 },
+      { path: "big.flames.up", label: "lean up", min: 0, max: 1, step: 0.05 },
+      { path: "big.flames.down", label: "lean down at his feet", min: 0, max: 1, step: 0.05 },
     ],
   },
   GROUPS[2],
