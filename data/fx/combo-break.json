@@ -1,32 +1,32 @@
 {
   "ball": {
     "grow": 0,
-    "from": 0.25,
-    "frames": 16,
-    "alpha": 1,
-    "flicker": 1,
-    "hold": 8,
-    "spread": 16,
-    "fade": 12,
+    "from": 0.85,
+    "frames": 21,
+    "alpha": 0.95,
+    "flicker": 5.5,
+    "hold": 12,
+    "spread": 14,
+    "fade": 8,
     "blend": "add",
-    "hole": 3
+    "hole": 8
   },
   "body": {
     "alpha": 1
   },
-  "colour": "#f8e058",
+  "colour": "#f5f0d1",
   "rim": {
     "width": 0,
     "alpha": 1,
     "shade": 1
   },
   "echo": {
-    "count": 0,
+    "count": 3,
     "apart": 4
   },
   "dim": true,
   "pixel": {
-    "step": 2,
+    "step": 1,
     "dither": true
   }
 }

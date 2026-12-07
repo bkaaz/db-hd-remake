@@ -375,6 +375,42 @@
         },
         "dim": true
       }
+    },
+    {
+      "name": "pixel rings (owner)",
+      "about": "the owner's: a pale ring in whole px from behind him, three echoes 4 frames apart, a hole thinning it, the arena dimmed",
+      "look": {
+        "ball": {
+          "grow": 0,
+          "from": 0.85,
+          "frames": 21,
+          "alpha": 0.95,
+          "flicker": 5.5,
+          "hold": 12,
+          "spread": 14,
+          "fade": 8,
+          "blend": "add",
+          "hole": 8
+        },
+        "body": {
+          "alpha": 1
+        },
+        "colour": "#f5f0d1",
+        "rim": {
+          "width": 0,
+          "alpha": 1,
+          "shade": 1
+        },
+        "echo": {
+          "count": 3,
+          "apart": 4
+        },
+        "dim": true,
+        "pixel": {
+          "step": 1,
+          "dither": true
+        }
+      }
     }
   ]
 }
