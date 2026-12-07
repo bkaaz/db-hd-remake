@@ -23,12 +23,26 @@ describe("contour toward a ball", () => {
     expect(at(f, 40, 50)).toBe(0);
   });
 
-  it("is a ball round all of him far off: as far out at his side as over his head", () => {
+  it("is only a ball round all of him at `full`: `from` past his farthest px, as far at his side as over his head", () => {
     const f = field(10);
-    // the ball reaches his corner (15.1 px from his middle) and 10 more
-    expect(at(f, 50 - 24, 50)).toBe(1);
-    expect(at(f, 50, 50 - 24)).toBe(1);
-    expect(at(f, 50 - 27, 50)).toBe(0);
-    expect(at(f, 50, 50 - 27)).toBe(0);
+    // his corner is 15.1 px from his middle
+    expect(at(f, 50 - 17, 50)).toBe(1);
+    expect(at(f, 50, 50 - 17)).toBe(1);
+    expect(at(f, 50 - 20, 50)).toBe(0);
+    expect(at(f, 50, 50 - 20)).toBe(0);
+  });
+
+  it("fills out toward it between, rather than standing farther off him", () => {
+    const count = (f: Uint8Array) => f.reduce((n, v) => n + v, 0);
+    expect(count(field(6))).toBeGreaterThan(count(field(3)));
+    expect(count(field(6))).toBeLessThan(count(field(10)));
+    // over his head no farther than the ball
+    expect(at(field(6), 50, 50 - 20)).toBe(0);
+  });
+
+  it("its spikes die back: a ball is only a ball", () => {
+    const spiky = (size: number, tall: number) => contourField(m, W, H, { size, lift: 0, round: 0, flames: { tall: 0, width: 0, every: 50, curve: 1, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 }, ball: { from: 3, full: 10 }, spikes: { tall, width: 0.5, every: 1, up: 0.4, vary: 0 } }, [[50, 50]], 0, 1, 1);
+    expect([...spiky(10, 3)].join("")).toEqual([...spiky(10, 0)].join(""));
+    expect([...spiky(3, 3)].join("")).not.toEqual([...spiky(3, 0)].join(""));
   });
 });

@@ -1,9 +1,10 @@
 /**
- * The contour aura drawn toward a ball round all of him as it stands farther
- * off (owner, 2026-12-07): close by him it keeps to his outline, from `from`
- * px off it rounds out, and by `full` px it is a ball — its middle his,
- * reaching his farthest px and the size beyond. Each px's distance from him
- * is mixed with its distance from that ball, so the change is smooth. Pure.
+ * The contour aura filling out toward a ball round all of him (owner,
+ * 2026-12-07): close by him it keeps to his outline; past `from` px off him
+ * more px no longer move it off him but fill it out toward the ball — its
+ * middle his, reaching his farthest px and `from` beyond — its flames dying
+ * back, and by `full` it is only that ball. Each px's distance from him is
+ * mixed with its distance from the ball, so the change is smooth. Pure.
  */
 
 /** From how many px off him it starts to round out, and by how many it is a ball. */

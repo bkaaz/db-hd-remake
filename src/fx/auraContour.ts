@@ -91,7 +91,12 @@ function roots(field: Uint8Array, far: Float64Array, W: number, H: number, every
 }
 
 /** The aura's field round `shape` (`W` by `H`) in phase `phase` of `phases`. */
-export function contourField(shape: Uint8Array, W: number, H: number, c: Contour, middles: [number, number][], phase: number, phases: number, seed: number): Uint8Array {
+export function contourField(shape: Uint8Array, W: number, H: number, contour: Contour, middles: [number, number][], phase: number, phases: number, seed: number): Uint8Array {
+  // past where it starts to round out, more px off him fill it out toward the ball rather than move it off him, and its flames die back: a ball is only a ball
+  const share = ballShare(contour.ball, contour.size);
+  const c = contour.ball
+    ? { ...contour, size: Math.max(1, Math.min(contour.size, contour.ball.from)), flames: { ...contour.flames, tall: contour.flames.tall * (1 - share) }, spikes: contour.spikes && { ...contour.spikes, tall: contour.spikes.tall * (1 - share) } }
+    : contour;
   const r = Math.round(c.round * c.size);
   const closed = r > 0 ? grown(grown(shape, W, H, r, 1), W, H, r, 0) : shape;
   // his legs are not drawn up: it would fill the gap between them
@@ -100,7 +105,7 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
   const knees = feet - (feet - head) * (c.legs ?? 0);
   const upper = closed.map((v, i) => (v && Math.floor(i / W) <= knees ? 1 : 0));
   const up = drawnUp(upper, W, H, Math.round(c.lift * c.size)).map((v, i) => v | closed[i]);
-  const far = towardBall(distanceTo(up, W, H), closed, W, H, ballShare(c.ball, c.size));
+  const far = towardBall(distanceTo(up, W, H), closed, W, H, share);
   const field = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) if (far[i] <= c.size) field[i] = 1;
   let top = H, bottom = 0;
