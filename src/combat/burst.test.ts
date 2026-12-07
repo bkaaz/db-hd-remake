@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StateDef } from "../entity/states";
-import { ballHeldFor, blastCircle, BURST_BUFFER, roundOf, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
+import { ballHeldFor, blastAhead, blastCircle, BURST_BUFFER, roundOf, BURST_COST, BurstAsk, burstChord, holds, mayBurst, nearestEdge, shoveToClear } from "./burst";
 import { PUSH_FRICTION } from "./knockback";
 
 const hands = { blastPressed: false, boostPressed: false, blastHeld: false, boostHeld: false, aimed: false };
@@ -168,5 +168,24 @@ describe("ballHeldFor", () => {
     expect(ballHeldFor(states, "blast")).toBe(32);
     expect(ballHeldFor(states, "end")).toBe(24);
     expect(ballHeldFor(states, "settle")).toBe(0);
+  });
+});
+
+describe("blastAhead", () => {
+  const states: Record<string, StateDef> = {
+    curl: { anim: "a", transitions: [{ when: "frames:8", to: "blast" }] },
+    blast: { anim: "b", blast: { from: 0, to: 5 }, transitions: [{ when: "frames:8", to: "end" }] },
+    end: { anim: "b", transitions: [{ when: "frames:15", to: "idle" }] },
+    idle: { anim: "c" },
+  };
+
+  it("is the blast the curl leads to by frames, and the frames until it goes off", () => {
+    expect(blastAhead(states, "curl")).toEqual({ name: "blast", after: 8 });
+  });
+
+  it("is nothing from the blast itself, nor from a state leading to none", () => {
+    expect(blastAhead(states, "blast")).toBeNull();
+    expect(blastAhead(states, "end")).toBeNull();
+    expect(blastAhead(states, "nowhere")).toBeNull();
   });
 });

@@ -166,3 +166,34 @@ export function ballHeldFor(states: Record<string, StateDef>, from: string): num
   }
   return total;
 }
+
+/** The `frames:` way out of a state, if it has one: where to and after how long. */
+function byFrames(def: StateDef): { to: string; after: number } | null {
+  const out = def.transitions?.find((t) => typeof t.when === "string" && t.when.startsWith("frames:"));
+  return out ? { to: out.to, after: Number((out.when as string).slice("frames:".length)) } : null;
+}
+
+/**
+ * The blast his curl in state `from` leads to: the first state on, one into
+ * the next by frames, that has one, and the frames until it goes off — what
+ * its ring grows over, so it is round all of him as the blast lands (owner,
+ * 2026-12-07; it was still small in the hit pause). Null from a state with a
+ * blast of its own, or one that leads to none.
+ */
+export function blastAhead(states: Record<string, StateDef>, from: string): { name: string; after: number } | null {
+  if (!states[from] || states[from].blast) return null;
+  let after = 0;
+  const seen = new Set<string>();
+  for (let name = from; !seen.has(name); ) {
+    seen.add(name);
+    const def = states[name];
+    if (!def) return null;
+    if (def.blast) return { name, after: after + def.blast.from };
+    const out = byFrames(def);
+    if (!out) return null;
+    after += out.after;
+    name = out.to;
+  }
+  return null;
+}
+
