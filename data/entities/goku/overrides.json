@@ -4,13 +4,9 @@
     "aura": "goku-ssj-vegetto"
   },
   "burst_blast": {
-    "anim": "m0c_2_core",
-    "aura": "goku-ssj-vegetto",
-    "auraSize": -1
+    "anim": "m0c_2_core"
   },
   "burst_end": {
-    "anim": "m0c_2_core",
-    "aura": "goku-ssj-vegetto",
-    "auraSize": -1
+    "anim": "m0c_2_core"
   }
 }

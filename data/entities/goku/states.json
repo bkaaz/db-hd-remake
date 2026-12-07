@@ -2168,9 +2168,7 @@
           "when": "frames:8",
           "to": "burst_end"
         }
-      ],
-      "aura": "goku-ssj-vegetto",
-      "auraSize": -1
+      ]
     },
     "burst_end": {
       "_comment": "His charge played once whole and its loop held a while (owner, 2026-12-06): the loop goes round about twice, then its end (burst_settle) back to his stance — about 31 frames in all to be punished in.",
@@ -2189,9 +2187,7 @@
           "to": "burst_settle"
         }
       ],
-      "animLoops": true,
-      "aura": "goku-ssj-vegetto",
-      "auraSize": -1
+      "animLoops": true
     },
     "burst_settle": {
       "anim": "m0c_3",
