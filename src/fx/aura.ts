@@ -9,6 +9,7 @@
  * Pure: the px of a drawing's aura.
  */
 
+import { borderOf, type Border } from "./auraBorder";
 import type { Flash, Sweep } from "./auraSweep";
 import { distanceTo, grown } from "../sprites/mask";
 import type { Rgba } from "../sprites/png";
@@ -30,6 +31,8 @@ export interface AuraStyle {
   ignore?: string[];
   /** A big aura instead, standing off him with flames round it, as Vegetto's charge (`auraBig.ts`). */
   big?: BigAura;
+  /** Only a border round him, its holes filled, in place of all else (`auraBorder.ts`). */
+  border?: Border;
   /** A white band sweeping up through him (`auraSweep.ts`). */
   sweep?: Sweep;
   /** All of him flashing white now and then (`auraSweep.ts`). */
@@ -57,6 +60,7 @@ function roll(a: number, b: number, c: number): number {
 /** `style` standing `by` px farther off him (less than 0, closer): a contour's size, a big aura's spread; a small one as it is. */
 export function resized(style: AuraStyle, by: number): AuraStyle {
   const big = style.big;
+  if (style.border && by !== 0) return { ...style, border: { ...style.border, width: Math.max(0, style.border.width + by) } };
   if (!big || by === 0) return style;
   if (big.contour) return { ...style, big: { ...big, contour: { ...big.contour, size: Math.max(1, big.contour.size + by) } } };
   return { ...style, big: { ...big, spread: Math.max(0, big.spread + by) } };
@@ -69,12 +73,13 @@ export const auraPhase = (style: AuraStyle, frame: number): number => Math.floor
 export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: number, style: AuraStyle, phase: number): AuraPx[] {
   const L = style.colours.length;
   const big = style.big;
-  const pad = big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0, big.contour ? big.contour.size * (1 + big.contour.lift + Math.max(big.contour.flames.tall * 1.2 + big.contour.flames.width + big.contour.flames.every, big.contour.spikes ? big.contour.spikes.tall + big.contour.spikes.width : 0)) : 0, big.column ? 80 + big.column.crown + big.column.teeth + (big.column.tears ? big.column.tears.tall * 1.4 + big.column.tears.width : 0) : 0)) + 2 : L + style.licks.high + 1;
+  const pad = style.border ? Math.ceil(style.border.width + style.border.round) + 2 : big ? Math.ceil(big.spread + Math.max(big.flames.tall * 1.5 * (1 + big.flames.rise), big.candle ? big.candle.tall * 1.4 + big.candle.width + big.candle.sway : 0, big.fuzz ? big.fuzz.out + big.fuzz.reach : 0, big.contour ? big.contour.size * (1 + big.contour.lift + Math.max(big.contour.flames.tall * 1.2 + big.contour.flames.width + big.contour.flames.every, big.contour.spikes ? big.contour.spikes.tall + big.contour.spikes.width : 0)) : 0, big.column ? 80 + big.column.crown + big.column.teeth + (big.column.tears ? big.column.tears.tall * 1.4 + big.column.tears.width : 0) : 0)) + 2 : L + style.licks.high + 1;
   // the drawing in a frame with room round it for the aura
   const W = w + 2 * pad, H = h + 2 * pad;
   const body = new Uint8Array(W * H);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (drawn(x, y)) body[(y + pad) * W + x + pad] = 1;
   const colours = style.swap && phase % 2 === 1 ? [...style.colours].reverse() : style.colours;
+  if (style.border) return borderOf(body, W, H, pad, style.border);
   if (big) return bigAuraOf(body, W, H, pad, big, colours, phase, style.seed, style.phases);
   const shape = style.smooth > 0 ? grown(grown(body, W, H, style.smooth, 1), W, H, style.smooth, 0) : body;
   const out = new Map<number, string>();

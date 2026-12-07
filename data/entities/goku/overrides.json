@@ -4,9 +4,11 @@
     "aura": "goku-ssj-vegetto"
   },
   "burst_blast": {
-    "anim": "m0c_2_core"
+    "anim": "m0c_2_core",
+    "aura": "goku-border"
   },
   "burst_end": {
-    "anim": "m0c_2_core"
+    "anim": "m0c_2_core",
+    "aura": "goku-border"
   }
 }

@@ -76,7 +76,8 @@ function control(c: Control, look: Look, changed: () => void): HTMLElement {
     el.innerHTML = `${c.label} <input type="color" value="${value}" />`;
     el.querySelector("input")!.addEventListener("input", (e) => set((e.target as HTMLInputElement).value));
   } else {
-    el.innerHTML = `${c.label} <input type="range" min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${value}" /> <output>${value}</output>`;
+    // a field the look leaves out: off until the slider is moved
+    el.innerHTML = `${c.label} <input type="range" min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${value ?? c.min}" /> <output>${value ?? "off"}</output>`;
     el.querySelector("input")!.addEventListener("input", (e) => {
       const v = Number((e.target as HTMLInputElement).value);
       el.querySelector("output")!.textContent = String(v);

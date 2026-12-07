@@ -188,6 +188,20 @@ const FLASH: Group = {
   controls: [{ path: "flash.every", label: "frames from one to the next", min: 2, max: 120 }, { path: "flash.frames", label: "frames it lasts", min: 0, max: 20 }, { path: "flash.alpha", label: "how white", min: 0, max: 1, step: 0.05 }],
 };
 
+const BORDER: Group[] = [
+  {
+    title: "Border",
+    about: "Only a border round him, of one colour, the holes in his drawing filled with it; one switch puts it on and takes it off.",
+    controls: [
+      { path: "border.on", label: "on", toggle: true },
+      { path: "border.width", label: "px wide", min: 0, max: 8 },
+      { path: "border.colour", label: "colour", colour: true },
+      { path: "border.round", label: "rounds over his notches px", min: 0, max: 6 },
+    ],
+  },
+  MOTION,
+];
+
 /** The sections for a style, by its mode: the sweep and the flash before its motion, in every one. */
 export function groupsFor(style: AuraStyle | undefined): Group[] {
   const set = modeGroups(style);
@@ -195,6 +209,7 @@ export function groupsFor(style: AuraStyle | undefined): Group[] {
 }
 
 function modeGroups(style: AuraStyle | undefined): Group[] {
+  if (style?.border) return BORDER;
   const big = style?.big;
   if (!big) return SMALL;
   return big.contour?.spikes ? SPIKES : big.contour ? CONTOUR : big.column ? COLUMN : big.fuzz ? FUZZ : big.candle ? CANDLE : BIG;
