@@ -436,3 +436,29 @@ describe("resized", () => {
     expect(resized(style, 3)).toBe(style);
   });
 });
+
+describe("big aura, no holes", () => {
+  it("leaves no clear px shut in by its field, where flames met", () => {
+    const big: AuraStyle = { ...style, big: { spread: 4, round: 2, flames: { count: 60, tall: 8, wide: 0.07, rise: 0.4, upward: 0.35 }, rim: 1, centres: 2 } };
+    for (const phase of [0, 1, 2]) {
+      const px = auraOf(drawn, W, H, big, phase);
+      const pad = 40, PW = W + 2 * pad, PH = H + 2 * pad;
+      const taken = new Uint8Array(PW * PH);
+      for (const p of px) taken[(p.y + pad) * PW + p.x + pad] = 1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (drawn(x, y)) taken[(y + pad) * PW + x + pad] = 1;
+      // the clear px the frame's edge reaches: all of them
+      const seen = new Uint8Array(PW * PH);
+      const stack = [0];
+      seen[0] = 1;
+      while (stack.length) {
+        const i = stack.pop()!;
+        for (const j of [i - 1, i + 1, i - PW, i + PW]) {
+          if (j < 0 || j >= PW * PH || seen[j] || taken[j] || Math.abs((j % PW) - (i % PW)) > 1) continue;
+          seen[j] = 1;
+          stack.push(j);
+        }
+      }
+      expect(taken.every((v, i) => v || seen[i])).toBe(true);
+    }
+  });
+});

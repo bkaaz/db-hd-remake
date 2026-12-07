@@ -5,7 +5,7 @@
  * move from one phase to the next, the drawing the same. Pure: its px.
  */
 
-import { distanceTo, grown } from "../sprites/mask";
+import { distanceTo, grown, holesFilled } from "../sprites/mask";
 import { candleInto, type Candle } from "./auraCandle";
 import { columnField, inStreak, type Column } from "./auraColumn";
 import { contourField, inStreak as inContourStreak, originOf, type Contour } from "./auraContour";
@@ -195,6 +195,8 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
     }
   }
   if (big.candle) candleInto(field, shape, W, H, centres, big.candle, phase, seed);
+  // where two flames met they left a speck shut in between
+  field.set(holesFilled(field, W, H));
   // its rim: the field's px within `rim` of its outside
   const inner = big.rim > 0 ? grown(field, W, H, big.rim, 0) : field;
   const out: AuraPx[] = [];
