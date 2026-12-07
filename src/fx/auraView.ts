@@ -25,7 +25,7 @@ export class AuraView {
   /** The px of a drawing a sweep lit, each time it showed them. */
   private readonly bands = new Map<string, Texture>();
   private readonly pictures = new Map<string, { tex: Texture; left: number; top: number; anchor: [number, number]; over: AuraPx[] } | null>();
-  /** Over him: what of the aura lies on him (the spikes on him), cut to the drawing he shows. */
+  /** Over him: what of the aura lies on him (the spikes on him). */
   readonly over = new Sprite();
   private readonly overs = new Map<string, { tex: Texture; left: number; top: number } | null>();
 
@@ -56,7 +56,7 @@ export class AuraView {
       this.pictures.set(key, pic && { ...pic, anchor, over: px.filter((p) => p.over) });
     }
     const pic = this.pictures.get(key);
-    this.showOver(pic, key, def, shown, style, body);
+    this.showOver(pic, key, def, shown, body);
     if (!pic) return void (this.sprite.visible = false);
     this.sprite.texture = pic.tex;
     // their pivot, where it falls on the aura's picture
@@ -66,16 +66,13 @@ export class AuraView {
     this.sprite.visible = true;
   }
 
-  /** What of the aura lies on him, over `body`: only on the px of drawing `shown`, as the drawings it was worked out round differ. */
-  private showOver(pic: { anchor: [number, number]; over: AuraPx[] } | null | undefined, key: string, def: EntityDef, shown: string | undefined, style: AuraStyle, body: Sprite): void {
+  /** What of the aura lies on him (the spikes on him), over `body`, free to reach past him. */
+  private showOver(pic: { anchor: [number, number]; over: AuraPx[] } | null | undefined, key: string, def: EntityDef, shown: string | undefined, body: Sprite): void {
     const cut = shown ? def.drawing.cuts[shown] : undefined;
     if (!pic || pic.over.length === 0 || !cut || !shown) return void (this.over.visible = false);
     const k = `${key}/${shown}`;
     if (!this.overs.has(k)) {
-      const his = shapeOf(def.drawing.sheet, cut, style);
-      // from their top left to his drawing's
-      const [dx, dy] = [pic.anchor[0] - cut.anchor[0], pic.anchor[1] - cut.anchor[1]];
-      this.overs.set(k, picture(pic.over.filter((p) => p.x - dx >= 0 && p.y - dy >= 0 && p.x - dx < cut.w && p.y - dy < cut.h && his(p.x - dx, p.y - dy))));
+      this.overs.set(k, picture(pic.over));
     }
     const o = this.overs.get(k);
     if (!o) return void (this.over.visible = false);

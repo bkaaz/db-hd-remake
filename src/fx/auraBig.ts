@@ -211,7 +211,7 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   // the spikes on him, over his px: edges and cores
   const onHim = big.contour?.byHim;
   if (onHim?.on) {
-    const marks = spikesOnHim(body, W, H, onHim, big.contour!.size, [ox, oy], phase, seed + 211);
+    const marks = spikesOnHim(body, W, H, onHim, big.contour!.size, [ox, oy], phase, phases, seed + 211);
     for (let i = 0; i < W * H; i++) {
       if (!marks[i]) continue;
       const colour = marks[i] === 2 ? (onHim.core ?? colours[0]) : (onHim.colour ?? colours[1] ?? colours[0]);

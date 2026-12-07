@@ -133,11 +133,10 @@ function render(): void {
   // the drawing shown, its pivot on theirs
   const [bx, by] = [padX + pivot[0] - f.anchor[0], padY + pivot[1] - f.anchor[1]];
   ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, bx * zoom, by * zoom, f.w * zoom, f.h * zoom);
-  // what lies on him, on the drawing shown only
+  // what lies on him, over him
   const his = s && shapeOf(sheet.pixels, f, s);
   for (const a of phases[p] ?? []) {
-    const [hx, hy] = [a.x - (pivot[0] - f.anchor[0]), a.y - (pivot[1] - f.anchor[1])];
-    if (!a.over || !his || hx < 0 || hy < 0 || hx >= f.w || hy >= f.h || !his(hx, hy)) continue;
+    if (!a.over) continue;
     ctx.fillStyle = a.colour;
     ctx.fillRect((a.x + padX) * zoom, (a.y + padY) * zoom, zoom, zoom);
   }

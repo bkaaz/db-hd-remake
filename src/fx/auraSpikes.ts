@@ -50,32 +50,34 @@ export function spikesInto(field: Uint8Array, W: number, H: number, roots: { x: 
 }
 
 /**
- * Spikes on him (owner, 2026-12-07): inside his drawing, not at its edge —
- * up from his px, fanning out from his middle less the more `up` is, cut to
- * his px; each one's edge 1 and its core 2, two colours. Where they stand is
- * rolled afresh each phase, `density` of them to 100 of his px: on a lattice
- * they stood in rows and columns.
+ * Spikes on him (owner, 2026-12-07): rooted in his drawing, not at its edge,
+ * up from his px and fanning out from his middle less the more `up` is,
+ * free to reach past him; each one's edge 1 and its core 2, two colours.
+ * Where they stand is rolled once, `density` of them to 100 of his px — on a
+ * lattice they stood in rows and columns, rolled afresh each phase they were
+ * nowhere long enough to be seen — and each grows and dies back there in
+ * turn, over `phases`.
  */
-export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes & { density: number }, size: number, [ox]: [number, number], phase: number, seed: number): Uint8Array {
+export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes & { density: number }, size: number, [ox]: [number, number], phase: number, phases: number, seed: number): Uint8Array {
   const out = new Uint8Array(W * H);
   let left = W, right = 0;
   for (let i = 0; i < W * H; i++) if (body[i]) [left, right] = [Math.min(left, i % W), Math.max(right, i % W)];
   const half = Math.max(1, (right - left) / 2);
-  const roots: { x: number; y: number; cx: number; cy: number }[] = [];
   for (let i = 0; i < W * H; i++) {
     const [x, y] = [i % W, Math.floor(i / W)];
-    if (body[i] && roll(x, y, seed + 7919 * (phase + 1)) < spikes.density / 100) roots.push({ x, y, cx: x, cy: y });
-  }
-  for (const { x, y, cx, cy } of roots) {
+    if (!body[i] || roll(x, y, seed + 7919) >= spikes.density / 100) continue;
+    // its life: grown and died back once a round of the phases, from a point of it its own
+    const t = (phase / Math.max(1, phases) + roll(x, y, seed + 17)) % 1;
+    const long = spikes.tall * size * (1 - spikes.vary * roll(x, y, seed + 61)) * Math.sin(Math.PI * t);
+    if (long < 1) continue;
     const [vx, vy] = [((x - ox) / half) * (1 - spikes.up), -1];
     const n = Math.hypot(vx, vy);
     const [ux, uy] = [vx / n, vy / n];
-    const long = spikes.tall * size * (1 - spikes.vary * roll(cx, cy, seed + 61 * (phase + 1)));
     const foot = spikes.width * size;
     const reach = Math.ceil(long + foot) + 1;
     for (let py = Math.max(0, y - reach); py <= Math.min(H - 1, y + reach); py++) {
       for (let px = Math.max(0, x - reach); px <= Math.min(W - 1, x + reach); px++) {
-        if (body[py * W + px] && inSpike(px - x, py - y, ux, uy, long, foot)) out[py * W + px] = 1;
+        if (inSpike(px - x, py - y, ux, uy, long, foot)) out[py * W + px] = 1;
       }
     }
   }
