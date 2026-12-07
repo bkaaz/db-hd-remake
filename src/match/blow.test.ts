@@ -181,6 +181,14 @@ describe("landBlow", () => {
     expect(defender.gotHit).toHaveBeenCalled();
   });
 
+  it("holds the one it lands on in the pause, not him who bursts", () => {
+    const burster = body("hit", { breaksCombo: true } as Partial<Entity>);
+    const struck = body("hurt");
+    landBlow(burster, struck, context());
+    expect(burster.freeze).not.toHaveBeenCalled();
+    expect(struck.freeze).toHaveBeenCalled();
+  });
+
   it("slides a guard that holds the blast out past its reach — not an ultimate tanking it, nor for another blow", () => {
     const guarding = body("hurt", { guarding: true, shoveOut: vi.fn() } as Partial<Entity>);
     const blast = { blastAt: { x: 10, reach: 140 } };

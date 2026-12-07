@@ -163,8 +163,9 @@ export function landBlow(
   // counting once that pause was over, and hold it twice as long
   // and a blow that catches pauses a frame into the state it leaves for, as the
   // original's does: the poses have changed by the time the pause shows them
+  // nor does a combo break's blast hold him who bursts: his charge and its look play on as if it had missed (owner, 2026-12-07)
   if (attacker.attackCatches) attacker.pauseInNextState(stop);
-  else if (!attacker.travels) attacker.freeze(stop);
+  else if (!attacker.travels && !attacker.breaksCombo) attacker.freeze(stop);
   if (!blocked) defender.shoveBeforePause();
   defender.freeze(stop);
   const shake = blocked ? undefined : attacker.attackShake;
