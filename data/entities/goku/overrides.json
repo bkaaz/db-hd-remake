@@ -5,14 +5,10 @@
   },
   "burst_blast": {
     "anim": "m0c_2_still",
-    "aura": "goku-ssj-vegetto",
-    "auraRim": false,
-    "auraStill": true
+    "aura": "goku-border"
   },
   "burst_end": {
     "anim": "m0c_2_still",
-    "aura": "goku-ssj-vegetto",
-    "auraRim": false,
-    "auraStill": true
+    "aura": "goku-border"
   }
 }
