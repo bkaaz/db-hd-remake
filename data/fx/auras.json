@@ -326,7 +326,7 @@
     },
     "goku-border": {
       "colours": [
-        "#ffffff"
+        "#f5f0d1"
       ],
       "smooth": 0,
       "licks": {
@@ -345,7 +345,7 @@
       "border": {
         "on": true,
         "width": 1,
-        "colour": "#ffffff",
+        "colour": "#f5f0d1",
         "round": 2
       }
     }
