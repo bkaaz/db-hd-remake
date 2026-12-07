@@ -99,11 +99,15 @@ async function loadStyles(): Promise<void> {
 
 function render(): void {
   const f = sheet?.frames[value("drawing")];
-  const zoom = Number(value("zoom")) || 6;
+  const zoom = Number(value("zoom")) || 4;
   const canvas = $<HTMLCanvasElement>("screen");
-  const pad = 40;
-  canvas.width = ((f?.w ?? 64) + 2 * pad) * zoom;
-  canvas.height = ((f?.h ?? 64) + 2 * pad) * zoom;
+  // the picture cut to him and every phase of his aura, a few px round: nothing to scroll down to
+  const all = phases.flat();
+  const left = Math.min(0, ...all.map((a) => a.x)) - 4, top = Math.min(0, ...all.map((a) => a.y)) - 4;
+  const right = Math.max(f?.w ?? 64, ...all.map((a) => a.x + 1)) + 4, bottom = Math.max(f?.h ?? 64, ...all.map((a) => a.y + 1)) + 4;
+  const [padX, padY] = [-left, -top];
+  canvas.width = (right - left) * zoom;
+  canvas.height = (bottom - top) * zoom;
   const ctx = canvas.getContext("2d")!;
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = $<HTMLInputElement>("bg").value;
@@ -113,15 +117,15 @@ function render(): void {
   const p = s ? auraPhase(s, frame) : 0;
   for (const a of phases[p] ?? []) {
     ctx.fillStyle = a.colour;
-    ctx.fillRect((a.x + pad) * zoom, (a.y + pad) * zoom, zoom, zoom);
+    ctx.fillRect((a.x + padX) * zoom, (a.y + padY) * zoom, zoom, zoom);
   }
-  ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, pad * zoom, pad * zoom, f.w * zoom, f.h * zoom);
+  ctx.drawImage(sheet.canvas, f.x, f.y, f.w, f.h, padX * zoom, padY * zoom, f.w * zoom, f.h * zoom);
   $("phase").textContent = `phase ${p + 1} / ${phases.length}`;
 }
 
 async function start(): Promise<void> {
   options("fighter", dataDirs("entities"), "goku");
-  options("zoom", ["3", "4", "5", "6", "8", "10"], "6");
+  options("zoom", ["2", "3", "4", "5", "6", "8"], "4");
   $("said").textContent = sessionStorage.getItem(SAID) ?? "";
   await Promise.all([loadFighter(), loadStyles()]);
   work();
