@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auraOf, auraPhase, type AuraStyle } from "./aura";
+import { auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -61,5 +61,15 @@ describe("auraOf, big", () => {
 
   it("moves its flames from one phase to the next", () => {
     expect(at(auraOf(drawn, W, H, big, 1))).not.toEqual(at(aura));
+  });
+});
+
+describe("shapeOf", () => {
+  it("is what is drawn but the colours the style leaves out: his shadow", () => {
+    // a 2 by 1 sheet: him (#ff0000), then the shadow (#6040a8)
+    const sheet = { width: 2, height: 1, data: new Uint8Array([255, 0, 0, 255, 0x60, 0x40, 0xa8, 255]) };
+    const shape = shapeOf(sheet, { x: 0, y: 0 }, { ...style, ignore: ["#6040a8"] });
+    expect([shape(0, 0), shape(1, 0)]).toEqual([true, false]);
+    expect(shapeOf(sheet, { x: 0, y: 0 }, style)(1, 0)).toBe(true);
   });
 });

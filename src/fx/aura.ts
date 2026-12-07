@@ -10,6 +10,7 @@
  */
 
 import { grown } from "../sprites/mask";
+import type { Rgba } from "../sprites/png";
 import { bigAuraOf, type BigAura } from "./auraBig";
 
 export interface AuraStyle {
@@ -24,6 +25,8 @@ export interface AuraStyle {
   every: number;
   swap: boolean;
   seed: number;
+  /** `#rrggbb` of his drawing left out of his shape: the shadow some drawings carry under his feet (owner, 2026-12-07). */
+  ignore?: string[];
   /** A big aura instead, standing off him with flames round it, as Vegetto's charge (`auraBig.ts`). */
   big?: BigAura;
 }
@@ -101,4 +104,14 @@ export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: n
     }
   }
   return [...out].map(([i, colour]) => ({ x: (i % W) - pad, y: Math.floor(i / W) - pad, colour }));
+}
+
+/** Whether a px of `frame` on a painted `sheet` is part of his shape for the aura: drawn, and not of a colour the style leaves out. */
+export function shapeOf(sheet: Rgba, frame: { x: number; y: number }, style: AuraStyle): (x: number, y: number) => boolean {
+  const left = new Set((style.ignore ?? []).map((c) => parseInt(c.slice(1), 16)));
+  return (x, y) => {
+    const at = ((frame.y + y) * sheet.width + frame.x + x) * 4;
+    const d = sheet.data;
+    return d[at + 3] > 0 && !left.has((d[at] << 16) | (d[at + 1] << 8) | d[at + 2]);
+  };
 }

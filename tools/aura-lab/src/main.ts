@@ -10,7 +10,7 @@ import { cartridge } from "../../../src/cartridge/romFile";
 import { drawFighter } from "../../../src/cartridge/romSheets";
 import { dataDirs, readData } from "../../../src/data/files";
 import type { FrameDef } from "../../../src/entity/entityFile";
-import { auraOf, auraPhase, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
+import { auraOf, auraPhase, shapeOf, type AuraPx, type AuraStyle } from "../../../src/fx/aura";
 import type { DrawingsFile } from "../../../src/rom/derived";
 import type { Rgba } from "../../../src/sprites/png";
 import { buildControls, type Group, type Look } from "../../fx-lab/src/controls";
@@ -77,8 +77,7 @@ function work(): void {
   const f = sheet?.frames[value("drawing")];
   const s = style();
   if (!sheet || !f || !s) return void (phases = []);
-  const px = sheet.pixels;
-  const drawn = (x: number, y: number) => px.data[((f.y + y) * px.width + f.x + x) * 4 + 3] > 0;
+  const drawn = shapeOf(sheet.pixels, f, s);
   phases = Array.from({ length: Math.max(1, s.phases) }, (_, p) => auraOf(drawn, f.w, f.h, s, p));
 }
 

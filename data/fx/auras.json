@@ -15,7 +15,10 @@
       "phases": 2,
       "every": 4,
       "swap": true,
-      "seed": 1
+      "seed": 1,
+      "ignore": [
+        "#6040a8"
+      ]
     },
     "goku-ssj-big": {
       "colours": [
@@ -43,7 +46,10 @@
           "rise": 1.2
         },
         "rim": 2
-      }
+      },
+      "ignore": [
+        "#6040a8"
+      ]
     }
   }
 }
