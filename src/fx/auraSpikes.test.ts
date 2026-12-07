@@ -82,3 +82,20 @@ describe("spikesOnHim, in time", () => {
     expect([...at(2)].join("")).not.toEqual([...at(3)].join(""));
   });
 });
+
+describe("spikesOnHim, rising", () => {
+  it("each rises as it lives: its foot higher from one phase to the next, but once a round", () => {
+    // one px of him, a spike there
+    const W = 40, H = 80, body = new Uint8Array(W * H);
+    body[60 * W + 20] = 1;
+    const foot = (phase: number) => {
+      const m = spikesOnHim(body, W, H, { tall: 4, width: 0.5, every: 3, up: 1, vary: 0, density: 100, rise: 10 }, 1, [20, 60], phase, 8, 1);
+      const ys = [...m.keys()].filter((i) => m[i]).map((i) => Math.floor(i / W));
+      return ys.length ? Math.max(...ys) : null;
+    };
+    const feet = Array.from({ length: 8 }, (_, p) => foot(p)).filter((y): y is number => y !== null);
+    let up = 0;
+    for (let k = 1; k < feet.length; k++) if (feet[k] < feet[k - 1]) up++;
+    expect(up).toBeGreaterThanOrEqual(feet.length - 2);
+  });
+});

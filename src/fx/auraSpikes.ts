@@ -55,10 +55,10 @@ export function spikesInto(field: Uint8Array, W: number, H: number, roots: { x: 
  * free to reach past him; each one's edge 1 and its core 2, two colours.
  * Where they stand is rolled once, `density` of them to 100 of his px — on a
  * lattice they stood in rows and columns, rolled afresh each phase they were
- * nowhere long enough to be seen — and each grows and dies back there in
- * turn, over `phases`.
+ * nowhere long enough to be seen — and each grows and dies back in turn,
+ * over `phases`, rising `rise` × `size` px as it lives, as flames do.
  */
-export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes & { density: number }, size: number, [ox]: [number, number], phase: number, phases: number, seed: number): Uint8Array {
+export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spikes & { density: number; rise?: number }, size: number, [ox]: [number, number], phase: number, phases: number, seed: number): Uint8Array {
   const out = new Uint8Array(W * H);
   let left = W, right = 0;
   for (let i = 0; i < W * H; i++) if (body[i]) [left, right] = [Math.min(left, i % W), Math.max(right, i % W)];
@@ -70,14 +70,16 @@ export function spikesOnHim(body: Uint8Array, W: number, H: number, spikes: Spik
     const t = (phase / Math.max(1, phases) + roll(x, y, seed + 17)) % 1;
     const long = spikes.tall * size * (1 - spikes.vary * roll(x, y, seed + 61)) * Math.sin(Math.PI * t);
     if (long < 1) continue;
+    // it rises as it lives
+    const [x0, y0] = [x, Math.round(y - t * (spikes.rise ?? 0) * size)];
     const [vx, vy] = [((x - ox) / half) * (1 - spikes.up), -1];
     const n = Math.hypot(vx, vy);
     const [ux, uy] = [vx / n, vy / n];
     const foot = spikes.width * size;
     const reach = Math.ceil(long + foot) + 1;
-    for (let py = Math.max(0, y - reach); py <= Math.min(H - 1, y + reach); py++) {
-      for (let px = Math.max(0, x - reach); px <= Math.min(W - 1, x + reach); px++) {
-        if (inSpike(px - x, py - y, ux, uy, long, foot)) out[py * W + px] = 1;
+    for (let py = Math.max(0, y0 - reach); py <= Math.min(H - 1, y0 + reach); py++) {
+      for (let px = Math.max(0, x0 - reach); px <= Math.min(W - 1, x0 + reach); px++) {
+        if (inSpike(px - x0, py - y0, ux, uy, long, foot)) out[py * W + px] = 1;
       }
     }
   }

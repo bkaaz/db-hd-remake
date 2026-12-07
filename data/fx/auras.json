@@ -314,7 +314,8 @@
             "every": 3,
             "up": 0.5,
             "vary": 0.5,
-            "density": 1.2
+            "density": 1.2,
+            "rise": 3
           }
         },
         "tips": 24,

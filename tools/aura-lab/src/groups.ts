@@ -181,6 +181,7 @@ const SPIKES: Group[] = [
       { path: "big.contour.byHim.tall", label: "how long", min: 0, max: 5, step: 0.05 },
       { path: "big.contour.byHim.width", label: "wide at their foot", min: 0.1, max: 2, step: 0.05 },
       { path: "big.contour.byHim.density", label: "how many, to 100 px of him", min: 0, max: 10, step: 0.1 },
+      { path: "big.contour.byHim.rise", label: "rise as they live", min: 0, max: 10, step: 0.1 },
       { path: "big.contour.byHim.up", label: "drawn toward straight up", min: 0, max: 1, step: 0.05 },
       { path: "big.contour.byHim.vary", label: "lengths vary", min: 0, max: 1, step: 0.05 },
     ],
