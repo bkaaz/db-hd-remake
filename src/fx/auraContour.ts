@@ -31,6 +31,8 @@ export interface Contour {
   streaks: { share: number; len: number };
   /** Sharp spikes in place of its tears, as Vegetto's charge (`auraSpikes.ts`). */
   spikes?: Spikes;
+  /** More spikes, off him into its field, in their own colour (the rim's if none) — on when `on` (owner, 2026-12-07). */
+  byHim?: Spikes & { on: boolean; colour?: string };
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -125,6 +127,21 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
     tearInto(field, W, H, [x + 0.5 - nx * sink, y + 0.5 - ny * sink - t * f.every * c.size], f.width * c.size * (0.5 + 0.5 * life), tall, f.curve, lean);
   });
   return holesFilled(field, W, H);
+}
+
+/** The px of the spikes off him (`c.byHim`) round `shape` in phase `phase`: rooted on his edge, out of it and toward straight up, somewhere else each phase; none when off. */
+export function byHimOf(shape: Uint8Array, W: number, H: number, c: Contour, phase: number, seed: number): Uint8Array {
+  const out = new Uint8Array(W * H);
+  const s = c.byHim;
+  if (!s?.on) return out;
+  // his edge is the clear px by him: the roots stand just off him, pointing away
+  const near = distanceTo(shape, W, H);
+  const ring = Uint8Array.from(near, (d) => (d <= 1 ? 1 : 0));
+  const e = Math.max(1, s.every * c.size);
+  const [ox, oy] = originOf(shape, W, H);
+  const at = roots(ring, near, W, H, e, [ox + Math.floor(roll(phase, 3, seed) * e), oy + Math.floor(roll(phase, 4, seed) * e)]);
+  spikesInto(out, W, H, at, s, c.size, 0, phase, seed + 211);
+  return out;
 }
 
 /** Whether px `x`, `y` inside it, counted from `originOf`, is in a streak in phase `phase` of `phases`: dashes on and off that run up a whole period each round of the phases. */
