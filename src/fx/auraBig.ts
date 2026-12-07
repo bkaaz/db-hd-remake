@@ -5,7 +5,7 @@
  * move from one phase to the next, the drawing the same. Pure: its px.
  */
 
-import { grown } from "../sprites/mask";
+import { distanceTo, grown } from "../sprites/mask";
 import type { AuraPx } from "./aura";
 
 export interface BigAura {
@@ -53,29 +53,16 @@ export function bigAuraOf(body: Uint8Array, W: number, H: number, pad: number, b
   if (n === 0) return [];
   const cx = sx / n, cy = sy / n;
   // the field: px no farther from his shape than the spread and the flame at their angle from his middle
-  const near = grown(shape, W, H, big.spread, 1);
+  const far = distanceTo(shape, W, H);
   const field = new Uint8Array(W * H);
-  const reachOut = big.spread + big.flames.tall * 1.5 * (1 + big.flames.rise) + 1;
-  const far = grown(shape, W, H, reachOut, 1);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (!far[i]) continue;
-      if (near[i]) {
-        field[i] = 1;
-        continue;
+      if (far[i] <= big.spread) field[i] = 1;
+      else {
+        const a = Math.atan2(x - cx, cy - y);
+        if (far[i] <= big.spread + flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed)) field[i] = 1;
       }
-      const a = Math.atan2(x - cx, cy - y);
-      const extra = flameAt(big, a < 0 ? a + 2 * Math.PI : a, phase, seed);
-      if (extra <= 0) continue;
-      // within reach: as far from his shape as the spread and the flame allow
-      let d = Infinity;
-      const R = Math.ceil(big.spread + extra);
-      for (let dy = -R; dy <= R && d > 0; dy += 2) for (let dx = -R; dx <= R; dx += 2) {
-        const xx = x + dx, yy = y + dy;
-        if (xx >= 0 && yy >= 0 && xx < W && yy < H && shape[yy * W + xx]) d = Math.min(d, Math.hypot(dx, dy));
-      }
-      if (d <= big.spread + extra) field[i] = 1;
     }
   }
   // its rim: the field's px within `rim` of its outside

@@ -9,7 +9,7 @@
  * Pure: the px of a drawing's aura.
  */
 
-import { grown } from "../sprites/mask";
+import { distanceTo, grown } from "../sprites/mask";
 import type { Rgba } from "../sprites/png";
 import { bigAuraOf, type BigAura } from "./auraBig";
 
@@ -69,23 +69,13 @@ export function auraOf(drawn: (x: number, y: number) => boolean, w: number, h: n
     if (x >= 0 && y >= 0 && x < W && y < H && !body[y * W + x]) out.set(y * W + x, colour);
   };
   // the outline: each px out of his shape by how far it is, round; his shape's closed notches its first colour
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const i = y * W + x;
-      if (body[i]) continue;
-      if (shape[i]) {
-        put(x, y, colours[0]);
-        continue;
-      }
-      let d = Infinity;
-      for (let dy = -L - 1; dy <= L + 1; dy++) {
-        for (let dx = -L - 1; dx <= L + 1; dx++) {
-          const xx = x + dx, yy = y + dy;
-          if (xx >= 0 && yy >= 0 && xx < W && yy < H && shape[yy * W + xx]) d = Math.min(d, Math.hypot(dx, dy));
-        }
-      }
-      const ring = Math.round(d);
-      if (ring >= 1 && ring <= L) put(x, y, colours[ring - 1]);
+  const far = distanceTo(shape, W, H);
+  for (let i = 0; i < W * H; i++) {
+    if (body[i]) continue;
+    if (shape[i]) put(i % W, Math.floor(i / W), colours[0]);
+    else {
+      const ring = Math.round(far[i]);
+      if (ring >= 1 && ring <= L) put(i % W, Math.floor(i / W), colours[ring - 1]);
     }
   }
   // the licks: from the outline's outer px, more where it faces up, rising straight up and thinning to their tip

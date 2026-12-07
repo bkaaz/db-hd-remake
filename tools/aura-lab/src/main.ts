@@ -81,6 +81,17 @@ function work(): void {
   phases = Array.from({ length: Math.max(1, s.phases) }, (_, p) => auraOf(drawn, f.w, f.h, s, p));
 }
 
+/** Worked out again at the next screen frame, once however many inputs a dragged slider sends before it. */
+let due = false;
+function later(): void {
+  if (due) return;
+  due = true;
+  requestAnimationFrame(() => {
+    due = false;
+    work();
+  });
+}
+
 async function loadFighter(): Promise<void> {
   const name = value("fighter");
   const drawings = (await readData<DrawingsFile>(`entities/${name}/drawings.json`)) ?? {};
@@ -93,7 +104,7 @@ async function loadFighter(): Promise<void> {
 async function loadStyles(): Promise<void> {
   styles = ((await (await fetch(FILE, { cache: "no-store" })).json()) as { styles: Record<string, AuraStyle> }).styles;
   options("style", Object.keys(styles), Object.keys(styles)[0]);
-  buildControls($("controls"), groups(), style() as unknown as Look, work);
+  buildControls($("controls"), groups(), style() as unknown as Look, later);
   work();
 }
 
@@ -131,7 +142,7 @@ async function start(): Promise<void> {
   work();
   $("fighter").addEventListener("change", () => void loadFighter().then(() => (work(), remember())));
   for (const id of ["drawing", "style"]) $(id).addEventListener("change", () => {
-    if (id === "style") buildControls($("controls"), groups(), style() as unknown as Look, work);
+    if (id === "style") buildControls($("controls"), groups(), style() as unknown as Look, later);
     work();
     remember();
   });
