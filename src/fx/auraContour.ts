@@ -109,7 +109,8 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
     let m = middles[0] ?? [x, y];
     for (const n of middles) if ((n[0] - x) ** 2 + (n[1] - y) ** 2 < (m[0] - x) ** 2 + (m[1] - y) ** 2) m = n;
     const out = (x - m[0]) / Math.max(1, Math.hypot(x - m[0], y - m[1]));
-    const lean = c.size * (f.fan * out + f.sway * (2 * roll(cx * 977 + cy, phase, seed + 9) - 1));
+    // it sways along with its life, from one side to the other and back: rolled afresh each phase it jumped (owner, 2026-12-07)
+    const lean = c.size * (f.fan * out + f.sway * Math.sin(2 * Math.PI * (t + roll(cx, cy, seed + 9))));
     tearInto(field, W, H, [x + 0.5 - nx * sink, y + 0.5 - ny * sink - t * f.every * c.size], f.width * c.size * (0.5 + 0.5 * life), tall, f.curve, lean);
   });
   return holesFilled(field, W, H);

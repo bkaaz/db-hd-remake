@@ -209,10 +209,10 @@
         "high": 4,
         "up": 0.8
       },
-      "phases": 9,
-      "every": 5,
+      "phases": 24,
+      "every": 2,
       "swap": false,
-      "seed": 17,
+      "seed": 33,
       "big": {
         "spread": 0,
         "round": 0,
@@ -225,24 +225,24 @@
         "rim": 2,
         "centres": 8,
         "contour": {
-          "size": 2,
+          "size": 3,
           "lift": 0,
-          "round": 1.1,
+          "round": 0,
           "flames": {
-            "tall": 6.4,
+            "tall": 7.6,
             "width": 1.9,
             "every": 2.25,
             "curve": 1.9,
             "sway": 1.75,
             "fan": 0.9,
             "top": 0.4,
-            "sink": 0.95
+            "sink": 1.85
           },
           "streaks": {
             "share": 0.35,
             "len": 1.2
           },
-          "legs": 0.65
+          "legs": 0.55
         },
         "tips": 24,
         "cover": 23

@@ -10,7 +10,7 @@ import type { Group } from "../../fx-lab/src/controls";
 const MOTION: Group = {
   title: "Motion",
   about: "How many pictures it goes through and how long each stays up, in his frames; another seed rolls it all again.",
-  controls: [{ path: "phases", label: "phases", min: 1, max: 12 }, { path: "every", label: "frames each", min: 1, max: 12 }, { path: "swap", label: "colours swap each phase", toggle: true }, { path: "seed", label: "seed", min: 1, max: 50 }],
+  controls: [{ path: "phases", label: "phases", min: 1, max: 32 }, { path: "every", label: "frames each", min: 1, max: 12 }, { path: "swap", label: "colours swap each phase", toggle: true }, { path: "seed", label: "seed", min: 1, max: 50 }],
 };
 const COLOURS: Group = {
   title: "Colours",

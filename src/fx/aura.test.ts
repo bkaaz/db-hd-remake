@@ -410,3 +410,14 @@ describe("contour, its flames sunk in from its edge", () => {
     expect(top(field(2))).toBeGreaterThan(top(field(0)));
   });
 });
+
+describe("contour, its flames move smoothly", () => {
+  it("changes a px or two from one phase to the next, many phases in a round: its sway follows its life, not a roll each phase", () => {
+    const W12 = 40, H12 = 60, m = new Uint8Array(W12 * H12);
+    for (let y = 25; y <= 45; y++) for (let x = 17; x <= 22; x++) m[y * W12 + x] = 1;
+    const c = { size: 2, lift: 1, round: 0, flames: { tall: 6, width: 0.5, every: 4, curve: 1.5, sway: 2, fan: 0, top: 0 }, streaks: { share: 0, len: 1 } };
+    const at = (p: number) => contourField(m, W12, H12, c, [[20, 35]], p, 400, 1);
+    const [a, b] = [at(100), at(101)];
+    expect(a.reduce((n, v, i) => n + (v !== b[i] ? 1 : 0), 0)).toBeLessThan(12);
+  });
+});
