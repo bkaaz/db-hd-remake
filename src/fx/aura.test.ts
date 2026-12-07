@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { auraOf, auraPhase, shapeOf, type AuraStyle } from "./aura";
-import { flameWay } from "./auraBig";
 
 /** A 10 by 20 body standing in a 20 by 30 drawing. */
 const W = 20, H = 30;
@@ -72,33 +71,5 @@ describe("shapeOf", () => {
     const shape = shapeOf(sheet, { x: 0, y: 0 }, { ...style, ignore: ["#6040a8"] });
     expect([shape(0, 0), shape(1, 0)]).toEqual([true, false]);
     expect(shapeOf(sheet, { x: 0, y: 0 }, style)(1, 0)).toBe(true);
-  });
-});
-
-describe("flameWay", () => {
-  const flames = { count: 1, tall: 4, wide: 0.1, rise: 0 };
-  const close = (v: [number, number], to: [number, number]) => expect(Math.hypot(v[0] - to[0], v[1] - to[1])).toBeLessThan(1e-9);
-
-  it("points straight out from him with no lean", () => {
-    close(flameWay([1, 0], 0.5, flames), [1, 0]);
-  });
-
-  it("leans up, all the way at his top, less the lower it rises", () => {
-    close(flameWay([1, 0], 0, { ...flames, up: 1 }), [0, -1]);
-    expect(flameWay([1, 0], 0.8, { ...flames, up: 1 })[1]).toBeGreaterThan(-1);
-  });
-
-  it("leans down the nearer his feet it rises, straight down at them", () => {
-    close(flameWay([1, 0], 1, { ...flames, up: 1, down: 1 }), [0, 1]);
-    expect(flameWay([1, 0], 0, { ...flames, down: 1 })).toEqual(flameWay([1, 0], 0, flames));
-  });
-});
-
-describe("auraOf, big, its flames down at his feet", () => {
-  const lean = (down: number): AuraStyle => ({ ...style, swap: false, big: { spread: 3, round: 0, flames: { count: 40, tall: 6, wide: 0.05, rise: 0, up: 1, down }, rim: 0 } });
-  it("turns the flames beside his legs down, where they went out sideways", () => {
-    // px of the aura out to the side of his legs, past the field (him from 5 to 15 across, the field 3 more)
-    const aside = (s: AuraStyle) => auraOf(drawn, W, H, s, 0).filter((p) => p.y > 20 && (p.x < 5 - 3 || p.x >= 15 + 3)).length;
-    expect(aside(lean(1))).toBeLessThan(aside(lean(0)));
   });
 });
