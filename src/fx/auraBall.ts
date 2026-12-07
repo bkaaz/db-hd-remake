@@ -34,3 +34,17 @@ export function towardBall(far: Float64Array, shape: Uint8Array, W: number, H: n
     return (1 - share) * d + share * off;
   });
 }
+
+/** Spreading out at its end: from `at` frames into the aura, over `frames`, `spread` px wider round its middle and fading to nothing (owner, 2026-12-07: as the combo break's ball did). */
+export interface SpreadOut {
+  at: number;
+  frames: number;
+  spread: number;
+}
+
+/** How far it has spread, px, and how much of it is left `frame` frames into the aura; null before it spreads. */
+export function spreadOut(out: SpreadOut | undefined, frame: number): { by: number; left: number } | null {
+  if (!out || frame < out.at) return null;
+  const k = Math.min(1, (frame - out.at + 1) / Math.max(1, out.frames));
+  return { by: out.spread * k, left: 1 - k };
+}

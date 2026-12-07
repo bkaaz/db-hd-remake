@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { grownStyle, sizeOf, wholeStyle, type AuraStyle } from "./aura";
-import { ballShare } from "./auraBall";
+import { ballShare, spreadOut } from "./auraBall";
 import { contourField } from "./auraContour";
 
 describe("ballShare", () => {
@@ -68,5 +68,17 @@ describe("wholeStyle", () => {
     expect(sizeOf(wholeStyle(style))).toBe(15);
     const plain = { ...style, big: { ...style.big!, contour: { ...style.big!.contour!, ball: undefined } } };
     expect(wholeStyle(plain)).toBe(plain);
+  });
+});
+
+describe("spreadOut", () => {
+  const out = { at: 24, frames: 8, spread: 14 };
+
+  it("is nothing before `at`, then wider and fainter frame by frame, gone after its frames", () => {
+    expect(spreadOut(out, 23)).toBeNull();
+    expect(spreadOut(out, 24)).toEqual({ by: 14 / 8, left: 7 / 8 });
+    expect(spreadOut(out, 27)).toEqual({ by: 7, left: 0.5 });
+    expect(spreadOut(out, 31)).toEqual({ by: 14, left: 0 });
+    expect(spreadOut(undefined, 40)).toBeNull();
   });
 });

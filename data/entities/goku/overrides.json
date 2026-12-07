@@ -7,12 +7,22 @@
     "anim": "m0c_2_core",
     "aura": "goku-ssj-ball",
     "auraWhole": true,
-    "auraAfter": 3
+    "auraAfter": 3,
+    "auraOut": {
+      "at": 24,
+      "frames": 8,
+      "spread": 14
+    }
   },
   "burst_end": {
     "anim": "m0c_2_core",
     "aura": "goku-ssj-ball",
     "auraWhole": true,
-    "auraAfter": 3
+    "auraAfter": 3,
+    "auraOut": {
+      "at": 24,
+      "frames": 8,
+      "spread": 14
+    }
   }
 }

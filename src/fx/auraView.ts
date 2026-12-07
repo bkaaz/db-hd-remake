@@ -4,6 +4,7 @@ import type { EntityDef } from "../entity/entityDef";
 import { auraPhase, boundsOf, grownStyle, resized, shapeOf, sizeOf, wholeStyle, type AuraPx, type AuraStyle } from "./aura";
 import { flashAlpha, sweepLights, sweepOf, sweepReach, type Sweep } from "./auraSweep";
 import { auraOfAll } from "./auraUnion";
+import { spreadOut, type SpreadOut } from "./auraBall";
 
 /** How a state shapes its aura (`StateDef`): `size` px farther off, grown, or whole from `after` frames in. */
 export interface Grown {
@@ -11,10 +12,11 @@ export interface Grown {
   grow?: { from: number; frames: number };
   whole?: boolean;
   after?: number;
+  out?: SpreadOut;
 }
 
 /** What of `st` shapes its aura. */
-export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean; auraAfter?: number } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter });
+export const grownBy = (st: { auraSize?: number; auraGrow?: { from: number; frames: number }; auraWhole?: boolean; auraAfter?: number; auraOut?: SpreadOut } | undefined): Grown => ({ size: st?.auraSize, grow: st?.auraGrow, whole: st?.auraWhole, after: st?.auraAfter, out: st?.auraOut });
 
 /** The aura styles, as the Aura lab saves them. */
 const STYLES = file.styles as unknown as Record<string, AuraStyle>;
@@ -69,7 +71,18 @@ export class AuraView {
     this.sprite.anchor.set((pic.anchor[0] - pic.left) / pic.tex.width, (pic.anchor[1] - pic.top) / pic.tex.height);
     this.sprite.position.copyFrom(body.position);
     this.sprite.scale.copyFrom(body.scale);
+    this.sprite.alpha = 1;
     this.sprite.visible = true;
+    const out = spreadOut(how.out, this.frame);
+    if (!out) return;
+    if (out.left <= 0) return void (this.sprite.visible = this.over.visible = false);
+    // spread round its middle: the picture's middle, where it is on him
+    const [w, h] = [pic.tex.width, pic.tex.height];
+    const grow = 1 + (2 * out.by) / Math.max(w, h);
+    this.sprite.anchor.set(0.5, 0.5);
+    this.sprite.position.set(body.position.x + (pic.left + w / 2 - pic.anchor[0]) * body.scale.x, body.position.y + (pic.top + h / 2 - pic.anchor[1]) * body.scale.y);
+    this.sprite.scale.set(body.scale.x * grow, body.scale.y * grow);
+    this.sprite.alpha = out.left;
   }
 
   /** Style `name` as it stands `frame` frames into its aura. */
