@@ -3,7 +3,7 @@
  * none over his head nor under his feet (`gaps`), and the rest in `pieces` —
  * arcs of rolled lengths with rolled gaps between, each thinning out to
  * nothing at its ends rather than cut off square — and `extra` arcs nearer
- * him or farther off, rolled the same. Pure.
+ * him, rolled the same (owner: nearer only, not farther off). Pure.
  */
 
 import { DITHER_LEVELS, ditherKeeps } from "./dither";
@@ -12,8 +12,8 @@ import type { ShockLook } from "./shock";
 /**
  * How many arcs, how much of the round the gaps between them take (0–1), over
  * how many degrees an arc's end thins out, the seed its lengths are rolled
- * from; and `extra` arcs, as many, up to `apart` px nearer him or farther
- * off than the ring.
+ * from; and `extra` arcs, as many, up to `apart` px nearer him than the
+ * ring.
  */
 export interface Pieces {
   count: number;
@@ -52,12 +52,11 @@ export function arcsOf(pieces: Pieces): Arc[] {
     arcs.push({ from: at, to: at + long, off: 0 });
     at += long + (apart[i] / sumA) * 360 * share;
   }
-  // as long as the ring's arcs are on the whole, anywhere round, nearer him or farther off
+  // as long as the ring's arcs are on the whole, anywhere round, nearer him
   const each = (360 * (1 - share)) / n;
   for (let i = 0; i < Math.round(pieces.extra?.count ?? 0); i++) {
     const from = 360 * roll(i, 4, pieces.seed);
-    const side = roll(i, 5, pieces.seed) < 0.5 ? -1 : 1;
-    arcs.push({ from, to: from + each * (0.5 + 0.7 * roll(i, 6, pieces.seed)), off: side * pieces.extra!.apart * (0.35 + 0.65 * roll(i, 7, pieces.seed)) });
+    arcs.push({ from, to: from + each * (0.5 + 0.7 * roll(i, 6, pieces.seed)), off: -pieces.extra!.apart * (0.35 + 0.65 * roll(i, 7, pieces.seed)) });
   }
   return arcs;
 }

@@ -180,13 +180,13 @@ describe("ring pieces", () => {
     expect(px.has(at(from - 6, 18))).toBe(false);
   });
 
-  it("lay extra arcs nearer him or farther off than the ring", () => {
+  it("lay extra arcs nearer him than the ring, never farther off", () => {
     const extra = { ...pieces, extra: { count: 6, apart: 10 } };
     const offs = arcsOf(extra).slice(5).map((a) => a.off);
     expect(offs).toHaveLength(6);
-    expect(offs.every((o) => Math.abs(o) >= 3.5 && Math.abs(o) <= 10)).toBe(true);
+    expect(offs.every((o) => o <= -3.5 && o >= -10)).toBe(true);
     const radii = ringPiecesPx({ pieces: extra } as unknown as ShockLook, 20, 2, ringPixels).map(([x, y]) => Math.hypot(x, y));
-    expect(Math.max(...radii)).toBeGreaterThan(22);
+    expect(Math.max(...radii)).toBeLessThanOrEqual(20);
     expect(Math.min(...radii)).toBeLessThan(17);
   });
 });
