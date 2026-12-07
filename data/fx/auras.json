@@ -160,7 +160,7 @@
       "swap": false,
       "seed": 11,
       "big": {
-        "spread": 7,
+        "spread": 3,
         "round": 0,
         "flames": {
           "count": 0,
@@ -171,24 +171,26 @@
         "rim": 2,
         "centres": 1,
         "column": {
-          "rise": 0.5,
-          "fall": 0.45,
-          "teeth": 0,
-          "period": 9,
-          "crown": 0,
-          "spikes": 4,
+          "rise": 1,
+          "fall": 0.9,
+          "teeth": 3,
+          "period": 4,
+          "crown": 5,
+          "spikes": 9,
           "streaks": 0.35,
-          "streakLen": 8,
+          "streakLen": 9,
           "legs": 0.3,
           "hug": 2,
           "tears": {
-            "width": 4,
-            "tall": 16,
+            "width": 6,
+            "tall": 22,
             "curve": 1.6,
-            "sway": 3,
-            "every": 7
+            "sway": 7,
+            "every": 5
           }
-        }
+        },
+        "tips": 0,
+        "cover": 18
       },
       "ignore": [
         "#6040a8"
