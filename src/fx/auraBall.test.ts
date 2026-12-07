@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { grownStyle, sizeOf, type AuraStyle } from "./aura";
 import { ballShare } from "./auraBall";
 import { contourField } from "./auraContour";
 
@@ -44,5 +45,19 @@ describe("contour toward a ball", () => {
     const spiky = (size: number, tall: number) => contourField(m, W, H, { size, lift: 0, round: 0, flames: { tall: 0, width: 0, every: 50, curve: 1, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 }, ball: { from: 3, full: 10 }, spikes: { tall, width: 0.5, every: 1, up: 0.4, vary: 0 } }, [[50, 50]], 0, 1, 1);
     expect([...spiky(10, 3)].join("")).toEqual([...spiky(10, 0)].join(""));
     expect([...spiky(3, 3)].join("")).not.toEqual([...spiky(3, 0)].join(""));
+  });
+});
+
+describe("grownStyle", () => {
+  const style = { colours: ["#ffffff"], smooth: 0, licks: { density: 0, low: 0, high: 0, up: 0 }, phases: 1, every: 1, swap: false, seed: 1, big: { spread: 0, round: 0, flames: { count: 0, tall: 0, wide: 0.1, rise: 0 }, rim: 1, contour: { size: 3, lift: 0, round: 0, flames: { tall: 0, width: 0, every: 1, curve: 1, sway: 0, fan: 0, top: 0 }, streaks: { share: 0, len: 1 }, ball: { from: 3, full: 15 } } } } as AuraStyle;
+  const grow = { from: 2, frames: 26 };
+
+  it("grows from `from` px off him to its whole ball over its frames, and stays there", () => {
+    expect([0, 13, 26, 40].map((f) => sizeOf(grownStyle(style, grow, f)))).toEqual([2, 9, 15, 15]);
+  });
+
+  it("leaves the style it grows from as it was", () => {
+    grownStyle(style, grow, 26);
+    expect(sizeOf(style)).toBe(3);
   });
 });

@@ -5,10 +5,18 @@
   },
   "burst_blast": {
     "anim": "m0c_2_core",
-    "aura": "goku-border"
+    "aura": "goku-ssj-ball",
+    "auraGrow": {
+      "from": 2,
+      "frames": 32
+    }
   },
   "burst_end": {
     "anim": "m0c_2_core",
-    "aura": "goku-border"
+    "aura": "goku-ssj-ball",
+    "auraGrow": {
+      "from": 2,
+      "frames": 32
+    }
   }
 }

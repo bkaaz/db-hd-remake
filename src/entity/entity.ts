@@ -570,6 +570,8 @@ export class Entity {
     comboLimits = true,
   ) {
     this.gravity = def.attributes.gravity;
+    // a growing aura's pictures, worked out ahead while the game idles
+    this.aura.warm(def);
     this.jumpPeak = jumpPeak(def.states?.states.jump_up?.air?.[0]?.[1].vy ?? 0, this.gravity);
     this.landCue = def.attributes.landCue;
     this.closeRange = def.attributes.closeRange;
@@ -2562,7 +2564,7 @@ export class Entity {
     this.renderShadow();
     // the aura round every drawing his animation plays, so it does not jump as they change
     const drawings = this.heldDrawing ? [this.heldDrawing] : [...new Set(this.anim?.steps.map((st) => st.frame) ?? [])];
-    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
+    this.aura.show(this.sm?.def.aura, this.sm?.def.auraSize ?? 0, this.sm?.def.auraGrow, this.def, drawings, this.heldDrawing ?? this.frameId, this.sprite);
 
     this.ballG.clear();
     this.bandG.clear();
