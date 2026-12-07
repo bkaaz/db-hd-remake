@@ -10,6 +10,7 @@
 
 import { distanceTo, grown, holesFilled } from "../sprites/mask";
 import { tearInto } from "./auraCandle";
+import { spikesInto, type Spikes } from "./auraSpikes";
 
 /**
  * `size` px off him; drawn up `lift` of it — all but his legs, the lowest
@@ -28,6 +29,8 @@ export interface Contour {
   round: number;
   flames: { tall: number; width: number; every: number; curve: number; sway: number; fan: number; top: number; sink?: number };
   streaks: { share: number; len: number };
+  /** Sharp spikes in place of its tears, as Vegetto's charge (`auraSpikes.ts`). */
+  spikes?: Spikes;
 }
 
 /** A repeatable roll in [0, 1) from whole numbers. */
@@ -98,8 +101,16 @@ export function contourField(shape: Uint8Array, W: number, H: number, c: Contour
   let top = H, bottom = 0;
   for (let i = 0; i < W * H; i++) if (field[i]) [top, bottom] = [Math.min(top, Math.floor(i / W)), Math.max(bottom, Math.floor(i / W))];
   const f = c.flames;
-  const flames = roots(field, far, W, H, Math.max(1, f.every * c.size), originOf(shape, W, H));
   const sink = (f.sink ?? 0) * c.size;
+  const [ox, oy] = originOf(shape, W, H);
+  if (c.spikes) {
+    // somewhere else each phase: the lattice moved
+    const e = Math.max(1, c.spikes.every * c.size);
+    const at = roots(field, far, W, H, e, [ox + Math.floor(roll(phase, 1, seed) * e), oy + Math.floor(roll(phase, 2, seed) * e)]);
+    spikesInto(field, W, H, at, c.spikes, c.size, sink, phase, seed);
+    return holesFilled(field, W, H);
+  }
+  const flames = roots(field, far, W, H, Math.max(1, f.every * c.size), [ox, oy]);
   flames.forEach(({ x, y, out: [nx, ny], cell: [cx, cy] }) => {
     // its life: born, grown, risen one spacing, gone — each flame at its own point of it
     const t = (phase / Math.max(1, phases) + roll(cx, cy, seed + 5)) % 1;

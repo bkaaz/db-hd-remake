@@ -156,9 +156,29 @@ const CONTOUR: Group[] = [
   MOTION,
 ];
 
+const SPIKES: Group[] = [
+  CONTOUR[0],
+  CONTOUR[1],
+  {
+    title: "Spikes",
+    about: "Sharp spikes all along its edge, as Vegetto's charge: out of it and drawn toward straight up, each phase somewhere else. Lengths × size.",
+    controls: [
+      { path: "big.contour.spikes.tall", label: "how long", min: 0, max: 5, step: 0.05 },
+      { path: "big.contour.spikes.width", label: "wide at their foot", min: 0.1, max: 2, step: 0.05 },
+      { path: "big.contour.spikes.every", label: "one every", min: 0.3, max: 4, step: 0.05 },
+      { path: "big.contour.spikes.up", label: "drawn toward straight up", min: 0, max: 1, step: 0.05 },
+      { path: "big.contour.spikes.vary", label: "lengths vary", min: 0, max: 1, step: 0.05 },
+      { path: "big.contour.flames.sink", label: "start in from its edge", min: -1, max: 3, step: 0.05 },
+    ],
+  },
+  MIDDLES,
+  COLOURS,
+  MOTION,
+];
+
 /** The sections for a style, by its mode. */
 export function groupsFor(style: AuraStyle | undefined): Group[] {
   const big = style?.big;
   if (!big) return SMALL;
-  return big.contour ? CONTOUR : big.column ? COLUMN : big.fuzz ? FUZZ : big.candle ? CANDLE : BIG;
+  return big.contour?.spikes ? SPIKES : big.contour ? CONTOUR : big.column ? COLUMN : big.fuzz ? FUZZ : big.candle ? CANDLE : BIG;
 }
